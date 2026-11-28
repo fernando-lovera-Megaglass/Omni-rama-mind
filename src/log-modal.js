@@ -1,7 +1,8 @@
 import { callOutcomes } from './activity-outcomes.js';
 // Shared activity form, usable without booting a record page.
 import { TODAY, getSetting, dbIsLive, allContacts, allCompanies, allDeals, allTickets, ticketStatusIsClosed, strip } from './data.js';
-import { ACTIVITY_COMPANY_SETTING, ACTIVITY_RULES_SETTING, activityAssociations } from './activity-associations.js';
+import { ACTIVITY_COMPANY_SETTING, ACTIVITY_RULES_SETTING, activityAssociations, activityRule } from './activity-associations.js';
+import { OBJECT_ICONS } from './action-icons.js';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const CONFIG = Object.fromEntries(Object.entries({ contacts: 'contacto', companies: 'empresa', deals: 'negocio', tickets: 'ticket', tasks: 'tarea' }).map(([type, singular]) => [type, { singular, title: r => r.name }]));
 const MEETING_LOCS = ['Llamada telefónica', 'Videoconferencia', 'Dirección'];
@@ -32,14 +33,84 @@ export function logAssociationsHtml(type, rec, kind = 'note', destinationContact
   const options = activityAssociations(type, rec, {
     contacts: allContacts(), companies: allCompanies(), deals: allDeals(), tickets: allTickets(),
   }, (ticket) => ticketStatusIsClosed(ticket.pipeline, ticket.status), { associateCompany: enabled !== false, rules, kind, destinationContactId });
-  return `<fieldset><legend>Asociado a</legend>
-    <label class="log-follow"><input type="checkbox" checked disabled /> ${esc(cfg.singular)}: ${esc(cfg.title(rec))} (registro actual)</label>
-    ${options.map((r) => `<label class="log-follow"><input type="checkbox" data-log-association="${esc(r.type)}" data-association-id="${esc(r.id)}" ${r.checked ? 'checked' : ''} ${r.required ? 'disabled' : ''} /> ${esc(CONFIG[r.type].singular)}: ${esc(r.name)}</label>`).join('')}</fieldset>`;
+  // «Asociado a» como fila de píldoras (DESIGN.md §2, Opción B aprobada por el usuario 28-nov-2026): por defecto
+  // solo el registro actual como píldora fija. Las asociaciones que una regla de Ajustes («Registrar en…») marca de
+  // antemano entran como píldoras ya añadidas (se pueden quitar); la obligatoria (el contacto destino de una llamada
+  // o un correo) entra como píldora fija. El resto se suma con «+ Asociar».
+  const rule = activityRule(rules, type, kind);
+  const added = options.filter((r) => !r.required && rule && r.checked).map((r) => `${r.type}:${r.id}`);
+  const current = { type, id: String(rec.id), name: cfg.title(rec) };
+  const data = options.map((r) => ({ type: r.type, id: String(r.id), name: r.name || '', required: Boolean(r.required) }));
+  return `<div class="assoc-row" data-arow data-options="${esc(JSON.stringify(data))}" data-current="${esc(JSON.stringify(current))}" data-added="${esc(added.join(','))}">${assocRowInner(data, current, added, false)}</div>`;
 }
+// Lo asociado en un cuadro de actividad: las píldoras añadidas (y las fijas obligatorias); nunca el registro actual.
 export function selectedActivityAssociations(container) {
-  return [...container.querySelectorAll('[data-log-association]:checked')]
-    .map((input) => ({ type: input.dataset.logAssociation, id: input.dataset.associationId }));
+  return [...container.querySelectorAll('.assoc-row .chip[data-log-association]')]
+    .map((chip) => ({ type: chip.dataset.logAssociation, id: chip.dataset.associationId }));
 }
+
+// ---------- fila de píldoras «Asociado a» ----------
+const TYPE_ICON = { contacts: OBJECT_ICONS.contacts, companies: OBJECT_ICONS.companies, deals: OBJECT_ICONS.deals, tickets: OBJECT_ICONS.tickets, tasks: OBJECT_ICONS.tasks };
+const TYPE_LABEL = { contacts: 'Contacto', companies: 'Empresa', deals: 'Negocio', tickets: 'Ticket', tasks: 'Tarea' };
+const ASSOC_VISIBLE = 4; // píldoras visibles, incluido el registro actual (DESIGN.md §2); el resto, en «+N más»
+const assocKey = (o) => `${o.type}:${o.id}`;
+function assocChip(o, { fixed = false, hidden = false } = {}) {
+  return `<span class="chip"${hidden ? ' hidden' : ''} data-log-association="${esc(o.type)}" data-association-id="${esc(o.id)}" title="${esc(TYPE_LABEL[o.type] || o.type)}">${TYPE_ICON[o.type] || ''}<span class="chip__name">${esc(o.name)}</span>${fixed ? '' : `<button class="chip__x" type="button" data-arow-rm="${esc(assocKey(o))}" aria-label="Quitar ${esc(o.name)}"><span class="ico ico--close" aria-hidden="true"></span></button>`}</span>`;
+}
+function assocRowInner(options, current, added, expanded, { open = false, q = '' } = {}) {
+  const byKey = new Map(options.map((o) => [assocKey(o), o]));
+  const fixed = options.filter((o) => o.required);
+  const pills = [
+    (hidden) => `<span class="chip chip--actual"${hidden ? ' hidden' : ''} title="Registro actual">${esc(current.name)}<span class="chip__actual">· actual</span></span>`,
+    ...fixed.map((o) => (hidden) => assocChip(o, { fixed: true, hidden })),
+    ...added.map((k) => byKey.get(k)).filter(Boolean).map((o) => (hidden) => assocChip(o, { hidden })),
+  ];
+  const hiddenCount = !expanded && pills.length > ASSOC_VISIBLE ? pills.length - ASSOC_VISIBLE : 0;
+  const taken = new Set([...fixed.map(assocKey), ...added]);
+  const qq = strip(q);
+  const candidates = options.filter((o) => !taken.has(assocKey(o)) && (!qq || strip(o.name).includes(qq)));
+  return `<span class="assoc-row__label">Asociado a</span>${pills.map((p, i) => p(hiddenCount > 0 && i >= ASSOC_VISIBLE)).join('')}${hiddenCount ? `<button class="chip chip--mas" type="button" data-arow-more aria-expanded="false">+${hiddenCount} más <span class="caret" aria-hidden="true"></span></button>` : ''}<span class="assoc-row__add${open ? ' is-open' : ''}"><button class="link-btn" type="button" data-arow-add aria-haspopup="listbox" aria-expanded="${open ? 'true' : 'false'}">+ Asociar</button><div class="osel__panel"${open ? '' : ' hidden'}><div class="osel__search"><input type="search" value="${esc(q)}" placeholder="Buscar registro" aria-label="Buscar registro asociado" autocomplete="off" data-arow-q /></div><div class="osel__list" role="listbox">${candidates.length ? candidates.map((o) => `<button type="button" class="osel__opt" role="option" data-arow-pick="${esc(assocKey(o))}">${TYPE_ICON[o.type] || ''}<span class="assoc-row__name">${esc(o.name)}</span><span class="muted">${esc(TYPE_LABEL[o.type] || o.type)}</span></button>`).join('') : `<div class="osel__empty muted">${qq ? 'Sin coincidencias.' : 'No hay más registros asociados.'}</div>`}</div></div></span>`;
+}
+const assocRowState = (row) => {
+  const parse = (v, d) => { try { return JSON.parse(v) ?? d; } catch { return d; } };
+  return { options: parse(row.dataset.options, []), current: parse(row.dataset.current, { name: '' }), added: (row.dataset.added || '').split(',').filter(Boolean), expanded: row.dataset.expanded === '1' };
+};
+function renderAssocRow(row, { open = false, q = '' } = {}) {
+  const s = assocRowState(row);
+  row.innerHTML = assocRowInner(s.options, s.current, s.added, s.expanded, { open, q });
+  if (open) { const input = row.querySelector('[data-arow-q]'); if (input) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); } }
+}
+const closeAssocMenus = (except) => document.querySelectorAll('.assoc-row .assoc-row__add.is-open').forEach((w) => { const row = w.closest('.assoc-row'); if (row !== except) renderAssocRow(row); });
+// Un solo manejador para todas las filas (las pinta cualquier cuadro de actividad: la nota en línea de la ficha,
+// los modales de la ficha, del panel de vista previa y de las tareas).
+let assocWired = false;
+export function wireAssocRows() {
+  if (assocWired || typeof document === 'undefined') return;
+  assocWired = true;
+  document.addEventListener('click', (e) => {
+    const row = e.target.closest('.assoc-row');
+    if (!row) { closeAssocMenus(null); return; }
+    const add = e.target.closest('[data-arow-add]');
+    if (add) { const wasOpen = add.closest('.assoc-row__add').classList.contains('is-open'); closeAssocMenus(row); renderAssocRow(row, { open: !wasOpen }); return; }
+    const pick = e.target.closest('[data-arow-pick]');
+    if (pick) { const s = assocRowState(row); if (!s.added.includes(pick.dataset.arowPick)) s.added.push(pick.dataset.arowPick); row.dataset.added = s.added.join(','); renderAssocRow(row); return; }
+    const rm = e.target.closest('[data-arow-rm]');
+    if (rm) { row.dataset.added = assocRowState(row).added.filter((k) => k !== rm.dataset.arowRm).join(','); renderAssocRow(row); return; }
+    const more = e.target.closest('[data-arow-more]');
+    if (more) { row.dataset.expanded = '1'; renderAssocRow(row); return; }
+    if (!e.target.closest('.assoc-row__add')) closeAssocMenus(row);
+  });
+  document.addEventListener('input', (e) => {
+    const q = e.target && e.target.matches && e.target.matches('[data-arow-q]') ? e.target : null;
+    if (q) renderAssocRow(q.closest('.assoc-row'), { open: true, q: q.value });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.querySelector('.assoc-row .assoc-row__add.is-open')) { e.preventDefault(); e.stopPropagation(); closeAssocMenus(null); return; }
+    const q = e.target && e.target.matches && e.target.matches('[data-arow-q]') ? e.target : null;
+    if (q && e.key === 'Enter') { e.preventDefault(); const first = q.closest('.assoc-row').querySelector('[data-arow-pick]'); if (first) first.click(); }
+  }, true);
+}
+wireAssocRows();
 export function openLogModal(kind, { type, rec, openModal, $, schedule = false, channel = '', activity = null, destinationContactId } = {}) {
   const cfg = CONFIG[type];
   const name = cfg.title(rec);

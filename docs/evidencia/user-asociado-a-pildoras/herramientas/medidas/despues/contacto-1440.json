@@ -1,0 +1,268 @@
+{
+ "nota": {
+  "oldBlock": null,
+  "row": {
+   "w": 550,
+   "h": 26,
+   "gap": "6px",
+   "marginTop": "10px",
+   "chips": [
+    {
+     "text": "Ana Ruiz· actual",
+     "w": 124,
+     "h": 26,
+     "font": "12.8px/500",
+     "radius": "9999px",
+     "border": "dotted",
+     "color": "rgb(138, 138, 138)",
+     "hidden": false,
+     "svg": null,
+     "x": null
+    }
+   ],
+   "label": "12.8px",
+   "add": "12.8px",
+   "overflow": true
+  }
+ },
+ "nota6": {
+  "oldBlock": null,
+  "row": {
+   "w": 550,
+   "h": 84,
+   "gap": "6px",
+   "marginTop": "10px",
+   "chips": [
+    {
+     "text": "Ana Ruiz· actual",
+     "w": 124,
+     "h": 26,
+     "font": "12.8px/500",
+     "radius": "9999px",
+     "border": "dotted",
+     "color": "rgb(138, 138, 138)",
+     "hidden": false,
+     "svg": null,
+     "x": null
+    },
+    {
+     "text": "Instalación ventanas Cristales Norte",
+     "w": 287,
+     "h": 26,
+     "font": "12.8px/500",
+     "radius": "9999px",
+     "border": "solid",
+     "color": "rgb(51, 51, 51)",
+     "hidden": false,
+     "svg": "14px",
+     "x": {
+      "w": 16,
+      "h": 16
+     }
+    },
+    {
+     "text": "Cristal roto en entrega",
+     "w": 199,
+     "h": 26,
+     "font": "12.8px/500",
+     "radius": "9999px",
+     "border": "solid",
+     "color": "rgb(51, 51, 51)",
+     "hidden": false,
+     "svg": "14px",
+     "x": {
+      "w": 16,
+      "h": 16
+     }
+    },
+    {
+     "text": "Cristal roto en entrega",
+     "w": 199,
+     "h": 26,
+     "font": "12.8px/500",
+     "radius": "9999px",
+     "border": "solid",
+     "color": "rgb(51, 51, 51)",
+     "hidden": false,
+     "svg": "14px",
+     "x": {
+      "w": 16,
+      "h": 16
+     }
+    },
+    {
+     "text": "Cristales Norte",
+     "w": 0,
+     "h": 0,
+     "font": "12.8px/500",
+     "radius": "9999px",
+     "border": "solid",
+     "color": "rgb(51, 51, 51)",
+     "hidden": true,
+     "svg": "14px",
+     "x": {
+      "w": 0,
+      "h": 0
+     }
+    },
+    {
+     "text": "Instalación ventanas Cerramientos Bajío",
+     "w": 0,
+     "h": 0,
+     "font": "12.8px/500",
+     "radius": "9999px",
+     "border": "solid",
+     "color": "rgb(51, 51, 51)",
+     "hidden": true,
+     "svg": "14px",
+     "x": {
+      "w": 0,
+      "h": 0
+     }
+    },
+    {
+     "text": "+2 más",
+     "w": 79,
+     "h": 26,
+     "font": "12.8px/500",
+     "radius": "9999px",
+     "border": "solid",
+     "color": "rgb(51, 51, 51)",
+     "hidden": false,
+     "svg": null,
+     "x": null
+    }
+   ],
+   "label": "12.8px",
+   "add": "12.8px",
+   "overflow": true
+  }
+ },
+ "nota6desplegado": {
+  "oldBlock": null,
+  "row": {
+   "w": 550,
+   "h": 90,
+   "gap": "6px",
+   "marginTop": "10px",
+   "chips": [
+    {
+     "text": "Ana Ruiz· actual",
+     "w": 124,
+     "h": 26,
+     "font": "12.8px/500",
+     "radius": "9999px",
+     "border": "dotted",
+     "color": "rgb(138, 138, 138)",
+     "hidden": false,
+     "svg": null,
+     "x": null
+    },
+    {
+     "text": "Instalación ventanas Cristales Norte",
+     "w": 287,
+     "h": 26,
+     "font": "12.8px/500",
+     "radius": "9999px",
+     "border": "solid",
+     "color": "rgb(51, 51, 51)",
+     "hidden": false,
+     "svg": "14px",
+     "x": {
+      "w": 16,
+      "h": 16
+     }
+    },
+    {
+     "text": "Cristal roto en entrega",
+     "w": 199,
+     "h": 26,
+     "font": "12.8px/500",
+     "radius": "9999px",
+     "border": "solid",
+     "color": "rgb(51, 51, 51)",
+     "hidden": false,
+     "svg": "14px",
+     "x": {
+      "w": 16,
+      "h": 16
+     }
+    },
+    {
+     "text": "Cristal roto en entrega",
+     "w": 199,
+     "h": 26,
+     "font": "12.8px/500",
+     "radius": "9999px",
+     "border": "solid",
+     "color": "rgb(51, 51, 51)",
+     "hidden": false,
+     "svg": "14px",
+     "x": {
+      "w": 16,
+      "h": 16
+     }
+    },
+    {
+     "text": "Cristales Norte",
+     "w": 150,
+     "h": 26,
+     "font": "12.8px/500",
+     "radius": "9999px",
+     "border": "solid",
+     "color": "rgb(51, 51, 51)",
+     "hidden": false,
+     "svg": "14px",
+     "x": {
+      "w": 16,
+      "h": 16
+     }
+    },
+    {
+     "text": "Instalación ventanas Cerramientos Bajío",
+     "w": 314,
+     "h": 26,
+     "font": "12.8px/500",
+     "radius": "9999px",
+     "border": "solid",
+     "color": "rgb(51, 51, 51)",
+     "hidden": false,
+     "svg": "14px",
+     "x": {
+      "w": 16,
+      "h": 16
+     }
+    }
+   ],
+   "label": "12.8px",
+   "add": "12.8px",
+   "overflow": true
+  }
+ },
+ "modal": {
+  "oldBlock": null,
+  "row": {
+   "w": 672,
+   "h": 26,
+   "gap": "6px",
+   "marginTop": "10px",
+   "chips": [
+    {
+     "text": "Ana Ruiz· actual",
+     "w": 124,
+     "h": 26,
+     "font": "12.8px/500",
+     "radius": "9999px",
+     "border": "dotted",
+     "color": "rgb(138, 138, 138)",
+     "hidden": false,
+     "svg": null,
+     "x": null
+    }
+   ],
+   "label": "12.8px",
+   "add": "12.8px",
+   "overflow": true
+  }
+ }
+}

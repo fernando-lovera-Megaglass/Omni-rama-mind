@@ -21121,3 +21121,130 @@ body[data-type="contacts"] .props__edit svg { display: block; width: 13px; heigh
 .tl__actions + .tl__title .tl__head {
   width: auto;
 }
+
+/* ---------- «Asociado a» del cuadro de actividad: fila de píldoras (DESIGN.md §2, Opción B, 28-nov-2026) ---------- */
+/* Debajo del cuadro de texto de la nota, el correo, la llamada, la tarea y la reunión, igual en contactos, empresas,
+   negocios y tickets. Medidas de la fila de DESIGN.md: píldora 26px, separación 6px (--sp-4 + --sp-2), glifo 14px,
+   × de 16px. El menú ligero reutiliza el del selector de propietario (.osel__panel / .osel__search / .osel__opt). */
+.assoc-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--sp-4) + var(--sp-2));
+  margin: var(--sp-10) 0 0;
+}
+
+.assoc-row__label {
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+  margin-right: var(--sp-2);
+}
+
+.assoc-row .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-4);
+  height: 26px;
+  padding: 0 var(--sp-8);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-pill);
+  background: var(--c-white);
+  color: var(--c-text);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.assoc-row .chip:hover {
+  background: var(--c-white);
+}
+
+/* Las píldoras colapsadas en «+N más» (atributo hidden) no se pintan. */
+.assoc-row .chip[hidden] {
+  display: none;
+}
+
+.assoc-row .chip svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--c-link);
+}
+
+.assoc-row .chip--actual {
+  border-style: dotted;
+  color: var(--c-muted);
+}
+
+.assoc-row .chip__actual {
+  color: var(--c-muted);
+}
+
+.assoc-row .chip__x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--c-muted);
+  cursor: pointer;
+}
+
+.assoc-row .chip__x:hover {
+  background: var(--c-head);
+  color: var(--c-text);
+}
+
+.assoc-row .chip__x .ico {
+  width: 13px;
+  height: 13px;
+}
+
+.assoc-row .chip--mas {
+  background: var(--c-head);
+  cursor: pointer;
+}
+
+.assoc-row .chip--mas:hover {
+  background: var(--c-head);
+}
+
+.assoc-row .link-btn {
+  font-size: var(--fs-xs);
+}
+
+/* «+ Asociar» con su menú ligero: el panel del selector de propietario (.osel__panel) anclado al enlace. Sin la clase
+   .osel en el envoltorio: el selector de propietario cierra cualquier .osel abierto al hacer clic fuera de su botón. */
+.assoc-row__add {
+  position: relative;
+  display: inline-block;
+}
+
+.assoc-row .osel__panel {
+  left: 0;
+  min-width: 280px;
+}
+
+.assoc-row .osel__opt svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--c-link);
+}
+
+.assoc-row .osel__opt .assoc-row__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.assoc-row .osel__opt .muted {
+  font-size: var(--fs-xs);
+}
