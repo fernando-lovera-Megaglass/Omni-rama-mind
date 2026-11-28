@@ -55,6 +55,8 @@ import { KIND_NAMES, ACARD_DEFAULT, acardKey, acardSettings as sharedAcardSettin
 import { sendSms, hasTwilio } from './twilio.js';
 import { openCallMenu, playRecording, openCallReview, attachInlinePlayer } from './call.js';
 import { resolveLayout, saveLayout, saveViewLayout, cardCatalog } from './layout-defaults.js';
+import { tlHtml, tlItemHtml, tlGroupHtml, tlKey, TL_ICONS, TL_TITLES } from './timeline.js';
+import { emptyStateHtml } from './empty-state.js';
 import { mountQueueBar, dueText, dueClass, completeTaskWithLog } from './task-queue.js';
 import { datetimeInput, reminderText } from './task-reminders.js';
 
@@ -340,7 +342,7 @@ mount.innerHTML = `
             ${logAssociationsHtml()}
             <div class="note__foot"><button class="btn btn--primary btn--sm" type="submit">Guardar nota</button></div>
           </form>
-          <ul class="timeline" id="rec-timeline"></ul>
+          <ul class="tl" id="rec-timeline"></ul>
         </div>
       </div>
 
@@ -761,10 +763,6 @@ function renderAi() {
     <button class="btn btn--pill btn--sm" type="button" data-act="ask">✦ Hacer una pregunta</button>`;
   if ($('ai-summary')) $('ai-summary').innerHTML = html;
   if ($('ai-right')) $('ai-right').innerHTML = html;
-  if ($('recent-box')) {
-    const recent = recentActivityLines();
-    $('recent-box').innerHTML = `<div class="ai-box__meta">Cronología del registro</div>${(recent.length ? recent : ['Sin datos suficientes todavía']).map((line) => `<p>${esc(line)}</p>`).join('')}`;
-  }
 }
 
 function renderLead() {
@@ -1105,9 +1103,7 @@ function middleCardHtml(id) {
       return `<div class="card"><div class="card__head"><h3 class="card__title">Resumen de ${esc(cfg.label.toLowerCase())}</h3><span class="card__tools"><span class="muted">Datos del registro</span><button class="icon-btn" type="button" data-act="customize" aria-label="Configurar">⚙</button></span></div><div class="ai-box" id="ai-summary"></div></div>`;
     case 'recent':
       return `<div class="card"><div class="card__head"><h3 class="card__title">Actividades recientes</h3><span class="card__tools"><span class="muted">Datos del registro</span></span></div>
-        <div class="recent" id="recent-box"></div>
-        <div class="recent__split"><div class="recent__col recent__col--empty"><div class="recent__art" aria-hidden="true"></div><p>No hay actividad entrante en este registro.</p></div><div class="recent__col"><h4>Salientes</h4><ul class="timeline timeline--compact" id="rec-timeline-short"></ul></div></div>
-        <div class="ai-feedback"><button type="button" data-act="fb-up" aria-label="Útil">${ACT_ICONS.thumbsUp}</button><button type="button" data-act="fb-down" aria-label="No útil">${ACT_ICONS.thumbsDown}</button></div></div>`;
+        <div id="recent-tl"></div></div>`;
     case 'highlights':
       return `<div class="card"><h3 class="card__title">${esc(label)}</h3><div class="highlights" id="rec-highlights"></div></div>`;
     case 'sentiment':
@@ -1648,9 +1644,9 @@ function assocHistoryRows() {
   return rows.sort((a, b) => new Date(b.when) - new Date(a.when));
 }
 
-const ICONS = { note: ACT_ICONS.note, email: ACT_ICONS.email, call: ACT_ICONS.call, created: ACT_ICONS.created, task: ACT_ICONS.task, meeting: ACT_ICONS.meeting, stage: ACT_ICONS.stage, assoc: ACT_ICONS.stage, prop: ACT_ICONS.prop, message: ACT_ICONS.sms, system: ACT_ICONS.system };
+const ICONS = TL_ICONS; // tipo → icono de línea (src/timeline.js)
 // Title of a timeline entry by type (what the collapsed row shows first).
-const KIND_TITLE = { note: 'Nota', email: 'Correo', call: 'Llamada', created: 'Registro creado', task: 'Tarea', meeting: 'Reunión', stage: 'Asociación', assoc: 'Asociación', prop: 'Propiedad actualizada', message: 'Mensaje', system: 'Actividad del sistema' };
+const KIND_TITLE = TL_TITLES; // tipo → título (src/timeline.js)
 function sampleEvents() {
   const day = 86400000;
   const base = new Date(rec.created).getTime();
@@ -1664,7 +1660,8 @@ function sampleEvents() {
 }
 let actKind = '';
 let actQuery = '';
-const evKey = (ev) => `${ev.id || ''}:${ev.when}:${ev.type}`;
+const evKey = tlKey; // la misma clave que usa el panel de vista previa para enlazar una entrada
+const RECENT_TL_MAX = 5; // entradas de la tarjeta «Actividades recientes»
 const pinnedStorageKey = `crm:${type}:${id}:pinned`;
 // An empty value explicitly overrides legacy extra.pinned flags after unpinning.
 function pinnedEvent(events) {
@@ -1704,6 +1701,14 @@ function allEvents() {
   }));
   return [...enriched, ...callEvs].sort((a, b) => b.when - a.when);
 }
+// Abre la pestaña Actividades con una entrada desplegada y a la vista (enlaces de la tarjeta «Actividades
+// recientes» y del panel de vista previa: #activity=<clave>).
+function openActivity(key) {
+  document.querySelector('[data-tab="activity"]')?.click();
+  if (key) openEvents.add(key);
+  renderTimeline();
+  setTimeout(() => { const li = [...document.querySelectorAll('#rec-timeline .tl__item')].find((x) => x.dataset.ev === key); if (li) li.scrollIntoView({ block: 'center' }); }, 0);
+}
 function renderTimeline() {
   const q = actQuery.toLowerCase();
   const all = allEvents();
@@ -1727,7 +1732,7 @@ function renderTimeline() {
     if (x.subject) tags.push(`Asunto: ${x.subject}`);
     // The meeting's attendees («con Ana, Luis…»), the same on every timeline that carries it.
     if (Array.isArray(x.attendees) && x.attendees.length) tags.push(`con ${x.attendees.map((a) => a.name).filter(Boolean).join(', ')}`);
-    return tags.length ? `<div class="timeline__tags">${tags.map((t) => `<span class="tag tag--none">${esc(t)}</span>`).join('')}</div>` : '';
+    return tags.length ? `<div class="tl__tags">${tags.map((t) => `<span class="tag tag--none">${esc(t)}</span>`).join('')}</div>` : '';
   };
   // Grabada: mini reproductor en línea (play grande, tiempo y duración) + enlace al panel lateral.
   const callMedia = (ev) => {
@@ -1746,24 +1751,29 @@ function renderTimeline() {
   // Each entry: icon by type, title, who logged it and when (relative); click expands the full text,
   // the exact date and the details.
   const titleOf = (ev) => { const x = ev.extra || {}; const base = KIND_TITLE[ev.type] || 'Actividad'; return x.subject ? `${base}: ${x.subject}` : base; };
-  const item = (ev) => `
-    <li class="timeline__item${ev === pinned ? ' timeline__item--pinned' : ''}${openEvents.has(evKey(ev)) ? ' is-open' : ''}" data-ev="${esc(evKey(ev))}">
-      <span class="timeline__ico" aria-hidden="true">${ev.type === 'call' && ev.extra?.direction === 'Entrante' ? ACT_ICONS.inbound : ICONS[ev.type] || ACT_ICONS.more}</span>
-      <div class="timeline__body">
-        <details class="timeline__actions"><summary aria-label="Acciones de actividad">⋮</summary><div class="timeline__actions-panel">${[...(ev.extra?.scheduled && ev.extra.status === 'scheduled' ? [['cancel-send', 'Cancelar envío'], ['edit-send', 'Editar fecha']] : ['note', 'call', 'email', 'meeting', 'message'].includes(ev.type) ? [['edit', 'Editar'], ['delete', 'Eliminar']] : []), ['pin', ev === pinned ? 'Desfijar' : 'Fijar en la parte superior']].map(([action, label]) => `<button type="button" class="btn btn--ghost" data-activity-action="${action}" data-activity-key="${esc(evKey(ev))}">${label}</button>`).join('')}</div></details>
-        <button class="timeline__head" type="button" aria-expanded="${openEvents.has(evKey(ev))}">
-          <span class="timeline__title">${ev === pinned ? '📌 Fijada · ' : ''}${esc(titleOf(ev))}</span>
-          <span class="timeline__chev" aria-hidden="true">⌄</span>
-        </button>
-        <div class="timeline__meta"><strong>${esc(ev.who)}</strong> · <span title="${esc(fmtWhen(ev))}">${esc(relativeTimeFine(ev.when))}</span></div>
-        ${activityOriginHtml(ev)}<div class="timeline__text">${esc(ev.text)}</div>
+  // La misma entrada .tl que la tarjeta y el panel (src/timeline.js); aquí el título es el botón que la despliega y
+  // se añaden el menú de acciones, el texto, los adjuntos, el detalle y los comentarios.
+  const actionsOf = (ev) => [...(ev.extra?.scheduled && ev.extra.status === 'scheduled' ? [['cancel-send', 'Cancelar envío'], ['edit-send', 'Editar fecha']] : ['note', 'call', 'email', 'meeting', 'message'].includes(ev.type) ? [['edit', 'Editar'], ['delete', 'Eliminar']] : []), ['pin', ev === pinned ? 'Desfijar' : 'Fijar en la parte superior']];
+  const item = (ev) => tlItemHtml(ev, {
+    cls: `${ev === pinned ? ' tl__item--pinned' : ''}${openEvents.has(evKey(ev)) ? ' is-open' : ''}`,
+    attrs: `data-ev="${esc(evKey(ev))}"`,
+    beforeHtml: `<details class="tl__actions"><summary aria-label="Acciones de actividad">⋮</summary><div class="tl__actions-panel">${actionsOf(ev).map(([action, label]) => `<button type="button" class="btn btn--ghost" data-activity-action="${action}" data-activity-key="${esc(evKey(ev))}">${label}</button>`).join('')}</div></details>`,
+    titleHtml: `<button class="tl__head" type="button" aria-expanded="${openEvents.has(evKey(ev))}"><span>${ev === pinned ? '📌 Fijada · ' : ''}${esc(titleOf(ev))}</span><span class="tl__chev" aria-hidden="true">⌄</span></button>`,
+    extraHtml: `
+        ${activityOriginHtml(ev)}<div class="tl__text">${esc(ev.text)}</div>
         ${ev.type === 'email' && ev.extra?.attachments?.length ? `<ul aria-label="Adjuntos del correo">${ev.extra.attachments.map((f) => `<li>📎 ${esc(f.name)} · ${formatAttachmentSize(f.size)}</li>`).join('')}</ul>` : ''}
-        <div class="timeline__detail"><div class="muted">${esc(fmtWhen(ev))}</div>${extraTags(ev)}${callMedia(ev)}</div>
-        ${['system', 'prop', 'created'].includes(ev.type) ? '' : `<div data-comments-key="${esc(evKey(ev))}"></div>`}
-      </div>
-    </li>`;
-  $('rec-timeline').innerHTML = (pinned ? `<li class="timeline__section"><h3>📌 Fijado</h3><span class="muted">Visible independientemente de los filtros</span></li>${item(pinned)}` : '') + '<li class="timeline__section"><h3>Actividad</h3></li>' + (events.length ? events.map(item).join('') : '<li class="muted">Sin actividades que coincidan.</li>');
-  if ($('rec-timeline-short')) $('rec-timeline-short').innerHTML = allEvents().filter((e) => e.type === 'task' || e.type === 'email').slice(0, 2).map(item).join('');
+        <div class="tl__detail"><div class="muted">${esc(fmtWhen(ev))}</div>${extraTags(ev)}${callMedia(ev)}</div>
+        ${['system', 'prop', 'created'].includes(ev.type) ? '' : `<div data-comments-key="${esc(evKey(ev))}"></div>`}`,
+  });
+  $('rec-timeline').innerHTML = (pinned ? `${tlGroupHtml('📌 Fijado', 'Visible independientemente de los filtros')}${item(pinned)}` : '') + (events.length ? tlHtml(events, item) : '<li class="tl__empty muted">Sin actividades que coincidan.</li>');
+  if ($('recent-tl')) {
+    // La tarjeta «Actividades recientes»: las últimas entradas de la misma cronología, cada título enlazado a su
+    // entrada en la pestaña Actividades. Sin entradas, el estado vacío del sistema (emptyStateHtml).
+    const recent = allEvents().slice(0, RECENT_TL_MAX);
+    $('recent-tl').innerHTML = recent.length
+      ? `<ul class="tl">${tlHtml(recent, (ev) => tlItemHtml(ev, { attrs: `data-ev="${esc(evKey(ev))}"`, titleHtml: `<a href="#activity=${encodeURIComponent(evKey(ev))}" data-ev-link="${esc(evKey(ev))}">${esc(titleOf(ev))}</a>` }))}</ul>`
+      : emptyStateHtml({ art: 'records', title: 'No hay actividad en este registro.', compact: true });
+  }
   document.querySelectorAll('[data-activity-action]').forEach((button) => button.addEventListener('click', async () => {
     const ev = allEvents().find((a) => evKey(a) === button.dataset.activityKey);
     if (!ev) return;
@@ -2449,6 +2459,9 @@ if (!rec) {
     setTimeout(() => document.querySelector(`.record__quick [data-action="${hash}"]`)?.click(), 0);
   } else if (hash === 'more') {
     setTimeout(() => document.querySelector('.record__quick .quick__more > button')?.click(), 0);
+  } else if (hash.startsWith('activity')) {
+    // Como los demás enlaces profundos: tras el cableado de los clics, que viene después de este bloque.
+    setTimeout(() => openActivity(decodeURIComponent(hash.split('=')[1] || '')), 0);
   }
 
   // "Más" menu: search, submenus and actions
@@ -2617,9 +2630,15 @@ if (!rec) {
       toast(`Guía "${guide.dataset.guide}": 1) Prepara el contexto · 2) Haz las preguntas clave · 3) Registra el resultado.`);
       return;
     }
-    const evHead = e.target.closest('.timeline__head');
+    const evLink = e.target.closest('[data-ev-link]');
+    if (evLink) {
+      e.preventDefault();
+      openActivity(evLink.dataset.evLink);
+      return;
+    }
+    const evHead = e.target.closest('.tl__head');
     if (evHead) {
-      const li = evHead.closest('.timeline__item');
+      const li = evHead.closest('.tl__item');
       const key = li.dataset.ev;
       if (openEvents.has(key)) openEvents.delete(key); else openEvents.add(key);
       li.classList.toggle('is-open', openEvents.has(key));

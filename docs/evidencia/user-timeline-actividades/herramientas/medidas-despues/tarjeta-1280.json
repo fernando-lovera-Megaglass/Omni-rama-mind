@@ -1,0 +1,62 @@
+{
+ "cardH": 524,
+ "list": "tl",
+ "groups": [
+  "Hoy",
+  "Ayer",
+  "Noviembre 2026"
+ ],
+ "items": [
+  {
+   "title": "Nota",
+   "meta": "08:15· Fernando L.",
+   "h": 56,
+   "padL": "36px",
+   "padT": "8px"
+  },
+  {
+   "title": "Correo: Propuesta Megaglass",
+   "meta": "17:40· Fernando L.Enviado",
+   "h": 60,
+   "padL": "36px",
+   "padT": "8px"
+  },
+  {
+   "title": "Llamada",
+   "meta": "11:05· Sofía R.Conectada",
+   "h": 60,
+   "padL": "36px",
+   "padT": "8px"
+  },
+  {
+   "title": "Reunión",
+   "meta": "10 nov 2026· Fernando L.",
+   "h": 56,
+   "padL": "36px",
+   "padT": "8px"
+  },
+  {
+   "title": "Tarea",
+   "meta": "8 nov 2026· Fernando L.Vencida",
+   "h": 60,
+   "padL": "36px",
+   "padT": "8px"
+  }
+ ],
+ "node": {
+  "w": "28px",
+  "h": "28px",
+  "radius": "9999px",
+  "color": "rgb(0, 97, 98)",
+  "svg": "16px"
+ },
+ "line": {
+  "w": "",
+  "pseudo": {
+   "width": "2px",
+   "left": "13px",
+   "bg": "rgb(223, 227, 235)"
+  }
+ },
+ "text": "⋮⋮ Actividades recientes Datos del registro HOY Nota 08:15 · Fernando L. AYER Correo: Propuesta Megaglass 17:40 · Fernando L. Enviado Llamada 11:05 · Sofía R. Conectada NOVIEMBRE 2026 Reunión 10 nov 2026 · Fernando L. Tarea 8 nov 2026 · Fernando L. Vencida"
+}

@@ -17,6 +17,7 @@ import { wireMenus, closeMenus, toast, linkHtml, wireLinkTooltips, recordToastAc
 import { ACT_ICONS, FIELD_ICONS } from './action-icons.js';
 import { ownerHtml, companyAvatarHtml } from './owner.js';
 import { acardSettings, kindLabel, kindValue, hasPrimary, withAssocLabels, primaryFirst, assocLabelOf, assocLabelHtml } from './assoc-card.js';
+import { tlHtml, tlItemHtml, tlTitle, tlKey } from './timeline.js';
 import { emptyStateHtml } from './empty-state.js';
 import { enhanceOwnerSelects, refreshOwnerSelects } from './owner-select.js';
 import { enhancePhoneInputs, displayPhone } from './phone.js';
@@ -2248,7 +2249,8 @@ export function mountList(cfg) {
           }
           if (c === 'activity') {
             const recent = activitiesFor(cfg.type, r.id).filter(a => Number(a.when) <= Date.now()).sort((a, b) => Number(b.when) - Number(a.when)).slice(0, 3);
-            return `<section class="pvcard"><h3 class="pvcard__title">Actividades recientes</h3>${recent.length ? `<ul class="pvcard__list">${recent.map(a => `<li>${esc({ note: 'Nota', email: 'Correo', call: 'Llamada', task: 'Tarea', meeting: 'Reunión' }[a.type] || 'Actividad')}: ${esc(a.text)} <span class="muted">· ${esc(relativeTime(a.when))}</span></li>`).join('')}</ul>` : '<p class="muted">Sin actividades recientes.</p>'}</section>`;
+            // La misma línea de tiempo .tl que la ficha (src/timeline.js); cada título abre esa entrada en la pestaña Actividades.
+            return `<section class="pvcard"><h3 class="pvcard__title">Actividades recientes</h3>${recent.length ? `<ul class="tl">${tlHtml(recent, (a) => tlItemHtml(a, { titleHtml: `<a href="../${cfg.type}/record/?id=${r.id}#activity=${encodeURIComponent(tlKey(a))}">${esc(tlTitle(a))}</a>` }))}</ul>` : '<p class="muted">Sin actividades recientes.</p>'}</section>`;
           }
           if (c === 'summary') return `<section class="pvcard"><h3 class="pvcard__title">Resumen de registros <span class="ai-badge">✦ AI</span></h3><p class="muted">${esc(r.name)} · propietario ${ownerHtml(r.owner)} · última actividad ${esc(relativeTime(r.lastActivity || r.created))}.</p></section>`;
           if (c === 'attachments') { const files = attachmentsFor(cfg.type, r.id); const n = files.length; return `<section class="pvcard"><h3 class="pvcard__title">Archivos adjuntos <span class="muted">(${n})</span></h3>${n ? `<ul class="pvcard__list">${files.slice(0, 3).map((f) => `<li>📎 ${esc(f.name)}</li>`).join('')}${n > 3 ? `<li class="muted">y ${n - 3} más</li>` : ''}</ul>` : '<p class="muted">Sin archivos adjuntos.</p>'}</section>`; }

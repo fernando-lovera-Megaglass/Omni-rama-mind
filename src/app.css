@@ -20932,3 +20932,192 @@ body[data-type="contacts"] .props__edit svg { display: block; width: 13px; heigh
     height: 32px;
   }
 }
+
+/* ---------- Línea de tiempo de actividades (.tl) — DESIGN.md §2, aprobada por el usuario 28-nov-2026 ---------- */
+/* Un solo componente (src/timeline.js) para la tarjeta «Actividades recientes» del centro de la ficha, la sección de
+   actividades del panel de vista previa y la cronología completa. Medidas estructurales de la fila de DESIGN.md:
+   nodo 28px, glifo de línea 16px, sangría 36px, línea vertical de 2px a 13px del borde izquierdo. */
+.tl {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tl::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 13px;
+  width: 2px;
+  background: var(--c-border);
+}
+
+.tl__group {
+  position: relative;
+  padding: var(--sp-16) 0 var(--sp-8) 36px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.tl__group .muted {
+  font-weight: 400;
+  text-transform: none;
+}
+
+.tl__item {
+  position: relative;
+  padding: var(--sp-8) 0 var(--sp-8) 36px;
+}
+
+.tl__node {
+  position: absolute;
+  top: var(--sp-8);
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-pill);
+  background: var(--c-white);
+  color: var(--c-link);
+}
+
+.tl__node svg {
+  width: 16px;
+  height: 16px;
+}
+
+.tl__body {
+  min-width: 0;
+}
+
+.tl__title {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--c-text);
+  overflow-wrap: anywhere;
+}
+
+.tl__title a {
+  color: var(--c-link);
+  font-weight: 600;
+}
+
+.tl__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-4);
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}
+
+.tl__empty {
+  padding: var(--sp-8) 0 var(--sp-8) 36px;
+}
+
+/* Cronología completa: la entrada se despliega (título como botón), con acciones, texto, detalle y etiquetas. */
+.tl__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-8);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tl__chev {
+  color: var(--c-muted);
+  transition: transform 0.15s ease;
+}
+
+.tl__item.is-open .tl__chev {
+  transform: rotate(180deg);
+}
+
+.tl__text {
+  margin-top: var(--sp-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tl__item.is-open .tl__text {
+  white-space: normal;
+}
+
+.tl__detail {
+  display: none;
+  margin-top: var(--sp-4);
+  font-size: var(--fs-xs);
+}
+
+.tl__item.is-open .tl__detail {
+  display: block;
+}
+
+.tl__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  margin-top: var(--sp-4);
+}
+
+.tl__item--pinned {
+  padding-right: var(--sp-10);
+  border: 1px solid var(--c-warn);
+  border-radius: var(--r-md);
+  background: var(--c-tag-open);
+}
+
+.tl__actions {
+  position: relative;
+  float: right;
+  margin-left: var(--sp-10);
+}
+
+.tl__actions summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 0 var(--sp-10);
+  font-size: var(--fs-lg);
+}
+
+.tl__actions summary::-webkit-details-marker {
+  display: none;
+}
+
+.tl__actions-panel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 5;
+  min-width: 200px;
+  padding: var(--sp-4);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  background: var(--c-white);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.tl__actions-panel .btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+
+.tl__actions + .tl__title .tl__head {
+  width: auto;
+}
