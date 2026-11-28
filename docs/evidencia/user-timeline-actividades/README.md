@@ -62,7 +62,17 @@ Sin texto encimado ni cortado a 1440 ni a 1280 (la lista no desborda su contened
   3. Panel de vista previa: mismo componente y medidas, 3 entradas, el enlace lleva a la ficha con la entrada
      desplegada; un registro sin actividades conserva «Sin actividades recientes.».
   Sin errores en consola (fixture) en las tres.
-- Suite oficial completa (`npx playwright test`, 1440 y 1280): __SUITE__
+- Suite oficial completa (todos los specs permanentes, 196 pruebas a 1440 y 1280, en un servidor propio en el puerto
+  4241 porque otro carril corría la suya a la vez; el árbol tenía además los cambios sin commitear de ese carril, el
+  editor del registro): **183 en verde, 13 en rojo**, todos visuales y ninguno inesperado:
+  - las cinco fichas (`contactos-ficha`, `empresas-ficha`, `negocios-ficha`, `tickets-ficha`, `tareas-ficha`) a 1440 y
+    1280 (1 264 – 4 050 px): la tarjeta «Actividades recientes» **cambia por diseño con esta tarea**; capturas base
+    sin regenerar (ver «Qué falta» 1). `negocios-ficha` a 1440 ya fallaba antes (rasterizado, 644 px).
+  - Bandeja ×2 (17 px): pendiente de aprobación desde la tarea del selector de propietario.
+  - `diseno-de-registro` ×2 (51 008 / 59 718 px): es la tarea `user-editor-registro-diseno` del otro carril (sin
+    commitear en el mismo árbol durante esta corrida); esta tarea no toca el editor.
+  Las 83 pruebas funcionales (cada botón y enlace responde, sin errores en consola) pasan, las cinco fichas y la lista
+  de Contactos con el panel incluidas; las 48 capturas base restantes siguen en verde.
 - `npm run build` en verde.
 
 ## Qué falta / para decidir
@@ -83,5 +93,8 @@ Sin texto encimado ni cortado a 1440 ni a 1280 (la lista no desborda su contened
    «Actividades recientes» (señalado por el orquestador al retomar la tarea). Los del «Resumen de contactos» siguen
    donde estaban (otra tarjeta, fuera del pedido).
 6. Nota de orden: otro carril (`user-editor-registro-diseno`) editaba `src/app.css`, `src/layout.js`,
-   `src/layout-defaults.js` y `DESIGN.md` en el mismo árbol durante esta tarea; en el commit de esta tarea solo entran
-   mi bloque de `app.css` y mi nota de `DESIGN.md` (preparados a partir de HEAD), nunca sus cambios.
+   `src/layout-defaults.js` y `DESIGN.md` en el mismo árbol durante esta tarea. Al cerrar ese carril, el commit de
+   barrido del orquestador `75607ac` («Claude: user-editor-registro-diseno», 11:26) arrastró **todo el código de
+   esta tarea** (`src/timeline.js`, `src/record.js` ya sin los pulgares, `src/list.js`, el bloque `.tl` de
+   `app.css`, la fila de `DESIGN.md`, la prueba y las capturas) antes de que esta tarea hiciera su propio commit; el
+   commit propio de esta tarea solo añade este README final y el cambio de estado de la cola.
