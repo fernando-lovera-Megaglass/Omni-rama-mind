@@ -1,0 +1,31 @@
+{
+ "main": {
+  "w": 1208,
+  "h": 1502,
+  "x": 72
+ },
+ "table": {
+  "w": 796,
+  "h": 216,
+  "x": 428
+ },
+ "tableClass": "mini-table stable proptable rvtable",
+ "rows": [
+  75,
+  93
+ ],
+ "create": {
+  "cls": "pill pill--lg",
+  "w": 201,
+  "h": 44,
+  "x": 794,
+  "font": "14px/600"
+ },
+ "search": {
+  "w": 304,
+  "h": 20,
+  "x": 439
+ },
+ "scrollW": 1280,
+ "innerW": 1280
+}

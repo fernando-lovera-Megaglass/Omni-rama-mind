@@ -1,0 +1,31 @@
+{
+ "main": {
+  "w": 1208,
+  "h": 1502,
+  "x": 72
+ },
+ "table": {
+  "w": 796,
+  "h": 154,
+  "x": 428
+ },
+ "tableClass": "table table--fit rvtable",
+ "rows": [
+  48,
+  61
+ ],
+ "create": {
+  "cls": "btn btn--primary btn--pillx",
+  "w": 193,
+  "h": 40,
+  "x": 744,
+  "font": "14px/600"
+ },
+ "search": {
+  "w": 254,
+  "h": 20,
+  "x": 439
+ },
+ "scrollW": 1280,
+ "innerW": 1280
+}
