@@ -1,0 +1,324 @@
+{
+ "hasPreview": true,
+ "lpagePad": {
+  "padding-right": "440px"
+ },
+ "panel": {
+  "w": 410,
+  "h": 712,
+  "x": 854,
+  "y": 72,
+  "width": "410px",
+  "top": "72px",
+  "right": "16px",
+  "bottom": "16px",
+  "border-radius": "8px",
+  "box-shadow": "rgba(0, 0, 0, 0.12) 0px 4px 12px 0px",
+  "border-color": "rgb(223, 227, 235)"
+ },
+ "top": {
+  "padding": "20px 24px 0px"
+ },
+ "avatar": {
+  "w": 64,
+  "h": 64,
+  "x": 879,
+  "y": 93,
+  "font-size": "20px"
+ },
+ "tools": [
+  {
+   "text": "",
+   "html": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" s",
+   "w": 32,
+   "h": 32,
+   "x": 1171,
+   "y": 93,
+   "font-size": "18px",
+   "border-radius": "6px"
+  },
+  {
+   "text": "",
+   "html": "<span class=\"ico ico--close\" aria-hidden=\"true\"></span>",
+   "w": 32,
+   "h": 32,
+   "x": 1207,
+   "y": 93,
+   "font-size": "18px",
+   "border-radius": "6px"
+  }
+ ],
+ "name": {
+  "text": "Ana Ruiz",
+  "font-size": "22px",
+  "line-height": "28px",
+  "font-weight": "600",
+  "margin": "16px 24px 0px"
+ },
+ "sub": {
+  "font-size": "14px",
+  "margin": "4px 24px 0px",
+  "color": "rgb(51, 51, 51)"
+ },
+ "mail": {
+  "html": "<a href=\"mailto:ana.ruiz@cristalesnorte.com\">ana.ruiz@cristalesnorte.com</a><button class=\"copy\" type=\"button\" data-copy=\"ana.ruiz@cristalesnorte.com\" aria-label=\"Copiar correo\"><svg viewBox=\"0 0 24 2",
+  "margin": "2px 24px 0px",
+  "gap": "4px",
+  "copy": {
+   "padding": "4px"
+  },
+  "svg": {
+   "width": "16px"
+  }
+ },
+ "quickRow": {
+  "w": 408,
+  "h": 97,
+  "x": 855,
+  "y": 251,
+  "display": "flex",
+  "gap": "4px",
+  "padding": "16px",
+  "grid-template-columns": "none"
+ },
+ "quick": [
+  {
+   "text": "Nota",
+   "w": 59.3,
+   "h": 64,
+   "x": 871,
+   "y": 267,
+   "font-size": "12.8px",
+   "font-weight": "600",
+   "gap": "4px"
+  },
+  {
+   "text": "Correo",
+   "w": 59.3,
+   "h": 64,
+   "x": 934,
+   "y": 267,
+   "font-size": "12.8px",
+   "font-weight": "600",
+   "gap": "4px"
+  },
+  {
+   "text": "Llamada",
+   "w": 59.3,
+   "h": 64,
+   "x": 998,
+   "y": 267,
+   "font-size": "12.8px",
+   "font-weight": "600",
+   "gap": "4px"
+  },
+  {
+   "text": "Tarea",
+   "w": 59.3,
+   "h": 64,
+   "x": 1061,
+   "y": 267,
+   "font-size": "12.8px",
+   "font-weight": "600",
+   "gap": "4px"
+  },
+  {
+   "text": "Reunión",
+   "w": 59.3,
+   "h": 64,
+   "x": 1124,
+   "y": 267,
+   "font-size": "12.8px",
+   "font-weight": "600",
+   "gap": "4px"
+  },
+  {
+   "text": "Más",
+   "w": 59.3,
+   "h": 64,
+   "x": 1188,
+   "y": 267,
+   "font-size": "12.8px",
+   "font-weight": "600",
+   "gap": "4px"
+  }
+ ],
+ "quickIco": {
+  "width": "36px",
+  "height": "36px",
+  "border-color": "rgb(223, 227, 235)",
+  "svg": {
+   "width": "20px",
+   "height": "20px"
+  }
+ },
+ "aboutHead": {
+  "html": " <button class=\"card__toggle\" type=\"button\" data-pv=\"toggle\"><span class=\"chev\">⌄</span> Acerca de este objeto <span id=\"pv-type\">Contacto</span></button> <span class=\"card__tools\"> <div class=\"menu\" data-wired=\"1\"> <button class=\"link-btn\" type=\"button\" aria-haspopup=\"true\">Acciones <span class=\"ca",
+  "margin-bottom": "8px",
+  "gap": "8px",
+  "title": null
+ },
+ "about": {
+  "padding": "16px 24px"
+ },
+ "rows": [
+  {
+   "key": "mobilephone",
+   "w": 360,
+   "h": 69,
+   "x": 879,
+   "y": 432,
+   "display": "block",
+   "padding-top": "10px",
+   "padding-bottom": "10px",
+   "border-bottom-width": "1px",
+   "dt": {
+    "font-size": "12.8px",
+    "color": "rgb(138, 138, 138)"
+   },
+   "dd": {
+    "margin-top": "8px",
+    "font-size": "14px"
+   }
+  },
+  {
+   "key": "phone",
+   "w": 360,
+   "h": 69,
+   "x": 879,
+   "y": 501,
+   "display": "block",
+   "padding-top": "10px",
+   "padding-bottom": "10px",
+   "border-bottom-width": "1px",
+   "dt": {
+    "font-size": "12.8px",
+    "color": "rgb(138, 138, 138)"
+   },
+   "dd": {
+    "margin-top": "8px",
+    "font-size": "14px"
+   }
+  },
+  {
+   "key": "alt_phone",
+   "w": 360,
+   "h": 69,
+   "x": 879,
+   "y": 570,
+   "display": "block",
+   "padding-top": "10px",
+   "padding-bottom": "10px",
+   "border-bottom-width": "1px",
+   "dt": {
+    "font-size": "12.8px",
+    "color": "rgb(138, 138, 138)"
+   },
+   "dd": {
+    "margin-top": "8px",
+    "font-size": "14px"
+   }
+  },
+  {
+   "key": "email",
+   "w": 360,
+   "h": 69,
+   "x": 879,
+   "y": 639,
+   "display": "block",
+   "padding-top": "10px",
+   "padding-bottom": "10px",
+   "border-bottom-width": "1px",
+   "dt": {
+    "font-size": "12.8px",
+    "color": "rgb(138, 138, 138)"
+   },
+   "dd": {
+    "margin-top": "8px",
+    "font-size": "14px"
+   }
+  }
+ ],
+ "rowsCount": 11,
+ "extra": [
+  {
+   "title": "Actividades recientes",
+   "padding": "16px 24px",
+   "border-top-width": "1px",
+   "margin": "0px",
+   "titleCs": {
+    "font-size": "16px",
+    "font-weight": "600",
+    "margin": "0px 0px 8px"
+   },
+   "records": []
+  },
+  {
+   "title": "Próximas actividades (0)",
+   "padding": "16px 24px",
+   "border-top-width": "1px",
+   "margin": "0px",
+   "titleCs": {
+    "font-size": "16px",
+    "font-weight": "600",
+    "margin": "0px 0px 8px"
+   },
+   "records": []
+  },
+  {
+   "title": "Empresas (1)",
+   "padding": "16px 24px",
+   "border-top-width": "1px",
+   "margin": "0px",
+   "titleCs": {
+    "font-size": "16px",
+    "font-weight": "600",
+    "margin": "0px 0px 8px"
+   },
+   "records": []
+  },
+  {
+   "title": "Negocios (2)",
+   "padding": "16px 24px",
+   "border-top-width": "1px",
+   "margin": "0px",
+   "titleCs": {
+    "font-size": "16px",
+    "font-weight": "600",
+    "margin": "0px 0px 8px"
+   },
+   "records": []
+  },
+  {
+   "title": "Tickets (2)",
+   "padding": "16px 24px",
+   "border-top-width": "1px",
+   "margin": "0px",
+   "titleCs": {
+    "font-size": "16px",
+    "font-weight": "600",
+    "margin": "0px 0px 8px"
+   },
+   "records": []
+  }
+ ],
+ "foot": {
+  "padding": "16px 24px",
+  "btn": {
+   "cls": "btn btn--primary btn--block btn--pillx",
+   "w": 360,
+   "h": 40,
+   "x": 879,
+   "y": 727,
+   "height": "40px",
+   "border-radius": "9999px",
+   "background-color": "rgb(0, 97, 98)",
+   "color": "rgb(255, 255, 255)",
+   "font-size": "14px",
+   "font-weight": "600"
+  }
+ },
+ "body": {
+  "overflow-y": "auto"
+ }
+}
