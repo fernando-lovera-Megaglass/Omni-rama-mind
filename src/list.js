@@ -16,6 +16,7 @@ import { isFollowing, toggleFollow } from './follows.js';
 import { wireMenus, closeMenus, toast, linkHtml, wireLinkTooltips, recordToastAction } from './shell.js';
 import { ACT_ICONS, FIELD_ICONS } from './action-icons.js';
 import { ownerHtml, companyAvatarHtml } from './owner.js';
+import { acardSettings, kindLabel, kindValue, hasPrimary, withAssocLabels, primaryFirst, assocLabelOf, assocLabelHtml } from './assoc-card.js';
 import { emptyStateHtml } from './empty-state.js';
 import { enhanceOwnerSelects, refreshOwnerSelects } from './owner-select.js';
 import { enhancePhoneInputs, displayPhone } from './phone.js';
@@ -32,7 +33,7 @@ import { createFilterEditor, newCondition, SEGMENT_ASSOC } from './filter-editor
 import { countWithConditions } from './filter-query.js';
 import { supabase as dbClient } from './supabaseClient.js';
 import { ensureAttachments, attachmentsFor } from './attachments.js';
-import { findRecord as findAnyRecord } from './data.js';
+import { findRecord as findAnyRecord, initials } from './data.js';
 // The preview panel counts the real attachments of a record (Storage + public.attachments); read once per page.
 ensureAttachments().catch(() => {});
 
@@ -568,14 +569,14 @@ export function mountList(cfg) {
         <span class="avatar avatar--lg avatar--soft" id="pv-avatar">··</span>
         <span class="preview__tools">
           <div class="menu">
-            <button class="icon-btn" type="button" aria-label="Más" aria-haspopup="true">⋮</button>
+            <button class="icon-btn" type="button" aria-label="Más" aria-haspopup="true">${ACT_ICONS.more}</button>
             <div class="menu__panel menu__panel--right">
               <a class="menu__item" href="#" id="pv-open-item">Ver registro</a>
               <button class="menu__item" type="button" data-pv="copy-link">Copiar enlace</button>
               <button class="menu__item" type="button" data-pv="close">Cerrar</button>
             </div>
           </div>
-          <button class="icon-btn" type="button" data-pv="close" aria-label="Cerrar">×</button>
+          <button class="icon-btn icon-btn--ico" type="button" data-pv="close" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button>
         </span>
       </div>
       <h2 class="preview__name" id="pv-name">—</h2>
@@ -603,7 +604,7 @@ export function mountList(cfg) {
                 <button class="menu__item" type="button" data-pv="export">Exportar datos</button>
               </div>
             </div>
-            <a class="icon-btn" id="pv-customize" href="../layout/?type=${cfg.type}&preview=1&from=list" aria-label="Personalizar el panel de vista previa" title="Personalizar el panel de vista previa">⚙</a>
+            <a class="icon-btn icon-btn--round icon-btn--sm" id="pv-customize" href="../layout/?type=${cfg.type}&preview=1&from=list" aria-label="Personalizar el panel de vista previa" title="Personalizar el panel de vista previa"><span class="ico ico--gear" aria-hidden="true"></span></a>
           </span>
         </div>
         <dl class="props" id="pv-props"></dl>
@@ -2225,12 +2226,19 @@ export function mountList(cfg) {
                   || records.filter(x => (r[`assoc_${kind}`] || []).map(Number).includes(Number(x.id))
                     || (r.contactId && Number(x.contactId) === Number(r.contactId))))
               .map(record => ({ record, name: record.name, href: `../${kind}/record/?id=${record.id}` }));
-            return `<section class="pvcard"><h3 class="pvcard__title">${label} <span class="muted">(${related.length})</span></h3>${related.length ? `<div class="pvcard__records">${related.map((x) => {
-              const { record } = x;
-              const detail = record ? kind === 'deals' ? formatMoney(record.amount, record.deal_currency_code) : record.domain || record.email || record.status || record.phone || '' : '';
-              const icon = { contacts: ACT_ICONS.user, companies: ACT_ICONS.preview, deals: ACT_ICONS.deal, tickets: ACT_ICONS.ticket, tasks: ACT_ICONS.task }[kind] || ACT_ICONS.preview;
-              return `<article class="pvcard__record">${kind === 'companies' ? companyAvatarHtml(record, 'sm') : `<span class="pvcard__record-icon">${icon}</span>`}<div><a href="${x.href}">${esc(x.name)}</a>${detail ? `<p class="muted">${esc(detail)}</p>` : ''}</div></article>`;
-            }).join('')}</div>` : '<p class="muted">Sin registros asociados.</p>'}</section>`;
+            // Las mismas tarjetas que la columna derecha de la ficha (.assoc-card, DESIGN.md §2; decisión del usuario
+            // 28-nov-2026): etiqueta «Principal», filas de la tarjeta predeterminada del objeto y «Ver todos».
+            const s = acardSettings(cfg.type, kind);
+            const lines = s.props.filter((k) => k !== 'name');
+            const labelled = withAssocLabels(related.map(({ record }) => ({ ...record, assocLabel: assocLabelOf(r, record, kind, cfg.type) })), kind);
+            const list = hasPrimary(kind) ? primaryFirst(labelled) : labelled;
+            const href = (x) => `../${kind}/record/?id=${x.id}`;
+            const cards = list.map((x) => `<div class="assoc-card">
+              <div class="assoc-card__head">${kind === 'companies' ? companyAvatarHtml(x) : `<span class="assoc__logo">${esc(initials(x.name))}</span>`}<a href="${href(x)}"><strong>${esc(x.name)}</strong></a></div>
+              ${lines.map((k) => { const v = kindValue(kind, k, x, cfg.type); return `<div class="assoc-card__row"><span class="muted">${esc(kindLabel(kind, k))}:</span> <a href="${href(x)}">${esc(v)}</a> <button class="copy" type="button" data-copy="${esc(v)}" aria-label="Copiar">${ACT_ICONS.copy}</button></div>`; }).join('')}
+              ${assocLabelHtml(kind, x, s, cfg.singular)}
+            </div>`).join('');
+            return `<section class="pvcard"><h3 class="pvcard__title">${label} <span class="muted">(${related.length})</span></h3>${related.length ? `${cards}<a class="link-btn assoc-more" href="../${kind}/?assoc=${cfg.type}:${r.id}">Ver todos los elementos asociados del tipo ${esc(s.title)} ↗</a>` : '<p class="muted">Sin registros asociados.</p>'}</section>`;
           }
           if (c === 'upcoming' || c === 'tasks') {
             const pending = (ALL.tasks?.() || []).filter(t => t.status !== 'done' && taskLinksTo(t, cfg.type, r.id)).map(t => ({ name: t.name, when: t.due }));
@@ -2273,6 +2281,9 @@ export function mountList(cfg) {
     wireMenus(panel);
   }
   function openPreview(rid) {
+    // El mismo icono alterna: si el panel ya muestra ese registro, se cierra (reporte del usuario 28-nov-2026);
+    // el icono de otra fila cambia el contenido sin cerrar.
+    if (state.previewId === Number(rid)) { closePreview(); return; }
     state.previewId = Number(rid);
     render();
     Promise.all([ensureActivitiesFor(cfg.type, [rid]), ...['contacts', 'companies', 'deals', 'tickets', 'tasks'].filter(type => type !== cfg.type).map(type => ensureAll(type))]).then(() => { if (state.previewId === Number(rid)) renderPreview(); }).catch(error => toast(`No se pudieron cargar las actividades o asociaciones: ${error.message}`));

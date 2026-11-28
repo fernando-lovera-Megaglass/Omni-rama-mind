@@ -51,6 +51,7 @@ import { enroll as enrollInWorkflow, activeRun as activeWorkflowRun, whenText as
 import { ownerHtml, companyAvatarHtml } from './owner.js';
 import { enhanceOwnerSelects } from './owner-select.js';
 import { enhancePhoneInputs, focusPhoneInput, displayPhone, phoneHref } from './phone.js';
+import { KIND_NAMES, ACARD_DEFAULT, acardKey, acardSettings as sharedAcardSettings, propsOf, kindLabel, kindValue as sharedKindValue, kindSortValue, hasPrimary, withAssocLabels, primaryFirst, assocLabelOf, assocLabelHtml } from './assoc-card.js';
 import { sendSms, hasTwilio } from './twilio.js';
 import { openCallMenu, playRecording, openCallReview, attachInlinePlayer } from './call.js';
 import { resolveLayout, saveLayout, saveViewLayout, cardCatalog } from './layout-defaults.js';
@@ -787,50 +788,12 @@ function renderLead() {
 }
 
 // ---------- association cards: settings (gear → "Editar tarjeta predeterminada") ----------
-const ACARD_KEY = (kind) => `crm:${type}:assoccard:${kind}`;
-const ACARD_DEFAULT = {
-  companies: ['name', 'domain', 'phone'],
-  contacts: ['name', 'email', 'phone'],
-  deals: ['name', 'amount', 'closeDate', 'stage'],
-  tickets: ['name', 'status', 'priority'],
-  tasks: ['name', 'due', 'type'],
-};
+// Catálogo, etiquetas y valores de las tarjetas de asociación viven en assoc-card.js (los comparte el panel de vista
+// previa de las listas, decisión del usuario 28-nov-2026); aquí quedan los adaptadores con el tipo de la ficha.
+const ACARD_KEY = (kind) => acardKey(type, kind);
 const ACARD_MAX = 6;
-const kindProps = {};
-const propsOf = (kind) => kindProps[kind] || (kindProps[kind] = propertyMap(kind));
-function acardSettings(kind) {
-  const meta = KIND_META[kind] || { p: kind };
-  return { title: meta.p, props: ACARD_DEFAULT[kind] || ['name'], quick: true, sortKey: 'created', sortDir: -1, ...((settingsLive() ? getSetting(ACARD_KEY(kind)) : null) || loadJson(ACARD_KEY(kind), {})) };
-}
-function kindLabel(kind, key) {
-  const p = propsOf(kind)[key];
-  if (p) return p.label;
-  return { name: 'Nombre', contact: 'Contacto asociado', company: 'Empresa asociada', due: 'Fecha de vencimiento', lastActivity: 'Última actividad' }[key] || key;
-}
-function kindValue(kind, key, r) {
-  const v = r[key];
-  if (v === undefined || v === null || v === '') return '--';
-  if (kind === 'deals' && key === 'stage') return dealStageLabel(r.pipeline, v);
-  if (kind === 'tickets' && key === 'status') return ticketStatusLabel(r.pipeline, v);
-  if (kind === 'tasks' && key === 'status') return labelOf(TASK_STATUSES, v);
-  if (kind === 'contacts' && key === 'status') return labelOf(Object.entries(STATUSES).map(([k, [l]]) => [k, l]), v);
-  if (key === 'priority') return labelOf(PRIORITIES, v);
-  const p = propsOf(kind)[key];
-  const kindOf = p ? p.kind : '';
-  // Teléfonos con un solo formato (DESIGN.md §6.0): tarjetas de asociación de la ficha de Contactos (migrada 27-nov-2026).
-  if (kindOf === 'phone' && type === 'contacts') return displayPhone(v);
-  if (kindOf === 'currency' || key === 'amount' || key === 'revenue') return formatMoney(v, kind === 'deals' && key === 'amount' ? r.deal_currency_code : undefined);
-  if (kindOf === 'percent') return `${v} %`;
-  if (kindOf === 'date' || kindOf === 'datetime' || /Date|^due$|^created$/.test(key)) return formatDate(v);
-  return String(v);
-}
-function kindSortValue(kind, key, r) {
-  const v = r[key];
-  const p = propsOf(kind)[key];
-  if ((p && (p.kind === 'date' || p.kind === 'datetime')) || /Date|^due$|^created$/.test(key)) return v ? new Date(v).getTime() : 0;
-  if (typeof v === 'number') return v;
-  return String(v ?? '');
-}
+const acardSettings = (kind) => sharedAcardSettings(type, kind);
+const kindValue = (kind, key, r) => sharedKindValue(kind, key, r, type);
 const acardUi = {}; // per kind: { q, showSearch, filter }
 // The card's own filters («Editar tarjeta» › «Gestionar filtros», saved with the card): every condition must hold
 // on the associated record, compared on the raw value and on what the card shows (stage / status labels, dates…).
@@ -862,9 +825,8 @@ function assocCard(title, rows, kind) {
   const sortDir = ui.sortDir || s.sortDir;
   // Principal (decisión del usuario 27-nov-2026): la etiqueta guardada «Principal» si existe; si no, la primera fila
   // implícita. Las tareas no tienen «principal»: conservan su comportamiento.
-  const withPrimary = kind !== 'tasks';
-  const savedPrimary = rows.some((r) => r.assocLabel === 'Principal');
-  let list = rows.map((r, i) => ({ ...r, assocLabel: r.assocLabel || (i === 0 && (!withPrimary || !savedPrimary) ? 'Principal' : 'Sin etiqueta') }));
+  const withPrimary = hasPrimary(kind);
+  let list = withAssocLabels(rows, kind);
   list = applyCardFilters(list, kind, s.filters);
   const filteredCount = list.length;
   if (ui.q) list = list.filter((r) => `${r.name} ${s.props.map((k) => kindValue(kind, k, r)).join(' ')}`.toLowerCase().includes(ui.q.toLowerCase()));
@@ -881,7 +843,7 @@ function assocCard(title, rows, kind) {
   const isTask = kind === 'tasks';
   if (isTask) list.sort((a, b) => Number(a.status === 'done') - Number(b.status === 'done'));
   // El registro principal va siempre primero, sea cual sea el orden configurado de la tarjeta (como HubSpot).
-  if (withPrimary) { const primaryAt = list.findIndex((r) => r.assocLabel === 'Principal'); if (primaryAt > 0) list.unshift(list.splice(primaryAt, 1)[0]); }
+  if (withPrimary) list = primaryFirst(list);
   const head = (r) => isTask
     ? `<input type="checkbox" class="assoc-card__check" data-task-done="${r.id}" ${r.status === 'done' ? 'checked' : ''} aria-label="${r.status === 'done' ? 'Reabrir tarea' : 'Marcar como completada'}" title="${r.status === 'done' ? 'Reabrir tarea' : 'Marcar como completada'}" /><a href="${href(r)}"><strong>${esc(r.name)}</strong></a><span class="assoc-card__due ${r.status === 'done' ? '' : dueClass(r)}">${r.status === 'done' ? 'Completada' : esc(dueText(r))}</span>`
     : `${kind === 'companies' ? companyAvatarHtml(r) : `<span class="assoc__logo">${esc(initials(r.name))}</span>`}<a href="${href(r)}"><strong>${esc(r.name)}</strong></a>`;
@@ -916,9 +878,7 @@ function assocCard(title, rows, kind) {
             ${lines.map((k) => (kind === 'deals' && k === 'stage'
               ? `<div class="assoc-card__row"><span class="muted">${esc(kindLabel(kind, k))}:</span> <select class="acard-stage" data-deal-stage="${r.id}" aria-label="Etapa de ${esc(r.name)}">${stagesFor(r.pipeline).map((s) => `<option value="${esc(s[0])}" ${s[0] === r.stage ? 'selected' : ''}>${esc(s[1])}</option>`).join('')}</select></div>`
               : `<div class="assoc-card__row"><span class="muted">${esc(kindLabel(kind, k))}:</span> <a href="#">${esc(kindValue(kind, k, r))}</a> <button class="copy" type="button" data-copy="${esc(kindValue(kind, k, r))}" aria-label="Copiar">⧉</button></div>`)).join('')}
-            ${withPrimary
-              ? (r.assocLabel === 'Principal' ? '<span class="tag tag--done assoc-card__label">Principal</span>' : s.quick && r.assocLabel && r.assocLabel !== 'Sin etiqueta' ? `<span class="tag tag--none assoc-card__label">${esc(r.assocLabel)}</span>` : '')
-              : s.quick ? `<span class="tag ${r.assocLabel === 'Principal' ? 'tag--done' : 'tag--none'} assoc-card__label">${esc(r.assocLabel === 'Principal' ? `${(KIND_META[kind] || { s: kind }).s} con ${cfg.singular} principal` : r.assocLabel)}</span>` : ''}
+            ${assocLabelHtml(kind, r, s, cfg.singular)}
           </div>`,
             )
             .join('') + `<a class="link-btn assoc-more" href="${root}${kind}/?assoc=${type}:${rec.id}">Ver todos los elementos asociados del tipo ${esc(s.title)} ↗</a>`
@@ -1056,8 +1016,7 @@ function assocRows() {
     const extra = (rec[`assoc_${kind}`] || []).map((id2) => byId(ALL[kind](), id2)).filter(Boolean);
     const seen = new Set(rows.map((r) => Number(r.id)));
     const merged = [...rows, ...extra.filter((r) => !seen.has(Number(r.id)))];
-    const labels = rec[`assoc_labels_${kind}`] || {};
-    return [t, merged.map((r) => ({ ...r, assocLabel: isMultiAssociation(kind, type) ? r[`assoc_labels_${type}`]?.[rec.id] || labels[r.id] : labels[r.id] })), kind];
+    return [t, merged.map((r) => ({ ...r, assocLabel: assocLabelOf(rec, r, kind, type) })), kind];
   });
 }
 // ---------- page layout (columns, sections, tabs) from the layout editor ----------
@@ -1459,11 +1418,11 @@ function renderAssoc() {
 
 // ---------- "+ Agregar" association drawer ----------
 const KIND_META = {
-  companies: { s: 'Empresa', p: 'Empresas', sub: (r) => r.domain || '', fields: [['name', 'Nombre de la empresa'], ['domain', 'Dominio'], ['phone', 'Número de teléfono']] },
-  contacts: { s: 'Contacto', p: 'Contactos', sub: (r) => r.email || '', fields: [['first', 'Nombre'], ['last', 'Apellidos'], ['email', 'Correo']] },
-  deals: { s: 'Negocio', p: 'Negocios', sub: (r) => formatMoney(r.amount, r.deal_currency_code), fields: [['name', 'Nombre del negocio'], ['amount', 'Importe'], ['closeDate', 'Fecha de cierre']] },
-  tickets: { s: 'Ticket', p: 'Tickets', sub: (r) => ticketStatusLabel(r.pipeline, r.status), fields: [['name', 'Nombre del ticket'], ['description', 'Descripción']] },
-  tasks: { s: 'Tarea', p: 'Tareas', sub: (r) => `vence ${formatDate(r.due)}`, fields: [['name', 'Título'], ['due', 'Fecha de vencimiento']] },
+  companies: { ...KIND_NAMES.companies, sub: (r) => r.domain || '', fields: [['name', 'Nombre de la empresa'], ['domain', 'Dominio'], ['phone', 'Número de teléfono']] },
+  contacts: { ...KIND_NAMES.contacts, sub: (r) => r.email || '', fields: [['first', 'Nombre'], ['last', 'Apellidos'], ['email', 'Correo']] },
+  deals: { ...KIND_NAMES.deals, sub: (r) => formatMoney(r.amount, r.deal_currency_code), fields: [['name', 'Nombre del negocio'], ['amount', 'Importe'], ['closeDate', 'Fecha de cierre']] },
+  tickets: { ...KIND_NAMES.tickets, sub: (r) => ticketStatusLabel(r.pipeline, r.status), fields: [['name', 'Nombre del ticket'], ['description', 'Descripción']] },
+  tasks: { ...KIND_NAMES.tasks, sub: (r) => `vence ${formatDate(r.due)}`, fields: [['name', 'Título'], ['due', 'Fecha de vencimiento']] },
 };
 const ASSOC_LABELS = assocLabels();
 let ad = null; // drawer state
