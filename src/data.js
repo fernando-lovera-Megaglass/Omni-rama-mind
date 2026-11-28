@@ -12,7 +12,8 @@ import { requireSession, signOut, siteRoot } from './auth.js';
 import { reportDbError } from './db-report.js';
 import { notifyAssigned, notifyFollowers, ACTOR } from './notifications.js';
 import { followersOf, bindFollowSettings } from './follows.js';
-import { bindLayoutSettings, bindLayoutTeam, TEAMS } from './layout-defaults.js';
+import { bindLayoutSettings, bindLayoutTeam, bindRecordViews, TEAMS } from './layout-defaults.js';
+import { createRecordViews } from './record-views.js';
 
 const FIRST = ['Ana', 'Luis', 'Marta', 'Pedro', 'Lucía', 'Javier', 'Carmen', 'Diego', 'Elena', 'Raúl', 'Sara', 'Hugo', 'Paula', 'Álvaro', 'Nuria', 'Iván', 'Laura', 'Sergio', 'Irene', 'Mario', 'Clara', 'Andrés', 'Beatriz', 'Tomás', 'Rocío', 'Daniel', 'Eva', 'Jorge', 'Alicia', 'Pablo', 'Silvia', 'Rubén', 'María José', 'Juan Carlos', 'Guadalupe', 'Ximena', 'Rodrigo', 'Valentina', 'Mateo', 'Camila', 'Santiago', 'Renata', 'Emilio', 'Fernanda', 'Joaquín', 'Patricia', 'Óscar', 'Verónica', 'Ignacio', 'Lorena'];
 const LAST = ['Torres', 'Martín', 'Gómez', 'Ruiz', 'Fernández', 'López', 'Díaz', 'Sánchez', 'Navarro', 'Moreno', 'Jiménez', 'Romero', 'Ortega', 'Castro', 'Serrano', 'Molina', 'Garrido', 'Pascual', 'Blanco', 'Herrera', 'Vidal', 'Peña', 'Cano', 'Ibáñez', 'Reyes', 'Prieto', 'Campos', 'Vargas', 'Lozano', 'Méndez', 'Gil', 'Santos', 'Zurita Rico', 'Cubas Vicencio', 'Hernández Zuviri', 'Zúñiga Verde', 'Garduño', 'De la Fuente', 'Ochoa', 'Salazar', 'Quintero', 'Villanueva', 'Esparza', 'Beltrán'];
@@ -2622,6 +2623,11 @@ export function setSetting(key, value, { scope } = {}) {
 // per-user settings when the table is live.
 bindFollowSettings({ live: settingsLive, get: getSetting, set: setSetting });
 bindLayoutSettings({ live: settingsLive, get: getSetting, set: setSetting });
+// Las vistas de registro por equipo (Configuración › Objetos › Personalización de registros, editor /layout/)
+// viven en record_views (supabase/record_views.sql); se leen con la sesión (initFromSupabase) y hasta entonces
+// layout-defaults sigue con el almacén de ajustes / localStorage.
+export const recordViews = createRecordViews(supabase, globalThis.localStorage);
+bindRecordViews(recordViews);
 
 // ---------- deal line items ("Elementos de pedido" of the Crear negocio panel) ----------
 // Persisted in deal_line_items (supabase/deal_line_items.sql); in local mode in localStorage. There is no
@@ -3136,6 +3142,10 @@ async function initFromSupabase() {
     teamReady = fetchMyTeam();
     await Promise.all([
       teamReady,
+      recordViews.init().catch((e) => {
+        // supabase/record_views.sql not applied yet: the team views stay in account settings / localStorage.
+        console.error('[supabase] tabla record_views no disponible; vistas de registro por equipo en ajustes/localStorage.', e);
+      }),
       initCustomProperties().catch((e) => {
         // supabase/custom-properties.sql not applied yet: custom properties stay in localStorage.
         console.error('[supabase] tabla custom_properties no disponible; propiedades personalizadas en localStorage.', e);

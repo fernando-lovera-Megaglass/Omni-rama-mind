@@ -2225,12 +2225,11 @@ function runAction(act, data = {}) {
       }
       break;
     }
-    case 'customize': {
-      // Edit what is on screen: the team view when one applies to the person's team, else the default view.
-      const tv = layoutOf().teamView;
-      location.href = tv ? `${root}layout/?type=${type}&view=${encodeURIComponent(tv)}` : `${root}layout/?type=${type}&id=${rec.id}`;
+    case 'customize':
+      // Pedido del usuario (28-nov-2026): «Personalizar» abre la lista de vistas del objeto (la predeterminada y las
+      // de equipo, Configuración › Objetos › Personalización de registros); desde ahí se edita la vista elegida.
+      location.href = `${root}settings/#obj-${type}:record`;
       break;
-    }
     case 'customize-props':
       openCardEditor();
       break;

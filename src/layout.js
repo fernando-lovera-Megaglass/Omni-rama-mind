@@ -1,7 +1,7 @@
 // Record page layout editor ("Personalizar"): arrange cards in the three columns,
 // rename sections and tabs, add cards/sections/tabs, undo/redo, assign teams, save.
 import { toast, wireMenus, closeMenus } from './shell.js';
-import { cardCatalog, defaultLayout, loadLayout, saveLayout, teamViewLayout, loadViewLayout, saveViewLayout, deleteViewLayout, loadViewsList, saveViewsList, previewCatalog, defaultPreview, loadPreview, savePreview, loadCardProps, saveCardProps, TEAMS, TYPE_META } from './layout-defaults.js';
+import { availableTeams, cardCatalog, defaultLayout, loadLayout, saveLayout, teamViewLayout, loadViewLayout, saveViewLayout, deleteViewLayout, loadViewsList, saveViewsList, previewCatalog, defaultPreview, loadPreview, savePreview, loadCardProps, saveCardProps, TEAMS, TYPE_META } from './layout-defaults.js';
 import { propertyList } from './properties.js';
 // Initialise the shared settings binding and session before reading any layouts.
 import { dbIdle } from './data.js';
@@ -22,12 +22,20 @@ const teamView = isNewView || Boolean(viewParam);
 let viewName = viewParam || null;
 // The preview-panel editor opened from a list's ⚙ («from=list») goes back to that list; from Configuración, back there.
 const fromList = params.get('from') === 'list';
-const backHref = previewMode ? (fromList ? `../${type}/` : `../settings/#obj-${type}:preview`) : teamView ? `../settings/#obj-${type}:record` : recordId ? `../${type}/record/?id=${recordId}` : `../${type}/`;
+// Desde la lista de vistas de Configuración («from=settings», también para la vista predeterminada) se vuelve a ella.
+const fromSettings = params.get('from') === 'settings';
+const backHref = previewMode ? (fromList ? `../${type}/` : `../settings/#obj-${type}:preview`) : teamView || fromSettings ? `../settings/#obj-${type}:record` : recordId ? `../${type}/record/?id=${recordId}` : `../${type}/`;
 const stampNow = () => { const d = new Date(); const p = (n) => String(n).padStart(2, '0'); return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`; };
 
 let layout = previewMode
   ? (isNewView ? defaultPreview(type, `Nueva vista previa de registro ${meta.s} - (${stampNow()})`) : loadPreview(type, viewParam || undefined))
   : isNewView ? teamViewLayout(type, `Nueva página de registro ${meta.s} - (${stampNow()})`) : viewParam ? loadViewLayout(type, viewParam) : loadLayout(type);
+// Una vista de equipo abierta por nombre toma sus equipos de la lista de Configuración (ahí se asignan y se crea la
+// vista con su equipo): así el editor los muestra y al guardar no los pierde.
+if (viewParam && !isNewView) {
+  const entry = loadViewsList(type, previewMode ? 'preview' : 'record').find((v) => v && v.name === viewParam);
+  if (entry) layout = { ...layout, teams: Array.isArray(entry.teams) ? [...entry.teams] : [] };
+}
 let saved = isNewView ? '' : JSON.stringify(layout);
 const undoStack = [];
 const redoStack = [];
@@ -285,7 +293,7 @@ function renderConfig() {
       <label class="field"><span>Descripción</span><input id="cfg-desc" type="text" value="${esc(layout.description || '')}" placeholder="Para qué equipo o proceso es esta vista" /></label>
       <fieldset class="field share-field">
         <span>Equipos asignados</span>
-        ${TEAMS.map((t) => `<label class="radio"><input type="checkbox" data-team="${esc(t)}" ${layout.teams.includes(t) ? 'checked' : ''} /> <span><strong>${esc(t)}</strong></span></label>`).join('')}
+        ${availableTeams().map((t) => `<label class="radio"><input type="checkbox" data-team="${esc(t)}" ${layout.teams.includes(t) ? 'checked' : ''} /> <span><strong>${esc(t)}</strong></span></label>`).join('')}
       </fieldset>
       <label class="radio"><input type="checkbox" id="cfg-default" ${layout.isDefault ? 'checked' : ''} /> <span><strong>Vista predeterminada</strong><small>Se muestra a los usuarios sin un equipo asignado.</small></span></label>
       <div class="lconfig__btns"><button class="pill pill--primary" type="button" data-lc="apply-config">Aplicar</button><button class="pill" type="button" data-lc="reset-layout">Restablecer diseño predeterminado</button></div>
@@ -442,7 +450,7 @@ root.addEventListener('click', (e) => {
       break;
     }
     case 'teams':
-      openModal('Asignar equipos', `<p class="muted">Los equipos seleccionados verán esta vista en las fichas de ${esc(meta.p.toLowerCase())}.</p><div class="share-field">${TEAMS.map((t) => `<label class="radio"><input type="checkbox" data-team-m="${esc(t)}" ${layout.teams.includes(t) ? 'checked' : ''} /> <span><strong>${esc(t)}</strong></span></label>`).join('')}</div>`, `<button class="btn btn--primary" type="button" id="l-teams-ok">Asignar</button><button class="btn btn--ghost" type="button" data-close>Cancelar</button>`);
+      openModal('Asignar equipos', `<p class="muted">Los equipos seleccionados verán esta vista en las fichas de ${esc(meta.p.toLowerCase())}.</p><div class="share-field">${availableTeams().map((t) => `<label class="radio"><input type="checkbox" data-team-m="${esc(t)}" ${layout.teams.includes(t) ? 'checked' : ''} /> <span><strong>${esc(t)}</strong></span></label>`).join('')}</div>`, `<button class="btn btn--primary" type="button" id="l-teams-ok">Asignar</button><button class="btn btn--ghost" type="button" data-close>Cancelar</button>`);
       document.getElementById('l-teams-ok').onclick = () => { const teams = [...document.querySelectorAll('[data-team-m]:checked')].map((x) => x.dataset.teamM); commit((l) => { l.teams = teams; }); closeModal(); toast(`${teams.length} equipo(s) asignado(s)`); };
       break;
     case 'apply-config':

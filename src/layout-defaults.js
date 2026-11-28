@@ -119,14 +119,31 @@ function writeStored(key, value, scope = 'user') {
   if (live()) settings.set(key, value, { scope });
 }
 export const layoutsLive = () => live();
+// Solo la copia local (sin el almacén de ajustes): la usan las vistas de equipo cuando la tabla record_views manda.
+function writeLocal(key, value) {
+  try { if (value === null || value === undefined) localStorage.removeItem(key); else localStorage.setItem(key, JSON.stringify(value)); } catch { /* sin almacenamiento */ }
+}
+// Vistas de equipo en la tabla record_views (src/record-views.js, supabase/record_views.sql): data.js enlaza el
+// almacén con bindRecordViews y lo inicializa con la sesión; mientras la tabla no esté disponible (modo demo, sin
+// sesión o migración sin aplicar) las vistas siguen en el almacén de ajustes / localStorage de arriba.
+let viewStore = null;
+export function bindRecordViews(store) { viewStore = store; }
+const viewsLive = () => Boolean(viewStore && viewStore.isLive && viewStore.isLive());
+export const recordViewsLive = () => viewsLive();
+const validPreview = (saved) => Boolean(saved && Array.isArray(saved.right) && Array.isArray(saved.props));
 
 export const PREVIEW_KEY = (type, name) => `crm:${type}:preview:${name || 'default'}`;
 export function loadPreview(type, name) {
-  const saved = readStored(PREVIEW_KEY(type, name));
-  if (saved && Array.isArray(saved.right) && Array.isArray(saved.props)) return saved;
+  const saved = name && viewsLive() ? viewStore.layoutOf(type, 'preview', name) : readStored(PREVIEW_KEY(type, name));
+  if (validPreview(saved)) return saved;
   return defaultPreview(type, name || 'Vista predeterminada');
 }
 export function savePreview(type, name, layout) {
+  if (name && viewsLive()) {
+    writeLocal(PREVIEW_KEY(type, name), layout);
+    if (layout === null || layout === undefined) viewStore.remove(type, 'preview', name); else viewStore.save(type, 'preview', { name, layout });
+    return;
+  }
   writeStored(PREVIEW_KEY(type, name), layout, name ? 'global' : 'user');
   if (!name) writeStored(`crm:${type}:preview-updated`, new Date().toISOString());
 }
@@ -136,31 +153,70 @@ export function resetPreview(type) {
 }
 
 export const VIEW_KEY = (type, name) => `crm:${type}:layout:${name}`;
+// El diseño guardado de una vista de equipo: la tabla record_views cuando manda, si no el almacén de ajustes.
+const storedViewLayout = (type, name) => (viewsLive() ? viewStore.layoutOf(type, 'record', name) : readStored(VIEW_KEY(type, name)));
 export function loadViewLayout(type, name) {
-  const saved = readStored(VIEW_KEY(type, name));
+  const saved = storedViewLayout(type, name);
   if (saved && Array.isArray(saved.tabs)) return { ...saved, right: liveCardIds(saved.right), left: Array.isArray(saved.left) ? liveCardIds(saved.left) : ['about'] };
   return teamViewLayout(type, name);
 }
-// Team views are shared by the account (scope global).
+// Team views are shared by the account (record_views; before the table, account settings with scope global).
 export function saveViewLayout(type, name, layout) {
+  if (viewsLive()) { writeLocal(VIEW_KEY(type, name), layout); viewStore.save(type, 'record', { name, layout }); return; }
   writeStored(VIEW_KEY(type, name), layout, 'global');
 }
 export function deleteViewLayout(type, name) {
+  if (viewsLive()) { writeLocal(VIEW_KEY(type, name), null); viewStore.remove(type, 'record', name); return; }
   writeStored(VIEW_KEY(type, name), null, 'global');
 }
 // The lists of team views shown in Configuración › Objetos (record page views and preview views).
 export const VIEWS_LIST_KEY = (type, kind) => `crm:${type}:${kind === 'preview' ? 'previewviews' : 'recordviews'}`;
 export function loadViewsList(type, kind, fallback = []) {
+  if (viewsLive()) return viewStore.list(type, kind);
   const v = readStored(VIEWS_LIST_KEY(type, kind));
   return Array.isArray(v) ? v : fallback;
 }
+// Con la tabla: cada entrada de la lista es una fila (nombre, equipos, quién y cuándo); las que ya no están se
+// borran. El diseño de cada vista no se toca aquí (saveViewLayout / savePreview).
 export function saveViewsList(type, kind, list) {
-  writeStored(VIEWS_LIST_KEY(type, kind), list, 'global');
+  const rows = Array.isArray(list) ? list.filter((v) => v && v.name) : [];
+  if (viewsLive()) {
+    writeLocal(VIEWS_LIST_KEY(type, kind), rows);
+    const before = viewStore.list(type, kind);
+    rows.forEach((v) => {
+      const prev = before.find((p) => p.name === v.name);
+      const teams = Array.isArray(v.teams) ? v.teams : [];
+      if (!prev || JSON.stringify(prev.teams) !== JSON.stringify(teams) || (v.by || '') !== (prev.by || '')) viewStore.save(type, kind, { name: v.name, teams, by: v.by || '' });
+    });
+    before.forEach((p) => { if (!rows.some((v) => v.name === p.name)) viewStore.remove(type, kind, p.name); });
+    return;
+  }
+  writeStored(VIEWS_LIST_KEY(type, kind), rows, 'global');
+}
+// Cambiar el nombre de una vista conservando su diseño (antes el diseño quedaba bajo el nombre viejo).
+export function renameRecordView(type, kind, from, to) {
+  if (!from || !to || from === to) return;
+  const keyOf = kind === 'preview' ? PREVIEW_KEY : VIEW_KEY;
+  const local = (() => { try { return JSON.parse(localStorage.getItem(keyOf(type, from))); } catch { return null; } })();
+  if (viewsLive()) {
+    if (local) { writeLocal(keyOf(type, to), local); writeLocal(keyOf(type, from), null); }
+    viewStore.rename(type, kind, from, to);
+    return;
+  }
+  const saved = readStored(keyOf(type, from));
+  if (saved) { writeStored(keyOf(type, to), saved, 'global'); writeStored(keyOf(type, from), null, 'global'); }
+}
+// Los equipos que existen en Omni (Configuración › Usuarios y equipos, clave crm:teams); sin lista guardada, los
+// de la cuenta de ejemplo.
+export function availableTeams() {
+  const v = readStored('crm:teams');
+  const names = Array.isArray(v) ? v.map((t) => (t && typeof t === 'object' ? t.name : t)).filter((n) => typeof n === 'string' && n.trim()) : [];
+  return names.length ? names : [...TEAMS];
 }
 // The saved preview panel of the lists (null when the person never customised it: the list keeps its own fields).
 export function loadSavedPreview(type, name) {
-  const saved = readStored(PREVIEW_KEY(type, name));
-  return saved && Array.isArray(saved.right) && Array.isArray(saved.props) ? saved : null;
+  const saved = name && viewsLive() ? viewStore.layoutOf(type, 'preview', name) : readStored(PREVIEW_KEY(type, name));
+  return validPreview(saved) ? saved : null;
 }
 // The «Acerca de» card properties of the record page ({ title, keys }): the same setting the record's
 // «Personalizar» writes (crm:<type>:cardprops), so the layout editor's pencil and the record agree.
@@ -246,7 +302,7 @@ export function teamViewFor(type, kind, team = currentLayoutTeam()) {
 export function resolveLayout(type, team = currentLayoutTeam()) {
   const view = teamViewFor(type, 'record', team);
   if (view) {
-    const saved = readStored(VIEW_KEY(type, view.name));
+    const saved = storedViewLayout(type, view.name);
     if (validLayout(saved)) return { ...saved, right: liveCardIds(saved.right), left: Array.isArray(saved.left) ? liveCardIds(saved.left) : ['about'], teamView: view.name };
   }
   return loadLayout(type);

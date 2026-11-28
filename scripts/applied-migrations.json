@@ -323,5 +323,9 @@
   "import-stamps-residue.sql": {
     "status": "aplicada",
     "at": "2026-11-27T19:09:10.889Z"
+  },
+  "record_views.sql": {
+    "status": "aplicada",
+    "at": "2026-11-28T15:40:14.055Z"
   }
 }

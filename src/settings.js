@@ -18,7 +18,7 @@ import { ticketPipelines, allTicketStatuses, saveTicketPipelines, CURRENCY_DEFS,
 import { propertyGroups, customProperties, saveCustomProperties, propertyList } from './properties.js';
 import { listInvitations, invite, revoke, invitationsEnabled } from './invitations.js';
 import { currentUser, signInWithOtp, authMessage, authEnabled } from './auth.js';
-import { TEAMS, loadLayout, cardCatalog, loadViewsList, saveViewsList, resetLayout, resetPreview, layoutUpdatedAt, deleteViewLayout, savePreview } from './layout-defaults.js';
+import { TEAMS, loadLayout, cardCatalog, loadViewsList, saveViewsList, resetLayout, resetPreview, layoutUpdatedAt, deleteViewLayout, savePreview, renameRecordView } from './layout-defaults.js';
 import { STD_VIEWS, defaultTabs } from './std-views.js';
 import { getViewStore, TRASH_DAYS, userTeam, tzAbbr } from './data.js';
 import { getSignature, setSignature, emailTemplates } from './compose.js';
@@ -1156,15 +1156,16 @@ function objectRecordHtml(type) {
   const m = OBJ_META[type];
   const isPreview = viewsKind() === 'preview';
   const layout = isPreview ? { name: 'Vista predeterminada' } : loadLayout(type);
-  const editorHref = (view) => `../layout/?type=${type}${isPreview ? '&preview=1' : ''}${view ? `&view=${encodeURIComponent(view)}` : ''}`;
+  const editorHref = (view) => `../layout/?type=${type}${isPreview ? '&preview=1' : ''}${view ? `&view=${encodeURIComponent(view)}` : ''}&from=settings`;
   const stored = recordViews(type);
   // The person's team (team_members or Usuarios y equipos): the view assigned to it is the one they see.
   const myTeam = String(userTeam() || '').trim().toLowerCase();
   const mineTeam = (t) => Boolean(myTeam) && String(t || '').trim().toLowerCase() === myTeam;
   const q = state.rvQuery.trim().toLowerCase();
-  const all = [{ name: layout.name || 'Vista predeterminada', teams: [], updated: layoutUpdatedAt(type, isPreview ? 'preview' : 'record') || (isPreview ? new Date(2024, 11, 9, 16, 28).toISOString() : RV_DEFAULT_UPDATED), by: '', isDefault: true, i: -1 }, ...stored.map((v, i) => ({ ...v, i }))];
+  // «Última actualización» es la fecha real del último guardado; la predeterminada sin guardar no inventa una.
+  const all = [{ name: layout.name || 'Vista predeterminada', teams: [], updated: layoutUpdatedAt(type, isPreview ? 'preview' : 'record') || null, by: '', isDefault: true, i: -1 }, ...stored.map((v, i) => ({ ...v, i }))];
   const { key, dir } = state.rvSort;
-  const rows = all.filter((v) => !q || v.name.toLowerCase().includes(q)).sort((a, b) => (a.isDefault ? -1 : b.isDefault ? 1 : (key === 'updated' ? new Date(a.updated) - new Date(b.updated) : String(key === 'teams' ? a.teams.join() : a.name).localeCompare(String(key === 'teams' ? b.teams.join() : b.name), 'es')) * dir));
+  const rows = all.filter((v) => !q || v.name.toLowerCase().includes(q)).sort((a, b) => (a.isDefault ? -1 : b.isDefault ? 1 : (key === 'updated' ? new Date(a.updated || 0) - new Date(b.updated || 0) : String(key === 'teams' ? a.teams.join() : a.name).localeCompare(String(key === 'teams' ? b.teams.join() : b.name), 'es')) * dir));
   const th = (k, label) => `<th><button class="psort${key === k ? ' is-active' : ''}" type="button" data-rv-sort="${k}">${label} <span aria-hidden="true">${key === k ? (dir > 0 ? '↑' : '↓') : '⇅'}</span></button></th>`;
   const rvSize = state.rvSize || 10;
   const rvPages = Math.max(1, Math.ceil(rows.length / rvSize));
@@ -1172,19 +1173,19 @@ function objectRecordHtml(type) {
   const pageRows = rows.slice((state.rvPage - 1) * rvSize, state.rvPage * rvSize);
   return `<p class="odesc">${isPreview ? `Personaliza el panel de vista previa de ${m.s} registros. También puedes <a href="../${type}/">actualizar tarjetas de vista previa</a> que aparecen fuera del CRM. <span class="info">ⓘ</span>` : `Crea vistas para personalizar el diseño y el contenido de los registros de ${m.s}.`}</p><hr class="cd-sep" />
     <div class="rvbar">
-      <div class="search search--sm ptoolbar__search"><input type="search" id="rv-q" value="${esc(state.rvQuery)}" placeholder="Buscar por nombre de vista" aria-label="Buscar por nombre de vista" /><span class="ico ico--search" aria-hidden="true"></span></div>
-      <a class="pill pill--lg" href="${editorHref('')}&new=1" id="rv-new">Crear vista de equipo</a>
+      <div class="search"><input type="search" id="rv-q" value="${esc(state.rvQuery)}" placeholder="Buscar por nombre de vista" aria-label="Buscar por nombre de vista" /><span class="ico ico--search" aria-hidden="true"></span></div>
+      <button class="btn btn--primary btn--pillx" type="button" data-act="new-recordview" data-type="${type}" id="rv-new">Crear vista de equipo</button>
     </div>
-    <table class="mini-table stable proptable rvtable"><thead><tr><th class="pcheck"><input type="checkbox" aria-label="Seleccionar todo" data-rv-check-all ${rows.filter((v) => !v.isDefault).length && rows.filter((v) => !v.isDefault).every((v) => state.rvSel.has(v.name)) ? 'checked' : ''} /></th>${th('name', 'Ver nombre')}${th('teams', 'Asignado a')}${th('updated', 'Última actualización')}<th class="num">Acciones</th></tr></thead><tbody>
+    <div class="table-wrap"><table class="table table--fit rvtable"><thead><tr><th class="pcheck"><input type="checkbox" aria-label="Seleccionar todo" data-rv-check-all ${rows.filter((v) => !v.isDefault).length && rows.filter((v) => !v.isDefault).every((v) => state.rvSel.has(v.name)) ? 'checked' : ''} /></th>${th('name', 'Ver nombre')}${th('teams', 'Asignado a')}${th('updated', 'Última actualización')}<th class="num">Acciones</th></tr></thead><tbody>
       ${pageRows.map((v) => `<tr><td class="pcheck">${v.isDefault ? '<input type="checkbox" disabled aria-label="Vista predeterminada" />' : `<input type="checkbox" data-rv-check="${esc(v.name)}" ${state.rvSel.has(v.name) ? 'checked' : ''} aria-label="Seleccionar ${esc(v.name)}" />`}</td>
-        <td>${v.isDefault ? '<span class="rvpin" aria-hidden="true">📌</span> ' : ''}<a class="olink" href="${editorHref(v.isDefault ? '' : v.name)}">${esc(v.name)}</a></td>
-        <td>${v.isDefault ? 'Todos los equipos y usuarios sin asignar' : v.teams.length ? v.teams.map((t) => `<span class="rvchip${mineTeam(t) ? ' rvchip--mine' : ''}"${mineTeam(t) ? ' title="Tu equipo: esta es la vista que ves"' : ''}>${esc(t)}</span>`).join(' ') : '<span class="muted">Sin asignar</span>'}</td>
-        <td><div>${rvDate(v.updated)}</div>${v.by ? `<div class="muted">${esc(v.by)}</div>` : ''}</td>
-        <td class="num"><div class="menu"><button class="icon-btn icon-btn--round" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Acciones">⋯</button><div class="menu__panel menu__panel--right">
+        <td><a class="olink" href="${editorHref(v.isDefault ? '' : v.name)}">${esc(v.name)}</a></td>
+        <td>${v.isDefault ? 'Todos los equipos y usuarios sin asignar' : v.teams.length ? v.teams.map((t) => `<span class="tag${mineTeam(t) ? ' tag--done' : ''}"${mineTeam(t) ? ' title="Tu equipo: esta es la vista que ves"' : ''}>${esc(t)}</span>`).join(' ') : '<span class="muted">Sin asignar</span>'}</td>
+        <td>${v.updated ? `<div>${rvDate(v.updated)}</div>${v.by ? `<div class="muted">${esc(v.by)}</div>` : ''}` : '<span class="muted">—</span>'}</td>
+        <td class="num"><div class="menu"><button class="icon-btn icon-btn--round" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Acciones">${ACT_ICONS.more}</button><div class="menu__panel menu__panel--right">
           <a class="menu__item" href="${editorHref(v.isDefault ? '' : v.name)}">Editar vista</a>
           ${v.isDefault ? `<button class="menu__item" type="button" data-rv-reset="${type}">Restablecer la vista predeterminada</button>` : `<button class="menu__item" type="button" data-rv-rename="${v.i}">Cambiar nombre</button><button class="menu__item" type="button" data-rv-teams="${v.i}">Asignar equipos</button><button class="menu__item" type="button" data-rv-clone="${v.i}">Clonar</button><button class="menu__item menu__item--danger" type="button" data-rv-rm="${v.i}">Eliminar</button>`}
         </div></div></td></tr>`).join('')}
-    </tbody></table>
+    </tbody></table></div>
     ${state.rvSel.size ? `<div class="pbulk"><strong>${state.rvSel.size} seleccionada${state.rvSel.size > 1 ? 's' : ''}</strong><button class="link-btn" type="button" data-act="rv-delete-sel" data-type="${type}">Eliminar</button><button class="link-btn" type="button" data-act="rv-clear-sel">Limpiar</button></div>` : ''}
     <div class="spager" data-pager="rv">${pagination({ page: state.rvPage, pages: rvPages, size: rvSize, sizes: [10, 25, 50, 100] })}</div>`;
 }
@@ -1758,7 +1759,7 @@ root.addEventListener('click', (e) => {
     if (d.rvReset !== undefined) { if (window.confirm('¿Restablecer la vista predeterminada a su diseño original?')) { if (viewsKind() === 'preview') resetPreview(type); else resetLayout(type); render(); toast('Vista predeterminada restablecida'); } return; }
     const v = list[Number(d.rvRename ?? d.rvTeams ?? d.rvClone ?? d.rvRm)];
     if (!v) return;
-    if (d.rvRename !== undefined) promptModal('Cambiar nombre de la vista', [['name', 'Nombre de la vista', 'text', v.name]], 'Guardar', (f) => { const name = f.name.trim(); if (!name) return; state.rvSel.delete(v.name); v.name = name; stamp(v); saveRecordViews(type, list); toast('Nombre guardado'); });
+    if (d.rvRename !== undefined) promptModal('Cambiar nombre de la vista', [['name', 'Nombre de la vista', 'text', v.name]], 'Guardar', (f) => { const name = f.name.trim(); if (!name || name === v.name) return; if (list.some((o) => o !== v && o.name.toLowerCase() === name.toLowerCase())) { toast('Ya existe una vista con ese nombre'); return; } state.rvSel.delete(v.name); renameRecordView(type, viewsKind(), v.name, name); v.name = name; stamp(v); saveRecordViews(type, list); toast('Nombre guardado'); });
     else if (d.rvTeams !== undefined) {
       openModal(`Asignar equipos: ${esc(v.name)}`, `<p class="muted">Los usuarios de estos equipos verán esta vista al abrir un ${OBJ_META[type].s.toLowerCase()}.</p><ul class="acc__list" id="rvt-list">${teams().map((t) => `<li><label><input type="checkbox" value="${esc(t.name)}" ${v.teams.includes(t.name) ? 'checked' : ''} /><span class="acc__ico" aria-hidden="true">${ACT_ICONS.users}</span><span>${esc(t.name)}</span></label></li>`).join('')}</ul>`, `<button class="btn btn--primary" type="button" id="rvt-save">Guardar</button><button class="btn btn--ghost" type="button" data-close>Cancelar</button>`);
       document.getElementById('rvt-save').onclick = () => { v.teams = [...document.querySelectorAll('#rvt-list input:checked')].map((i) => i.value); stamp(v); saveRecordViews(type, list); closeModal(); render(); toast('Equipos asignados'); };
@@ -1967,7 +1968,7 @@ root.addEventListener('click', (e) => {
   else if (a === 'ix-filters') openIndexPicker('filters', act.dataset.type);
   else if (a === 'ix-board') openIndexPicker('board', act.dataset.type);
   else if (a === 'reset-boardcard') { save(`crm:${act.dataset.type}:boardcard`, []); render(); toast('Tarjetas del tablero restablecidas'); }
-  else if (a === 'new-recordview') promptModal('Crear vista de equipo', [['name', 'Nombre de la vista'], ['teams', 'Asignar al equipo', 'select', teams().map((t) => t.name)]], 'Crear', (d) => { const type = act.dataset.type; const list = recordViews(type); const name = d.name.trim(); if (!name) return; if (list.some((v) => v.name.toLowerCase() === name.toLowerCase())) { toast('Ya existe una vista con ese nombre'); return; } list.push({ name, teams: [d.teams], updated: new Date().toISOString(), by: 'Fernando Lovera Colin' }); saveRecordViews(type, list); toast(`Vista "${name}" creada`); });
+  else if (a === 'new-recordview') promptModal('Crear vista de equipo', [['name', 'Nombre de la vista'], ['teams', 'Asignar al equipo', 'select', teams().map((t) => t.name)]], 'Crear', (d) => { const type = act.dataset.type; const list = recordViews(type); const name = d.name.trim(); if (!name) return; if (list.some((v) => v.name.toLowerCase() === name.toLowerCase())) { toast('Ya existe una vista con ese nombre'); return; } list.push({ name, teams: d.teams ? [d.teams] : [], updated: new Date().toISOString(), by: 'Fernando Lovera Colin' }); saveRecordViews(type, list); toast(`Vista "${name}" creada`); location.href = `../layout/?type=${type}${viewsKind() === 'preview' ? '&preview=1' : ''}&view=${encodeURIComponent(name)}&from=settings`; });
   else if (a === 'rv-delete-sel') { const type = act.dataset.type; const list = recordViews(type).filter((v) => !state.rvSel.has(v.name)); saveRecordViews(type, list); state.rvSel = new Set(); render(); toast('Vistas eliminadas'); }
   else if (a === 'rv-clear-sel') { state.rvSel = new Set(); render(); }
   else if (a === 'customize-create') {

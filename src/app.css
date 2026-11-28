@@ -1169,6 +1169,12 @@ h1 {
   overflow-x: auto;
 }
 
+/* Tabla de 48px dentro de un panel (Configuración › Objetos › Personalización de registros, 28-nov-2026): las mismas
+   filas y rellenos de .table sin su ancho mínimo de 1040px, que no cabe en el panel (956px a 1440, 796px a 1280). */
+.table.table--fit {
+  min-width: 0;
+}
+
 .table {
   width: 100%;
   min-width: 1040px;
@@ -12070,26 +12076,23 @@ button.files__name:hover { text-decoration: underline; }
   font-weight: 600;
 }
 
+/* Lista de vistas de registro: icono de línea «Más» en el botón redondo de acciones (DESIGN.md §3: 16px, .85). */
+.rvtable .icon-btn svg {
+  width: 16px;
+  height: 16px;
+  opacity: 0.85;
+}
+
+/* Sus celdas envuelven (equipos, fecha y quién): la fila crece, como las celdas de dos líneas de .table, y la tabla
+   no desborda el panel. */
 .rvtable td {
-  padding-top: var(--sp-16);
-  padding-bottom: var(--sp-16);
+  white-space: normal;
 }
 
 .rvtable tbody tr:first-child td {
   background: var(--c-paper);
 }
 
-.rvpin {
-  display: inline-grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  margin-right: 4px;
-  border-radius: 50%;
-  background: var(--c-soft);
-  font-size: 11px;
-  vertical-align: middle;
-}
 
 .rvchip {
   display: inline-block;
