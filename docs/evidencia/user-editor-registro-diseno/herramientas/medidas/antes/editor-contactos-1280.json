@@ -1,0 +1,1078 @@
+{
+ "bar": {
+  "text": "Salir\n        ↶\n        ↷\n      \n      C",
+  "w": 1280,
+  "h": 72,
+  "height": "72px",
+  "background-color": "rgb(45, 62, 80)",
+  "padding": "16px 24px"
+ },
+ "sub": {
+  "text": "Editar diseño\n        Configuración\n    ",
+  "w": 1280,
+  "h": 75,
+  "height": "75px",
+  "background-color": "rgb(255, 255, 255)"
+ },
+ "title": {
+  "text": "Contacto página de registro | Vista pred",
+  "w": 619.8,
+  "h": 32,
+  "font-size": "22px",
+  "font-weight": "600"
+ },
+ "headerButtons": [
+  {
+   "text": "Salir",
+   "cls": "btn btn--ghost",
+   "w": 66.4,
+   "h": 40,
+   "height": "40px",
+   "border-radius": "6px",
+   "background-color": "rgb(255, 255, 255)",
+   "font-size": "14px"
+  },
+  {
+   "text": "↶",
+   "cls": "icon-btn",
+   "w": 32,
+   "h": 32,
+   "height": "32px",
+   "border-radius": "6px",
+   "background-color": "rgba(0, 0, 0, 0)",
+   "font-size": "18px"
+  },
+  {
+   "text": "↷",
+   "cls": "icon-btn",
+   "w": 32,
+   "h": 32,
+   "height": "32px",
+   "border-radius": "6px",
+   "background-color": "rgba(0, 0, 0, 0)",
+   "font-size": "18px"
+  },
+  {
+   "text": "",
+   "cls": "icon-btn icon-btn--sm",
+   "w": 32,
+   "h": 32,
+   "height": "32px",
+   "border-radius": "6px",
+   "background-color": "rgba(0, 0, 0, 0)",
+   "font-size": "15px"
+  },
+  {
+   "text": "Guardar",
+   "cls": "btn btn--pill",
+   "w": 92.9,
+   "h": 40,
+   "height": "40px",
+   "border-radius": "9999px",
+   "background-color": "rgb(255, 255, 255)",
+   "font-size": "14px"
+  },
+  {
+   "text": "Guardar y salir",
+   "cls": "btn btn--primary btn--pillx",
+   "w": 148.5,
+   "h": 40,
+   "height": "40px",
+   "border-radius": "9999px",
+   "background-color": "rgb(0, 97, 98)",
+   "font-size": "14px"
+  }
+ ],
+ "subButtons": [
+  {
+   "text": "Editar diseño",
+   "cls": "rtabs__tab is-active",
+   "w": 92.6,
+   "h": 52,
+   "height": "52px",
+   "border-radius": "0px",
+   "background-color": "rgb(255, 255, 255)",
+   "font-size": "12.8px"
+  },
+  {
+   "text": "Configuración",
+   "cls": "rtabs__tab",
+   "w": 96.6,
+   "h": 52,
+   "height": "52px",
+   "border-radius": "0px",
+   "background-color": "rgb(245, 248, 250)",
+   "font-size": "12.8px"
+  },
+  {
+   "text": "Guardado",
+   "cls": "tag tag--done ledit__status",
+   "w": 83.8,
+   "h": 24,
+   "height": "24px",
+   "border-radius": "9999px",
+   "background-color": "rgb(229, 248, 246)",
+   "font-size": "12.8px"
+  },
+  {
+   "text": "Asignar equipos",
+   "cls": "btn btn--sm btn--ghost",
+   "w": 155.6,
+   "h": 32,
+   "height": "32px",
+   "border-radius": "6px",
+   "background-color": "rgb(255, 255, 255)",
+   "font-size": "14px"
+  }
+ ],
+ "tabs": [
+  {
+   "text": "Editar diseño",
+   "cls": "rtabs__tab is-active",
+   "w": 92.6,
+   "h": 52,
+   "height": "52px",
+   "font-size": "12.8px",
+   "border-bottom-width": "0px",
+   "background-color": "rgb(255, 255, 255)"
+  },
+  {
+   "text": "Configuración",
+   "cls": "rtabs__tab",
+   "w": 96.6,
+   "h": 52,
+   "height": "52px",
+   "font-size": "12.8px",
+   "border-bottom-width": "0px",
+   "background-color": "rgb(245, 248, 250)"
+  }
+ ],
+ "ltabs": [
+  {
+   "text": "Información destacada",
+   "cls": "rtabs__tab is-active",
+   "w": 174.2,
+   "h": 52,
+   "height": "52px",
+   "font-size": "12.8px"
+  },
+  {
+   "text": "Cambiar nombre",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "height": "auto",
+   "font-size": "15px"
+  },
+  {
+   "text": "Descripción",
+   "cls": "rtabs__tab",
+   "w": 81.8,
+   "h": 52,
+   "height": "52px",
+   "font-size": "12.8px"
+  },
+  {
+   "text": "Cambiar nombre",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "height": "auto",
+   "font-size": "15px"
+  },
+  {
+   "text": "Actividades",
+   "cls": "rtabs__tab",
+   "w": 81.9,
+   "h": 52,
+   "height": "52px",
+   "font-size": "12.8px"
+  },
+  {
+   "text": "Cambiar nombre",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "height": "auto",
+   "font-size": "15px"
+  },
+  {
+   "text": "Información avanzada",
+   "cls": "rtabs__tab",
+   "w": 151.1,
+   "h": 52,
+   "height": "52px",
+   "font-size": "12.8px"
+  },
+  {
+   "text": "Cambiar nombre",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "height": "auto",
+   "font-size": "15px"
+  },
+  {
+   "text": "",
+   "cls": "ltabs__btn icon-btn icon-btn--ico",
+   "w": 32,
+   "h": 32,
+   "height": "32px",
+   "font-size": "18px"
+  },
+  {
+   "text": "",
+   "cls": "ltabs__btn icon-btn",
+   "w": 30,
+   "h": 32,
+   "height": "32px",
+   "font-size": "18px"
+  }
+ ],
+ "cards": [
+  {
+   "title": "Acerca de este objeto Contacto",
+   "desc": "Acerca de este objeto contacto - 1",
+   "w": 347,
+   "h": 114,
+   "radius": "8px",
+   "padding": "16px 20px",
+   "titleFont": "16px/600",
+   "descFont": "14px",
+   "descCut": false
+  },
+  {
+   "title": "Resumen de contactos",
+   "desc": "Resumen del registro a partir de sus propiedades y su cronología (valor predeterminado)",
+   "w": 443,
+   "h": 114,
+   "radius": "8px",
+   "padding": "16px 20px",
+   "titleFont": "16px/600",
+   "descFont": "14px",
+   "descCut": false
+  },
+  {
+   "title": "Actividades recientes",
+   "desc": "Actividades recientes del registro (valor predeterminado)",
+   "w": 443,
+   "h": 94,
+   "radius": "8px",
+   "padding": "16px 20px",
+   "titleFont": "16px/600",
+   "descFont": "14px",
+   "descCut": false
+  },
+  {
+   "title": "Sentimiento",
+   "desc": "Sentimiento del registro (valor predeterminado)",
+   "w": 443,
+   "h": 74,
+   "radius": "8px",
+   "padding": "16px 20px",
+   "titleFont": "16px/600",
+   "descFont": "14px",
+   "descCut": false
+  },
+  {
+   "title": "Desafíos",
+   "desc": "Desafíos detectados en el registro (valor predeterminado)",
+   "w": 443,
+   "h": 94,
+   "radius": "8px",
+   "padding": "16px 20px",
+   "titleFont": "16px/600",
+   "descFont": "14px",
+   "descCut": false
+  },
+  {
+   "title": "Comentarios positivos",
+   "desc": "Comentarios positivos del registro (valor predeterminado)",
+   "w": 443,
+   "h": 94,
+   "radius": "8px",
+   "padding": "16px 20px",
+   "titleFont": "16px/600",
+   "descFont": "14px",
+   "descCut": false
+  },
+  {
+   "title": "Datos faltantes",
+   "desc": "Propiedades del registro sin valor (valor predeterminado)",
+   "w": 443,
+   "h": 94,
+   "radius": "8px",
+   "padding": "16px 20px",
+   "titleFont": "16px/600",
+   "descFont": "14px",
+   "descCut": false
+  },
+  {
+   "title": "Registros duplicados",
+   "desc": "Posibles duplicados del registro (valor predeterminado)",
+   "w": 443,
+   "h": 94,
+   "radius": "8px",
+   "padding": "16px 20px",
+   "titleFont": "16px/600",
+   "descFont": "14px",
+   "descCut": false
+  },
+  {
+   "title": "Resumen de registros",
+   "desc": "Resumen de registros (valor predeterminado)",
+   "w": 348,
+   "h": 94,
+   "radius": "8px",
+   "padding": "16px 20px",
+   "titleFont": "16px/600",
+   "descFont": "14px",
+   "descCut": false
+  },
+  {
+   "title": "Seguimiento de etapa de lead",
+   "desc": "Seguimiento de etapa de lead (valor predeterminado)",
+   "w": 348,
+   "h": 114,
+   "radius": "8px",
+   "padding": "16px 20px",
+   "titleFont": "16px/600",
+   "descFont": "14px",
+   "descCut": false
+  },
+  {
+   "title": "Empresas",
+   "desc": "Tarjeta de asociación: empresas (valor predeterminado)",
+   "w": 348,
+   "h": 94,
+   "radius": "8px",
+   "padding": "16px 20px",
+   "titleFont": "16px/600",
+   "descFont": "14px",
+   "descCut": false
+  },
+  {
+   "title": "Negocios",
+   "desc": "Tarjeta de asociación: negocios (valor predeterminado)",
+   "w": 348,
+   "h": 94,
+   "radius": "8px",
+   "padding": "16px 20px",
+   "titleFont": "16px/600",
+   "descFont": "14px",
+   "descCut": false
+  },
+  {
+   "title": "Tickets",
+   "desc": "Tarjeta de asociación: tickets (valor predeterminado)",
+   "w": 348,
+   "h": 94,
+   "radius": "8px",
+   "padding": "16px 20px",
+   "titleFont": "16px/600",
+   "descFont": "14px",
+   "descCut": false
+  },
+  {
+   "title": "Tareas",
+   "desc": "Tarjeta de asociación: tareas (valor predeterminado)",
+   "w": 348,
+   "h": 94,
+   "radius": "8px",
+   "padding": "16px 20px",
+   "titleFont": "16px/600",
+   "descFont": "14px",
+   "descCut": false
+  },
+  {
+   "title": "Archivos adjuntos",
+   "desc": "Archivos adjuntos (valor predeterminado)",
+   "w": 348,
+   "h": 94,
+   "radius": "8px",
+   "padding": "16px 20px",
+   "titleFont": "16px/600",
+   "descFont": "14px",
+   "descCut": false
+  },
+  {
+   "title": "Guías prácticas",
+   "desc": "Guías prácticas (valor predeterminado)",
+   "w": 348,
+   "h": 94,
+   "radius": "8px",
+   "padding": "16px 20px",
+   "titleFont": "16px/600",
+   "descFont": "14px",
+   "descCut": false
+  },
+  {
+   "title": "Secuencias",
+   "desc": "Inscripciones activas y terminadas del contacto",
+   "w": 348,
+   "h": 94,
+   "radius": "8px",
+   "padding": "16px 20px",
+   "titleFont": "16px/600",
+   "descFont": "14px",
+   "descCut": false
+  }
+ ],
+ "cardTools": [
+  {
+   "text": "",
+   "cls": "icon-btn",
+   "w": 32,
+   "h": 32,
+   "width": "32px",
+   "height": "32px"
+  },
+  {
+   "text": "",
+   "cls": "icon-btn",
+   "w": 32,
+   "h": 32,
+   "width": "32px",
+   "height": "32px"
+  },
+  {
+   "text": "Mover arriba",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Mover abajo",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Eliminar",
+   "cls": "menu__item menu__item--danger",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "",
+   "cls": "icon-btn",
+   "w": 32,
+   "h": 32,
+   "width": "32px",
+   "height": "32px"
+  },
+  {
+   "text": "",
+   "cls": "icon-btn",
+   "w": 32,
+   "h": 32,
+   "width": "32px",
+   "height": "32px"
+  },
+  {
+   "text": "Mover a otra sección",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Mover arriba",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Mover abajo",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Eliminar",
+   "cls": "menu__item menu__item--danger",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "",
+   "cls": "icon-btn",
+   "w": 32,
+   "h": 32,
+   "width": "32px",
+   "height": "32px"
+  },
+  {
+   "text": "Mover a otra sección",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Mover arriba",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Mover abajo",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Eliminar",
+   "cls": "menu__item menu__item--danger",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "",
+   "cls": "icon-btn",
+   "w": 32,
+   "h": 32,
+   "width": "32px",
+   "height": "32px"
+  },
+  {
+   "text": "Mover a otra sección",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Mover arriba",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Mover abajo",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Eliminar",
+   "cls": "menu__item menu__item--danger",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "",
+   "cls": "icon-btn",
+   "w": 32,
+   "h": 32,
+   "width": "32px",
+   "height": "32px"
+  },
+  {
+   "text": "Mover a otra sección",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Mover arriba",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Mover abajo",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Eliminar",
+   "cls": "menu__item menu__item--danger",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "",
+   "cls": "icon-btn",
+   "w": 32,
+   "h": 32,
+   "width": "32px",
+   "height": "32px"
+  },
+  {
+   "text": "Mover a otra sección",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Mover arriba",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Mover abajo",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Eliminar",
+   "cls": "menu__item menu__item--danger",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "",
+   "cls": "icon-btn",
+   "w": 32,
+   "h": 32,
+   "width": "32px",
+   "height": "32px"
+  },
+  {
+   "text": "Mover a otra sección",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Mover arriba",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Mover abajo",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Eliminar",
+   "cls": "menu__item menu__item--danger",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "",
+   "cls": "icon-btn",
+   "w": 32,
+   "h": 32,
+   "width": "32px",
+   "height": "32px"
+  },
+  {
+   "text": "Mover a otra sección",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Mover arriba",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Mover abajo",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Eliminar",
+   "cls": "menu__item menu__item--danger",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "",
+   "cls": "icon-btn",
+   "w": 32,
+   "h": 32,
+   "width": "32px",
+   "height": "32px"
+  },
+  {
+   "text": "Mover arriba",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Mover abajo",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Eliminar",
+   "cls": "menu__item menu__item--danger",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "",
+   "cls": "icon-btn",
+   "w": 32,
+   "h": 32,
+   "width": "32px",
+   "height": "32px"
+  },
+  {
+   "text": "Mover arriba",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Mover abajo",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Eliminar",
+   "cls": "menu__item menu__item--danger",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "",
+   "cls": "icon-btn",
+   "w": 32,
+   "h": 32,
+   "width": "32px",
+   "height": "32px"
+  },
+  {
+   "text": "",
+   "cls": "icon-btn",
+   "w": 32,
+   "h": 32,
+   "width": "32px",
+   "height": "32px"
+  },
+  {
+   "text": "Mover arriba",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Mover abajo",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Eliminar",
+   "cls": "menu__item menu__item--danger",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "",
+   "cls": "icon-btn",
+   "w": 32,
+   "h": 32,
+   "width": "32px",
+   "height": "32px"
+  },
+  {
+   "text": "",
+   "cls": "icon-btn",
+   "w": 32,
+   "h": 32,
+   "width": "32px",
+   "height": "32px"
+  },
+  {
+   "text": "Mover arriba",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Mover abajo",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Eliminar",
+   "cls": "menu__item menu__item--danger",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "",
+   "cls": "icon-btn",
+   "w": 32,
+   "h": 32,
+   "width": "32px",
+   "height": "32px"
+  },
+  {
+   "text": "",
+   "cls": "icon-btn",
+   "w": 32,
+   "h": 32,
+   "width": "32px",
+   "height": "32px"
+  },
+  {
+   "text": "Mover arriba",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Mover abajo",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Eliminar",
+   "cls": "menu__item menu__item--danger",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "",
+   "cls": "icon-btn",
+   "w": 32,
+   "h": 32,
+   "width": "32px",
+   "height": "32px"
+  },
+  {
+   "text": "",
+   "cls": "icon-btn",
+   "w": 32,
+   "h": 32,
+   "width": "32px",
+   "height": "32px"
+  },
+  {
+   "text": "Mover arriba",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Mover abajo",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Eliminar",
+   "cls": "menu__item menu__item--danger",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "",
+   "cls": "icon-btn",
+   "w": 32,
+   "h": 32,
+   "width": "32px",
+   "height": "32px"
+  },
+  {
+   "text": "Mover arriba",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Mover abajo",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Eliminar",
+   "cls": "menu__item menu__item--danger",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "",
+   "cls": "icon-btn",
+   "w": 32,
+   "h": 32,
+   "width": "32px",
+   "height": "32px"
+  },
+  {
+   "text": "Mover arriba",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Mover abajo",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Eliminar",
+   "cls": "menu__item menu__item--danger",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "",
+   "cls": "icon-btn",
+   "w": 32,
+   "h": 32,
+   "width": "32px",
+   "height": "32px"
+  },
+  {
+   "text": "Mover arriba",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Mover abajo",
+   "cls": "menu__item",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  },
+  {
+   "text": "Eliminar",
+   "cls": "menu__item menu__item--danger",
+   "w": 0,
+   "h": 0,
+   "width": "100%",
+   "height": "auto"
+  }
+ ],
+ "glyphButtons": [
+  "↶",
+  "↷",
+  "×"
+ ],
+ "english": [],
+ "overflowX": false
+}

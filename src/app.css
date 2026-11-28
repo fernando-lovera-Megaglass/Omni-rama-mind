@@ -9682,6 +9682,9 @@ button.files__name:hover { text-decoration: underline; }
   background: var(--c-head);
 }
 
+/* Editor de diseño del registro (alineado a DESIGN.md por pedido del usuario, 28-nov-2026): barra oscura de
+   editor (fondo --c-nav-hover, el mismo de los editores de workflows y secuencias) con botones del sistema de 40px
+   (72px de alto = 40 + 2 × --sp-16) y subcabecera de 72px con la barra de pestañas de ficha (52px + 2 × --sp-10). */
 .ledit__bar {
   display: flex;
   align-items: center;
@@ -9689,8 +9692,33 @@ button.files__name:hover { text-decoration: underline; }
   gap: var(--sp-16);
   height: 68px;
   padding: 0 var(--sp-24);
-  background: #2d3e50;
+  background: var(--c-nav-hover);
   color: var(--c-white);
+}
+
+/* Solo el editor de diseño (#layout-root): Administrar vistas reutiliza .ledit__bar y conserva sus 68px. */
+#layout-root .ledit__bar {
+  height: auto;
+  padding: var(--sp-16) var(--sp-24);
+}
+
+.ledit__bar .icon-btn {
+  color: var(--c-white);
+}
+
+.ledit__bar .icon-btn svg,
+.ledit__sub .btn svg,
+.lcard__tools .icon-btn svg,
+.lsection__head .icon-btn svg,
+.ltabs .icon-btn svg,
+.lfloat .icon-btn svg {
+  width: 16px;
+  height: 16px;
+  opacity: 0.85;
+}
+
+.ledit__sub .btn svg {
+  margin-right: var(--sp-4);
 }
 
 .ledit__left,
@@ -9701,11 +9729,17 @@ button.files__name:hover { text-decoration: underline; }
 }
 
 .ledit__title {
-  font-size: 22px;
+  font-size: var(--fs-lg);
   font-weight: 500;
   display: flex;
   align-items: center;
   gap: var(--sp-10);
+}
+
+/* Título de página (DESIGN.md §2: 22px / 600, 28px de línea), solo en el editor de diseño. */
+#layout-root .ledit__title {
+  font-weight: 600;
+  line-height: 28px;
 }
 
 .ledit__sep {
@@ -9713,30 +9747,7 @@ button.files__name:hover { text-decoration: underline; }
   font-weight: 300;
 }
 
-.ledit__pencil {
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font-size: 15px;
-  padding: 0;
-  opacity: 0.8;
-}
-
-.ledit__pencil--dark {
-  color: var(--c-text);
-}
-
-.ledit__hist {
-  width: 32px;
-  height: 32px;
-  border: 0;
-  border-radius: var(--r-sm);
-  background: transparent;
-  color: var(--c-white);
-  font-size: 18px;
-}
-
-.ledit__hist:disabled {
+.ledit__bar .icon-btn:disabled {
   opacity: 0.35;
 }
 
@@ -9770,29 +9781,14 @@ button.files__name:hover { text-decoration: underline; }
   align-items: center;
   justify-content: center;
   position: relative;
-  height: 76px;
+  padding: var(--sp-10) var(--sp-24);
   background: var(--c-white);
   border-bottom: 1px solid var(--c-border);
 }
 
-.ledit__tabs {
-  display: flex;
-  gap: var(--sp-32);
-  height: 100%;
-}
-
-.ledit__tabs button {
-  border: 0;
-  border-bottom: 4px solid transparent;
-  background: transparent;
-  color: var(--c-text);
-  font-size: 15px;
-  padding: 0 var(--sp-16);
-}
-
-.ledit__tabs button.is-active {
-  border-bottom-color: var(--c-nav);
-  font-weight: 500;
+/* Las pestañas «Editar diseño / Configuración» son la barra de pestañas de ficha (.rtabs) en línea, sin su margen. */
+.ledit__sub .rtabs {
+  margin-bottom: 0;
 }
 
 .ledit__subright {
@@ -9805,26 +9801,10 @@ button.files__name:hover { text-decoration: underline; }
   gap: var(--sp-16);
 }
 
-.ledit__status {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: #0f8a5f;
-  color: var(--c-white);
-  font-weight: 700;
-}
-
-.ledit__status.is-dirty {
-  background: #f5b942;
-}
-
 .ledit__cols {
   display: grid;
   grid-template-columns: 560px minmax(0, 1fr) 560px;
-  min-height: calc(100vh - 144px);
+  min-height: calc(100vh - 147px); /* cabecera 72 + subcabecera 75 */
 }
 
 .ledit__col {
@@ -9847,7 +9827,12 @@ button.files__name:hover { text-decoration: underline; }
   display: flex;
   align-items: center;
   gap: var(--sp-16);
-  font-size: 22px;
+  font-size: var(--fs-lg);
+}
+
+.lidentity__avatar svg {
+  width: 20px;
+  height: 20px;
 }
 
 .lidentity__avatar {
@@ -9883,7 +9868,7 @@ button.files__name:hover { text-decoration: underline; }
   bottom: -14px;
   height: 4px;
   border-radius: 2px;
-  background: #d9dfe6;
+  background: var(--c-border);
 }
 
 .ladd-row {
@@ -9900,14 +9885,9 @@ button.files__name:hover { text-decoration: underline; }
   display: inline-block;
 }
 
+/* «Agregar tarjeta»: botón de icono redondo del sistema (40px) con el icono «plus» del catálogo. */
 .ladd__btn {
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--c-text);
-  border-radius: var(--r-md);
   background: var(--c-white);
-  font-size: 22px;
-  line-height: 1;
 }
 
 .llist {
@@ -9929,14 +9909,16 @@ button.files__name:hover { text-decoration: underline; }
   text-align: center;
 }
 
+/* Tarjeta del editor = la tarjeta del sistema (.card, DESIGN.md §2) con el relleno de las tarjetas de ficha
+   (16px 20px), sin margen propio (la lista separa con --sp-16) y con el asa de arrastre documentada
+   (.card__grip, visible al pasar el ratón). */
 .lcard {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--sp-16);
-  background: var(--c-white);
-  border: 1px solid var(--c-border);
-  border-radius: var(--r-md);
-  padding: var(--sp-20) var(--sp-16) var(--sp-20) var(--sp-10);
+  padding: var(--sp-16) var(--sp-20);
+  margin-bottom: 0;
   cursor: grab;
 }
 
@@ -9944,27 +9926,30 @@ button.files__name:hover { text-decoration: underline; }
   opacity: 0.5;
 }
 
-.lcard__grip {
-  color: var(--c-muted);
-  letter-spacing: -3px;
-}
-
 .lcard__text {
   flex: 1;
   min-width: 0;
 }
 
+/* Título de tarjeta (DESIGN.md §2 «Tarjeta»: 16px / 600); la descripción envuelve, nunca se corta con «…». */
 .lcard__title {
   font-weight: 600;
-  font-size: 16px;
+  font-size: var(--fs-md);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+}
+
+.lcard__title .info svg {
+  width: 13px;
+  height: 13px;
+  opacity: 0.85;
 }
 
 .lcard__desc {
-  color: var(--c-text);
-  font-size: 15px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  color: var(--c-muted);
+  font-size: var(--fs-sm);
+  overflow-wrap: break-word;
 }
 
 .lcard__tools {
@@ -9972,43 +9957,19 @@ button.files__name:hover { text-decoration: underline; }
   gap: var(--sp-4);
 }
 
+/* Las pestañas de la página en edición son la barra de pestañas de ficha (.rtabs); «+» y «reordenar» son
+   botones de icono del sistema dentro de la barra. */
 .ltabs {
-  display: flex;
-  align-items: center;
-  background: var(--c-white);
-  border: 1px solid var(--c-border);
-  border-radius: var(--r-md);
-  margin-bottom: var(--sp-24);
   overflow-x: auto;
 }
 
 .ltab {
-  display: inline-block;
+  display: flex;
 }
 
-.ltab > button {
-  height: 56px;
-  padding: 0 var(--sp-24);
-  border: 0;
-  border-right: 1px solid var(--c-border);
-  background: var(--c-head);
-  color: var(--c-text);
-  font-size: 16px;
-  white-space: nowrap;
-}
-
-.ltab.is-active > button {
-  background: var(--c-white);
-  font-weight: 500;
-}
-
-.ltabs__btn {
-  width: 44px;
-  height: 56px;
-  border: 0;
-  background: var(--c-white);
-  color: var(--c-text);
-  font-size: 20px;
+.ltabs .icon-btn {
+  align-self: center;
+  margin: 0 var(--sp-4);
 }
 
 .lfloat {
@@ -10025,19 +9986,13 @@ button.files__name:hover { text-decoration: underline; }
   transform: translateX(-50%);
 }
 
-.lfloat button,
-.lfloat .menu > button {
-  width: 36px;
-  height: 32px;
-  border: 0;
-  background: transparent;
-  font-size: 20px;
-  line-height: 1;
+.lfloat .link-btn {
+  padding: 0 var(--sp-8);
 }
 
 .lfloat__sep {
   width: 1px;
-  height: 22px;
+  height: var(--sp-20);
   background: var(--c-border);
 }
 
@@ -10065,17 +10020,12 @@ button.files__name:hover { text-decoration: underline; }
 
 .lsection__head h2 {
   margin: 0;
-  font-size: 22px;
+  font-size: var(--fs-lg);
   font-weight: 600;
 }
 
 .lsection__x {
   margin-left: auto;
-  border: 0;
-  background: transparent;
-  font-size: 24px;
-  line-height: 1;
-  color: var(--c-text);
 }
 
 .llist--section .lcard {
@@ -10097,8 +10047,8 @@ button.files__name:hover { text-decoration: underline; }
 
 .lconfig h2 {
   margin: 0;
-  font-size: 20px;
-  font-weight: 500;
+  font-size: var(--fs-lg);
+  font-weight: 600;
 }
 
 .lconfig__btns {
@@ -10106,7 +10056,9 @@ button.files__name:hover { text-decoration: underline; }
   gap: var(--sp-10);
 }
 
-@media (max-width: 1439px) {
+/* Hasta 1599px las laterales miden 380px: a 1440 las de 560px dejaban el centro en 320px y partían las palabras
+   de las tarjetas (ajuste del 28-nov-2026 al dejar de cortar las descripciones con «…»). */
+@media (max-width: 1599px) {
   .ledit__cols {
     grid-template-columns: 380px minmax(0, 1fr) 380px;
   }
@@ -11424,8 +11376,12 @@ button.files__name:hover { text-decoration: underline; }
   width: 28px;
   height: 28px;
   color: var(--c-warn);
-  font-size: 20px;
   cursor: help;
+}
+
+.ledit__warn svg {
+  width: 20px;
+  height: 20px;
 }
 
 .ledit__warn .tip__text {

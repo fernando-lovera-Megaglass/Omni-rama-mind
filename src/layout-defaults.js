@@ -22,15 +22,17 @@ export function cardCatalog(type) {
   const m = TYPE_META[type] || TYPE_META.contacts;
   const cards = {
     about: { label: `Acerca de este objeto ${m.s}`, desc: `Acerca de este objeto ${m.s.toLowerCase()} - 1`, zone: 'left' },
-    insights: { label: `Información de ${m.p.toLowerCase()}`, desc: 'Record insights (valor predeterminado)', zone: 'middle' },
-    recent: { label: 'Interacciones recientes', desc: 'Recent interactions (valor predeterminado)', zone: 'middle' },
-    highlights: { label: 'Aspectos destacados de los datos', desc: 'Data highlights (valor predeterminado)', zone: 'middle' },
-    sentiment: { label: 'Sentimiento', desc: 'Sentiment (valor predeterminado)', zone: 'middle' },
-    challenges: { label: 'Desafíos', desc: 'Challenges (valor predeterminado)', zone: 'middle' },
-    positive: { label: 'Comentarios positivos', desc: 'Positive feedback (valor predeterminado)', zone: 'middle' },
-    missing: { label: 'Datos faltantes', desc: 'Missing data (valor predeterminado)', zone: 'middle' },
-    duplicates: { label: 'Registros duplicados', desc: 'Duplicate records (valor predeterminado)', zone: 'middle' },
-    summary: { label: 'Resumen de registros', desc: 'Record summary (valor predeterminado)', zone: 'right' },
+    // Nombres y descripciones en español, con el nombre real de cada tarjeta tal como la pinta la ficha
+    // (pedido del usuario, 28-nov-2026: nada en inglés ni cortado en el editor).
+    insights: { label: `Resumen de ${m.p.toLowerCase()}`, desc: 'Resumen del registro a partir de sus propiedades y su cronología (valor predeterminado)', zone: 'middle' },
+    recent: { label: 'Actividades recientes', desc: 'Actividades recientes del registro (valor predeterminado)', zone: 'middle' },
+    highlights: { label: 'Aspectos destacados de los datos', desc: 'Aspectos destacados de los datos (valor predeterminado)', zone: 'middle' },
+    sentiment: { label: 'Sentimiento', desc: 'Sentimiento del registro (valor predeterminado)', zone: 'middle' },
+    challenges: { label: 'Desafíos', desc: 'Desafíos detectados en el registro (valor predeterminado)', zone: 'middle' },
+    positive: { label: 'Comentarios positivos', desc: 'Comentarios positivos del registro (valor predeterminado)', zone: 'middle' },
+    missing: { label: 'Datos faltantes', desc: 'Propiedades del registro sin valor (valor predeterminado)', zone: 'middle' },
+    duplicates: { label: 'Registros duplicados', desc: 'Posibles duplicados del registro (valor predeterminado)', zone: 'middle' },
+    summary: { label: 'Resumen de registros', desc: 'Resumen de registros (valor predeterminado)', zone: 'right' },
     attachments: { label: 'Archivos adjuntos', desc: 'Archivos adjuntos (valor predeterminado)', zone: 'right' },
     playbooks: { label: 'Guías prácticas', desc: 'Guías prácticas (valor predeterminado)', zone: 'right' },
   };
@@ -42,7 +44,7 @@ export function cardCatalog(type) {
   }
   (ASSOC_KINDS[type] || []).forEach((k) => {
     const km = TYPE_META[k];
-    cards[`assoc-${k}`] = { label: km.p, desc: `${km.p} Tarjeta de asociación (valor predeterminado)`, zone: 'right', assoc: k };
+    cards[`assoc-${k}`] = { label: km.p, desc: `Tarjeta de asociación: ${km.p.toLowerCase()} (valor predeterminado)`, zone: 'right', assoc: k };
   });
   // Extra cards available to team views (as in the original editor).
   cards.collaborators = { label: 'Colaboradores', desc: 'Colaboradores (valor predeterminado)', zone: 'left' };
