@@ -3256,14 +3256,17 @@
     },
     {
       "id": "user-asociado-a-pildoras",
-      "status": "review",
+      "status": "done",
       "area": "frontend",
       "summary": "«Asociado a» del cuadro de actividad como fila de píldoras (Opción B aprobada): solo el registro actual por defecto, «+ Asociar» con menú ligero, tope de 4 píldoras y «+N más»",
       "requestedBy": "usuario",
       "createdAt": "2026-11-28T19:05:42.650491+00:00",
       "instruction": "Aprobada por el usuario (28-nov-2026, Opcion B del demo asociado-a-pildoras.html): convertir el bloque de casillas «Asociado a» de los cuadros de actividad (nota, correo, llamada, tarea, reunion) en una FILA DE PILDORAS, igual en contactos, empresas, negocios y tickets. El componente YA ESTA DOCUMENTADO en DESIGN.md §2 (fila «Asociado a del cuadro de actividad») — leerla y seguirla al pie de la letra: por defecto solo el registro actual como pildora fija (borde punteado --c-border, texto --c-muted, marca «actual», sin x); cada pildora agregada lleva glifo de linea de 14px del tipo de registro en --c-link + nombre + x (.chip__x 16px, hover --c-head); pildoras de 26px, --fs-xs/500, --r-pill, separacion 6px; «+ Asociar» (.link-btn --fs-xs) abre el menu desplegable ligero (mismo patron que el selector de propietario: buscador arriba, items con glifo + nombre + tipo .muted a la derecha) y al elegir se suma como pildora; tope de 4 pildoras visibles (incluido el actual), de la 5a se colapsan en .chip--mas «+N mas v» (fondo --c-head) que las despliega; las pildoras envuelven de linea si no caben. QUITAR por completo el bloque de casillas actual. Sigue app/CLAUDE.md: evidencia en docs/evidencia/user-asociado-a-pildoras/ con antes/despues a 1440 y 1280 (ficha de contacto, negocio y ticket con el cuadro de nota; caso de 1 y de 6 asociaciones), suite en verde (unicos rojos permitidos: los ya conocidos), npm run build en verde, marca review al terminar. No actualices capturas base; no integres a main.",
       "reviewAt": "2026-11-28T19:43:20.313Z",
-      "evidence": "docs/evidencia/user-asociado-a-pildoras/README.md"
+      "evidence": "docs/evidencia/user-asociado-a-pildoras/README.md",
+      "closedAt": "2026-11-29T18:57:33.581355+00:00",
+      "closedBy": "kimi",
+      "closeNote": "Aprobada por el usuario 29-nov-2026 tal cual (Opcion B: solo el registro actual por defecto; confirmado que NO quiere pre-asociaciones automaticas)."
     }
   ]
 }
