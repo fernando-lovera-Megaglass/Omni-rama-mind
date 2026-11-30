@@ -9962,15 +9962,57 @@ button.files__name:hover { text-decoration: underline; }
 
 /* Las pestañas de la página en edición son la barra de pestañas de ficha (.rtabs); «+» y «reordenar» son
    botones de icono del sistema dentro de la barra. */
+/* Sin desplazamiento horizontal: el sobrante va a «Más», y así los menús de las pestañas (posicionados fuera de
+   la barra) no quedan recortados por el contenedor. */
 .ltabs {
-  overflow-x: auto;
+  overflow: visible;
 }
 
+/* Cada pestaña se estira a llenar la barra (aprobado por el usuario, 30-nov-2026) y lleva su chevron: un botón
+   propio (.ltab__caret) que abre el menú de acciones de esa pestaña; la pestaña en sí cambia de pestaña. Las que
+   no caben pasan a «Más» (fitLtabs en layout.js). */
 .ltab {
+  display: flex;
+  flex: 1 0 auto;
+}
+
+.ltab[hidden] {
+  display: none;
+}
+
+.ltab > .rtabs__tab {
+  flex: 1 1 auto;
+  border-right: 0;
+}
+
+.ltab__menu {
   display: flex;
 }
 
+.ltab__caret {
+  height: 52px;
+  padding: 0 var(--sp-8) 0 var(--sp-4);
+  border: 0;
+  border-right: 1px solid var(--c-border);
+  background: var(--c-head);
+  color: var(--c-text);
+}
+
+.ltab.is-active .ltab__caret {
+  background: var(--c-white);
+}
+
+.ltab__caret .caret {
+  margin-left: 0;
+}
+
+.ltabs .rtabs__more-btn {
+  min-height: 52px;
+}
+
+/* «+» (agregar pestaña) y reordenar: acciones fijas al final de la barra, fuera del reparto del estirado. */
 .ltabs .icon-btn {
+  flex: none;
   align-self: center;
   margin: 0 var(--sp-4);
 }

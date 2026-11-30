@@ -1,0 +1,24 @@
+[
+ {
+  "text": "Información destacada",
+  "open": false,
+  "visibleItems": []
+ },
+ {
+  "text": "Descripción",
+  "open": false,
+  "visibleItems": [
+   "Cambiar nombre"
+  ]
+ },
+ {
+  "text": "Actividades",
+  "open": false,
+  "visibleItems": []
+ },
+ {
+  "text": "Información avanzada",
+  "open": false,
+  "visibleItems": []
+ }
+]

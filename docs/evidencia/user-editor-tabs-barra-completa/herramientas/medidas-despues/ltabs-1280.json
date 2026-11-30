@@ -1,0 +1,96 @@
+{
+ "bar": {
+  "x": 372,
+  "w": 535,
+  "h": 54
+ },
+ "tabs": [
+  {
+   "text": "Información destacada",
+   "x": 373,
+   "w": 184.6,
+   "h": 52,
+   "btn": {
+    "x": 373,
+    "w": 163.6,
+    "h": 52
+   },
+   "caret": false,
+   "flex": "1 0 auto",
+   "active": true,
+   "menuItems": [
+    "Cambiar nombre"
+   ]
+  },
+  {
+   "text": "Descripción",
+   "x": 558,
+   "w": 108,
+   "h": 52,
+   "btn": {
+    "x": 558,
+    "w": 87,
+    "h": 52
+   },
+   "caret": false,
+   "flex": "1 0 auto",
+   "active": false,
+   "menuItems": [
+    "Cambiar nombre"
+   ]
+  },
+  {
+   "text": "Actividades",
+   "x": 666,
+   "w": 108.1,
+   "h": 52,
+   "btn": {
+    "x": 666,
+    "w": 87.1,
+    "h": 52
+   },
+   "caret": false,
+   "flex": "1 0 auto",
+   "active": false,
+   "menuItems": [
+    "Cambiar nombre"
+   ]
+  },
+  {
+   "text": "Información avanzada",
+   "x": 0,
+   "w": 0,
+   "h": 0,
+   "btn": {
+    "x": 0,
+    "w": 0,
+    "h": 0
+   },
+   "caret": false,
+   "flex": "1 0 auto",
+   "active": false,
+   "menuItems": [
+    "Cambiar nombre"
+   ]
+  }
+ ],
+ "fixed": [
+  {
+   "label": "Agregar pestaña",
+   "x": 830,
+   "w": 32,
+   "h": 32,
+   "flex": "0 0 auto"
+  },
+  {
+   "label": "Reordenar pestañas",
+   "x": 870,
+   "w": 32,
+   "h": 32,
+   "flex": "0 0 auto"
+  }
+ ],
+ "used": 465,
+ "empty": 70,
+ "overflow": false
+}

@@ -131,7 +131,34 @@ function render() {
       </div>
     </div>`;
   wireMenus(root);
+  fitLtabs();
 }
+
+// Las pestañas de la página en edición se estiran a llenar la barra; las que no caben pasan al menú «Más»
+// (la activa siempre queda a la vista), como hace la barra de pestañas de la ficha (record.js). Se mide en el
+// navegador tras cada render y al cambiar el tamaño de la ventana.
+function fitLtabs() {
+  const bar = root.querySelector('.ltabs');
+  const more = bar && bar.querySelector('.ltabs__more');
+  if (!more) return;
+  const panel = more.querySelector('.menu__panel');
+  const tabs = [...bar.querySelectorAll(':scope > .ltab')];
+  tabs.forEach((t) => { t.hidden = false; });
+  panel.innerHTML = '';
+  more.hidden = true;
+  if (!bar.clientWidth) return;
+  const fits = () => bar.scrollWidth <= bar.clientWidth + 1;
+  if (fits()) return;
+  more.hidden = false;
+  const folded = [];
+  for (let i = tabs.length - 1; i >= 0 && !fits(); i--) {
+    if (tabs[i].classList.contains('is-active')) continue;
+    tabs[i].hidden = true;
+    folded.unshift(tabs[i]);
+  }
+  panel.innerHTML = folded.map((t) => `<button class="menu__item" type="button" role="tab" data-lc="tab" data-tab="${esc(t.dataset.tab)}">${esc(t.querySelector('.rtabs__tab').textContent.trim())}</button>`).join('');
+}
+window.addEventListener('resize', fitLtabs);
 
 function renderDesign(tab) {
   const fixed = Boolean(tab.fixed);
@@ -148,13 +175,17 @@ function renderDesign(tab) {
 
       <section class="ledit__col ledit__col--middle">
         <div class="rtabs ltabs" role="tablist">
-          ${layout.tabs.map((t) => `<div class="menu ltab${t.id === activeTab ? ' is-active' : ''}">
-              <button type="button" class="rtabs__tab${t.id === activeTab ? ' is-active' : ''}" aria-haspopup="true" data-lc="tab" data-tab="${t.id}">${esc(t.label)} ${t.id === activeTab ? '<span class="caret"></span>' : ''}</button>
-              <div class="menu__panel">
-                <button class="menu__item" type="button" data-lc="rename-tab" data-tab="${t.id}">Cambiar nombre</button>
-                ${t.fixed || t.id === 'overview' ? '' : `<button class="menu__item menu__item--danger" type="button" data-lc="remove-tab" data-tab="${t.id}">Eliminar pestaña</button>`}
+          ${layout.tabs.map((t) => `<div class="ltab${t.id === activeTab ? ' is-active' : ''}" data-tab="${t.id}">
+              <button type="button" class="rtabs__tab${t.id === activeTab ? ' is-active' : ''}" role="tab" aria-selected="${t.id === activeTab}" data-lc="tab" data-tab="${t.id}">${esc(t.label)}</button>
+              <div class="menu ltab__menu">
+                <button type="button" class="ltab__caret" aria-haspopup="true" aria-expanded="false" aria-label="Acciones de la pestaña ${esc(t.label)}"><span class="caret" aria-hidden="true"></span></button>
+                <div class="menu__panel">
+                  <button class="menu__item" type="button" data-lc="rename-tab" data-tab="${t.id}">Cambiar nombre</button>
+                  ${t.fixed || t.id === 'overview' ? '' : `<button class="menu__item menu__item--danger" type="button" data-lc="remove-tab" data-tab="${t.id}">Eliminar pestaña</button>`}
+                </div>
               </div>
             </div>`).join('')}
+          <div class="menu rtabs__more ltabs__more" hidden><button class="rtabs__tab rtabs__more-btn" type="button" aria-haspopup="true" aria-expanded="false">Más <span class="caret" aria-hidden="true"></span></button><div class="menu__panel"></div></div>
           <button class="ltabs__btn icon-btn icon-btn--ico" type="button" data-lc="add-tab" aria-label="Agregar pestaña"><span class="ico ico--plus" aria-hidden="true"></span></button>
           <button class="ltabs__btn icon-btn" type="button" data-lc="reorder-tabs" aria-label="Reordenar pestañas">${ACT_ICONS.swap}</button>
         </div>
@@ -394,7 +425,9 @@ root.addEventListener('click', (e) => {
     case 'save': doSave(false); break;
     case 'save-exit': doSave(true); break;
     case 'page': page = b.dataset.page; render(); break;
-    case 'tab': activeTab = b.dataset.tab; if (!b.closest('.ltab.is-active')) { closeMenus(); render(); } break;
+    // La pestaña siempre se selecciona y se repinta la barra (también la ya activa, como en la ficha): el menú de
+    // acciones lo abre su chevron (.ltab__caret), no la pestaña.
+    case 'tab': activeTab = b.dataset.tab; closeMenus(); render(); break;
     case 'rename-view': promptModal('Cambiar nombre de la vista', 'Nombre', layout.name, (v) => commit((l) => { l.name = v; })); break;
     case 'rename-tab': { const t = layout.tabs.find((x) => x.id === b.dataset.tab); promptModal('Cambiar nombre de la pestaña', 'Nombre', t.label, (v) => commit((l) => { l.tabs.find((x) => x.id === t.id).label = v; })); break; }
     case 'remove-tab':

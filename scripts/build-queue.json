@@ -3284,6 +3284,17 @@
       "closedAt": "2026-11-30T03:08:17.117363+00:00",
       "closedBy": "kimi",
       "closeNote": "Aprobada por el usuario 29-nov-2026 en vivo a 1728px (340/1016/340). El editor es espejo de la ficha."
+    },
+    {
+      "id": "user-editor-tabs-barra-completa",
+      "status": "review",
+      "area": "frontend",
+      "summary": "Editor de registro: pestañas de la página en edición estiradas a todo el largo de la barra y cada una con su chevron ▾ y menú de acciones (aprobado 30-nov-2026)",
+      "requestedBy": "usuario",
+      "createdAt": "2026-11-30T13:40:42.850912+00:00",
+      "instruction": "Aprobada por el usuario (30-nov-2026, capturas con anotaciones): en el editor de diseño del registro (/layout/?type=…), la barra de pestañas de la pagina en edicion (.ltabs, que ya usa el componente .rtabs) necesita dos ajustes, ya documentados en DESIGN.md (fila «Editor de diseño del registro», actualizada hoy por Kimi): 1) las pestañas se ESTIRAN a llenar todo el largo de la barra (flex: 1 0 auto, el comportamiento ya documentado para .rtabs en la ficha: se estiran a llenar, nunca encogen bajo su texto; las que no caben pasan a «Mas» si aplica) — hoy quedan apretadas a la izquierda dejando la barra medio vacia; 2) CADA pestaña lleva su chevron hacia abajo (hoy solo «Informacion destacada» lo tiene) que abre el menu de acciones de ESA pestaña (cambiar nombre, eliminar, y lo que ya exista de gestion de pestañas; si una accion no aplica a una pestaña concreta, ocultarla en su menu, no quitar el chevron). El «+» (agregar pestaña) y el «swap» (reordenar) se quedan al final de la barra como acciones fijas, fuera del reparto del flex si eso rompe el estirado — decidelo mirando como queda mejor alineado con .rtabs. Sigue app/CLAUDE.md: evidencia en docs/evidencia/user-editor-tabs-barra-completa/ con antes/despues a 1440 y 1280 (barra completa + menu de una pestaña abierto), suite en verde (unicos rojos permitidos: los ya conocidos), npm run build en verde, marca review al terminar. No actualices capturas base; no integres a main. Hay cambios sin commit de Kimi en app/DESIGN.md y app/scripts/build-queue.json que son exactamente esta tarea: conservalos y commitealos con tu trabajo.",
+      "reviewAt": "2026-11-30T14:11:44.378Z",
+      "evidence": "docs/evidencia/user-editor-tabs-barra-completa/README.md"
     }
   ]
 }
