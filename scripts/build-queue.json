@@ -3231,14 +3231,17 @@
     },
     {
       "id": "user-editor-registro-diseno",
-      "status": "review",
+      "status": "done",
       "area": "frontend",
       "summary": "Alinear el editor de diseño del registro (/layout/) al DESIGN.md: tarjetas con esquinas y rellenos del sistema, quitar textos en inglés sueltos («Record summary», «Recent intera...»), encabezados y botones del sistema",
       "requestedBy": "usuario",
       "createdAt": "2026-11-28T15:19:52.980Z",
       "instruction": "Pedido del usuario (28-nov): el editor de diseño del registro (/layout/?type=...) funciona pero su UI no sigue el DESIGN.md. Alinearlo al 100%:\n\n1) Textos en ingles sueltos dentro de las tarjetas del editor («Record summary (valor predeterminado)», «Recent intera...», «Sentiment», «Challenges»): todo en espanol y con los nombres reales de los componentes; nada de textos cortados («...») — si no caben, reajustar la tarjeta.\n2) Tarjetas del editor con las medidas del DESIGN.md: radios --r-md, rellenos de la escala, titulos --fs-md/600, iconos del catalogo .ico--* (hoy hay ⋮ × sueltos como texto); asas de arrastre segun el componente documentado.\n3) Cabecera del editor (Salir, deshacer/rehacer, Guardar, Guardar y salir, Asignar equipos): botones del sistema (alturas 40/32, pildora primaria para Guardar y salir), sin valores sueltos.\n4) Las pestañas «Editar diseño / Configuración» con el componente de pestañas documentado.\n5) El estado de guardado (palomita verde suelta hoy) con un componente del sistema.\nDocumentar en DESIGN.md cualquier componente nuevo que haga falta (prohibido inventar valores).\n\nEvidencia en docs/evidencia/user-editor-registro-diseno/: antes/despues a 1440 y 1280 del editor completo y recortes; pruebas en verde (mismos rojos permitidos conocidos); npm run build en verde; marcar review. No actualizar capturas base. No integrar a main.",
       "workedAt": "2026-11-28T11:26:35-0600",
-      "workedBy": "claude"
+      "workedBy": "claude",
+      "closedAt": "2026-11-30T03:08:17.117363+00:00",
+      "closedBy": "kimi",
+      "closeNote": "Aprobada por el usuario 29-nov-2026 junto con user-editor-columnas-espejo (la vista aprobada incluye el rediseño completo del editor alineado a DESIGN.md)."
     },
     {
       "id": "user-timeline-actividades",
@@ -3270,14 +3273,17 @@
     },
     {
       "id": "user-editor-columnas-espejo",
-      "status": "review",
+      "status": "done",
       "area": "frontend",
       "summary": "Editor de diseño del registro con la misma cuadrícula de la ficha: laterales de 340px, centro flexible mín. 560px, separación 16px (aprobado 29-nov-2026)",
       "requestedBy": "usuario",
       "createdAt": "2026-11-30T02:30:36.992002+00:00",
       "instruction": "Aprobada por el usuario (29-nov-2026): el editor de diseño del registro (/layout/?type=…) debe usar LA MISMA CUADRICULA de la ficha de registro, ya documentada en DESIGN.md (fila «Editor de diseño del registro», actualizada hoy por Kimi): grid 340px minmax(560px, 1fr) 340px con separacion --sp-16, sustituyendo la regla anterior de laterales 380px (<1600px) / 560px (>=1600px) y separacion --sp-32. El editor queda espejo fiel del registro. Revisa que a 1440px (centro ~616px) y a 1280px las descripciones de las tarjetas sigan sin partirse ni cortarse con «…» (regla vigente: si no caben, envuelven); si algo se rompe a esos anchos, ajusta la tarjeta, no la cuadricula. Verifica tambien el comportamiento por debajo del punto donde el centro toca su minimo de 560px (mismo criterio de apilado que la ficha, si aplica al editor). Sigue app/CLAUDE.md: evidencia en docs/evidencia/user-editor-columnas-espejo/ con antes/despues a 1440 y 1280, suite en verde (unicos rojos permitidos: los ya conocidos), npm run build en verde, marca review al terminar. No actualices capturas base; no integres a main. Hay cambios sin commit de Kimi en app/DESIGN.md y app/scripts/build-queue.json que son exactamente esta tarea: conservalos y commitealos con tu trabajo.",
       "reviewAt": "2026-11-30T02:55:15.951Z",
-      "evidence": "docs/evidencia/user-editor-columnas-espejo/README.md"
+      "evidence": "docs/evidencia/user-editor-columnas-espejo/README.md",
+      "closedAt": "2026-11-30T03:08:17.117363+00:00",
+      "closedBy": "kimi",
+      "closeNote": "Aprobada por el usuario 29-nov-2026 en vivo a 1728px (340/1016/340). El editor es espejo de la ficha."
     }
   ]
 }
