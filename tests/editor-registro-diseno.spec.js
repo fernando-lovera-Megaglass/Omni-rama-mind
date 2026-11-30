@@ -47,7 +47,7 @@ test.describe('Editor de diseño del registro — DESIGN.md', () => {
     const glyphs = await page.locator('button:not(.drawer__close), a').evaluateAll((els) => els
       .map((b) => [...b.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent.trim()).join(''))
       .filter((t) => /^[^\w\s]{1,2}$/.test(t)));
-    expect(glyphs.filter((g) => !['↶', '↷'].includes(g))).toEqual([]);
+    expect(glyphs).toEqual([]); // deshacer / rehacer ya son iconos del catálogo (30-nov-2026)
     expect(await card.locator('.lcard__tools .icon-btn svg').count()).toBeGreaterThanOrEqual(1);
     expect(await page.locator('.ladd__btn .ico--plus').count()).toBeGreaterThanOrEqual(2);
     // cabecera: botones del sistema sobre la barra oscura

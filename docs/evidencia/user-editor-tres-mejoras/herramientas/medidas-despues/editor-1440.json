@@ -1,0 +1,112 @@
+{
+ "hist": [
+  {
+   "a": "undo",
+   "text": "",
+   "svg": true,
+   "svgW": "16px",
+   "w": 32,
+   "h": 32,
+   "cls": "icon-btn"
+  },
+  {
+   "a": "redo",
+   "text": "",
+   "svg": true,
+   "svgW": "16px",
+   "w": 32,
+   "h": 32,
+   "cls": "icon-btn"
+  }
+ ],
+ "subBar": {
+  "w": 190.2,
+  "h": 54,
+  "border": "1px solid rgb(223, 227, 235)",
+  "radius": "8px",
+  "shadow": "none",
+  "bg": "rgb(255, 255, 255)"
+ },
+ "subTabs": [
+  {
+   "text": "Editar diseño",
+   "w": 92.6,
+   "h": 52,
+   "bg": "rgb(255, 255, 255)",
+   "font": "12.8px",
+   "borderRight": "1px solid",
+   "borderLeft": "0px",
+   "borderTop": "0px",
+   "shadow": "none",
+   "radius": "0px",
+   "outline": "3px"
+  },
+  {
+   "text": "Configuración",
+   "w": 95.6,
+   "h": 52,
+   "bg": "rgb(245, 248, 250)",
+   "font": "12.8px",
+   "borderRight": "0px none",
+   "borderLeft": "0px",
+   "borderTop": "0px",
+   "shadow": "none",
+   "radius": "0px",
+   "outline": "3px"
+  }
+ ],
+ "ltabs": [
+  {
+   "text": "Información destacada",
+   "hidden": false
+  },
+  {
+   "text": "Descripción",
+   "hidden": false
+  },
+  {
+   "text": "Información avanzada",
+   "hidden": false
+  }
+ ],
+ "folded": [],
+ "glyphButtons": [],
+ "buttonHeights": [
+  {
+   "t": "Salir",
+   "h": 40
+  },
+  {
+   "t": "Deshacer",
+   "h": 32
+  },
+  {
+   "t": "Rehacer",
+   "h": 32
+  },
+  {
+   "t": "Cambiar nombre de la vis",
+   "h": 32
+  },
+  {
+   "t": "Guardar",
+   "h": 40
+  },
+  {
+   "t": "Guardar y salir",
+   "h": 40
+  },
+  {
+   "t": "Editar diseño",
+   "h": 52
+  },
+  {
+   "t": "Configuración",
+   "h": 52
+  },
+  {
+   "t": "Asignar equipos",
+   "h": 32
+  }
+ ]
+}

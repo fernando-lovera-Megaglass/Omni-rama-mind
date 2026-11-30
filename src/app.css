@@ -9786,9 +9786,16 @@ button.files__name:hover { text-decoration: underline; }
   border-bottom: 1px solid var(--c-border);
 }
 
-/* Las pestañas «Editar diseño / Configuración» son la barra de pestañas de ficha (.rtabs) en línea, sin su margen. */
+/* Las pestañas «Editar diseño / Configuración» son la barra de pestañas de ficha (.rtabs) en línea, sin su margen y
+   exacta al componente (aprobado 30-nov-2026): la barra recorta el fondo de las pestañas a sus esquinas redondeadas
+   y la última pestaña no duplica el borde de la barra (el separador de 1px va solo entre pestañas). */
 .ledit__sub .rtabs {
   margin-bottom: 0;
+  overflow: hidden;
+}
+
+.ledit__sub .rtabs__tab:last-child {
+  border-right: 0;
 }
 
 .ledit__subright {
