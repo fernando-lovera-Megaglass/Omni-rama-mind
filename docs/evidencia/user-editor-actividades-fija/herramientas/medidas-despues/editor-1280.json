@@ -1,0 +1,62 @@
+{
+ "before": {
+  "tabs": [
+   {
+    "id": "overview",
+    "text": "Información destacada",
+    "hidden": false,
+    "caret": true,
+    "menu": [
+     "Cambiar nombre"
+    ],
+    "w": 185
+   },
+   {
+    "id": "description",
+    "text": "Descripción",
+    "hidden": false,
+    "caret": true,
+    "menu": [
+     "Cambiar nombre"
+    ],
+    "w": 108
+   },
+   {
+    "id": "activity",
+    "text": "Actividades",
+    "hidden": false,
+    "caret": true,
+    "menu": [
+     "Cambiar nombre"
+    ],
+    "w": 108
+   },
+   {
+    "id": "advanced",
+    "text": "Información avanzada",
+    "hidden": true,
+    "caret": true,
+    "menu": [
+     "Cambiar nombre"
+    ],
+    "w": 0
+   }
+  ],
+  "more": [
+   "Información avanzada"
+  ],
+  "overflow": false
+ },
+ "activity": {
+  "menu": [],
+  "open": true,
+  "fixedNotice": "La pestaña Actividades tiene contenido fijo (la cronología de actividades). Solo puedes cambiarle el nombre.",
+  "active": true
+ },
+ "reorder": [
+  "overview",
+  "description",
+  "activity",
+  "advanced"
+ ]
+}

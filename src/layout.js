@@ -37,6 +37,15 @@ if (viewParam && !isNewView) {
   const entry = loadViewsList(type, previewMode ? 'preview' : 'record').find((v) => v && v.name === viewParam);
   if (entry) layout = { ...layout, teams: Array.isArray(entry.teams) ? [...entry.teams] : [] };
 }
+// «Actividades» es pestaña FIJA del editor (aclarado por el usuario, 30-nov-2026): siempre presente, no eliminable
+// (su contenido es la línea de tiempo estándar) y reordenable como las demás. Una vista guardada sin ella la
+// recupera en su sitio por defecto; una que la tenga sin la marca de fija la recibe. Se normaliza antes de medir
+// «sin guardar», así que no deja la vista como cambiada.
+if (!previewMode && Array.isArray(layout.tabs)) {
+  const at = layout.tabs.findIndex((t) => t && t.id === 'activity');
+  if (at < 0) layout.tabs.splice(Math.min(2, layout.tabs.length), 0, { id: 'activity', label: 'Actividades', fixed: true });
+  else if (!layout.tabs[at].fixed) layout.tabs[at] = { ...layout.tabs[at], fixed: true };
+}
 let saved = isNewView ? '' : JSON.stringify(layout);
 const undoStack = [];
 const redoStack = [];
@@ -54,10 +63,6 @@ function commit(mutator) {
   render();
 }
 const placed = () => new Set([...layout.left, ...layout.right, ...layout.tabs.flatMap((t) => (t.sections || []).flatMap((s) => s.cards))]);
-// Pestañas que se diseñan en el editor: todas menos «Actividades», cuyo contenido es fijo (la línea de tiempo) y
-// no tiene tarjetas que disponer (aprobado por el usuario, 30-nov-2026). La pestaña sigue existiendo en la vista
-// guardada y en la ficha: aquí solo no se muestra ni se reordena.
-const editableTabs = () => layout.tabs.filter((t) => t.id !== 'activity');
 const available = (zone) => Object.entries(CATALOG).filter(([id, c]) => c.zone === zone && !placed().has(id));
 const dirty = () => JSON.stringify(layout) !== saved;
 
@@ -179,7 +184,7 @@ function renderDesign(tab) {
 
       <section class="ledit__col ledit__col--middle">
         <div class="rtabs ltabs" role="tablist">
-          ${editableTabs().map((t) => `<div class="ltab${t.id === activeTab ? ' is-active' : ''}" data-tab="${t.id}">
+          ${layout.tabs.map((t) => `<div class="ltab${t.id === activeTab ? ' is-active' : ''}" data-tab="${t.id}">
               <button type="button" class="rtabs__tab${t.id === activeTab ? ' is-active' : ''}" role="tab" aria-selected="${t.id === activeTab}" data-lc="tab" data-tab="${t.id}">${esc(t.label)}</button>
               <div class="menu ltab__menu">
                 <button type="button" class="ltab__caret" aria-haspopup="true" aria-expanded="false" aria-label="Acciones de la pestaña ${esc(t.label)}"><span class="caret" aria-hidden="true"></span></button>
@@ -440,15 +445,9 @@ root.addEventListener('click', (e) => {
       commit((l) => { l.tabs = l.tabs.filter((x) => x.id !== b.dataset.tab); }); activeTab = 'overview'; render(); break;
     case 'add-tab': promptModal('Agregar pestaña', 'Nombre de la pestaña', 'Nueva pestaña', (v) => { const nid = `tab${Date.now()}`; commit((l) => { l.tabs.push({ id: nid, label: v, sections: [{ title: 'Nueva sección', cards: [] }] }); }); activeTab = nid; render(); }); break;
     case 'reorder-tabs':
-      openModal('Reordenar pestañas', `<ul class="col-list" id="l-tabs">${editableTabs().map((t) => `<li class="col-item" data-tab="${t.id}"><label>${esc(t.label)}</label><span class="col-item__moves"><button type="button" data-move="-1" aria-label="Subir">▲</button><button type="button" data-move="1" aria-label="Bajar">▼</button></span></li>`).join('')}</ul>`, `<button class="btn btn--primary" type="button" id="l-tabs-ok">Guardar</button><button class="btn btn--ghost" type="button" data-close>Cancelar</button>`);
+      openModal('Reordenar pestañas', `<ul class="col-list" id="l-tabs">${layout.tabs.map((t) => `<li class="col-item" data-tab="${t.id}"><label>${esc(t.label)}</label><span class="col-item__moves"><button type="button" data-move="-1" aria-label="Subir">▲</button><button type="button" data-move="1" aria-label="Bajar">▼</button></span></li>`).join('')}</ul>`, `<button class="btn btn--primary" type="button" id="l-tabs-ok">Guardar</button><button class="btn btn--ghost" type="button" data-close>Cancelar</button>`);
       document.getElementById('l-tabs').onclick = (ev) => { const mv = ev.target.closest('[data-move]'); if (!mv) return; const li = mv.closest('.col-item'); const sib = Number(mv.dataset.move) < 0 ? li.previousElementSibling : li.nextElementSibling; if (!sib) return; if (Number(mv.dataset.move) < 0) sib.before(li); else sib.after(li); };
-      document.getElementById('l-tabs-ok').onclick = () => { const order = [...document.querySelectorAll('#l-tabs .col-item')].map((li) => li.dataset.tab); commit((l) => {
-        // «Actividades» no está en la lista del editor: conserva su posición entre las demás.
-        const at = l.tabs.findIndex((t) => t.id === 'activity');
-        const activity = at >= 0 ? l.tabs[at] : null;
-        l.tabs = l.tabs.filter((t) => t.id !== 'activity').sort((x, y) => order.indexOf(x.id) - order.indexOf(y.id));
-        if (activity) l.tabs.splice(Math.min(at, l.tabs.length), 0, activity);
-      }); closeModal(); };
+      document.getElementById('l-tabs-ok').onclick = () => { const order = [...document.querySelectorAll('#l-tabs .col-item')].map((li) => li.dataset.tab); commit((l) => { l.tabs.sort((x, y) => order.indexOf(x.id) - order.indexOf(y.id)); }); closeModal(); };
       break;
     case 'rename-section': { const si = Number(b.dataset.section); const tab = layout.tabs.find((t) => t.id === activeTab); promptModal('Cambiar nombre de la sección', 'Nombre', tab.sections[si].title, (v) => commit((l) => { l.tabs.find((t) => t.id === activeTab).sections[si].title = v; })); break; }
     case 'remove-section': { const si = Number(b.dataset.section); const tab = layout.tabs.find((t) => t.id === activeTab); if (tab.sections[si].cards.length && !window.confirm('La sección tiene tarjetas; se quitarán del diseño. ¿Eliminar?')) return; commit((l) => { l.tabs.find((t) => t.id === activeTab).sections.splice(si, 1); }); break; }

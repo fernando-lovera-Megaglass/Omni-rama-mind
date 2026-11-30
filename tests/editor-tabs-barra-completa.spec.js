@@ -40,11 +40,13 @@ test.describe('Editor de diseño del registro — barra de pestañas completa', 
       expect((await t.locator('.ltab__caret').boundingBox()).height).toBe(52);
       expect((await t.locator('.rtabs__tab').boundingBox()).height).toBe(52);
     }
-    // tres pestañas editables (Información destacada, Descripción, Información avanzada; «Actividades» es de
-    // contenido fijo y no se diseña desde el 30-nov-2026): entre visibles y plegadas en «Más» siempre son tres
-    expect(s.visible.length + s.folded.length).toBe(3);
-    expect(s.visible.concat(s.folded)).not.toContain('Actividades');
+    // cuatro pestañas (Información destacada, Descripción, Actividades —fija, aclarado por el usuario el
+    // 30-nov-2026— e Información avanzada): entre visibles y plegadas en «Más» siempre son cuatro; a 1280 no caben
+    // todas y alguna pasa a «Más», a 1440 caben todas
+    expect(s.visible.length + s.folded.length).toBe(4);
+    expect(s.visible.concat(s.folded)).toContain('Actividades');
     if (page.viewportSize().width >= 1440) expect(s.folded).toEqual([]);
+    else expect(s.folded.length).toBeGreaterThan(0);
   });
 
   test('el chevron abre el menú de ESA pestaña; la pestaña cambia de pestaña; «Eliminar» solo en las no fijas', async ({ page }) => {

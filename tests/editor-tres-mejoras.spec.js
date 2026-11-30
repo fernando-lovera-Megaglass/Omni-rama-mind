@@ -86,31 +86,6 @@ test.describe('Editor de diseño del registro — tres mejoras', () => {
     await expect(page.locator('.lconfig')).toBeVisible();
   });
 
-  test('«Actividades» no se diseña en el editor, pero sigue en la vista guardada y en la ficha', async ({ page }) => {
-    await open(page);
-    const labels = await page.locator('.ltabs .ltab .rtabs__tab').allTextContents();
-    expect(labels.map((t) => t.trim())).toEqual(['Información destacada', 'Descripción', 'Información avanzada']);
-    await expect(page.locator('.ltabs__more .menu__item', { hasText: 'Actividades' })).toHaveCount(0);
-    // reordenar tampoco la ofrece
-    await page.locator('[data-lc="reorder-tabs"]').click();
-    await expect(page.locator('#l-tabs .col-item')).toHaveCount(3);
-    await expect(page.locator('#l-tabs .col-item', { hasText: 'Actividades' })).toHaveCount(0);
-    await page.locator('#l-modal [data-close]').first().click();
-    // el cambio de pestaña sigue funcionando
-    await page.locator('.ltabs .ltab').nth(1).locator('.rtabs__tab').click();
-    await expect(page.locator('.ltabs .ltab').nth(1)).toHaveClass(/is-active/);
-    await expect(page.locator('.lfixed')).toBeVisible();
-    // guardar conserva la pestaña Actividades en la vista (la ficha la sigue mostrando)
-    await page.locator('.ltabs .ltab').nth(0).locator('.rtabs__tab').click();
-    const right = page.locator('.lcard[data-zone="right"]');
-    await right.last().locator('.lcard__tools .menu > button').click();
-    await right.last().locator('[data-lc="remove"]').evaluate((b) => b.click());
-    await page.locator('[data-lc="save"]').click();
-    await expect(page.locator('.ledit__status')).toHaveText('Guardado');
-    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('crm:contacts:layout') || 'null'));
-    expect(saved && saved.tabs.map((t) => t.id)).toEqual(['overview', 'description', 'activity', 'advanced']);
-    await page.goto('/contacts/record/?id=1');
-    await page.locator('#rec-tabs .rtabs__tab').first().waitFor({ state: 'visible' });
-    await expect(page.locator('#rec-tabs .rtabs__tab', { hasText: 'Actividades' })).toHaveCount(1);
-  });
+  // La pestaña «Actividades» del editor se cubre en tests/editor-actividades-fija.spec.js (desde el 30-nov-2026 es
+  // pestaña fija del editor: siempre presente y no eliminable, aclarado por el usuario).
 });
