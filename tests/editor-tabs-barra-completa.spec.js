@@ -57,7 +57,9 @@ test.describe('Editor de diseño del registro — barra de pestañas completa', 
     await second.locator('.ltab__caret').click();
     await expect(second.locator('.ltab__menu')).toHaveClass(/is-open/);
     await expect(first.locator('.ltab__menu')).not.toHaveClass(/is-open/);
-    await expect(second.locator('.menu__item')).toHaveText(['Cambiar nombre']);
+    // «Descripción» es fija: desde el 30-nov-2026 su menú no ofrece acciones, solo la nota «Pestaña fija»
+    await expect(second.locator('.menu__item')).toHaveCount(0);
+    await expect(second.locator('.menu__note')).toContainText('Pestaña fija');
     await expect(first).toHaveClass(/is-active/);
     await page.keyboard.press('Escape');
     await expect(second.locator('.ltab__menu')).not.toHaveClass(/is-open/);

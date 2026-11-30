@@ -1,0 +1,430 @@
+{
+ "lista-contacts": [
+  {
+   "label": "Ver configuración",
+   "cls": "icon-btn icon-btn--round icon-btn--ico tip",
+   "display": "inline-flex",
+   "w": 40,
+   "h": 40,
+   "glyph": "span.ico.ico--gear",
+   "gw": 16,
+   "gh": 16,
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "label": "Mostrar u ocultar filtros",
+   "cls": "icon-btn icon-btn--round tip",
+   "display": "block",
+   "w": 40,
+   "h": 40,
+   "glyph": "texto",
+   "gw": 40,
+   "gh": 40,
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "label": "Añadir filtro",
+   "cls": "icon-btn icon-btn--round icon-btn--sm",
+   "display": "block",
+   "w": 32,
+   "h": 32,
+   "glyph": "texto",
+   "gw": 32,
+   "gh": 32,
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "label": "Editar filtros rápidos",
+   "cls": "icon-btn icon-btn--round icon-btn--sm",
+   "display": "flex",
+   "w": 32,
+   "h": 32,
+   "glyph": "svg",
+   "gw": 16,
+   "gh": 16,
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "label": "Actualizar",
+   "cls": "icon-btn icon-btn--round",
+   "display": "block",
+   "w": 40,
+   "h": 40,
+   "glyph": "texto",
+   "gw": 40,
+   "gh": 40,
+   "dx": 0,
+   "dy": 0
+  }
+ ],
+ "panel-contacts": [
+  {
+   "label": "Personalizar el panel de vista previa",
+   "cls": "icon-btn icon-btn--round icon-btn--sm",
+   "display": "block",
+   "w": 32,
+   "h": 32,
+   "glyph": "span.ico.ico--gear",
+   "gw": 20,
+   "gh": 20,
+   "dx": -5,
+   "dy": -5
+  }
+ ],
+ "lista-companies": [
+  {
+   "label": "Ver configuración",
+   "cls": "icon-btn icon-btn--round icon-btn--ico tip",
+   "display": "inline-flex",
+   "w": 40,
+   "h": 40,
+   "glyph": "span.ico.ico--gear",
+   "gw": 18,
+   "gh": 18,
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "label": "Mostrar u ocultar filtros",
+   "cls": "icon-btn icon-btn--round tip",
+   "display": "block",
+   "w": 40,
+   "h": 40,
+   "glyph": "texto",
+   "gw": 40,
+   "gh": 40,
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "label": "Añadir filtro",
+   "cls": "icon-btn icon-btn--round icon-btn--sm",
+   "display": "block",
+   "w": 32,
+   "h": 32,
+   "glyph": "texto",
+   "gw": 32,
+   "gh": 32,
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "label": "Editar filtros rápidos",
+   "cls": "icon-btn icon-btn--round icon-btn--sm",
+   "display": "block",
+   "w": 32,
+   "h": 32,
+   "glyph": "texto",
+   "gw": 32,
+   "gh": 32,
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "label": "Actualizar",
+   "cls": "icon-btn icon-btn--round",
+   "display": "block",
+   "w": 40,
+   "h": 40,
+   "glyph": "texto",
+   "gw": 40,
+   "gh": 40,
+   "dx": 0,
+   "dy": 0
+  }
+ ],
+ "panel-companies": [
+  {
+   "label": "Personalizar el panel de vista previa",
+   "cls": "icon-btn icon-btn--round icon-btn--sm",
+   "display": "block",
+   "w": 32,
+   "h": 32,
+   "glyph": "span.ico.ico--gear",
+   "gw": 20,
+   "gh": 20,
+   "dx": -5,
+   "dy": -5
+  }
+ ],
+ "lista-deals": [
+  {
+   "label": "Más opciones",
+   "cls": "icon-btn icon-btn--round",
+   "display": "inline-block",
+   "w": 40,
+   "h": 40,
+   "glyph": "texto",
+   "gw": 40,
+   "gh": 40,
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "label": "Ver configuración",
+   "cls": "icon-btn icon-btn--round icon-btn--ico tip",
+   "display": "inline-flex",
+   "w": 40,
+   "h": 40,
+   "glyph": "span.ico.ico--gear",
+   "gw": 18,
+   "gh": 18,
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "label": "Mostrar u ocultar filtros",
+   "cls": "icon-btn icon-btn--round tip",
+   "display": "block",
+   "w": 40,
+   "h": 40,
+   "glyph": "texto",
+   "gw": 40,
+   "gh": 40,
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "label": "Añadir filtro",
+   "cls": "icon-btn icon-btn--round icon-btn--sm",
+   "display": "block",
+   "w": 32,
+   "h": 32,
+   "glyph": "texto",
+   "gw": 32,
+   "gh": 32,
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "label": "Editar filtros rápidos",
+   "cls": "icon-btn icon-btn--round icon-btn--sm",
+   "display": "block",
+   "w": 32,
+   "h": 32,
+   "glyph": "texto",
+   "gw": 32,
+   "gh": 32,
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "label": "Actualizar",
+   "cls": "icon-btn icon-btn--round",
+   "display": "block",
+   "w": 40,
+   "h": 40,
+   "glyph": "texto",
+   "gw": 40,
+   "gh": 40,
+   "dx": 0,
+   "dy": 0
+  }
+ ],
+ "panel-deals": [
+  {
+   "label": "Personalizar el panel de vista previa",
+   "cls": "icon-btn icon-btn--round icon-btn--sm",
+   "display": "block",
+   "w": 32,
+   "h": 32,
+   "glyph": "span.ico.ico--gear",
+   "gw": 20,
+   "gh": 20,
+   "dx": -5,
+   "dy": -5
+  }
+ ],
+ "lista-tickets": [
+  {
+   "label": "Ver configuración",
+   "cls": "icon-btn icon-btn--round icon-btn--ico tip",
+   "display": "inline-flex",
+   "w": 40,
+   "h": 40,
+   "glyph": "span.ico.ico--gear",
+   "gw": 18,
+   "gh": 18,
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "label": "Mostrar u ocultar filtros",
+   "cls": "icon-btn icon-btn--round tip",
+   "display": "block",
+   "w": 40,
+   "h": 40,
+   "glyph": "texto",
+   "gw": 40,
+   "gh": 40,
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "label": "Añadir filtro",
+   "cls": "icon-btn icon-btn--round icon-btn--sm",
+   "display": "block",
+   "w": 32,
+   "h": 32,
+   "glyph": "texto",
+   "gw": 32,
+   "gh": 32,
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "label": "Editar filtros rápidos",
+   "cls": "icon-btn icon-btn--round icon-btn--sm",
+   "display": "block",
+   "w": 32,
+   "h": 32,
+   "glyph": "texto",
+   "gw": 32,
+   "gh": 32,
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "label": "Actualizar",
+   "cls": "icon-btn icon-btn--round",
+   "display": "block",
+   "w": 40,
+   "h": 40,
+   "glyph": "texto",
+   "gw": 40,
+   "gh": 40,
+   "dx": 0,
+   "dy": 0
+  }
+ ],
+ "panel-tickets": [
+  {
+   "label": "Personalizar el panel de vista previa",
+   "cls": "icon-btn icon-btn--round icon-btn--sm",
+   "display": "block",
+   "w": 32,
+   "h": 32,
+   "glyph": "span.ico.ico--gear",
+   "gw": 20,
+   "gh": 20,
+   "dx": -5,
+   "dy": -5
+  }
+ ],
+ "ficha-contacto": [
+  {
+   "label": "Personalizar la tarjeta",
+   "cls": "icon-btn icon-btn--round icon-btn--sm tip",
+   "display": "block",
+   "w": 32,
+   "h": 32,
+   "glyph": "span.ico.ico--gear",
+   "gw": 16,
+   "gh": 16,
+   "dx": 0,
+   "dy": -1
+  }
+ ],
+ "editor": [
+  {
+   "label": "Agregar tarjeta",
+   "cls": "ladd__btn icon-btn icon-btn--round icon-btn--ico",
+   "display": "inline-flex",
+   "w": 40,
+   "h": 40,
+   "glyph": "span.ico.ico--plus",
+   "gw": 18,
+   "gh": 18,
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "label": "Cambiar nombre",
+   "cls": "icon-btn icon-btn--sm",
+   "display": "block",
+   "w": 32,
+   "h": 32,
+   "glyph": "svg",
+   "gw": 16,
+   "gh": 16,
+   "dx": 0,
+   "dy": -1
+  },
+  {
+   "label": "Eliminar sección",
+   "cls": "lsection__x icon-btn icon-btn--sm icon-btn--ico",
+   "display": "flex",
+   "w": 32,
+   "h": 32,
+   "glyph": "span.ico.ico--close",
+   "gw": 18,
+   "gh": 18,
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "label": "Cambiar nombre",
+   "cls": "icon-btn icon-btn--sm",
+   "display": "block",
+   "w": 32,
+   "h": 32,
+   "glyph": "svg",
+   "gw": 16,
+   "gh": 16,
+   "dx": 0,
+   "dy": -1
+  },
+  {
+   "label": "Eliminar sección",
+   "cls": "lsection__x icon-btn icon-btn--sm icon-btn--ico",
+   "display": "flex",
+   "w": 32,
+   "h": 32,
+   "glyph": "span.ico.ico--close",
+   "gw": 18,
+   "gh": 18,
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "label": "Cambiar nombre",
+   "cls": "icon-btn icon-btn--sm",
+   "display": "block",
+   "w": 32,
+   "h": 32,
+   "glyph": "svg",
+   "gw": 16,
+   "gh": 16,
+   "dx": 0,
+   "dy": -1
+  },
+  {
+   "label": "Eliminar sección",
+   "cls": "lsection__x icon-btn icon-btn--sm icon-btn--ico",
+   "display": "flex",
+   "w": 32,
+   "h": 32,
+   "glyph": "span.ico.ico--close",
+   "gw": 18,
+   "gh": 18,
+   "dx": 0,
+   "dy": 0
+  },
+  {
+   "label": "Agregar tarjeta",
+   "cls": "ladd__btn icon-btn icon-btn--round icon-btn--ico",
+   "display": "inline-flex",
+   "w": 40,
+   "h": 40,
+   "glyph": "span.ico.ico--plus",
+   "gw": 18,
+   "gh": 18,
+   "dx": 0,
+   "dy": 0
+  }
+ ]
+}

@@ -189,8 +189,9 @@ function renderDesign(tab) {
               <div class="menu ltab__menu">
                 <button type="button" class="ltab__caret" aria-haspopup="true" aria-expanded="false" aria-label="Acciones de la pestaña ${esc(t.label)}"><span class="caret" aria-hidden="true"></span></button>
                 <div class="menu__panel">
-                  <button class="menu__item" type="button" data-lc="rename-tab" data-tab="${t.id}">Cambiar nombre</button>
-                  ${t.fixed || t.id === 'overview' ? '' : `<button class="menu__item menu__item--danger" type="button" data-lc="remove-tab" data-tab="${t.id}">Eliminar pestaña</button>`}
+                  ${t.fixed
+                    ? '<div class="menu__note">Pestaña fija: no se cambia de nombre ni se elimina.</div>'
+                    : `<button class="menu__item" type="button" data-lc="rename-tab" data-tab="${t.id}">Cambiar nombre</button>${t.id === 'overview' ? '' : `<button class="menu__item menu__item--danger" type="button" data-lc="remove-tab" data-tab="${t.id}">Eliminar pestaña</button>`}`}
                 </div>
               </div>
             </div>`).join('')}
@@ -199,7 +200,7 @@ function renderDesign(tab) {
           <button class="ltabs__btn icon-btn" type="button" data-lc="reorder-tabs" aria-label="Reordenar pestañas">${ACT_ICONS.swap}</button>
         </div>
         ${fixed
-          ? `<div class="lfixed"><p class="muted">La pestaña <strong>${esc(tab.label)}</strong> tiene contenido fijo (${tab.id === 'description' ? 'la descripción del registro' : tab.id === 'activity' ? 'la cronología de actividades' : 'todas las propiedades'}). Solo puedes cambiarle el nombre.</p></div>`
+          ? `<div class="lfixed"><p class="muted">La pestaña <strong>${esc(tab.label)}</strong> tiene contenido fijo (${tab.id === 'description' ? 'la descripción del registro' : tab.id === 'activity' ? 'la cronología de actividades' : 'todas las propiedades'}). Pestaña fija: no se cambia de nombre ni se elimina.</p></div>`
           : `
         <div class="lfloat">
           <div class="menu"><button class="icon-btn icon-btn--ico" type="button" aria-haspopup="true" aria-label="Agregar tarjeta"><span class="ico ico--plus" aria-hidden="true"></span></button>
@@ -438,7 +439,7 @@ root.addEventListener('click', (e) => {
     // acciones lo abre su chevron (.ltab__caret), no la pestaña.
     case 'tab': activeTab = b.dataset.tab; closeMenus(); render(); break;
     case 'rename-view': promptModal('Cambiar nombre de la vista', 'Nombre', layout.name, (v) => commit((l) => { l.name = v; })); break;
-    case 'rename-tab': { const t = layout.tabs.find((x) => x.id === b.dataset.tab); promptModal('Cambiar nombre de la pestaña', 'Nombre', t.label, (v) => commit((l) => { l.tabs.find((x) => x.id === t.id).label = v; })); break; }
+    case 'rename-tab': { const t = layout.tabs.find((x) => x.id === b.dataset.tab); if (!t || t.fixed) break; promptModal('Cambiar nombre de la pestaña', 'Nombre', t.label, (v) => commit((l) => { l.tabs.find((x) => x.id === t.id).label = v; })); break; }
     case 'remove-tab':
       // Protect the main tab even in older layouts where it has no fixed flag.
       if (b.dataset.tab === 'overview' || layout.tabs.find((t) => t.id === b.dataset.tab)?.fixed) break;

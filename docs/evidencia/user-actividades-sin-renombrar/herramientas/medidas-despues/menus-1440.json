@@ -1,0 +1,31 @@
+{
+ "overview": {
+  "items": [
+   "Cambiar nombre"
+  ],
+  "notes": [],
+  "open": true
+ },
+ "description": {
+  "items": [],
+  "notes": [
+   "Pestaña fija: no se cambia de nombre ni se elimina."
+  ],
+  "open": true
+ },
+ "activity": {
+  "items": [],
+  "notes": [
+   "Pestaña fija: no se cambia de nombre ni se elimina."
+  ],
+  "open": true
+ },
+ "advanced": {
+  "items": [],
+  "notes": [
+   "Pestaña fija: no se cambia de nombre ni se elimina."
+  ],
+  "open": true
+ },
+ "fixedNotice": "La pestaña Actividades tiene contenido fijo (la cronología de actividades). Pestaña fija: no se cambia de nombre ni se elimina."
+}

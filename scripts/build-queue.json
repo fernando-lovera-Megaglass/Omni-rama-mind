@@ -141,23 +141,29 @@
     },
     {
       "id": "user-importaciones-persisten-en-base",
-      "status": "review",
+      "status": "done",
       "lane": "claude",
       "createdAt": "2026-11-27T17:36:13.371Z",
       "title": "Importaciones: todo el historial y los datos quedan en la base",
       "instruction": "DECISIÓN DEL USUARIO (27-nov, sobre hallazgo 3 de la auditoría backend 26-nov-0512): las importaciones deben quedar y todos los datos en la base de datos; el historial de importaciones debe quedar en la base de datos, no en localStorage. Trabajo: 1) El monitor de Integración de datos (src/integration.js) debe leer/escribir el historial contra la tabla import_jobs de Supabase (hoy importHistory() lee localStorage + settings y import_jobs tiene 0 filas). 2) Cada corrida de importación inserta su fila en import_jobs al terminar (totales, creados, actualizados, errores, archivo, usuario). 3) Los registros importados conservan su sello hs_import_ids en extra para que «Ver segmento» y «Deshacer importación» tengan registros reales a los que apuntar. 4) Migración perezosa: subir a import_jobs lo que hoy exista en localStorage del navegador del usuario. 5) Limpiar el residuo: 2 empresas en papelera con sello huérfano. Backend + base de datos: cambios a la base SOLO por migración con respaldo previo; prohibido borrar datos del usuario. Cerrar con pruebas automáticas en verde adjuntas en docs/evidencia/user-importaciones-persisten-en-base/.",
       "reviewAt": "2026-11-27T19:29:28.305Z",
-      "evidence": "docs/evidencia/user-importaciones-persisten-en-base/"
+      "evidence": "docs/evidencia/user-importaciones-persisten-en-base/",
+      "closedAt": "2026-11-30T12:28:44",
+      "closedBy": "kimi",
+      "closeNote": "Cerrada por Kimi tras revisar evidencia (30-nov-2026): monitor lee import_jobs, sellos verificados en vivo, migración perezosa, residuo de papelera limpiado con respaldo. Smokes y live PASS; rojos conocidos solo Bandeja ×2. Decisiones abiertas anotadas en el README (retirar crm:imports de settings, triaje aserción (d), DELETE de 2 empresas smoke)."
     },
     {
       "id": "user-fecha-creacion-real",
-      "status": "review",
+      "status": "done",
       "lane": "claude",
       "createdAt": "2026-11-27T17:36:13.371Z",
       "title": "Fecha de creación real en todos los módulos",
       "instruction": "DECISIÓN DEL USUARIO (27-nov, sobre hallazgo 2 de la auditoría backend 26-nov-0512): la fecha de creación debe ser la real. Hoy src/data.js:493 fija TODAY = new Date(2026,10,7) y todo registro nuevo sella created con esa fecha fija (data.js:1412 y 1446); newRecordDefaults de import-engine.js sella lastActivity con TODAY y en negocios closeDate = TODAY+30. Trabajo: 1) Los registros creados desde la app sellan created con la fecha/hora real del momento. 2) Los defaults de importación usan la fecha real para lastActivity y closeDate. 3) Cuando se importe desde HubSpot y el archivo traiga la fecha de creación original, se conserva la original (no la de la importación). 4) NO reescribir las fechas ya sembradas en registros existentes (contacts 4, companies 4, deals 1, tickets 3 con 2026-11-07): esa corrección es decisión aparte del usuario. OJO: revisar dónde más se usa TODAY antes de tocarlo; si la siembra demo lo necesita, aislarlo ahí. Cerrar con pruebas en verde en docs/evidencia/user-fecha-creacion-real/.",
       "reviewAt": "2026-11-27T20:12:30.653Z",
-      "evidence": "docs/evidencia/user-fecha-creacion-real/README.md"
+      "evidence": "docs/evidencia/user-fecha-creacion-real/README.md",
+      "closedAt": "2026-11-30T12:28:44",
+      "closedBy": "kimi",
+      "closeNote": "Cerrada por Kimi tras revisar evidencia (30-nov-2026): created real en los 5 objetos y partidas, alias «Create Date» para archivos HubSpot EN, sin reescritura de sembrados. Smoke nuevo 25/25 PASS + verificación live; build en verde. Decisiones abiertas anotadas (sellos con ancla en paneles, fechas sembradas)."
     },
     {
       "id": "gap-backend-indices-contact-id-tickets-tasks",
@@ -3287,45 +3293,74 @@
     },
     {
       "id": "user-editor-tabs-barra-completa",
-      "status": "review",
+      "status": "done",
       "area": "frontend",
       "summary": "Editor de registro: pestañas de la página en edición estiradas a todo el largo de la barra y cada una con su chevron ▾ y menú de acciones (aprobado 30-nov-2026)",
       "requestedBy": "usuario",
       "createdAt": "2026-11-30T13:40:42.850912+00:00",
       "instruction": "Aprobada por el usuario (30-nov-2026, capturas con anotaciones): en el editor de diseño del registro (/layout/?type=…), la barra de pestañas de la pagina en edicion (.ltabs, que ya usa el componente .rtabs) necesita dos ajustes, ya documentados en DESIGN.md (fila «Editor de diseño del registro», actualizada hoy por Kimi): 1) las pestañas se ESTIRAN a llenar todo el largo de la barra (flex: 1 0 auto, el comportamiento ya documentado para .rtabs en la ficha: se estiran a llenar, nunca encogen bajo su texto; las que no caben pasan a «Mas» si aplica) — hoy quedan apretadas a la izquierda dejando la barra medio vacia; 2) CADA pestaña lleva su chevron hacia abajo (hoy solo «Informacion destacada» lo tiene) que abre el menu de acciones de ESA pestaña (cambiar nombre, eliminar, y lo que ya exista de gestion de pestañas; si una accion no aplica a una pestaña concreta, ocultarla en su menu, no quitar el chevron). El «+» (agregar pestaña) y el «swap» (reordenar) se quedan al final de la barra como acciones fijas, fuera del reparto del flex si eso rompe el estirado — decidelo mirando como queda mejor alineado con .rtabs. Sigue app/CLAUDE.md: evidencia en docs/evidencia/user-editor-tabs-barra-completa/ con antes/despues a 1440 y 1280 (barra completa + menu de una pestaña abierto), suite en verde (unicos rojos permitidos: los ya conocidos), npm run build en verde, marca review al terminar. No actualices capturas base; no integres a main. Hay cambios sin commit de Kimi en app/DESIGN.md y app/scripts/build-queue.json que son exactamente esta tarea: conservalos y commitealos con tu trabajo.",
       "reviewAt": "2026-11-30T14:11:44.378Z",
-      "evidence": "docs/evidencia/user-editor-tabs-barra-completa/README.md"
+      "evidence": "docs/evidencia/user-editor-tabs-barra-completa/README.md",
+      "closedAt": "2026-11-30T12:28:24",
+      "closedBy": "kimi",
+      "closeNote": "Aprobada por el usuario 30-nov-2026: pestañas a barra completa con chevron por pestaña. Commit 0ca9aae."
     },
     {
       "id": "user-editor-tres-mejoras",
-      "status": "review",
+      "status": "done",
       "area": "frontend",
       "summary": "Editor de registro: undo/redo como iconos de línea del catálogo, subcabecera «Editar diseño / Configuración» exacta a .rtabs, y la pestaña «Actividades» fuera del editor (contenido fijo) — aprobado 30-nov-2026",
       "requestedBy": "usuario",
       "createdAt": "2026-11-30T15:04:16.201356+00:00",
       "instruction": "Aprobada por el usuario (30-nov-2026, tres capturas con anotaciones). Tres ajustes en el editor de diseño del registro (/layout/?type=…), ya documentados en DESIGN.md (fila «Editor de diseño del registro» y regla general de §2, actualizados hoy por Kimi — leerlos y seguirlos al pie de la letra): 1) DESHACER/REHACER: los glifos de texto «↶» «↷» de la barra superior se sustituyen por iconos de linea reales del catalogo (nuevos `undo` y `redo`, trazo 1.8px como el resto de action-icons.js) en .icon-btn de 32px; 2) SUBCABECERA: «Editar diseño / Configuracion» debe ser EXACTAMENTE la barra de pestañas de ficha .rtabs (52px, fondo --c-head, activa --c-white, separadores 1px --c-border, --r-md, --fs-xs) — hoy se ve como dos cajas con borde grueso y sombra, mal hecho; quitar cualquier estilo propio; 3) PESTAÑA ACTIVIDADES: quitarla del editor (su contenido es fijo: la linea de tiempo estandar; no hay tarjetas que disponer). OJO: quitarla SOLO del editor; en la ficha real la pestaña Actividades se queda como esta. Verifica que quitarla no rompa el cambio de pestañas ni el guardado de vistas (record_views). ADEMAS: hay una regla general nueva en DESIGN.md §2 («todo boton sale de la tabla o del catalogo de iconos; prohibido inventar botones sueltos») — deja el editor sin ningun boton fuera de la tabla. Sigue app/CLAUDE.md: evidencia en docs/evidencia/user-editor-tres-mejoras/ con antes/despues a 1440 y 1280 (barra superior con los iconos nuevos, subcabecera, barra de pestañas sin Actividades), suite en verde (unicos rojos permitidos: los ya conocidos), npm run build en verde, marca review al terminar. No actualices capturas base; no integres a main. Hay cambios sin commit de Kimi en app/DESIGN.md y app/scripts/build-queue.json que son exactamente esta tarea: conservalos y commitealos con tu trabajo.",
       "reviewAt": "2026-11-30T15:59:16.347Z",
-      "evidence": "docs/evidencia/user-editor-tres-mejoras/README.md"
+      "evidence": "docs/evidencia/user-editor-tres-mejoras/README.md",
+      "closedAt": "2026-11-30T12:28:24",
+      "closedBy": "kimi",
+      "closeNote": "Aprobada por el usuario 30-nov-2026: undo/redo del catálogo, subcabecera exacta a .rtabs, regla general de botones. Commit 4041b43."
     },
     {
       "id": "user-editor-actividades-fija",
-      "status": "review",
+      "status": "done",
       "area": "frontend",
       "summary": "Editor de registro: «Actividades» vuelve como pestaña FIJA (siempre presente, no eliminable, contenido fijo = línea de tiempo) — aclarado por el usuario 30-nov-2026 con captura de HubSpot",
       "requestedBy": "usuario",
       "createdAt": "2026-11-30T17:39:02.627967+00:00",
       "instruction": "Aclaracion del usuario (30-nov-2026, con captura del editor de HubSpot): en la tarea user-editor-tres-mejoras se quito la pestaña «Actividades» del editor por una mala interpretacion; el usuario quiere lo contrario: «Actividades» SIEMPRE tiene que estar en la vista de personalizacion (el editor) como pestaña FIJA — viene por default en el sistema, como en HubSpot. Regla ya documentada en DESIGN.md (fila «Editor de diseño del registro», corregida hoy por Kimi): restaurar la pestaña «Actividades» en el editor (y en «Reordenar pestañas») como fija: siempre presente, NO eliminable (su menu ▾ no ofrece «Eliminar pestaña»), contenido fijo (la linea de tiempo estandar; al entrar a la pestaña en el editor mostrar el mismo aviso de contenido fijo estilo «Descripcion»: solo el nombre es editable si se conserva esa convencion), y puede reordenarse como las demas. Su chevron y el estirado de barra completa se mantienen como el resto. En la ficha real nada cambia (Actividades sigue mostrando la linea de tiempo). Sigue app/CLAUDE.md: evidencia en docs/evidencia/user-editor-actividades-fija/ con antes/despues a 1440 y 1280 (la pestaña restaurada + su menu sin «Eliminar» + el aviso de contenido fijo), suite en verde (unicos rojos permitidos: los ya conocidos), npm run build en verde, marca review al terminar. No actualices capturas base; no integres a main. Hay cambios sin commit de Kimi en app/DESIGN.md y app/scripts/build-queue.json que son exactamente esta tarea: conservalos y commitealos con tu trabajo.",
       "reviewAt": "2026-11-30T18:06:02.624Z",
-      "evidence": "docs/evidencia/user-editor-actividades-fija/README.md"
+      "evidence": "docs/evidencia/user-editor-actividades-fija/README.md",
+      "closedAt": "2026-11-30T12:28:24",
+      "closedBy": "kimi",
+      "closeNote": "Aprobada por el usuario 30-nov-2026: «Actividades» pestaña fija del editor, contenido fijo. Commit ee5c344."
     },
     {
       "id": "user-rueda-config-centrada",
-      "status": "pending",
+      "status": "review",
       "area": "frontend",
       "summary": "Rueda de configuración descentrada: glifo de 20px a 1px de la esquina dentro del botón redondo de 32px (debe ser 15px centrado con flex) — medido en vivo 30-nov-2026 en el panel de vista previa de Empresas",
       "requestedBy": "usuario",
       "createdAt": "2026-11-30T18:00:56.932765+00:00",
-      "instruction": "Reportada por el usuario (30-nov-2026, captura del panel lateral de vista previa de Empresas): la rueda de configuracion (engranaje «Personalizar», .icon-btn.icon-btn--round.icon-btn--sm + .ico--gear) se ve DESENTRADA. Medido en vivo: boton 32x32 display:block, glifo .ico--gear de 20x20 posicionado a 1px/1px de la esquina superior-izquierda (deberia ser 15px y centrado). Regla ya documentada en DESIGN.md (fila «Boton de icono redondo», actualizada hoy por Kimi): el boton es inline-flex con align-items + justify-content: center, el glifo queda opticamente centrado siempre; la variante --sm lleva glifo de 15px. Aplica a TODOS los usos de .icon-btn--round y --sm: el engranaje del panel de vista previa (todas las listas: contactos, empresas, negocios, tickets), la barra de herramientas de listas (vista panel/tabla, engranaje, plegar), los engranajes de .assoc-card en las fichas, el «Agregar tarjeta» del editor. Revisar cada uno, medir antes/despues y dejar el glifo al tamano documentado (15px en --sm; respeta los 16px del boton de 40px, 13px del --xs, etc., segun la tabla). No tocar otra cosa. Sigue app/CLAUDE.md: evidencia en docs/evidencia/user-rueda-config-centrada/ con antes/despues a 1440 y 1280 (recortes del engranaje en panel, lista y ficha), suite en verde (unicos rojos permitidos: los ya conocidos), npm run build en verde, marca review al terminar. No actualices capturas base; no integres a main."
+      "instruction": "Reportada por el usuario (30-nov-2026, captura del panel lateral de vista previa de Empresas): la rueda de configuracion (engranaje «Personalizar», .icon-btn.icon-btn--round.icon-btn--sm + .ico--gear) se ve DESENTRADA. Medido en vivo: boton 32x32 display:block, glifo .ico--gear de 20x20 posicionado a 1px/1px de la esquina superior-izquierda (deberia ser 15px y centrado). Regla ya documentada en DESIGN.md (fila «Boton de icono redondo», actualizada hoy por Kimi): el boton es inline-flex con align-items + justify-content: center, el glifo queda opticamente centrado siempre; la variante --sm lleva glifo de 15px. Aplica a TODOS los usos de .icon-btn--round y --sm: el engranaje del panel de vista previa (todas las listas: contactos, empresas, negocios, tickets), la barra de herramientas de listas (vista panel/tabla, engranaje, plegar), los engranajes de .assoc-card en las fichas, el «Agregar tarjeta» del editor. Revisar cada uno, medir antes/despues y dejar el glifo al tamano documentado (15px en --sm; respeta los 16px del boton de 40px, 13px del --xs, etc., segun la tabla). No tocar otra cosa. Sigue app/CLAUDE.md: evidencia en docs/evidencia/user-rueda-config-centrada/ con antes/despues a 1440 y 1280 (recortes del engranaje en panel, lista y ficha), suite en verde (unicos rojos permitidos: los ya conocidos), npm run build en verde, marca review al terminar. No actualices capturas base; no integres a main.",
+      "reviewAt": "2026-11-30T19:03:28.442Z",
+      "evidence": "docs/evidencia/user-rueda-config-centrada/README.md"
+    },
+    {
+      "id": "user-actividades-sin-renombrar",
+      "status": "review",
+      "createdAt": "2026-11-30T12:26:42",
+      "requestedBy": "user",
+      "title": "Pestaña fija «Actividades» del editor: sin «Cambiar nombre»",
+      "instruction": "En el editor de diseño del registro, la pestaña FIJA «Actividades» actualmente ofrece «Cambiar nombre» en su menú ▾. El usuario lo verificó en vivo y NO debe poder renombrarse: es una pestaña fija con nombre fijo (igual que HubSpot, donde la cronología no se renombra). Cambio mínimo: en el menú ▾ de la pestaña «Actividades» quita la opción «Cambiar nombre» (el menú puede quedar vacío o con solo un texto informativo tipo «Pestaña fija», lo más simple y coherente con las otras pestañas fijas). Verifica también si «Información destacada» u otras pestañas fijas tienen el mismo problema y aplica la misma regla solo si DESIGN.md las define como fijas. La fila «Editor de diseño del registro» de app/DESIGN.md YA la actualizó Kimi (cambio sin commit: las pestañas fijas no se eliminan NI se renombran — regla general); conserva ese cambio y commitealo con tu trabajo junto con la entrada de la cola. Evidencia en docs/evidencia/user-actividades-sin-renombrar/ (antes/despues a 1440 y 1280), suite en verde (unicos rojos permitidos: los ya conocidos), npm run build en verde. No actualices capturas base; no integres a main.",
+      "reviewAt": "2026-11-30T19:03:28.444Z",
+      "evidence": "docs/evidencia/user-actividades-sin-renombrar/README.md"
+    },
+    {
+      "id": "user-listfoot-iconos-catalogo",
+      "status": "pending",
+      "createdAt": "2026-11-30T12:32:48",
+      "requestedBy": "user",
+      "title": "Pie de las listas: los 4 iconos salen del catálogo (sin glifos de texto)",
+      "instruction": "El pie de TODAS las listas (src/list.js, .listfoot__right, lineas ~548-553: contactos, empresas, negocios, tickets, tareas) usa glifos de texto provisionales que el usuario señalo en captura como fuera del DESIGN.md (30-nov-2026, captura del pie de Contactos). Son 4: (1) boton Actualizar con el glifo de texto «↻» en .icon-btn--round, (2) boton «⇪ Exportar» con glifo de texto, (3) boton undo-layout con «↶» dentro de .pillgroup, (4) boton Clonar vista con «⧉». Regla: TODO boton sale de la tabla del DESIGN.md o del catalogo de iconos (action-icons.js), sin glifos de texto. Cambios: (a) agregar al catalogo src/action-icons.js los iconos de linea nuevos «refresh» (flecha circular, estilo lucide rotate-cw/refresh-cw) y «export» (bandeja con flecha hacia arriba, estilo upload/share) con el MISMO trazo de 1.8px del catalogo; (b) reemplazar: Actualizar -> .icon-btn--round con .ico--refresh del catalogo; Exportar -> .pill con icono catalogo «export» 15px + texto «Exportar»; undo-layout -> icono catalogo «undo» (ya existe); Clonar vista -> icono catalogo «copy» (ya existe). Conserva data-action, aria-label, title y disabled; el .pillgroup sigue como grupo segmentado. (c) Si queda algun otro glifo de texto como boton en el pie o en los encabezados de lista (p. ej. «⋮» de la linea 409 o el «+» de Crear tareas linea 514), reportarlo en el README de evidencia como hallazgo separado SIN cambiarlo (alcance = solo estos 4). (d) Actualizar la fila correspondiente de app/DESIGN.md para que el pie de lista quede escrito con estos 4 iconos del catalogo. Evidencia en docs/evidencia/user-listfoot-iconos-catalogo/ (antes/despues del pie a 1440 y 1280 en Contactos, con zoom al pie; captura tambien de Empresas), suite en verde (unicos rojos permitidos: los ya conocidos), npm run build en verde. No actualices capturas base; no integres a main."
     }
   ]
 }

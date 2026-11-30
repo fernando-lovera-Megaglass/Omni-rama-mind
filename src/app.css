@@ -7284,9 +7284,17 @@ td.cell--hl .cell__pen {
   border-top-width: 7px;
 }
 
+/* Regla de centrado (DESIGN.md §2 «Botón de icono redondo», 30-nov-2026): el botón redondo es inline-flex con el
+   contenido centrado en los dos ejes —nunca un bloque con el glifo sobre la línea de texto— y el glifo mide 16px en
+   el botón de 40px y 15px en la variante --sm (32px). Vale para todos los usos: barra de listas, «Personalizar» del
+   panel de vista previa, engranajes de las tarjetas de asociación de la ficha, «Agregar tarjeta» del editor. */
 .icon-btn--round {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 40px;
   height: 40px;
+  padding: 0;
   border: 1px solid var(--c-border);
   border-radius: 50%;
   background: var(--c-white);
@@ -7299,10 +7307,33 @@ td.cell--hl .cell__pen {
   border-color: var(--c-muted);
 }
 
+.icon-btn--round .ico,
+.icon-btn--round svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
 .icon-btn--sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 32px;
   height: 32px;
+  padding: 0;
   font-size: 15px;
+}
+
+.icon-btn--sm .ico,
+.icon-btn--sm svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.icon-btn--round svg,
+.icon-btn--sm svg {
+  opacity: 0.85;
 }
 
 .btn--pillx {
@@ -9089,9 +9120,8 @@ textarea.cellpop__input {
   height: 34px;
 }
 
+/* El tamaño del glifo lo fija el botón (16px en el redondo de 40, 15px en --sm: DESIGN.md §2, 30-nov-2026). */
 .card__head--about .ico--gear {
-  width: 16px;
-  height: 16px;
   color: var(--c-text);
 }
 
@@ -9706,10 +9736,10 @@ button.files__name:hover { text-decoration: underline; }
   color: var(--c-white);
 }
 
+/* Botones de icono de 32px (no redondos) del editor: glifo de 16px. Los de sección son --sm (15px, regla general). */
 .ledit__bar .icon-btn svg,
 .ledit__sub .btn svg,
 .lcard__tools .icon-btn svg,
-.lsection__head .icon-btn svg,
 .ltabs .icon-btn svg,
 .lfloat .icon-btn svg {
   width: 16px;
@@ -20953,7 +20983,7 @@ body[data-type="contacts"] .props__edit,
 body[data-type="contacts"] .icon-btn--sm[data-action="edit-quick"] { display: inline-flex; align-items: center; justify-content: center; }
 body[data-type="contacts"] .props__edit { height: 20px; }
 body[data-type="contacts"] .pencil svg,
-body[data-type="contacts"] .icon-btn--sm[data-action="edit-quick"] svg { display: block; width: 16px; height: 16px; opacity: 0.85; }
+body[data-type="contacts"] .icon-btn--sm[data-action="edit-quick"] svg { display: block; width: 15px; height: 15px; opacity: 0.85; } /* 15px: glifo de la variante --sm (DESIGN.md §2, 30-nov-2026) */
 body[data-type="contacts"] .cell__pen svg,
 body[data-type="contacts"] .props__edit svg { display: block; width: 13px; height: 13px; opacity: 0.85; }
 

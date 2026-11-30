@@ -32,11 +32,12 @@ test.describe('Editor de diseño del registro — «Actividades» como pestaña 
     const act = page.locator('.ltab[data-tab="activity"]');
     await expect(act.locator('.ltab__caret .caret')).toHaveCount(1);
     expect(await act.evaluate((t) => getComputedStyle(t).flexGrow)).toBe('1');
-    // su menú solo ofrece «Cambiar nombre»
+    // su menú no ofrece acciones (fija: ni cambiar nombre ni eliminar, desde el 30-nov-2026), solo la nota
     await act.locator('.ltab__caret').click();
     await expect(act.locator('.ltab__menu')).toHaveClass(/is-open/);
-    await expect(act.locator('.menu__item')).toHaveText(['Cambiar nombre']);
+    await expect(act.locator('.menu__item')).toHaveCount(0);
     await expect(act.locator('[data-lc="remove-tab"]')).toHaveCount(0);
+    await expect(act.locator('.menu__note')).toContainText('Pestaña fija');
     await page.keyboard.press('Escape');
     // al entrar: aviso de contenido fijo (la cronología de actividades), sin secciones ni tarjetas que disponer
     await act.locator('.rtabs__tab').click();
@@ -45,13 +46,6 @@ test.describe('Editor de diseño del registro — «Actividades» como pestaña 
     await expect(page.locator('.lfixed')).toContainText('contenido fijo');
     await expect(page.locator('.lfixed')).toContainText('cronología de actividades');
     await expect(page.locator('.lsection')).toHaveCount(0);
-    // el nombre sí se puede cambiar
-    await page.locator('.ltab[data-tab="activity"] .ltab__caret').click();
-    await page.locator('.ltab[data-tab="activity"] [data-lc="rename-tab"]').click();
-    await page.locator('#l-prompt').fill('Cronología');
-    await page.locator('#l-ok').click();
-    await expect(page.locator('.ltab[data-tab="activity"] .rtabs__tab')).toHaveText('Cronología');
-    await expect(page.locator('.ledit__status')).toHaveText('Sin guardar');
     // reordenar la ofrece y la mueve como a las demás
     await page.locator('[data-lc="reorder-tabs"]').click();
     await expect(page.locator('#l-tabs .col-item')).toHaveCount(4);
@@ -65,11 +59,11 @@ test.describe('Editor de diseño del registro — «Actividades» como pestaña 
     await expect(page.locator('.ledit__status')).toHaveText('Guardado');
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('crm:contacts:layout') || 'null'));
     expect(saved.tabs.map((t) => t.id)).toEqual(['overview', 'description', 'advanced', 'activity']);
-    expect(saved.tabs.find((t) => t.id === 'activity')).toMatchObject({ fixed: true, label: 'Cronología' });
-    // la ficha real sigue con su pestaña de actividades (renombrada por la vista) y su línea de tiempo
+    expect(saved.tabs.find((t) => t.id === 'activity')).toMatchObject({ fixed: true, label: 'Actividades' });
+    // la ficha real sigue con su pestaña «Actividades» y su línea de tiempo
     await page.goto('/contacts/record/?id=1');
     await page.locator('#rec-tabs .rtabs__tab').first().waitFor({ state: 'visible' });
-    await expect(page.locator('#rec-tabs .rtabs__tab', { hasText: 'Cronología' })).toHaveCount(1);
+    await expect(page.locator('#rec-tabs .rtabs__tab', { hasText: 'Actividades' })).toHaveCount(1);
     await page.locator('[data-tab="activity"]').first().click();
     await expect(page.locator('#rec-timeline')).toBeVisible();
   });

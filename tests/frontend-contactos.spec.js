@@ -32,7 +32,7 @@ test.describe('Contactos — homogeneización (lista)', () => {
     // 2) + 4) «Editar filtros rápidos»: botón de icono de 32 con el icono «edit» a 16px; sigue llevando a Ajustes.
     const quick = page.locator('[data-action="edit-quick"]');
     expect(await box(quick)).toMatchObject({ w: 32, h: 32 });
-    expect(await box(quick.locator('svg'))).toMatchObject({ w: 16, h: 16, opacity: 0.85 });
+    expect(await box(quick.locator('svg'))).toMatchObject({ w: 15, h: 15, opacity: 0.85 }); // 15px: glifo de --sm (30-nov-2026)
     expect(await box(page.locator('[data-action="advanced"].icon-btn'))).toMatchObject({ w: 32, h: 32 });
 
     // 3) Iconos de la barra de vistas y de los enlaces externos a .85.
@@ -109,7 +109,7 @@ test.describe('Contactos — homogeneización (ficha)', () => {
     // 2) «Personalizar la tarjeta»: botón de icono de 32 (antes 34) con el engranaje a 16px; sigue abriendo su editor.
     const gear = page.locator('.card__head--about .icon-btn--round');
     expect(await box(gear)).toMatchObject({ w: 32, h: 32 });
-    expect(await box(gear.locator('.ico--gear'))).toMatchObject({ w: 16, h: 16, opacity: 0.85 });
+    expect(await box(gear.locator('.ico--gear'))).toMatchObject({ w: 15, h: 15, opacity: 0.85 }); // 15px: glifo de --sm (30-nov-2026)
     await gear.click();
     await expect(page.locator('#card-search')).toBeVisible();
     await page.locator('[data-close]:visible').first().click();
@@ -119,9 +119,9 @@ test.describe('Contactos — homogeneización (ficha)', () => {
     const xs = page.locator('.icon-btn--xs').first();
     if (await xs.count()) expect(await box(xs)).toMatchObject({ w: 22, h: 22 });
 
-    // 4) Lápiz del título: icono «edit» a 16px; sigue abriendo la edición del nombre.
+    // 4) Lápiz del título: icono «edit» en un botón --sm (glifo de 15px desde el 30-nov-2026); sigue abriendo la edición del nombre.
     const title = page.locator('h1#rec-name .pencil');
-    expect(await box(title.locator('svg'))).toMatchObject({ w: 16, h: 16, opacity: 0.85 });
+    expect(await box(title.locator('svg'))).toMatchObject({ w: 15, h: 15, opacity: 0.85 });
     let asked = '';
     page.once('dialog', (d) => { asked = d.message(); d.dismiss(); }); // «Nuevo nombre» (window.prompt)
     await title.click();
