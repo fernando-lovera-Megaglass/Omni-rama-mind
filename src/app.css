@@ -9801,14 +9801,17 @@ button.files__name:hover { text-decoration: underline; }
   gap: var(--sp-16);
 }
 
+/* La misma cuadrícula de la ficha de registro (aprobado por el usuario, 29-nov-2026): laterales de 340px, centro
+   flexible con mínimo de 560px y separación --sp-16; el editor es espejo fiel del registro. */
 .ledit__cols {
   display: grid;
-  grid-template-columns: 560px minmax(0, 1fr) 560px;
+  grid-template-columns: 340px minmax(560px, 1fr) 340px;
+  gap: var(--sp-16);
   min-height: calc(100vh - 147px); /* cabecera 72 + subcabecera 75 */
 }
 
 .ledit__col {
-  padding: var(--sp-32) var(--sp-32) 80px;
+  padding: var(--sp-16) var(--sp-16) 80px;
 }
 
 .ledit__col--left,
@@ -10056,15 +10059,20 @@ button.files__name:hover { text-decoration: underline; }
   gap: var(--sp-10);
 }
 
-/* Hasta 1599px las laterales miden 380px: a 1440 las de 560px dejaban el centro en 320px y partían las palabras
-   de las tarjetas (ajuste del 28-nov-2026 al dejar de cortar las descripciones con «…»). */
-@media (max-width: 1599px) {
+/* Por debajo de 1272px (2 × 340 + 2 × 16 + 560) el centro tocaría su mínimo: la columna derecha se apila bajo el
+   centro, con el mismo criterio que la ficha de registro. */
+@media (max-width: 1271px) {
   .ledit__cols {
-    grid-template-columns: 380px minmax(0, 1fr) 380px;
+    grid-template-columns: 340px minmax(560px, 1fr);
   }
 
-  .ledit__col {
-    padding: var(--sp-16);
+  .ledit__col--middle {
+    border-right: 0;
+  }
+
+  .ledit__col--right {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--c-border);
   }
 }
 

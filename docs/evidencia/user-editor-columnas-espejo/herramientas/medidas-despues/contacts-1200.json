@@ -1,0 +1,173 @@
+{
+ "viewport": 1200,
+ "grid": "340px 844px",
+ "gap": "16px",
+ "padding": "0px",
+ "cols": [
+  {
+   "cls": "ledit__col ledit__col--left",
+   "x": 0,
+   "y": 147,
+   "w": 340,
+   "h": 1142,
+   "padding": "16px 16px 80px"
+  },
+  {
+   "cls": "ledit__col ledit__col--middle",
+   "x": 356,
+   "y": 147,
+   "w": 844,
+   "h": 1142,
+   "padding": "16px 16px 80px"
+  },
+  {
+   "cls": "ledit__col ledit__col--right",
+   "x": 0,
+   "y": 1305,
+   "w": 1200,
+   "h": 947,
+   "padding": "16px 16px 80px"
+  }
+ ],
+ "overflowX": false,
+ "descs": [
+  {
+   "text": "Acerca de este objeto contacto - 1",
+   "width": 181,
+   "longestWord": "contacto",
+   "longestWordPx": 60,
+   "cut": false,
+   "lines": 2
+  },
+  {
+   "text": "Resumen del registro a partir de sus propiedades y",
+   "width": 642,
+   "longestWord": "predeterminado)",
+   "longestWordPx": 115,
+   "cut": false,
+   "lines": 1
+  },
+  {
+   "text": "Actividades recientes del registro (valor predeter",
+   "width": 678,
+   "longestWord": "predeterminado)",
+   "longestWordPx": 115,
+   "cut": false,
+   "lines": 1
+  },
+  {
+   "text": "Sentimiento del registro (valor predeterminado)",
+   "width": 678,
+   "longestWord": "predeterminado)",
+   "longestWordPx": 115,
+   "cut": false,
+   "lines": 1
+  },
+  {
+   "text": "Desafíos detectados en el registro (valor predeter",
+   "width": 678,
+   "longestWord": "predeterminado)",
+   "longestWordPx": 115,
+   "cut": false,
+   "lines": 1
+  },
+  {
+   "text": "Comentarios positivos del registro (valor predeter",
+   "width": 678,
+   "longestWord": "predeterminado)",
+   "longestWordPx": 115,
+   "cut": false,
+   "lines": 1
+  },
+  {
+   "text": "Propiedades del registro sin valor (valor predeter",
+   "width": 678,
+   "longestWord": "predeterminado)",
+   "longestWordPx": 115,
+   "cut": false,
+   "lines": 1
+  },
+  {
+   "text": "Posibles duplicados del registro (valor predetermi",
+   "width": 678,
+   "longestWord": "predeterminado)",
+   "longestWordPx": 115,
+   "cut": false,
+   "lines": 1
+  },
+  {
+   "text": "Resumen de registros (valor predeterminado)",
+   "width": 1078,
+   "longestWord": "predeterminado)",
+   "longestWordPx": 115,
+   "cut": false,
+   "lines": 1
+  },
+  {
+   "text": "Seguimiento de etapa de lead (valor predeterminado",
+   "width": 1078,
+   "longestWord": "predeterminado)",
+   "longestWordPx": 115,
+   "cut": false,
+   "lines": 1
+  },
+  {
+   "text": "Tarjeta de asociación: empresas (valor predetermin",
+   "width": 1042,
+   "longestWord": "predeterminado)",
+   "longestWordPx": 115,
+   "cut": false,
+   "lines": 1
+  },
+  {
+   "text": "Tarjeta de asociación: negocios (valor predetermin",
+   "width": 1042,
+   "longestWord": "predeterminado)",
+   "longestWordPx": 115,
+   "cut": false,
+   "lines": 1
+  },
+  {
+   "text": "Tarjeta de asociación: tickets (valor predetermina",
+   "width": 1042,
+   "longestWord": "predeterminado)",
+   "longestWordPx": 115,
+   "cut": false,
+   "lines": 1
+  },
+  {
+   "text": "Tarjeta de asociación: tareas (valor predeterminad",
+   "width": 1042,
+   "longestWord": "predeterminado)",
+   "longestWordPx": 115,
+   "cut": false,
+   "lines": 1
+  },
+  {
+   "text": "Archivos adjuntos (valor predeterminado)",
+   "width": 1078,
+   "longestWord": "predeterminado)",
+   "longestWordPx": 115,
+   "cut": false,
+   "lines": 1
+  },
+  {
+   "text": "Guías prácticas (valor predeterminado)",
+   "width": 1078,
+   "longestWord": "predeterminado)",
+   "longestWordPx": 115,
+   "cut": false,
+   "lines": 1
+  },
+  {
+   "text": "Inscripciones activas y terminadas del contacto",
+   "width": 1078,
+   "longestWord": "Inscripciones",
+   "longestWordPx": 91,
+   "cut": false,
+   "lines": 1
+  }
+ ],
+ "brokenWords": 0,
+ "cutDescs": 0
+}

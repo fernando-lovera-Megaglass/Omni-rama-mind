@@ -3267,6 +3267,17 @@
       "closedAt": "2026-11-29T18:57:33.581355+00:00",
       "closedBy": "kimi",
       "closeNote": "Aprobada por el usuario 29-nov-2026 tal cual (Opcion B: solo el registro actual por defecto; confirmado que NO quiere pre-asociaciones automaticas)."
+    },
+    {
+      "id": "user-editor-columnas-espejo",
+      "status": "review",
+      "area": "frontend",
+      "summary": "Editor de diseño del registro con la misma cuadrícula de la ficha: laterales de 340px, centro flexible mín. 560px, separación 16px (aprobado 29-nov-2026)",
+      "requestedBy": "usuario",
+      "createdAt": "2026-11-30T02:30:36.992002+00:00",
+      "instruction": "Aprobada por el usuario (29-nov-2026): el editor de diseño del registro (/layout/?type=…) debe usar LA MISMA CUADRICULA de la ficha de registro, ya documentada en DESIGN.md (fila «Editor de diseño del registro», actualizada hoy por Kimi): grid 340px minmax(560px, 1fr) 340px con separacion --sp-16, sustituyendo la regla anterior de laterales 380px (<1600px) / 560px (>=1600px) y separacion --sp-32. El editor queda espejo fiel del registro. Revisa que a 1440px (centro ~616px) y a 1280px las descripciones de las tarjetas sigan sin partirse ni cortarse con «…» (regla vigente: si no caben, envuelven); si algo se rompe a esos anchos, ajusta la tarjeta, no la cuadricula. Verifica tambien el comportamiento por debajo del punto donde el centro toca su minimo de 560px (mismo criterio de apilado que la ficha, si aplica al editor). Sigue app/CLAUDE.md: evidencia en docs/evidencia/user-editor-columnas-espejo/ con antes/despues a 1440 y 1280, suite en verde (unicos rojos permitidos: los ya conocidos), npm run build en verde, marca review al terminar. No actualices capturas base; no integres a main. Hay cambios sin commit de Kimi en app/DESIGN.md y app/scripts/build-queue.json que son exactamente esta tarea: conservalos y commitealos con tu trabajo.",
+      "reviewAt": "2026-11-30T02:55:15.951Z",
+      "evidence": "docs/evidencia/user-editor-columnas-espejo/README.md"
     }
   ]
 }
