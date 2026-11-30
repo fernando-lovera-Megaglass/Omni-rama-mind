@@ -25,6 +25,10 @@ export const ACT_ICONS = {
   // Deshacer / rehacer (aprobados por el usuario 30-nov-2026): flecha curva hacia atrás / hacia delante, mismo trazo.
   undo: ico('<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>'),
   redo: ico('<path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/>'),
+  // Pie de lista (aprobados por el usuario 30-nov-2026): «Actualizar» (flecha circular) y «Exportar» (bandeja con
+  // flecha hacia arriba), mismo trazo.
+  refresh: ico('<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/>'),
+  export: ico('<path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>'),
   lightning: ico('<path d="M13 3L4 14h7l-1 7 10-12h-8l1-6z"/>'),
   delay: ico('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
   goto: ico('<path d="M4 18v-6a5 5 0 0 1 5-5h11M15 2l5 5-5 5"/>'),

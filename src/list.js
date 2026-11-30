@@ -545,11 +545,11 @@ export function mountList(cfg) {
     <div class="listfoot">
       <span class="pill pill--total" id="total-pill">0 ${plural}</span>
       <div class="listfoot__right">
-        <button class="icon-btn icon-btn--round" type="button" data-action="refresh" aria-label="Actualizar" title="Actualizar">↻</button>
-        <button class="pill" type="button" data-action="export">⇪ Exportar</button>
+        <button class="icon-btn icon-btn--round icon-btn--ico" type="button" data-action="refresh" aria-label="Actualizar" title="Actualizar">${ACT_ICONS.refresh}</button>
+        <button class="pill" type="button" data-action="export">${ACT_ICONS.export}Exportar</button>
         <span class="pillgroup">
-          <button class="pill" type="button" data-action="undo-layout" id="undo-btn" aria-label="Deshacer cambio de columnas" title="Deshacer cambio de columnas" disabled>↶</button>
-          <button class="pill" type="button" data-action="view-clone" aria-label="Clonar vista" title="Clonar vista">⧉</button>
+          <button class="pill" type="button" data-action="undo-layout" id="undo-btn" aria-label="Deshacer cambio de columnas" title="Deshacer cambio de columnas" disabled>${ACT_ICONS.undo}</button>
+          <button class="pill" type="button" data-action="view-clone" aria-label="Clonar vista" title="Clonar vista">${ACT_ICONS.copy}</button>
         </span>
       </div>
     </div>

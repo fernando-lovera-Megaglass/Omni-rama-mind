@@ -7676,6 +7676,15 @@ tr.is-previewing td.table__first {
   gap: var(--sp-10);
 }
 
+/* Pie de lista (DESIGN.md §2, aprobado 30-nov-2026): los iconos del catálogo dentro de las píldoras (Exportar,
+   deshacer columnas, clonar vista) van a 15px; el botón redondo «Actualizar» lleva el suyo de 16px por su regla. */
+.listfoot__right .pill svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  opacity: 0.85;
+}
+
 /* column headers: reorder, resize, menu */
 .table--fixed {
   table-layout: fixed;

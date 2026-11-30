@@ -1,0 +1,66 @@
+[
+ {
+  "action": "refresh",
+  "aria": "Actualizar",
+  "title": "Actualizar",
+  "disabled": false,
+  "cls": "icon-btn icon-btn--round icon-btn--ico",
+  "text": "",
+  "w": 40,
+  "h": 40,
+  "svg": {
+   "w": 16,
+   "h": 16,
+   "dx": 0,
+   "dy": 0
+  }
+ },
+ {
+  "action": "export",
+  "aria": null,
+  "title": null,
+  "disabled": false,
+  "cls": "pill",
+  "text": "Exportar",
+  "w": 117,
+  "h": 40,
+  "svg": {
+   "w": 15,
+   "h": 15,
+   "dx": -33.8,
+   "dy": 0
+  }
+ },
+ {
+  "action": "undo-layout",
+  "aria": "Deshacer cambio de columnas",
+  "title": "Deshacer cambio de columnas",
+  "disabled": true,
+  "cls": "pill",
+  "text": "",
+  "w": 48,
+  "h": 40,
+  "svg": {
+   "w": 15,
+   "h": 15,
+   "dx": 0.5,
+   "dy": 0
+  }
+ },
+ {
+  "action": "view-clone",
+  "aria": "Clonar vista",
+  "title": "Clonar vista",
+  "disabled": false,
+  "cls": "pill",
+  "text": "",
+  "w": 49,
+  "h": 40,
+  "svg": {
+   "w": 15,
+   "h": 15,
+   "dx": 0,
+   "dy": 0
+  }
+ }
+]

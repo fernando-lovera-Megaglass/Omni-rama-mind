@@ -3356,7 +3356,7 @@
     },
     {
       "id": "user-listfoot-iconos-catalogo",
-      "status": "pending",
+      "status": "review",
       "createdAt": "2026-11-30T12:32:48",
       "requestedBy": "user",
       "title": "Pie de las listas: los 4 iconos salen del catálogo (sin glifos de texto)",

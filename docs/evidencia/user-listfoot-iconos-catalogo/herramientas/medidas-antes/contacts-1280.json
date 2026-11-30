@@ -1,0 +1,46 @@
+[
+ {
+  "action": "refresh",
+  "aria": "Actualizar",
+  "title": "Actualizar",
+  "disabled": false,
+  "cls": "icon-btn icon-btn--round",
+  "text": "↻",
+  "w": 40,
+  "h": 40,
+  "svg": null
+ },
+ {
+  "action": "export",
+  "aria": null,
+  "title": null,
+  "disabled": false,
+  "cls": "pill",
+  "text": "⇪ Exportar",
+  "w": 112,
+  "h": 40,
+  "svg": null
+ },
+ {
+  "action": "undo-layout",
+  "aria": "Deshacer cambio de columnas",
+  "title": "Deshacer cambio de columnas",
+  "disabled": true,
+  "cls": "pill",
+  "text": "↶",
+  "w": 45,
+  "h": 40,
+  "svg": null
+ },
+ {
+  "action": "view-clone",
+  "aria": "Clonar vista",
+  "title": "Clonar vista",
+  "disabled": false,
+  "cls": "pill",
+  "text": "⧉",
+  "w": 45,
+  "h": 40,
+  "svg": null
+ }
+]
