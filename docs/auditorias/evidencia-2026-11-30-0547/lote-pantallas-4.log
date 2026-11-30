@@ -1,0 +1,27 @@
+[WebServer] (node:59915) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 16 tests using 1 worker
+
+(node:59921) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: datos › visual (887ms)
+  ✓   2 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: datos › funcional: botones y enlaces responden, sin errores en consola (11.2s)
+  ✓   3 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: datos-importar › visual (850ms)
+  ✓   4 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: datos-importar › funcional: botones y enlaces responden, sin errores en consola (4.4s)
+  ✓   5 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: segmentos › visual (887ms)
+  ✓   6 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: segmentos › funcional: botones y enlaces responden, sin errores en consola (27.9s)
+  ✓   7 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: segmento-crear › visual (825ms)
+  ✓   8 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: segmento-crear › funcional: botones y enlaces responden, sin errores en consola (7.1s)
+(node:60003) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   9 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: datos › visual (1.2s)
+  ✓  10 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: datos › funcional: botones y enlaces responden, sin errores en consola (11.3s)
+  ✓  11 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: datos-importar › visual (827ms)
+  ✓  12 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: datos-importar › funcional: botones y enlaces responden, sin errores en consola (4.4s)
+  ✓  13 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: segmentos › visual (895ms)
+  ✓  14 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: segmentos › funcional: botones y enlaces responden, sin errores en consola (27.9s)
+  ✓  15 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: segmento-crear › visual (1.1s)
+  ✓  16 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: segmento-crear › funcional: botones y enlaces responden, sin errores en consola (7.1s)
+
+  16 passed (1.8m)
