@@ -1,0 +1,8 @@
+[pais] (1) sin decoración: 42 propiedades hubspot de contactos y 3 de tickets quedan vacías; el valor real se conserva; hs_email_domain sigue con muestra
+[pais] (2) columna «País» vacía en las 25 filas de la página (base con pais nulo)
+[pais] (2) País = MEXICO con la base sin valores: consulta in(extra->>pais), 0 contactos y estado vacío «No hay contactos que coincidan con los filtros»
+[pais] (2) con valores reales: País = USA → [20]; País = MEXICO → [5, 12, 300], columna con el valor real
+[pais] (3) dos grupos O (MEXICO) o (USA): sin consulta, el respaldo filtra en memoria → 3 filas {5, 12, 20}
+[pais] (3) respaldo con la base sin valores: 0 contactos y estado vacío, filtro activo
+[pais] OK
+EXIT 0

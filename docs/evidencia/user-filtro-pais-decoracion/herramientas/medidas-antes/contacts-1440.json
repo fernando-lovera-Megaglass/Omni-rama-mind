@@ -1,0 +1,31 @@
+{
+  "fase": "antes",
+  "width": 1440,
+  "columna": {
+    "rows": 25,
+    "paisColumn": true,
+    "paisValues": [
+      "MEXICO",
+      "USA"
+    ],
+    "paisFilled": 25,
+    "total": "420 contactos",
+    "advActive": false,
+    "advCount": "0",
+    "emptyVisible": false,
+    "emptyTitle": ""
+  },
+  "filtro": {
+    "rows": 25,
+    "paisColumn": true,
+    "paisValues": [
+      "MEXICO"
+    ],
+    "paisFilled": 25,
+    "total": "210 contactos",
+    "advActive": true,
+    "advCount": "1",
+    "emptyVisible": false,
+    "emptyTitle": ""
+  }
+}

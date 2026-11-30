@@ -1178,7 +1178,7 @@ export function isDecorated(type, r, key) {
   if (!r || r[key] === undefined || r[key] === null) return false;
   const props = PROP_CACHE[type] || (PROP_CACHE[type] = propertyList(type));
   const p = props.find((x) => x.key === key);
-  if (!p || p.custom || REAL_ONLY.has(key)) return false;
+  if (!p || p.custom || p.hubspot || REAL_ONLY.has(key)) return false; // never decorated (see augment)
   const marks = DECORATED.get(r);
   // augment() wrote it and nobody edited it since (the value is still the one it wrote)
   if (marks) return marks.has(key) && String(r[key]) === marks.get(key);
@@ -1886,7 +1886,9 @@ function augment(type, r) {
   const props = PROP_CACHE[type] || (PROP_CACHE[type] = propertyList(type));
   const marks = new Map();
   for (const p of props) {
-    if (p.custom || REAL_ONLY.has(p.key) || (type === 'companies' && p.key === 'website')) continue; // custom properties and the real-only ones never get sample values
+    // Custom properties, the account's HubSpot properties (HUBSPOT_CUSTOM_METADATA: real data of the account, never
+    // demo) and the real-only ones never get sample values (user, 30-nov-2026: «País» stays empty until real data).
+    if (p.custom || p.hubspot || REAL_ONLY.has(p.key) || (type === 'companies' && p.key === 'website')) continue;
     if (r[p.key] === undefined || r[p.key] === null) { r[p.key] = sampleValue(p, r, type); marks.set(p.key, String(r[p.key])); }
   }
   DECORATED.set(r, marks);

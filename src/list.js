@@ -140,7 +140,10 @@ export function mountList(cfg) {
   // becomes the working set (setPageRows), so selection, inline edits and bulk actions keep working. Whatever
   // the database can't express — or the board, the nested hierarchy, exports, duplicates — loads everything
   // once (ensureFull) and the list goes on in memory as before.
-  const remote = { sig: '', total: 0, seq: 0, timer: null, lastQ: '' };
+  // remote.fallback: the database could not express the current filters, so the rows on screen are filtered
+  // in memory (filtered()) while — or in case — everything can't be loaded; the list never shows a record
+  // that doesn't match the active filters (user, 30-nov-2026: filter País = MEXICO showed the whole list).
+  const remote = { sig: '', total: 0, seq: 0, timer: null, lastQ: '', fallback: false };
   let fullLoading = null;
   const serverMode = () => serverListEnabled(cfg.type) && state.mode !== 'board' && !(state.nested && cfg.hierarchy) && !state.assocFilter;
   // «Ver todos los elementos asociados» from a record page (?assoc=<type>:<id>): only the records linked to that
@@ -200,8 +203,16 @@ export function mountList(cfg) {
       fetchPage(listClient(), cfg.type, spec)
         .then((res) => {
           if (seq !== remote.seq) return;
-          if (!res.exact) { ensureFull(); return; }
+          if (!res.exact) {
+            // Not expressible in the query: load everything and go on in memory. Meanwhile (and if the full
+            // load isn't possible) the page already on screen is filtered in memory with the same conditions.
+            remote.sig = sig;
+            remote.fallback = true;
+            ensureFull().then((loaded) => { if (!loaded) { root.classList.remove('is-loading'); render(); } });
+            return;
+          }
           remote.sig = sig;
+          remote.fallback = false;
           remote.total = res.total;
           setPageRows(cfg.type, res.rows);
           root.classList.remove('is-loading');
@@ -828,8 +839,10 @@ export function mountList(cfg) {
     return list.filter((r) => assoc.every((cond) => conditionMatches(cond, r)) && (!grps.length || grps.some((g) => g.every((cond) => conditionMatches(cond, r)))));
   }
 
+  // In server mode with the fallback on, the rows on screen go through the same in-memory conditions.
+  const serverPage = () => serverMode() && !remote.fallback;
   function filtered() {
-    if (serverMode()) return cfg.rows(); // the page the database returned, already filtered and sorted
+    if (serverPage()) return cfg.rows(); // the page the database returned, already filtered and sorted
     let list = cfg.rows();
     const view = cfg.views.find((v) => v.key === state.base);
     if (view && view.filter) list = list.filter(view.filter);
@@ -1290,11 +1303,12 @@ export function mountList(cfg) {
     const serving = serverMode();
     if (serving) ensureRemote();
     const list = filtered();
-    const total = serving ? remote.total : list.length;
+    const paged = serverPage(); // the page came filtered from the database (otherwise the list is filtered here)
+    const total = paged ? remote.total : list.length;
     const pages = Math.max(1, Math.ceil(total / state.size));
     if (state.page > pages) state.page = pages;
     const start = (state.page - 1) * state.size;
-    const slice = serving ? list : list.slice(start, start + state.size);
+    const slice = paged ? list : list.slice(start, start + state.size);
     const hlStats = highlightStats(list, cols);
     const hlOf = (c, r) => hlCell(c, r, hlStats);
 

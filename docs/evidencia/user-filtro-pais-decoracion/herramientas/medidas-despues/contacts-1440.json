@@ -1,0 +1,28 @@
+{
+  "fase": "despues",
+  "width": 1440,
+  "columna": {
+    "rows": 25,
+    "paisColumn": true,
+    "paisValues": [
+      "—"
+    ],
+    "paisFilled": 0,
+    "total": "420 contactos",
+    "advActive": false,
+    "advCount": "0",
+    "emptyVisible": false,
+    "emptyTitle": ""
+  },
+  "filtro": {
+    "rows": 0,
+    "paisColumn": true,
+    "paisValues": [],
+    "paisFilled": 0,
+    "total": "0 contactos",
+    "advActive": true,
+    "advCount": "1",
+    "emptyVisible": true,
+    "emptyTitle": "No hay contactos que coincidan con los filtros"
+  }
+}
