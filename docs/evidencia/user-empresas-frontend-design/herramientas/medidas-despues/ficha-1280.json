@@ -1,0 +1,182 @@
+{
+  "bodyType": "companies",
+  "grid": {
+    "cols": "300px 768px 44px",
+    "gap": "16px",
+    "display": "grid"
+  },
+  "left": {
+    "w": 300,
+    "h": 1927,
+    "display": "block",
+    "opacity": 1
+  },
+  "right": {
+    "w": 44,
+    "h": 180,
+    "display": "block",
+    "opacity": 1
+  },
+  "center": {
+    "w": 768,
+    "h": 1394,
+    "display": "block",
+    "opacity": 1
+  },
+  "assocRows": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "timeline": true,
+  "titlePen": {
+    "btn": {
+      "w": 15,
+      "h": 15,
+      "display": "flex",
+      "opacity": 1
+    },
+    "glyph": "svg",
+    "svg": {
+      "w": 15,
+      "h": 15,
+      "display": "block",
+      "opacity": 0.85
+    }
+  },
+  "mailCopy": {
+    "btn": {
+      "w": 13,
+      "h": 13,
+      "display": "inline-flex",
+      "opacity": 1
+    },
+    "glyph": "svg",
+    "svg": {
+      "w": 13,
+      "h": 13,
+      "display": "block",
+      "opacity": 0.85
+    }
+  },
+  "phoneCopy": {
+    "btn": {
+      "w": 13,
+      "h": 13,
+      "display": "inline-flex",
+      "opacity": 1
+    },
+    "glyph": "svg",
+    "svg": {
+      "w": 13,
+      "h": 13,
+      "display": "block",
+      "opacity": 0.85
+    }
+  },
+  "assocCopy": {
+    "btn": {
+      "w": 0,
+      "h": 0,
+      "display": "flex",
+      "opacity": 1
+    },
+    "glyph": "svg",
+    "svg": {
+      "w": 0,
+      "h": 0,
+      "display": "block",
+      "opacity": 0.85
+    }
+  },
+  "regen": {
+    "btn": {
+      "w": 22,
+      "h": 22,
+      "display": "flex",
+      "opacity": 1
+    },
+    "glyph": "svg",
+    "svg": {
+      "w": 13,
+      "h": 13,
+      "display": "block",
+      "opacity": 0.85
+    }
+  },
+  "configure": {
+    "btn": {
+      "w": 32,
+      "h": 32,
+      "display": "flex",
+      "opacity": 1
+    },
+    "glyph": "ico.ico--gear",
+    "ico": {
+      "w": 16,
+      "h": 16,
+      "display": "block",
+      "opacity": 0.85
+    }
+  },
+  "customize": {
+    "btn": {
+      "w": 108.2,
+      "h": 52,
+      "display": "flex",
+      "opacity": 1
+    },
+    "text": "Personalizar",
+    "ico": {
+      "w": 16,
+      "h": 16,
+      "display": "block",
+      "opacity": 0.85
+    }
+  },
+  "aboutGear": {
+    "btn": {
+      "w": 32,
+      "h": 32,
+      "display": "flex",
+      "opacity": 1
+    },
+    "ico": {
+      "w": 15,
+      "h": 15,
+      "display": "block",
+      "opacity": 0.85
+    }
+  },
+  "propsPen": {
+    "btn": {
+      "w": 21,
+      "h": 20,
+      "display": "flex",
+      "opacity": 0
+    },
+    "glyph": "svg",
+    "svg": {
+      "w": 13,
+      "h": 13,
+      "display": "block",
+      "opacity": 0.85
+    }
+  },
+  "moreBtn": null,
+  "glyphs": {
+    "✎": 0,
+    "⧉": 0,
+    "↻": 0,
+    "⚙": 0,
+    "⋯": 0,
+    "↑": 0,
+    "↓": 6,
+    "︿": 0,
+    "↗": 5,
+    "⋮": 1
+  }
+}

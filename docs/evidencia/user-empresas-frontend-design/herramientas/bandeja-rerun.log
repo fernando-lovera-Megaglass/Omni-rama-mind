@@ -1,0 +1,58 @@
+[WebServer] (node:6456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+(node:6458) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: bandeja › visual (1.4s)
+(node:6463) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: bandeja › funcional: botones y enlaces responden, sin errores en consola (16.2s)
+
+
+  1) [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: bandeja › visual ──────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      17 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: bandeja.png
+
+    Call log:
+      - Expect "toHaveScreenshot(bandeja.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 17 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 17 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      141 |     test('visual', async ({ page }) => {
+      142 |       await open(page, route);
+    > 143 |       await expect(page).toHaveScreenshot(`${route.id}.png`, { fullPage: false, animations: 'disabled', caret: 'hide' });
+          |                          ^
+      144 |     });
+      145 |
+      146 |     test('funcional: botones y enlaces responden, sin errores en consola', async ({ page, context }) => {
+        at /Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/pantallas.spec.js:143:26
+
+    attachment #1: bandeja (image/png) ─────────────────────────────────────────────────────────────
+    Expected: tests/pantallas.spec.js-snapshots/bandeja-w1440-darwin.png
+    Received: test-results/pantallas-Pantalla-bandeja-visual-w1440/bandeja-actual.png
+    Diff:     test-results/pantallas-Pantalla-bandeja-visual-w1440/bandeja-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/pantallas-Pantalla-bandeja-visual-w1440/error-context.md
+
+  1 failed
+    [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: bandeja › visual ───────────────────────────
+  1 passed (19.1s)

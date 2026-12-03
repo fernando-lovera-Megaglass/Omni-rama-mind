@@ -61,11 +61,22 @@ import { mountQueueBar, dueText, dueClass, completeTaskWithLog } from './task-qu
 import { datetimeInput, reminderText } from './task-reminders.js';
 
 const type = document.body.dataset.type;
-// Icono «Modificar» (DESIGN.md §3, aprobado 25-nov-2026): la ficha de Contactos ya migró (27-nov-2026); los demás
-// objetos conservan el carácter ✎ hasta su propia tarea de homogeneización.
-const PEN = type === 'contacts' ? ACT_ICONS.edit : '✎';
+// Icono «Modificar» (DESIGN.md §3, aprobado 25-nov-2026): la ficha de Contactos migró el 27-nov-2026 y la de Empresas
+// el 2-dic-2026; los demás objetos conservan el carácter ✎ hasta su propia tarea de homogeneización.
+const PEN = ['contacts', 'companies'].includes(type) ? ACT_ICONS.edit : '✎';
+// Copiar, regenerar y engranaje (DESIGN.md §3, sin caracteres como icono): solo Empresas por ahora (2-dic-2026); el
+// engranaje es el icono del sistema .ico--gear, el mismo de «Ver configuración» y «Personalizar la tarjeta».
+const GLYPH = type === 'companies'
+  ? { copy: ACT_ICONS.copy, refresh: ACT_ICONS.refresh, gear: '<span class="ico ico--gear" aria-hidden="true"></span>' }
+  : { copy: '⧉', refresh: '↻', gear: '⚙' };
 const root = '../../';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+// Valor (+ copiar) de una fila de tarjeta de asociación. En Empresas van juntos en .assoc-card__value: si no caben
+// junto a la etiqueta bajan de línea como unidad (DESIGN.md §6 regla 1) y el icono nunca queda solo en otra línea.
+const valueWithCopy = (valueHtml, raw) => {
+  const btn = `<button class="copy" type="button" data-copy="${esc(raw)}" aria-label="Copiar">${GLYPH.copy}</button>`;
+  return type === 'companies' ? `<span class="assoc-card__value">${valueHtml} ${btn}</span>` : `${valueHtml} ${btn}`;
+};
 const opt = (list) => list.map((x) => (Array.isArray(x) ? [x[0], x[1]] : [x, x]));
 const ownerOpts = opt(OWNERS);
 const byId = (list, id) => list.find((r) => Number(r.id) === Number(id));
@@ -695,7 +706,7 @@ function renderHeader() {
   $('rec-name').firstChild.textContent = `${cfg.title(rec)} `;
   $('rec-sub').textContent = cfg.subtitle(rec);
   const mail = cfg.mail(rec);
-  const copyBtn = (v) => `<button class="copy" type="button" data-copy="${esc(v)}" aria-label="Copiar ${esc(v)}" title="Copiar">⧉</button>`;
+  const copyBtn = (v) => `<button class="copy" type="button" data-copy="${esc(v)}" aria-label="Copiar ${esc(v)}" title="Copiar">${GLYPH.copy}</button>`;
   $('rec-mail').innerHTML = mail ? `<a href="${mail.includes('@') ? `mailto:${esc(mail)}` : `https://${esc(mail.replace(/^https?:\/\//, ''))}`}" ${mail.includes('@') ? '' : 'target="_blank" rel="noopener"'}>${esc(mail)}</a> ${copyBtn(mail)} <span class="ext">↗</span>` : '';
   // Phone with its own copy button (the original's company header shows domain and phone side by side).
   const phone = displayPhone(rec.phone || rec.mobilephone || '');
@@ -757,7 +768,7 @@ function summaryText() {
 function renderAi() {
   const s = summaryText();
   const html = `
-    <div class="ai-box__meta">Generado ${s.when} <button class="icon-btn icon-btn--xs" type="button" data-act="summarize" aria-label="Regenerar">↻</button></div>
+    <div class="ai-box__meta">Generado ${s.when} <button class="icon-btn icon-btn--xs" type="button" data-act="summarize" aria-label="Regenerar">${GLYPH.refresh}</button></div>
     ${s.lines.map((l) => `<p>${esc(l)}</p>`).join('')}
     <div class="ai-box__foot"><span class="src">${ACT_ICONS.link} Propiedades y cronología del registro</span><button type="button" data-act="fb-up" aria-label="Útil">${ACT_ICONS.thumbsUp}</button><button type="button" data-act="fb-down" aria-label="No útil">${ACT_ICONS.thumbsDown}</button><button type="button" data-act="copy-summary" aria-label="Copiar">${ACT_ICONS.copy}</button></div>
     <button class="btn btn--pill btn--sm" type="button" data-act="ask">✦ Hacer una pregunta</button>`;
@@ -875,7 +886,7 @@ function assocCard(title, rows, kind) {
             <div class="assoc-card__head">${head(r)}<button class="link-btn assoc-card__unlink" type="button" data-assoc-rm="${r.id}" data-kind="${kind}" title="Desasociar" aria-label="Desasociar ${esc(r.name)}">Desasociar</button></div>
             ${lines.map((k) => (kind === 'deals' && k === 'stage'
               ? `<div class="assoc-card__row"><span class="muted">${esc(kindLabel(kind, k))}:</span> <select class="acard-stage" data-deal-stage="${r.id}" aria-label="Etapa de ${esc(r.name)}">${stagesFor(r.pipeline).map((s) => `<option value="${esc(s[0])}" ${s[0] === r.stage ? 'selected' : ''}>${esc(s[1])}</option>`).join('')}</select></div>`
-              : `<div class="assoc-card__row"><span class="muted">${esc(kindLabel(kind, k))}:</span> <a href="#">${esc(kindValue(kind, k, r))}</a> <button class="copy" type="button" data-copy="${esc(kindValue(kind, k, r))}" aria-label="Copiar">⧉</button></div>`)).join('')}
+              : `<div class="assoc-card__row"><span class="muted">${esc(kindLabel(kind, k))}:</span> ${valueWithCopy(`<a href="#">${esc(kindValue(kind, k, r))}</a>`, kindValue(kind, k, r))}</div>`)).join('')}
             ${assocLabelHtml(kind, r, s, cfg.singular)}
           </div>`,
             )
@@ -1028,7 +1039,7 @@ function renderTabs() {
   $('rec-tabs').innerHTML =
     L.tabs.map((t) => `<button class="rtabs__tab${t.id === activeTabId ? ' is-active' : ''}" role="tab" type="button" data-tab="${t.id}">${esc(t.label)}</button>`).join('') +
     `<div class="menu rtabs__more" hidden><button class="rtabs__tab rtabs__more-btn" type="button" aria-haspopup="true" aria-expanded="false">Más <span class="caret"></span></button><div class="menu__panel menu__panel--right" id="rec-tabs-more"></div></div>` +
-    `<button class="rtabs__custom" type="button" data-act="customize">⚙ Personalizar</button>`;
+    `<button class="rtabs__custom" type="button" data-act="customize">${GLYPH.gear} Personalizar</button>`;
   wireMenus($('rec-tabs'));
   fitTabs();
 }
@@ -1100,7 +1111,7 @@ function middleCardHtml(id) {
   const label = (CATALOG[id] || { label: id }).label;
   switch (id) {
     case 'insights':
-      return `<div class="card"><div class="card__head"><h3 class="card__title">Resumen de ${esc(cfg.label.toLowerCase())}</h3><span class="card__tools"><span class="muted">Datos del registro</span><button class="icon-btn" type="button" data-act="customize" aria-label="Configurar">⚙</button></span></div><div class="ai-box" id="ai-summary"></div></div>`;
+      return `<div class="card"><div class="card__head"><h3 class="card__title">Resumen de ${esc(cfg.label.toLowerCase())}</h3><span class="card__tools"><span class="muted">Datos del registro</span><button class="icon-btn" type="button" data-act="customize" aria-label="Configurar">${GLYPH.gear}</button></span></div><div class="ai-box" id="ai-summary"></div></div>`;
     case 'recent':
       return `<div class="card"><div class="card__head"><h3 class="card__title">Actividades recientes</h3><span class="card__tools"><span class="muted">Datos del registro</span></span></div>
         <div id="recent-tl"></div></div>`;

@@ -78,7 +78,8 @@ for (const type of ['contacts', 'companies', 'deals', 'tickets']) {
   await wait(60);
   const rows = [...document.querySelectorAll('.assoc-card .assoc-card__row')];
   if (!rows.length) fail(`${type}: association rows on the record`);
-  const bad = rows.filter((row) => { const first = row.firstElementChild; return !(first && first.classList.contains('muted') && /:$/.test(first.textContent.trim())) || !row.querySelector(':scope > a, :scope > select.acard-stage'); });
+  // Empresas (2-dic-2026): el valor y su botón de copiar van juntos en .assoc-card__value (el icono nunca baja solo de línea).
+  const bad = rows.filter((row) => { const first = row.firstElementChild; return !(first && first.classList.contains('muted') && /:$/.test(first.textContent.trim())) || !row.querySelector(':scope > a, :scope > select.acard-stage, :scope > .assoc-card__value > a'); });
   if (bad.length) fail(`${type}: every row is a .muted label ending in «:» followed by a value (${bad.length} differ)`);
   const stage = rows.find((row) => /Etapa del negocio:/.test(row.textContent));
   if (type === 'contacts' && (!stage || !stage.querySelector(':scope > select.acard-stage'))) fail('contacts: the deal card row «Etapa del negocio:» exists with its stage select as the value');

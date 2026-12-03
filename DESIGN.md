@@ -338,6 +338,19 @@ definición oficial y la meta de la migración por módulos:
 8. **Títulos: h1 22px/600 en todas las pantallas**; h2 16px/600; el 24 de
    Workflows baja y el 20 de Datos sube.
 
+**Estado de la migración por módulos** (solo bajo `body[data-type="…"]` de cada módulo):
+- **Contactos** (lista y ficha, 27-nov-2026): medidas de §2/§5 e icono `edit` donde iba el carácter ✎.
+- **Empresas** (lista y ficha, 2-dic-2026, aprobado por el usuario «ponlo todo de acuerdo al design.md»): lo mismo
+  que Contactos y, además, en la ficha: copiar = `copy` 13px en línea junto al valor (cabecera y tarjetas de
+  asociación), regenerar = `refresh` 13px en el botón de icono xs de 22px, y los engranajes «Configurar» (botón de
+  icono de 32) y «Personalizar» (barra de pestañas) con el icono del sistema `.ico--gear` 16px. En las filas de
+  tarjeta de asociación el valor y su copiar van juntos (`.assoc-card__value`): si no caben junto a la etiqueta bajan
+  de línea como unidad (§6 regla 1), nunca el icono solo.
+- **Negocios, Tickets y Tareas**: pendientes; conservan ✎ ⧉ ↻ ⚙ hasta su propia tarea.
+- **Pendiente en todos los módulos** (caracteres que siguen usándose como icono, por una tarea aparte): «⋯» (más
+  opciones), «↑ ↓ ⇅» (ordenar), «︿» (mostrar u ocultar filtros), «+» (añadir filtro / columna / crear tareas),
+  «↗» (enlace externo), «⋮» (menú de columna y acciones de actividad), «✦» (asistente).
+
 ## 6. Reglas de uso
 
 0. **Teléfonos: un solo formato en toda la app** (aprobado por el usuario,
