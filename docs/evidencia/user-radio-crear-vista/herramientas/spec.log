@@ -1,0 +1,19 @@
+[WebServer] (node:58649) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 8 tests using 1 worker
+
+(node:58651) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [w1440] › tests/radio-crear-vista.spec.js:11:3 › «Crear vista» de contacts: radios de 16px con el color de enlace, se eligen y la vista se crea (588ms)
+  ✓  2 [w1440] › tests/radio-crear-vista.spec.js:11:3 › «Crear vista» de companies: radios de 16px con el color de enlace, se eligen y la vista se crea (594ms)
+  ✓  3 [w1440] › tests/radio-crear-vista.spec.js:11:3 › «Crear vista» de deals: radios de 16px con el color de enlace, se eligen y la vista se crea (642ms)
+  ✓  4 [w1440] › tests/radio-crear-vista.spec.js:38:1 › panel «Todos los filtros» de Contactos: las casillas de «es cualquiera de» no se deforman (544ms)
+(node:58661) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [w1280] › tests/radio-crear-vista.spec.js:11:3 › «Crear vista» de contacts: radios de 16px con el color de enlace, se eligen y la vista se crea (621ms)
+  ✓  6 [w1280] › tests/radio-crear-vista.spec.js:11:3 › «Crear vista» de companies: radios de 16px con el color de enlace, se eligen y la vista se crea (644ms)
+  ✓  7 [w1280] › tests/radio-crear-vista.spec.js:11:3 › «Crear vista» de deals: radios de 16px con el color de enlace, se eligen y la vista se crea (624ms)
+  ✓  8 [w1280] › tests/radio-crear-vista.spec.js:38:1 › panel «Todos los filtros» de Contactos: las casillas de «es cualquiera de» no se deforman (578ms)
+
+  8 passed (6.3s)

@@ -1,0 +1,23 @@
+[WebServer] (node:58106) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:58108) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[antes 1440] companies radios: [{"value":"private","checked":true,"w":13,"h":40,"accent":"auto","radius":"50%","padding":"0px","border":"0px","marginTop":"3px"},{"value":"team","checked":false,"w":13,"h":40,"accent":"auto","radius":"50%","padding":"0px","border":"0px","marginTop":"3px"},{"value":"all","checked":false,"w":13,"h":40,"accent":"auto","radius":"50%","padding":"0px","border":"0px","marginTop":"3px"}] | labels: [{"h":65,"w":372},{"h":65,"w":372},{"h":65,"w":372}] | calls: undefined
+  ✓  1 [w1440] › ../../../../../../private/tmp/rv-w/tests/capturas.spec.js:41:1 › antes: cajón «Crear vista» en las listas y en Llamadas (2.3s)
+[antes 1440] deformados (2):
+  contactos-filtros-avanzados: checkbox  13×36 label.advc__check
+  contactos-filtros-avanzados: checkbox  13×36 label.advc__check
+  ✓  2 [w1440] › ../../../../../../private/tmp/rv-w/tests/capturas.spec.js:81:1 › antes: barrido de radios y casillas en todas las pantallas (21.3s)
+(node:58125) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[antes 1280] companies radios: [{"value":"private","checked":true,"w":13,"h":40,"accent":"auto","radius":"50%","padding":"0px","border":"0px","marginTop":"3px"},{"value":"team","checked":false,"w":13,"h":40,"accent":"auto","radius":"50%","padding":"0px","border":"0px","marginTop":"3px"},{"value":"all","checked":false,"w":13,"h":40,"accent":"auto","radius":"50%","padding":"0px","border":"0px","marginTop":"3px"}] | labels: [{"h":65,"w":372},{"h":65,"w":372},{"h":65,"w":372}] | calls: undefined
+  ✓  3 [w1280] › ../../../../../../private/tmp/rv-w/tests/capturas.spec.js:41:1 › antes: cajón «Crear vista» en las listas y en Llamadas (2.3s)
+[antes 1280] deformados (2):
+  contactos-filtros-avanzados: checkbox  13×36 label.advc__check
+  contactos-filtros-avanzados: checkbox  13×36 label.advc__check
+  ✓  4 [w1280] › ../../../../../../private/tmp/rv-w/tests/capturas.spec.js:81:1 › antes: barrido de radios y casillas en todas las pantallas (21.5s)
+
+  4 passed (49.1s)

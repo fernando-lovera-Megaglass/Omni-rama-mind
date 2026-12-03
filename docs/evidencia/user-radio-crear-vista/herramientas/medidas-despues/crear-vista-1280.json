@@ -1,0 +1,257 @@
+{
+  "contacts": {
+    "radios": [
+      {
+        "value": "private",
+        "checked": true,
+        "w": 16,
+        "h": 16,
+        "accent": "rgb(0, 97, 98)",
+        "radius": "50%",
+        "padding": "0px",
+        "border": "0px",
+        "marginTop": "3px"
+      },
+      {
+        "value": "team",
+        "checked": false,
+        "w": 16,
+        "h": 16,
+        "accent": "rgb(0, 97, 98)",
+        "radius": "50%",
+        "padding": "0px",
+        "border": "0px",
+        "marginTop": "3px"
+      },
+      {
+        "value": "all",
+        "checked": false,
+        "w": 16,
+        "h": 16,
+        "accent": "rgb(0, 97, 98)",
+        "radius": "50%",
+        "padding": "0px",
+        "border": "0px",
+        "marginTop": "3px"
+      }
+    ],
+    "labels": [
+      {
+        "h": 62,
+        "w": 372
+      },
+      {
+        "h": 62,
+        "w": 372
+      },
+      {
+        "h": 62,
+        "w": 372
+      }
+    ]
+  },
+  "companies": {
+    "radios": [
+      {
+        "value": "private",
+        "checked": true,
+        "w": 16,
+        "h": 16,
+        "accent": "rgb(0, 97, 98)",
+        "radius": "50%",
+        "padding": "0px",
+        "border": "0px",
+        "marginTop": "3px"
+      },
+      {
+        "value": "team",
+        "checked": false,
+        "w": 16,
+        "h": 16,
+        "accent": "rgb(0, 97, 98)",
+        "radius": "50%",
+        "padding": "0px",
+        "border": "0px",
+        "marginTop": "3px"
+      },
+      {
+        "value": "all",
+        "checked": false,
+        "w": 16,
+        "h": 16,
+        "accent": "rgb(0, 97, 98)",
+        "radius": "50%",
+        "padding": "0px",
+        "border": "0px",
+        "marginTop": "3px"
+      }
+    ],
+    "labels": [
+      {
+        "h": 62,
+        "w": 372
+      },
+      {
+        "h": 62,
+        "w": 372
+      },
+      {
+        "h": 62,
+        "w": 372
+      }
+    ]
+  },
+  "deals": {
+    "radios": [
+      {
+        "value": "private",
+        "checked": true,
+        "w": 16,
+        "h": 16,
+        "accent": "rgb(0, 97, 98)",
+        "radius": "50%",
+        "padding": "0px",
+        "border": "0px",
+        "marginTop": "3px"
+      },
+      {
+        "value": "team",
+        "checked": false,
+        "w": 16,
+        "h": 16,
+        "accent": "rgb(0, 97, 98)",
+        "radius": "50%",
+        "padding": "0px",
+        "border": "0px",
+        "marginTop": "3px"
+      },
+      {
+        "value": "all",
+        "checked": false,
+        "w": 16,
+        "h": 16,
+        "accent": "rgb(0, 97, 98)",
+        "radius": "50%",
+        "padding": "0px",
+        "border": "0px",
+        "marginTop": "3px"
+      }
+    ],
+    "labels": [
+      {
+        "h": 62,
+        "w": 372
+      },
+      {
+        "h": 62,
+        "w": 372
+      },
+      {
+        "h": 62,
+        "w": 372
+      }
+    ]
+  },
+  "tickets": {
+    "radios": [
+      {
+        "value": "private",
+        "checked": true,
+        "w": 16,
+        "h": 16,
+        "accent": "rgb(0, 97, 98)",
+        "radius": "50%",
+        "padding": "0px",
+        "border": "0px",
+        "marginTop": "3px"
+      },
+      {
+        "value": "team",
+        "checked": false,
+        "w": 16,
+        "h": 16,
+        "accent": "rgb(0, 97, 98)",
+        "radius": "50%",
+        "padding": "0px",
+        "border": "0px",
+        "marginTop": "3px"
+      },
+      {
+        "value": "all",
+        "checked": false,
+        "w": 16,
+        "h": 16,
+        "accent": "rgb(0, 97, 98)",
+        "radius": "50%",
+        "padding": "0px",
+        "border": "0px",
+        "marginTop": "3px"
+      }
+    ],
+    "labels": [
+      {
+        "h": 62,
+        "w": 372
+      },
+      {
+        "h": 62,
+        "w": 372
+      },
+      {
+        "h": 62,
+        "w": 372
+      }
+    ]
+  },
+  "tasks": {
+    "radios": [
+      {
+        "value": "private",
+        "checked": true,
+        "w": 16,
+        "h": 16,
+        "accent": "rgb(0, 97, 98)",
+        "radius": "50%",
+        "padding": "0px",
+        "border": "0px",
+        "marginTop": "3px"
+      },
+      {
+        "value": "team",
+        "checked": false,
+        "w": 16,
+        "h": 16,
+        "accent": "rgb(0, 97, 98)",
+        "radius": "50%",
+        "padding": "0px",
+        "border": "0px",
+        "marginTop": "3px"
+      },
+      {
+        "value": "all",
+        "checked": false,
+        "w": 16,
+        "h": 16,
+        "accent": "rgb(0, 97, 98)",
+        "radius": "50%",
+        "padding": "0px",
+        "border": "0px",
+        "marginTop": "3px"
+      }
+    ],
+    "labels": [
+      {
+        "h": 62,
+        "w": 372
+      },
+      {
+        "h": 62,
+        "w": 372
+      },
+      {
+        "h": 62,
+        "w": 372
+      }
+    ]
+  }
+}
