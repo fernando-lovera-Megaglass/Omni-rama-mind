@@ -1,0 +1,2 @@
+PASS: local SQL migration, idempotence, reload, reciprocal membership, append and unlink for deals/tickets
+PASS: actual record add/remove handlers, both directions, deals and tickets

@@ -690,6 +690,14 @@ const TABLE_COLS = {
 const EMPTY_AS_NULL = new Set(['queue_id', 'parent_id', 'parent_company_id', 'company_id', 'contact_id', 'employees', 'revenue', 'amount', 'created', 'last_activity', 'close_date', 'due']);
 // Integer columns: a decimal (an import that read «1.200» as 1.2, a typed «12,5») would be refused by Postgres.
 const INTEGER_COLS = new Set(['employees']);
+// What a real column receives, for inserts (toDb) and updates (setField) alike: '' → null where Postgres refuses
+// an empty string (bigint, numeric, timestamp: EMPTY_AS_NULL) and integers rounded (INTEGER_COLS). «Desasociar»
+// writes '' in company_id / contact_id: sent as '' the UPDATE was rejected while the UI said it was done (2-dic-2026).
+const dbValue = (col, v) => {
+  if (v === '' && EMPTY_AS_NULL.has(col)) return null;
+  if (INTEGER_COLS.has(col) && v !== null && v !== '' && Number.isFinite(Number(v))) return Math.round(Number(v));
+  return v;
+};
 // Where a record field lives in Supabase: a real column, or inside the `extra` jsonb (the filter panel
 // translates its conditions into the query with this). { column, json } — json true when it is extra->>key.
 export function dbColumnFor(type, key) {
@@ -707,7 +715,7 @@ function toDb(type, rec, keepProps = false) {
   for (const [k, v] of Object.entries(rec)) {
     if (v === undefined || k === 'extra') continue;
     const col = (CAMEL_TO_DB[type] && CAMEL_TO_DB[type][k]) || k;
-    if (TABLE_COLS[type].includes(col)) out[col] = v === '' && EMPTY_AS_NULL.has(col) ? null : INTEGER_COLS.has(col) && v !== null && v !== '' && Number.isFinite(Number(v)) ? Math.round(Number(v)) : v;
+    if (TABLE_COLS[type].includes(col)) out[col] = dbValue(col, v);
     else if (keepProps || !propKeys.has(k)) extra[k] = v;
   }
   out.extra = extra;
@@ -938,27 +946,34 @@ export function setField(type, id, field, value, opts = {}) {
   }
   if (dbLive) {
     const rec = (dbRows[type] || []).find((r) => Number(r.id) === Number(id));
+    // Optimistic: the cache changes now. If the database refuses the UPDATE, the fields go back to what they
+    // were (the UI must not keep showing a change that was never saved), reportDbError shows the error and the
+    // returned promise resolves { ok: false } so the caller does not log or announce a success (2-dic-2026).
+    const previous = rec ? Object.fromEntries([field, ...Object.keys(closePatch)].map((k) => [k, rec[k]])) : null;
     if (rec) Object.assign(rec, { [field]: value }, closePatch);
     bump();
     const col = (CAMEL_TO_DB[type] && CAMEL_TO_DB[type][field]) || field;
-    dbWrite(async () => {
+    const refused = (what, error) => {
+      if (rec && previous) { Object.assign(rec, previous); bump(); }
+      reportDbError(what, error);
+      return { ok: false, error };
+    };
+    const written = dbWrite(async () => {
       if (TABLE_COLS[type].includes(col)) {
-        const stored = INTEGER_COLS.has(col) && value !== null && value !== '' && Number.isFinite(Number(value)) ? Math.round(Number(value)) : value;
-        const { error } = await supabase.from(type).update({ [col]: stored, ...(closePatch.closeDate ? { close_date: closePatch.closeDate } : {}) }).eq('id', id);
-        if (error) reportDbError(`actualizar ${type}`, error);
-        else if (type === 'tasks' && field === 'status' && value === 'done') {
-          await resumeTaskSequence(findRecord('tasks', id), completedAt);
-        }
-      } else {
-        const { data: row, error: readErr } = await supabase.from(type).select('extra').eq('id', id).single();
-        if (readErr) { console.error('[supabase] read extra', type, readErr); return; }
-        const extra = { ...(row?.extra || {}), [field]: value };
-        const { error } = await supabase.from(type).update({ extra }).eq('id', id);
-        if (error) console.error('[supabase] update extra', type, error);
+        const { error } = await supabase.from(type).update({ [col]: dbValue(col, value), ...(closePatch.closeDate ? { close_date: closePatch.closeDate } : {}) }).eq('id', id);
+        if (error) return refused(`actualizar ${type}`, error);
+        if (type === 'tasks' && field === 'status' && value === 'done') await resumeTaskSequence(findRecord('tasks', id), completedAt);
+        return { ok: true };
       }
+      const { data: row, error: readErr } = await supabase.from(type).select('extra').eq('id', id).single();
+      if (readErr) return refused(`leer ${type}`, readErr);
+      const extra = { ...(row?.extra || {}), [field]: value };
+      const { error } = await supabase.from(type).update({ extra }).eq('id', id);
+      if (error) return refused(`actualizar ${type}`, error);
+      return { ok: true };
     });
     afterSet(type, id, field, value, opts, previousValue);
-    return;
+    return written;
   }
   const o = getOverrides(type);
   o[id] = { ...(o[id] || {}), [field]: value, ...closePatch };
@@ -968,6 +983,7 @@ export function setField(type, id, field, value, opts = {}) {
     dbWrite(() => resumeTaskSequence(task, completedAt));
   }
   afterSet(type, id, field, value, opts, previousValue);
+  return Promise.resolve({ ok: true }); // local mode never refuses: same shape as the live write
 }
 
 // ---------- papelera (soft-delete): contacts, companies, deals and tickets keep their rows with deleted_at ----------

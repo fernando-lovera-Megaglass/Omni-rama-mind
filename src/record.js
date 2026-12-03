@@ -1515,21 +1515,24 @@ function renderAssocDrawer() {
     </div>`;
   wireMenus(el);
 }
-function saveMultiAssociation(kind, other, label, remove = false) {
+// `track`: an array that collects the promises of the writes (setField resolves { ok }) when the caller needs the
+// database's confirmation before announcing the change (unlinkAssociation).
+function saveMultiAssociation(kind, other, label, remove = false, track = null) {
   const forward = isMultiAssociation(type, kind);
   if (!forward && !isMultiAssociation(kind, type)) return false;
+  const w = (p) => { if (track && p && typeof p.then === 'function') track.push(p); };
   const ownerType = forward ? type : kind;
   const owner = findRecord(ownerType, forward ? rec.id : other.id);
   const targetKind = forward ? kind : type;
   const target = forward ? other : rec;
   const patch = associationPatch(owner, targetKind, target, label, remove);
-  for (const [key, value] of Object.entries(patch)) setField(ownerType, owner.id, key, value);
-  if (targetKind === 'companies') setField(ownerType, owner.id, 'company', byId(allCompanies(), patch.companyId)?.name || '');
+  for (const [key, value] of Object.entries(patch)) w(setField(ownerType, owner.id, key, value));
+  if (targetKind === 'companies') w(setField(ownerType, owner.id, 'company', byId(allCompanies(), patch.companyId)?.name || ''));
   // Clear legacy reverse copies too, so removal cannot resurrect a link.
   if (remove) {
-    setField(targetKind, target.id, `assoc_${ownerType}`, (target[`assoc_${ownerType}`] || []).filter(id => Number(id) !== Number(owner.id)));
+    w(setField(targetKind, target.id, `assoc_${ownerType}`, (target[`assoc_${ownerType}`] || []).filter(id => Number(id) !== Number(owner.id))));
     const labels = { ...target[`assoc_labels_${ownerType}`] }; delete labels[owner.id];
-    setField(targetKind, target.id, `assoc_labels_${ownerType}`, labels);
+    w(setField(targetKind, target.id, `assoc_labels_${ownerType}`, labels));
   }
   return true;
 }
@@ -1611,31 +1614,44 @@ function unlinkAssociation(kind, otherId) {
   const other = byId(ALL[kind](), otherId);
   if (!other) return;
   if (!window.confirm(`¿Desasociar «${other.name}» de ${cfg.title(rec)}?`)) return;
-  if (saveMultiAssociation(kind, other, '', true)) {
+  // The page repaints at once (optimistic cache), but the «desasociado» event and the toast wait for the database
+  // to confirm every write: if it refuses one, setField has put the record back as it was and shown the error,
+  // and nothing claims a success (bug of 2-dic-2026: '' in company_id / contact_id was rejected while the
+  // activity and the toast said it was done).
+  const writes = [];
+  const w = (p) => { if (p && typeof p.then === 'function') writes.push(p); };
+  const announce = (label, text) => {
     rec = findRecord(type, id);
-    logAssociation(kind, other, 'remove');
     renderAll();
-    toast('Asociación eliminada');
+    Promise.all(writes)
+      .then((results) => {
+        rec = findRecord(type, id);
+        if (results.some((r) => r && r.ok === false)) { renderAll(); return; }
+        logAssociation(kind, other, 'remove', label);
+        renderAll();
+        toast(text);
+      })
+      .catch(() => { rec = findRecord(type, id); renderAll(); });
+  };
+  if (saveMultiAssociation(kind, other, '', true, writes)) {
+    announce('', 'Asociación eliminada');
     return;
   }
   const oid = Number(other.id);
   const lab = { ...(rec[`assoc_labels_${kind}`] || {}) };
   const label = lab[oid] || lab[String(oid)] || other.assocLabel || 'Sin etiqueta';
   delete lab[oid]; delete lab[String(oid)];
-  setField(type, rec.id, `assoc_${kind}`, (rec[`assoc_${kind}`] || []).map(Number).filter((x) => x !== oid));
-  setField(type, rec.id, `assoc_labels_${kind}`, lab);
-  if (type === 'contacts' && kind === 'companies' && Number(rec.companyId) === oid) { setField('contacts', rec.id, 'companyId', ''); setField('contacts', rec.id, 'company', ''); }
-  if (type === 'companies' && kind === 'contacts' && Number(other.companyId) === Number(rec.id)) { setField('contacts', oid, 'companyId', ''); setField('contacts', oid, 'company', ''); }
-  if (type === 'contacts' && ['deals', 'tickets', 'tasks'].includes(kind) && Number(other.contactId) === Number(rec.id)) { setField(kind, oid, 'contactId', ''); if (kind === 'tasks') setField(kind, oid, 'contact', ''); }
-  if (type === 'companies' && ['deals', 'tickets'].includes(kind) && Number(other.companyId) === Number(rec.id)) { setField(kind, oid, 'companyId', ''); setField(kind, oid, 'company', ''); }
-  if (['deals', 'tickets', 'tasks'].includes(type) && kind === 'contacts' && Number(rec.contactId) === oid) { setField(type, rec.id, 'contactId', ''); if (type === 'tasks') setField(type, rec.id, 'contact', ''); }
-  if (['deals', 'tickets'].includes(type) && kind === 'companies' && Number(rec.companyId) === oid) { setField(type, rec.id, 'companyId', ''); setField(type, rec.id, 'company', ''); }
+  w(setField(type, rec.id, `assoc_${kind}`, (rec[`assoc_${kind}`] || []).map(Number).filter((x) => x !== oid)));
+  w(setField(type, rec.id, `assoc_labels_${kind}`, lab));
+  if (type === 'contacts' && kind === 'companies' && Number(rec.companyId) === oid) { w(setField('contacts', rec.id, 'companyId', '')); w(setField('contacts', rec.id, 'company', '')); }
+  if (type === 'companies' && kind === 'contacts' && Number(other.companyId) === Number(rec.id)) { w(setField('contacts', oid, 'companyId', '')); w(setField('contacts', oid, 'company', '')); }
+  if (type === 'contacts' && ['deals', 'tickets', 'tasks'].includes(kind) && Number(other.contactId) === Number(rec.id)) { w(setField(kind, oid, 'contactId', '')); if (kind === 'tasks') w(setField(kind, oid, 'contact', '')); }
+  if (type === 'companies' && ['deals', 'tickets'].includes(kind) && Number(other.companyId) === Number(rec.id)) { w(setField(kind, oid, 'companyId', '')); w(setField(kind, oid, 'company', '')); }
+  if (['deals', 'tickets', 'tasks'].includes(type) && kind === 'contacts' && Number(rec.contactId) === oid) { w(setField(type, rec.id, 'contactId', '')); if (type === 'tasks') w(setField(type, rec.id, 'contact', '')); }
+  if (['deals', 'tickets'].includes(type) && kind === 'companies' && Number(rec.companyId) === oid) { w(setField(type, rec.id, 'companyId', '')); w(setField(type, rec.id, 'company', '')); }
   // tickets ↔ deals is kept on both records: clear the other side too
-  if ((type === 'tickets' && kind === 'deals') || (type === 'deals' && kind === 'tickets')) setField(kind, oid, `assoc_${type}`, (other[`assoc_${type}`] || []).map(Number).filter((x) => x !== Number(rec.id)));
-  rec = findRecord(type, id);
-  logAssociation(kind, other, 'remove', label);
-  renderAll();
-  toast(`${KIND_META[kind].s} desasociad${ASSOC_GENDER[kind] || 'o'}`);
+  if ((type === 'tickets' && kind === 'deals') || (type === 'deals' && kind === 'tickets')) w(setField(kind, oid, `assoc_${type}`, (other[`assoc_${type}`] || []).map(Number).filter((x) => x !== Number(rec.id))));
+  announce(label, `${KIND_META[kind].s} desasociad${ASSOC_GENDER[kind] || 'o'}`);
 }
 // The rows of «Ver historial de asociaciones»: the real association / dissociation events (newest first),
 // plus the older «<Tipo> asociados: …» entries logged before the events carried their target.

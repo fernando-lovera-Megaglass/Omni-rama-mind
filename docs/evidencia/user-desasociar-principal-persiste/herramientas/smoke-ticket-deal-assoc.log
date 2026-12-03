@@ -1,0 +1,9 @@
+[ticket-deal-assoc] diseños: negocios → tarjeta «Tickets», tickets → tarjeta «Negocios» (diseño, catálogo y vista previa)
+[ticket-deal-assoc] panel «Crear ticket»: sección «Negocios», búsqueda por nombre, fila con etiqueta y casilla de cronología
+[ticket-deal-assoc] creado: ticket 1001 ↔ negocio 1001 (assoc_deals / assoc_tickets) + entrada en la cronología del negocio
+[ticket-deal-assoc] ficha del negocio: «Tickets (1)»; ficha del ticket: «Negocios (1)»; ambas enlazan al otro registro
+[ticket-deal-assoc] Desasociar desde el ticket → ambos lados vacíos, evento «Negocio desasociado», «Tickets (0)» en el negocio
+[ticket-deal-assoc] ficha del negocio › + Agregar → ambos lados, evento «Ticket asociado», «Negocios (1)» en el ticket
+[ticket-deal-assoc] recarga: assoc_deals y assoc_tickets siguen en el almacenamiento
+[ticket-deal-assoc] Desasociar desde el negocio → ambos lados vacíos, «Negocios (0)» en el ticket
+[ticket-deal-assoc] OK

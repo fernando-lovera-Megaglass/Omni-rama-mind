@@ -1,0 +1,7 @@
+
+Running 2 tests using 1 worker
+
+  ✓  1 [w1440] › tests/desasociar-principal.spec.js:8:1 › ficha de contacto: Desasociar empresa principal → tarjeta, cronología y toast coinciden y persiste (739ms)
+  ✓  2 [w1280] › tests/desasociar-principal.spec.js:8:1 › ficha de contacto: Desasociar empresa principal → tarjeta, cronología y toast coinciden y persiste (751ms)
+
+  2 passed (3.0s)

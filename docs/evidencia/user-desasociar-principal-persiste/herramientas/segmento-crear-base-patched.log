@@ -1,0 +1,7 @@
+
+Running 2 tests using 1 worker
+
+  ✓  1 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: segmento-crear › visual (902ms)
+  ✓  2 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: segmento-crear › funcional: botones y enlaces responden, sin errores en consola (7.1s)
+
+  2 passed (9.3s)

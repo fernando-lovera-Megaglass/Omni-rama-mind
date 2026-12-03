@@ -3392,7 +3392,7 @@
     },
     {
       "id": "user-desasociar-principal-persiste",
-      "status": "pending",
+      "status": "review",
       "createdAt": "2026-12-02T18:53:47",
       "requestedBy": "user",
       "title": "Desasociar contacto/empresa principal no persiste en la base (la UI miente)",

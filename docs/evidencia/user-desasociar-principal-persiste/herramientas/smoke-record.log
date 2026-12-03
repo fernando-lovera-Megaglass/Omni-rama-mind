@@ -1,0 +1,44 @@
+[contacts] body attrs parsed: contacts
+[contacts] name: Nuria Prieto | props rows: 21 | assoc cards: 1
+[contacts] acciones: Seguir | Ver todas las propiedades | Ver el historial de la propiedad | Ver historial de asociaciones | Revisar asociaciones | ✦ Resumir | Buscar en Google ↗ | Gestionar suscripción de marketing | Restaurar actividades eliminadas | Ver acceso a los registros | Fusionar | Clonar | Eliminar | Exportar datos de contacto | Editar mi firma de correo
+[contacts]   follow: modal=false title="—"
+[contacts]   all-props: modal=false title="—"
+[contacts]   prop-history: modal=true title="Historial de la propiedad"
+[contacts]   assoc-history: modal=true title="Historial de asociaciones"
+[contacts]   review-assoc: modal=false title="Historial de asociaciones"
+[contacts]   summarize: modal=false title="Historial de asociaciones"
+[contacts] window.open -> https://www.google.com/search?q=Nuria%20Prieto
+[contacts]   google: modal=false title="Historial de asociaciones"
+[contacts]   unsubscribe: modal=true title="Suscripción de marketing"
+[contacts]   restore-activity: modal=true title="Restaurar actividades eliminadas"
+[contacts]   access: modal=true title="Acceso a los registros"
+[contacts]   merge: modal=true title="Fusionar contacto"
+[contacts]   export: modal=false title="Fusionar contacto"
+[contacts] follow label now: Dejar de seguir
+[contacts] history entries: 0
+[contacts] all-props groups: 11 | pane hidden? false
+[contacts] timeline items: 4
+[contacts] more menu open: true | items: 10
+[contacts] search "negocio" visible items: Crear negocio
+[contacts] linkedin submenu open: true
+[contacts] quick order now: Nota | Correo | Llamar | Reunión | Tarea
+[contacts] assoc drawer open: true | title: Agregar Empresa existente | rows: 10 | count: 35 Empresas
+[contacts] after search rows: 10 | next disabled: true
+[contacts] next enabled after pick: true
+[contacts] step 2 title: Etiquetas de asociación | label selects: 1
+[contacts] drawer closed: true | assoc cards before/after: 1 / 2 | stored: [7,1]
+[contacts] create tab title: Crear Empresa | fields: 3
+[contacts] card editor: Personalizar la tarjeta de propiedades | groups: 11 | selected: 21
+[contacts] search "ciudad" -> options: Ciudad | Ciudad según IP
+[contacts] card title now: Información clave | props before/after: 21 / 22 | stored: yes
+[contacts] after reset title: Acerca de este objeto | props: 21
+[contacts] assoc card tools: true | label chips: 1
+[contacts] card drawer open: true | title: Editar tarjeta predeterminada | props rows: 3 | add btn: Agregar propiedades (3/6)
+[contacts] after add rows: 4 | preview lines on first card: 0
+[contacts] preview title live: Mis negocios (2)
+[contacts] saved: {"title":"Mis negocios","props":["name","domain","phone","hs_additional_domains"],"quick":true,"sortKey":"created","sortDir":1,"filters":[],"internal":"Empresas Tarjeta de asociación (Contactos)"} | card title now: ⌄ Mis negocios (2)
+[contacts] inline search shown: true
+[contacts] side collapsed: true | tip: Expandir columna derecha | stored: {"right":"collapsed"}
+[contacts] side expanded again: true | tip: Contraer columna derecha
+[contacts] about collapsed? true
+[contacts] OK

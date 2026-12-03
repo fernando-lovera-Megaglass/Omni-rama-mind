@@ -1,0 +1,13 @@
+[desasociar:live] usuario SMOKE con sesión (smoke.desasociar.mx6wtxhz@megaglass.us)
+[desasociar:live] empresa 40, contacto 424 (company_id 40), negocio 151 (contact_id 424, company_id 40)
+[desasociar:live] contacto › Desasociar empresa principal: company_id NULL en la base, 1 actividad «Empresa desasociada», toast «Empresa desasociada»
+[desasociar:live] negocio › Desasociar contacto: contact_id NULL en la base, 1 actividad, toast «Asociación eliminada»
+[supabase] actualizar deals { message: 'SMOKE: rechazo simulado de PostgREST' }
+[supabase] actualizar deals { message: 'SMOKE: rechazo simulado de PostgREST' }
+[supabase] actualizar deals { message: 'SMOKE: rechazo simulado de PostgREST' }
+[supabase] actualizar deals { message: 'SMOKE: rechazo simulado de PostgREST' }
+[desasociar:live] negocio › Desasociar empresa con la base rechazando: company_id intacto, 0 actividades, registro y tarjeta restaurados, toast «No se pudo guardar en la base de datos (actualizar deals): SMOKE: rechazo simulado de PostgREST»
+[desasociar:live] OK
+[desasociar:live] limpieza: registros SMOKE y usuario eliminados
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document

@@ -1,0 +1,8 @@
+[company-record] header: Cristales Norte | cristalesnorte.com ↗ | +34 974 542 329 | copy buttons: 2 | quick actions: Nota, Correo, Llamar, Tarea, Reunión, Más
+[company-record] copied: +34 974 542 329
+[company-record] card title: Información clave | fields: Nombre · Dirección · Ciudad · Propietario · Etapa del ciclo de vida · Estado del lead · Sector · Tipo de Cliente · Último contacto · Cuenta objetivo · Productos de interés · Negocios asociados · Dominio · Dominios adicionales · Número de teléfono · Empleados · Ingresos anuales · Fecha de creación · Fecha de la próxima actividad
+[company-record] Negocios asociados: 5 (count 5) | editable? false | Personalizar: true
+[company-record] tabs: Información | Descripción | Actividades | Información avanzada | Más
+[company-record] activity sub-tabs: Todo | Notas | Correos | Llamadas | Tareas | Reuniones | Mensajes | Sistema | date filter: true | who filter: true
+[company-record] timeline: 0 → assigned to Sistema: 0 | clear visible: true
+[company-record] FAIL: assignee filter

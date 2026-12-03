@@ -41,6 +41,7 @@ SMOKE_LIVE=1 node scripts/smoke-attachments.mjs
 SMOKE_LIVE=1 node scripts/smoke-quick-order.mjs
 SMOKE_LIVE=1 node scripts/smoke-record-merge.mjs
 SMOKE_LIVE=1 node scripts/smoke-import-e2e.mjs
+SMOKE_LIVE=1 node scripts/smoke-desasociar-principal.mjs
 ```
 
 Sin `SMOKE_LIVE=1` cada smoke corre como siempre (JSDOM, sin tocar la base). En modo live el smoke **no** ejecuta la parte local: solo el escenario en vivo.
