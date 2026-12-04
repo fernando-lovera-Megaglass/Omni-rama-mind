@@ -1,0 +1,50 @@
+{
+  "fase": "despues",
+  "width": 1280,
+  "pipeline": "FUERZA DE VENTAS✎",
+  "lapiz": 1,
+  "etapasAntes": [
+    "OFERTA A+W",
+    "Proyecto en Cotización por parte del cliente",
+    "Proyecto Ganado por el cliente",
+    "Evalua",
+    "Ganado"
+  ],
+  "opcionesPipeline": [
+    "FUERZA DE VENTAS",
+    "SACA SUMINISTRO",
+    "SACA Instalaciones",
+    "Proyectos Nacionales Desarrolladores",
+    "Ventas Extranjero",
+    "JFC Cargo Destino",
+    "Acristala obras",
+    "Acristala Proyectos"
+  ],
+  "etapaInicial": "evalua",
+  "destino": "SACA SUMINISTRO",
+  "etapasDestino": [
+    "Oferta A+W",
+    "Entrega de presupuesto",
+    "Negociación con el cliente",
+    "Re-Cotizacion",
+    "Generacion de contrato y factura",
+    "En Producción",
+    "Ganados",
+    "Perdidos",
+    "Eliminación"
+  ],
+  "etapaPropuesta": "oferta_aw",
+  "etapaElegida": "presupuesto",
+  "pipelineDespues": "SACA SUMINISTRO✎",
+  "etapasDespues": [
+    "Oferta A+W",
+    "Entrega de presupuesto",
+    "Negociación con el cliente",
+    "Re-Cotizacion",
+    "Generacion de contrato y factura",
+    "En Producción",
+    "Ganados"
+  ],
+  "etapaActual": "Entrega de presupuesto",
+  "actividad": "Pipeline cambiado de «FUERZA DE VENTAS» a «SACA SUMINISTRO» y etapa de «Evalua» a «Entrega de presupuesto»."
+}

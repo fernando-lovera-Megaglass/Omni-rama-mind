@@ -1,0 +1,19 @@
+[record-inline] card rows: 21 | with pencil: 16 | read-only: marketingOptOutAt,marketingOptOutReason,source,created,notes_next_activity_date
+[record-inline] editor: INPUT text | value: "Supervisor" | focused: true
+[record-inline] after clicking away: Directora de compras | editor closed: true | shown: Directora de compras
+[record-inline] after Escape: Directora de compras | editor closed: true
+[record-inline] after Enter: Gerente de compras
+[record-inline] untouched blur: history entries 2 -> 2
+[record-inline] dropdown: SELECT | options: new,open,progress,done,none
+[record-inline] status saved: true | shown: Nuevo
+[record-inline] open editors: 1
+[record-inline] card footer links: Ver todas las propiedades | Personalizar
+[record-inline] panel open: true | title: Todas las propiedades | counter: 155 de 227 propiedades con valor | groups: 11 | custom group: true
+[record-inline] counter: 155 of 227 | catalog size: 227
+[record-inline] search "asesor": asesor_de_ventas
+[record-inline] custom value saved: Sofía R. | counter now: 156 de 227 propiedades con valor | group counter: 1 de 19 con valor
+[record-inline] number editor: number
+[record-inline] panel closed with Escape: true
+[record-inline] customize modal:  | scope checkbox: true
+[record-inline] card after customising: asesor_de_ventas,marketingOptOut,marketingOptOutAt … | saved keys: 21 | first: asesor_de_ventas | settings store (local mode): false
+[record-inline] OK

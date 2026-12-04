@@ -3436,6 +3436,14 @@
       "closedAt": "2026-12-04T13:42:12",
       "closedBy": "kimi",
       "closeNote": "Aprobada por el usuario 4-dic-2026; verificada en vivo por Kimi: 8 pipelines reales en el filtro, SACA SUMINISTRO devuelve 32/32 contra la base (commit ebfe332)"
+    },
+    {
+      "id": "user-mover-negocio-pipeline",
+      "status": "review",
+      "createdAt": "2026-12-04T17:05:51",
+      "requestedBy": "user",
+      "title": "Mover un negocio de pipeline desde la ficha (editable) y con etapa coherente al cambiar",
+      "instruction": "Pedido del usuario (4-dic-2026): quiere poder mover un negocio de pipeline «desde ahi» (trabajaba en la lista de Negocios). YA VERIFICADO POR KIMI EN VIVO (commit ebfe332): la celda de la columna Pipeline en /deals/ SI se puede editar (editor de celda con los 8 pipelines reales). LO QUE FALTA: (a) la FICHA del negocio tiene Pipeline como SOLO LECTURA — src/record.js linea ~143: ['pipeline', 'Pipeline', 'ro'] en la seccion «Acerca de este objeto» de deals; debe ser editable con un select de los pipelines reales (dealPipelineDefs() de src/data.js), con el mismo patron de edicion en linea de las demas propiedades (lapiz al pasar el raton, guardar en base y actividad en la linea de tiempo). (b) COHERENCIA DE ETAPA al cambiar de pipeline (como HubSpot): si la etapa actual del negocio no existe en el pipeline destino, hay que pedir la etapa nueva — al cambiar el pipeline (tanto en la ficha como en el editor de celda de la lista) mostrar un segundo selector con las etapas del pipeline destino (stagesFor(pipeline)) y guardar pipeline+etapa juntos; nunca dejar un negocio con una etapa que su pipeline no tiene. Verificar que la barra de etapas de la ficha (src/record.js linea ~719, stagesFor(rec.pipeline)) se redibuja con el pipeline nuevo. (c) Que la actividad registrada diga «Pipeline cambiado de X a Y» (y la etapa si cambio). (d) DESIGN.md: anotar en la fila que corresponda que Pipeline es editable en ficha y lista con re-seleccion de etapa (pedido del usuario, 4-dic-2026). Evidencia en docs/evidencia/user-mover-negocio-pipeline/ (antes/despues a 1440 y 1280: edicion del Pipeline en la ficha con el select de pipelines reales, el selector de etapa del pipeline destino, la barra de etapas redibujada, y la edicion desde la celda de la lista pidiendo etapa), suite en verde (unicos rojos permitidos: bandeja x2 pendiente de aprobacion y los fantasmas conocidos que pasan solos), npm run build en verde, marca review al terminar. No actualices capturas base; no integres a main."
     }
   ]
 }

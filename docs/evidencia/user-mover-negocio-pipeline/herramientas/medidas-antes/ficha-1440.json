@@ -1,0 +1,13 @@
+{
+  "fase": "antes",
+  "width": 1440,
+  "pipeline": "FUERZA DE VENTAS",
+  "lapiz": 0,
+  "etapasAntes": [
+    "OFERTA A+W",
+    "Proyecto en Cotización por parte del cliente",
+    "Proyecto Ganado por el cliente",
+    "Evalua",
+    "Ganado"
+  ]
+}

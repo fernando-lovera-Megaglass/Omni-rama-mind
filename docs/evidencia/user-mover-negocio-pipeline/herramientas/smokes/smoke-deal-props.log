@@ -1,0 +1,13 @@
+[deal-props] deal custom group: 22 | keys in order: true
+[deal-props] kinds: text,date | fecha_ganado: date
+[deal-props] sample decoration skipped: true | standard prop decorated: true
+[deal-props] column editor offers: true | group: true
+[deal-props] cotizador column cell: Sofía R.
+[deal-props] filter popover lists: true true true | group header: true
+[deal-props] fecha_ganado operators: on,before,after,between,lastdays,olderdays
+[deal-props] panel group: true | rows: 22 | counter: 1 de 22 con valor
+[deal-props] text editor: INPUT text
+[deal-props] date editor: date
+[deal-props] saved: EG-2026-0042 | 2026-11-20 | shown: 20 nov 2026 | counter: 1 de 22 con valor
+[deal-props] on the card: Sofía R. | pencil: true
+[deal-props] OK

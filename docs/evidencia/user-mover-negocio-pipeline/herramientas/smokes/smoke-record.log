@@ -1,0 +1,27 @@
+[deals] body attrs parsed: deals
+[deals] name: Instalación ventanas Cristales Norte ✎ | props rows: 14 | assoc cards: 2
+[deals] acciones: Seguir | Ver todas las propiedades | Ver el historial de la propiedad | Ver historial de asociaciones | Revisar asociaciones | ✦ Resumir | Buscar en Google ↗ | Restaurar actividades eliminadas | Ver acceso a los registros | Fusionar | Clonar | Eliminar | Exportar datos de negocio | Editar mi firma de correo
+[deals]   follow: modal=false title="—"
+[deals]   all-props: modal=false title="—"
+[deals]   prop-history: modal=true title="Historial de la propiedad"
+[deals]   assoc-history: modal=true title="Historial de asociaciones"
+[deals]   review-assoc: modal=false title="Historial de asociaciones"
+[deals]   summarize: modal=false title="Historial de asociaciones"
+[deals] window.open -> https://www.google.com/search?q=Instalaci%C3%B3n%20ventanas%20Cristales%20Norte
+[deals]   google: modal=false title="Historial de asociaciones"
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: click target must exist in the rendered document
+    at click (file:///Users/fernandolovera/Documents/Craft%20Anything/app-hubspot-com/app/scripts/smoke-record.mjs:55:10)
+    at file:///Users/fernandolovera/Documents/Craft%20Anything/app-hubspot-com/app/scripts/smoke-record.mjs:67:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.1

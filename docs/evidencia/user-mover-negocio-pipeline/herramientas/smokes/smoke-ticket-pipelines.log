@@ -1,0 +1,14 @@
+[ticket-pipelines] pipelines: Cotizaciones Proyectos | Cotizaciones SACA | Cotizaciones Acristala | Cotizaciones Kafer
+[ticket-pipelines] tickets per pipeline: {"Cotizaciones Proyectos":36,"Cotizaciones SACA":24,"Cotizaciones Acristala":12,"Cotizaciones Kafer":12}
+[ticket-pipelines] pill: Todos los pipelines | in toolbar right: true | search box: true | manage link: ../settings/#obj-tickets:pipelines
+[ticket-pipelines] menu items: Todos los pipelines77 abiertos · 7 cerrados (84) | Cotizaciones Proyectos36 abiertos · 0 cerrados (36) | Cotizaciones SACA21 abiertos · 3 cerrados (24) | Cotizaciones Acristala11 abiertos · 1 cerrado (12) | Cotizaciones Kafer9 abiertos · 3 cerrados (12)
+[ticket-pipelines] after choosing Cotizaciones SACA -> 24 of 84 | label: Cotizaciones SACA | column tags: Cotizaciones SACA
+[ticket-pipelines] pipeline column shown by default: true
+[ticket-pipelines] search "kaf" -> Cotizaciones Kafer9 abiertos · 3 cerrados (12)
+[ticket-pipelines] back to all -> 84 | label: Todos los pipelines
+[ticket-pipelines] board cards for Cotizaciones Acristala: 12 | expected: 12
+[ticket-pipelines] settings pipelines rows: 4 | create form: true
+[ticket-pipelines] after create: Cotizaciones Proyectos | Cotizaciones SACA | Cotizaciones Acristala | Cotizaciones Kafer | Garantías
+[ticket-pipelines] removable (empty) pipeline index: 4
+[ticket-pipelines] after remove: Cotizaciones Proyectos | Cotizaciones SACA | Cotizaciones Acristala | Cotizaciones Kafer
+[ticket-pipelines] OK

@@ -12,7 +12,7 @@ import { mountCreateTicket } from './create-ticket.js';
 import { changeDealStage } from './deal-close.js';
 import { saveAssociatedActivity } from './activity-associations.js';
 import './filter-chip.js';
-import { validatePropertyValues, companyDomainPrefill, companyDomains, mergeRecords, mergeConflicts, mergeFillable, TRASH_DAYS } from './data.js';
+import { validatePropertyValues, companyDomainPrefill, companyDomains, mergeRecords, mergeConflicts, mergeFillable, TRASH_DAYS, dealPipelineDefs } from './data.js';
 import { suggestedKeep } from './duplicates.js';
 import { cancelScheduled, rescheduleEmail, scheduledById, datetimeInput as scheduledInput, whenText as scheduledWhen, timeZoneName as scheduledTz } from './scheduled-emails.js';
 import { attachMentionAutocomplete, mentionsIn } from './mention-autocomplete.js';
@@ -140,7 +140,7 @@ const CONFIG = {
       ['closedLostReason', 'Motivo del cierre perdido'], ['closedWonReason', 'Motivo del cierre ganado'],
       ['amount', 'Importe', 'number'], ['deal_currency_code', 'Moneda', 'select', opt(CURRENCY_CODES.map((c) => [c, `${c} · ${CURRENCY_DEFS[c].name}`]))], ['stage', 'Etapa del negocio', 'select', opt(allDealStages().map(([k, l]) => [k, l]))], ['closeDate', 'Fecha de cierre', 'date'],
       ['owner', 'Propietario del negocio', 'select', ownerOpts], ['company', 'Empresa asociada'], ['priority', 'Prioridad', 'select', opt(PRIORITIES.map(([k, l]) => [k, l]))],
-      ['type', 'Tipo de negocio', 'select', opt(['Nuevo negocio', 'Negocio existente'])], ['important', 'Importante', 'select', [['true', 'Sí'], ['', 'No']]], ['pipeline', 'Pipeline', 'ro'], ['created', 'Fecha de creación', 'date-ro'],
+      ['type', 'Tipo de negocio', 'select', opt(['Nuevo negocio', 'Negocio existente'])], ['important', 'Importante', 'select', [['true', 'Sí'], ['', 'No']]], ['pipeline', 'Pipeline', 'select', opt(dealPipelineDefs().map((p) => p.name))], ['created', 'Fecha de creación', 'date-ro'],
       ['notes_next_activity_date', 'Fecha de la próxima actividad', 'date-ro'],
     ],
     highlights: (r) => [['Importe', formatMoney(r.amount, r.deal_currency_code)], ['Fecha de cierre', formatDate(r.closeDate)], ['Probabilidad', `${dealStageProb(r.pipeline, r.stage)} %`], ['Última actividad', formatDate(r.lastActivity)], ['Próxima actividad', r.notes_next_activity_date ? formatDate(r.notes_next_activity_date) : '--']],
@@ -1995,6 +1995,8 @@ function commitEdit(form) {
   if (!el) return;
   // File property: the chosen file is uploaded as an attachment of this record and the property keeps its id.
   if (el.type === 'file') { const f = el.files && el.files[0]; if (f) attachFileProperty(form, key, f); else cancelEdit(form); return; }
+  // A deal's pipeline is saved together with the stage chosen for the destination pipeline.
+  if (type === 'deals' && key === 'pipeline') { savePipeline(el.value, form.querySelector('[data-edit-stage]')?.value || '', form); return; }
   let value = el.value;
   if (el.type === 'number') value = value === '' ? '' : Number(value) || 0;
   if (el.type === 'date') value = value ? new Date(`${value}T12:00:00`).toISOString() : '';
@@ -2008,6 +2010,45 @@ function cancelEdit(form) {
   if (!form || !form.isConnected) return;
   const inPanel = Boolean(form.closest('#allprops-panel'));
   if (inPanel) renderAllPropsPanel(); else renderProps();
+}
+// Moving a deal to another pipeline (asked by the user, 4-dic-2026): the stage must exist in the destination, so the
+// pipeline editor carries a second select with the destination's stages (the current stage when that pipeline has
+// it, otherwise its first open one) and both are saved together.
+const proposedStage = (pipeline, stage) => { const stages = stagesFor(pipeline); return stages.some((s) => s[0] === stage) ? stage : (stages.find((s) => !isClosedStage(s[0])) || stages[0] || [''])[0]; };
+const pipelineStageHtml = (pipeline, stage) => `<label class="props__stage"><span class="muted">Etapa en «${esc(pipeline || '—')}»</span><select data-edit-stage aria-label="Etapa del negocio en el pipeline destino">${stagesFor(pipeline).map(([k, l]) => `<option value="${esc(k)}" ${k === proposedStage(pipeline, stage) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
+function wirePipelineEditor(form) {
+  const sel = form && form.querySelector('[data-edit="pipeline"]');
+  if (!sel) return;
+  // The account's pipelines as they are now (one created in Ajustes during the session included).
+  const current = rec.pipeline || '';
+  sel.innerHTML = dealPipelineDefs().map((p) => `<option value="${esc(p.name)}" ${p.name === current ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
+  if (current && !dealPipelineDefs().some((p) => p.name === current)) sel.insertAdjacentHTML('afterbegin', `<option value="${esc(current)}" selected>${esc(current)}</option>`);
+  sel.insertAdjacentHTML('afterend', pipelineStageHtml(sel.value, rec.stage));
+  sel.addEventListener('change', () => { form.querySelector('.props__stage')?.remove(); sel.insertAdjacentHTML('afterend', pipelineStageHtml(sel.value, rec.stage)); });
+}
+// Pipeline + stage: the stage goes through changeDealStage (the destination pipeline's rules, closed reasons); if it
+// is refused the pipeline goes back, so the deal never keeps a stage its pipeline doesn't have. One activity says
+// «Pipeline cambiado de X a Y» (and the stage when it changed).
+async function savePipeline(pipeline, stage, form) {
+  const from = rec.pipeline || '';
+  const fromStage = rec.stage;
+  const to = proposedStage(pipeline, stage);
+  if (pipeline === from && to === fromStage) { cancelEdit(form); return; }
+  try { await validatePropertyValues(type, { pipeline, stage: to }, { id: rec.id }); } catch (e) { toast(e.message); return; }
+  if (pipeline !== from) { try { setField(type, rec.id, 'pipeline', pipeline); } catch (e) { toast(e.message || String(e)); renderAll(); return; } }
+  rec = findRecord(type, id);
+  if (to !== fromStage && !await changeDealStage(rec, to)) {
+    if (pipeline !== from) setField(type, rec.id, 'pipeline', from);
+    rec = findRecord(type, id);
+    renderAll();
+    return;
+  }
+  rec = findRecord(type, id);
+  const stageText = to !== fromStage ? ` y etapa de «${dealStageLabel(from, fromStage)}» a «${dealStageLabel(pipeline, to)}»` : '';
+  addActivity({ type: 'prop', recordType: type, recordId: id, text: `Pipeline cambiado de «${from || '—'}» a «${pipeline}»${stageText}.`, who: 'Tú', when: Date.now(), extra: { key: 'pipeline', from, to: pipeline, fromStage, stage: to } });
+  renderAll();
+  if (queueBar) queueBar.refresh();
+  toast('Guardado');
 }
 async function attachFileProperty(form, key, file) {
   await ensureAttachments().catch(() => {});
@@ -2618,6 +2659,7 @@ if (!rec) {
       row.querySelector('dd').innerHTML = `<form class="props__form" data-key="${esc(key)}" data-original="${esc(JSON.stringify(rec[key] ?? ''))}">${editor(f, rec)}<span class="props__btns"><button class="btn btn--primary btn--sm" type="submit">Guardar</button><button class="btn btn--ghost btn--sm" type="button" data-cancel>Cancelar</button></span></form>`;
       enhanceOwnerSelects(row);
       enhancePhoneInputs(row);
+      if (type === 'deals' && key === 'pipeline') wirePipelineEditor(row.querySelector('.props__form'));
       const input = row.querySelector('[data-edit]');
       if (!focusPhoneInput(row)) (row.querySelector('.osel__btn') || input).focus();
       if (input.select && input.type === 'text') input.select();

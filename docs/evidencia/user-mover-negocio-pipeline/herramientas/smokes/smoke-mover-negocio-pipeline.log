@@ -1,0 +1,4 @@
+[mover-pipeline] (1) ficha: FUERZA DE VENTAS › SACA SUMINISTRO, etapa presupuesto; barra redibujada (7 pasos); actividad «Pipeline cambiado de «FUERZA DE VENTAS» a «SACA SUMINISTRO» y etapa de «Evalua» a «Entrega de presupuesto».»
+[mover-pipeline] (2) lista: negocio 1 SACA SUMINISTRO › FUERZA DE VENTAS, etapa oferta; actividad «Pipeline cambiado de «SACA SUMINISTRO» a «FUERZA DE VENTAS» y etapa de «Entrega de presupuesto» a «OFERTA A+W».»
+[mover-pipeline] OK
+EXIT 0

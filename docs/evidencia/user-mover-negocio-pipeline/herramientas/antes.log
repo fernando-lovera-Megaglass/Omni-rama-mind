@@ -1,0 +1,19 @@
+[WebServer] (node:27020) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:27022) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[antes ficha 1440] {"pipeline":"FUERZA DE VENTAS","lapiz":0,"etapasAntes":["OFERTA A+W","Proyecto en Cotización por parte del cliente","Proyecto Ganado por el cliente","Evalua","Ganado"]}
+  ✓  1 [w1440] › ../../../../../../private/tmp/mnp-w/tests/capturas.spec.js:25:1 › antes: ficha del negocio — Pipeline y barra de etapas (769ms)
+[antes lista 1440] {"celda":"FUERZA DE VENTAS","opciones":["FUERZA DE VENTAS","SACA SUMINISTRO","SACA Instalaciones","Proyectos Nacionales Desarrolladores","Ventas Extranjero","JFC Cargo Destino","Acristala obras","Acristala Proyectos"],"selectorEtapa":0}
+  ✓  2 [w1440] › ../../../../../../private/tmp/mnp-w/tests/capturas.spec.js:81:1 › antes: lista de negocios — editor de celda de Pipeline (650ms)
+(node:27029) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[antes ficha 1280] {"pipeline":"FUERZA DE VENTAS","lapiz":0,"etapasAntes":["OFERTA A+W","Proyecto en Cotización por parte del cliente","Proyecto Ganado por el cliente","Evalua","Ganado"]}
+  ✓  3 [w1280] › ../../../../../../private/tmp/mnp-w/tests/capturas.spec.js:25:1 › antes: ficha del negocio — Pipeline y barra de etapas (606ms)
+[antes lista 1280] {"celda":"FUERZA DE VENTAS","opciones":["FUERZA DE VENTAS","SACA SUMINISTRO","SACA Instalaciones","Proyectos Nacionales Desarrolladores","Ventas Extranjero","JFC Cargo Destino","Acristala obras","Acristala Proyectos"],"selectorEtapa":0}
+  ✓  4 [w1280] › ../../../../../../private/tmp/mnp-w/tests/capturas.spec.js:81:1 › antes: lista de negocios — editor de celda de Pipeline (665ms)
+
+  4 passed (4.4s)

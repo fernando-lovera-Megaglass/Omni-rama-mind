@@ -1,0 +1,31 @@
+{
+  "fase": "despues",
+  "width": 1440,
+  "celda": "FUERZA DE VENTAS",
+  "opciones": [
+    "FUERZA DE VENTAS",
+    "SACA SUMINISTRO",
+    "SACA Instalaciones",
+    "Proyectos Nacionales Desarrolladores",
+    "Ventas Extranjero",
+    "JFC Cargo Destino",
+    "Acristala obras",
+    "Acristala Proyectos"
+  ],
+  "selectorEtapa": 1,
+  "destino": "SACA SUMINISTRO",
+  "etapasDestino": [
+    "Oferta A+W",
+    "Entrega de presupuesto",
+    "Negociación con el cliente",
+    "Re-Cotizacion",
+    "Generacion de contrato y factura",
+    "En Producción",
+    "Ganados",
+    "Perdidos",
+    "Eliminación"
+  ],
+  "etapaElegida": "oferta_aw",
+  "celdaDespues": "SACA SUMINISTRO",
+  "etapaCelda": "Oferta A+W"
+}

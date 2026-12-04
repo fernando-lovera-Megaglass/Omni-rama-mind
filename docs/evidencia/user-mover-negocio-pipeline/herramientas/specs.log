@@ -1,0 +1,101 @@
+[WebServer] (node:27930) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 28 tests using 1 worker
+
+(node:27932) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [w1440] › tests/filtro-pipeline-real.spec.js:11:3 › deals: Pipeline «es cualquiera de» ofrece los pipelines reales y filtra como el desplegable (1.1s)
+  ✓   2 [w1440] › tests/filtro-pipeline-real.spec.js:11:3 › tickets: Pipeline «es cualquiera de» ofrece los pipelines reales y filtra como el desplegable (1.1s)
+  ✘   3 [w1440] › tests/mover-negocio-pipeline.spec.js:10:1 › ficha del negocio: Pipeline editable con re-selección de etapa, barra redibujada y actividad (5.5s)
+(node:27941) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   4 [w1440] › tests/mover-negocio-pipeline.spec.js:57:1 › lista de negocios: el editor de la celda Pipeline pide la etapa del pipeline destino (648ms)
+  ✓   5 [w1440] › tests/selector-propiedad-filtros.spec.js:45:1 › Negocios › Todos los filtros: la fila de condición abre el selector con buscador e iconos y elige con Enter (698ms)
+  ✓   6 [w1440] › tests/selector-propiedad-filtros.spec.js:87:1 › Negocios › propiedad de un registro asociado y «+ Agregar filtro» usan el mismo selector (846ms)
+  ✓   7 [w1440] › tests/selector-propiedad-filtros.spec.js:114:1 › Editor de segmentos de negocios: la misma fila de condición con el selector (550ms)
+  ✓   8 [w1440] › tests/selector-propiedad-filtros.spec.js:126:1 › Editor de columnas de negocios: icono de tipo de 16px en --c-link delante de cada propiedad (632ms)
+  ✓   9 [w1440] › tests/tipos-de-campo.spec.js:46:3 › Tipos de campo (Ajustes › Propiedades) › el selector muestra los 18 tipos, cada uno con su icono (618ms)
+  ✓  10 [w1440] › tests/tipos-de-campo.spec.js:66:3 › Tipos de campo (Ajustes › Propiedades) › una propiedad de cada tipo nuevo se crea, se guarda y se ve en la ficha con su control (2.9s)
+  ✓  11 [w1440] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Contactos: aparece al pasar el ratón, dice «Vista previa» y abre el panel (988ms)
+  ✓  12 [w1440] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Empresas: aparece al pasar el ratón, dice «Vista previa» y abre el panel (907ms)
+  ✓  13 [w1440] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Negocios: aparece al pasar el ratón, dice «Vista previa» y abre el panel (855ms)
+  ✓  14 [w1440] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Tickets: aparece al pasar el ratón, dice «Vista previa» y abre el panel (886ms)
+(node:27959) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  15 [w1280] › tests/filtro-pipeline-real.spec.js:11:3 › deals: Pipeline «es cualquiera de» ofrece los pipelines reales y filtra como el desplegable (1.0s)
+  ✓  16 [w1280] › tests/filtro-pipeline-real.spec.js:11:3 › tickets: Pipeline «es cualquiera de» ofrece los pipelines reales y filtra como el desplegable (1.1s)
+  ✘  17 [w1280] › tests/mover-negocio-pipeline.spec.js:10:1 › ficha del negocio: Pipeline editable con re-selección de etapa, barra redibujada y actividad (5.5s)
+(node:28005) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  18 [w1280] › tests/mover-negocio-pipeline.spec.js:57:1 › lista de negocios: el editor de la celda Pipeline pide la etapa del pipeline destino (681ms)
+  ✓  19 [w1280] › tests/selector-propiedad-filtros.spec.js:45:1 › Negocios › Todos los filtros: la fila de condición abre el selector con buscador e iconos y elige con Enter (700ms)
+  ✓  20 [w1280] › tests/selector-propiedad-filtros.spec.js:87:1 › Negocios › propiedad de un registro asociado y «+ Agregar filtro» usan el mismo selector (795ms)
+  ✓  21 [w1280] › tests/selector-propiedad-filtros.spec.js:114:1 › Editor de segmentos de negocios: la misma fila de condición con el selector (534ms)
+  ✓  22 [w1280] › tests/selector-propiedad-filtros.spec.js:126:1 › Editor de columnas de negocios: icono de tipo de 16px en --c-link delante de cada propiedad (638ms)
+  ✓  23 [w1280] › tests/tipos-de-campo.spec.js:46:3 › Tipos de campo (Ajustes › Propiedades) › el selector muestra los 18 tipos, cada uno con su icono (658ms)
+  ✓  24 [w1280] › tests/tipos-de-campo.spec.js:66:3 › Tipos de campo (Ajustes › Propiedades) › una propiedad de cada tipo nuevo se crea, se guarda y se ve en la ficha con su control (2.9s)
+  ✓  25 [w1280] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Contactos: aparece al pasar el ratón, dice «Vista previa» y abre el panel (821ms)
+  ✓  26 [w1280] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Empresas: aparece al pasar el ratón, dice «Vista previa» y abre el panel (904ms)
+  ✓  27 [w1280] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Negocios: aparece al pasar el ratón, dice «Vista previa» y abre el panel (925ms)
+  ✓  28 [w1280] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Tickets: aparece al pasar el ratón, dice «Vista previa» y abre el panel (901ms)
+
+
+  1) [w1440] › tests/mover-negocio-pipeline.spec.js:10:1 › ficha del negocio: Pipeline editable con re-selección de etapa, barra redibujada y actividad 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  locator('#rec-props .props__row[data-key="pipeline"]').locator('.props__form').locator('select[data-edit="pipeline"]')
+    Expected: "FUERZA DE VENTAS✎"
+    Received: "FUERZA DE VENTAS"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveValue" locator('#rec-props .props__row[data-key="pipeline"]').locator('.props__form').locator('select[data-edit="pipeline"]') with timeout 5000ms
+      - waiting for locator('#rec-props .props__row[data-key="pipeline"]').locator('.props__form').locator('select[data-edit="pipeline"]')
+        14 × locator resolved to <select data-edit="pipeline">…</select>
+           - unexpected value "FUERZA DE VENTAS"
+
+
+      22 |   expect(pipelines.length).toBeGreaterThanOrEqual(8);
+      23 |   expect(pipelines).toContain('FUERZA DE VENTAS');
+    > 24 |   await expect(sel).toHaveValue(before);
+         |                     ^
+      25 |   const stageSel = form.locator('select[data-edit-stage]');
+      26 |   await expect(stageSel).toBeVisible();
+      27 |   const stagesSame = await stageKeys(stageSel.locator('option'));
+        at /Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/mover-negocio-pipeline.spec.js:24:21
+
+    Error Context: test-results/mover-negocio-pipeline-fic-92f55-arra-redibujada-y-actividad-w1440/error-context.md
+
+  2) [w1280] › tests/mover-negocio-pipeline.spec.js:10:1 › ficha del negocio: Pipeline editable con re-selección de etapa, barra redibujada y actividad 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  locator('#rec-props .props__row[data-key="pipeline"]').locator('.props__form').locator('select[data-edit="pipeline"]')
+    Expected: "FUERZA DE VENTAS✎"
+    Received: "FUERZA DE VENTAS"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveValue" locator('#rec-props .props__row[data-key="pipeline"]').locator('.props__form').locator('select[data-edit="pipeline"]') with timeout 5000ms
+      - waiting for locator('#rec-props .props__row[data-key="pipeline"]').locator('.props__form').locator('select[data-edit="pipeline"]')
+        14 × locator resolved to <select data-edit="pipeline">…</select>
+           - unexpected value "FUERZA DE VENTAS"
+
+
+      22 |   expect(pipelines.length).toBeGreaterThanOrEqual(8);
+      23 |   expect(pipelines).toContain('FUERZA DE VENTAS');
+    > 24 |   await expect(sel).toHaveValue(before);
+         |                     ^
+      25 |   const stageSel = form.locator('select[data-edit-stage]');
+      26 |   await expect(stageSel).toBeVisible();
+      27 |   const stagesSame = await stageKeys(stageSel.locator('option'));
+        at /Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/mover-negocio-pipeline.spec.js:24:21
+
+    Error Context: test-results/mover-negocio-pipeline-fic-92f55-arra-redibujada-y-actividad-w1280/error-context.md
+
+  2 failed
+    [w1440] › tests/mover-negocio-pipeline.spec.js:10:1 › ficha del negocio: Pipeline editable con re-selección de etapa, barra redibujada y actividad 
+    [w1280] › tests/mover-negocio-pipeline.spec.js:10:1 › ficha del negocio: Pipeline editable con re-selección de etapa, barra redibujada y actividad 
+  26 passed (38.5s)
