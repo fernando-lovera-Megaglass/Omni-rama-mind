@@ -1,0 +1,7 @@
+[pipeline-real] (1) negocios → 8 pipelines reales; tickets → 4; catálogo sin opciones estáticas; ownValueOptionsOf y assocValueOptions coinciden
+[pipeline-real] (2) negocios › filtro Pipeline = FUERZA DE VENTAS: 6 negocios = desplegable (6); casillas = 8 pipelines reales
+[pipeline-real] (2) editor de celda y «Editar» masivo de Pipeline: 8 nombres reales
+[pipeline-real] (2) un pipeline nuevo del usuario entra en las opciones del filtro sin recargar
+[pipeline-real] (3) tickets › filtro Pipeline = Cotizaciones Proyectos: 36 tickets = desplegable (36); casillas = 4 pipelines reales
+[pipeline-real] OK
+EXIT 0

@@ -1,0 +1,19 @@
+[WebServer] (node:17125) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:17127) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[despues deals 1440] {"type":"deals","totalSinFiltro":"30 negocios","desplegable":["FUERZA DE VENTAS","SACA SUMINISTRO","SACA Instalaciones","Proyectos Nacionales Desarrolladores","Ventas Extranjero","JFC Cargo Destino","Acristala obras","Acristala Proyectos"],"conteoDesplegable":"6 negocios","operador":"anyof","casillas":["FUERZA DE VENTAS","SACA SUMINISTRO","SACA Instalaciones","Proyectos Nacionales Desarrolladores","Ventas Extranjero","JFC Cargo Destino","Acristala obras","Acristala Proyectos"],"casillaMarcada":"FUERZA DE VENTAS","conteoFiltro":"6 negocios","filas":6,"pipelinesEnFilas":["FUERZA DE VENTAS✎"],"vacio":false}
+  ✓  1 [w1440] › ../../../../../../private/tmp/fpr-w/tests/capturas.spec.js:25:3 › despues: filtro por Pipeline en deals (2.3s)
+[despues tickets 1440] {"type":"tickets","totalSinFiltro":"84 tickets","desplegable":["Cotizaciones Proyectos","Cotizaciones SACA","Cotizaciones Acristala","Cotizaciones Kafer"],"conteoDesplegable":"36 tickets","operador":"anyof","casillas":["Cotizaciones Proyectos","Cotizaciones SACA","Cotizaciones Acristala","Cotizaciones Kafer"],"casillaMarcada":"Cotizaciones Proyectos","conteoFiltro":"36 tickets","filas":25,"pipelinesEnFilas":["Cotizaciones Proyectos✎"],"vacio":false}
+  ✓  2 [w1440] › ../../../../../../private/tmp/fpr-w/tests/capturas.spec.js:25:3 › despues: filtro por Pipeline en tickets (2.3s)
+(node:17133) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[despues deals 1280] {"type":"deals","totalSinFiltro":"30 negocios","desplegable":["FUERZA DE VENTAS","SACA SUMINISTRO","SACA Instalaciones","Proyectos Nacionales Desarrolladores","Ventas Extranjero","JFC Cargo Destino","Acristala obras","Acristala Proyectos"],"conteoDesplegable":"6 negocios","operador":"anyof","casillas":["FUERZA DE VENTAS","SACA SUMINISTRO","SACA Instalaciones","Proyectos Nacionales Desarrolladores","Ventas Extranjero","JFC Cargo Destino","Acristala obras","Acristala Proyectos"],"casillaMarcada":"FUERZA DE VENTAS","conteoFiltro":"6 negocios","filas":6,"pipelinesEnFilas":["FUERZA DE VENTAS✎"],"vacio":false}
+  ✓  3 [w1280] › ../../../../../../private/tmp/fpr-w/tests/capturas.spec.js:25:3 › despues: filtro por Pipeline en deals (2.4s)
+[despues tickets 1280] {"type":"tickets","totalSinFiltro":"84 tickets","desplegable":["Cotizaciones Proyectos","Cotizaciones SACA","Cotizaciones Acristala","Cotizaciones Kafer"],"conteoDesplegable":"36 tickets","operador":"anyof","casillas":["Cotizaciones Proyectos","Cotizaciones SACA","Cotizaciones Acristala","Cotizaciones Kafer"],"casillaMarcada":"Cotizaciones Proyectos","conteoFiltro":"36 tickets","filas":25,"pipelinesEnFilas":["Cotizaciones Proyectos✎"],"vacio":false}
+  ✓  4 [w1280] › ../../../../../../private/tmp/fpr-w/tests/capturas.spec.js:25:3 › despues: filtro por Pipeline en tickets (2.3s)
+
+  4 passed (10.8s)

@@ -1,0 +1,10 @@
+[ticket-real-pipelines] definitions: Cotizaciones Proyectos (7) · Cotizaciones SACA (8) · Cotizaciones Acristala (8) · Cotizaciones Kafer (4) = 27 statuses, same order and open/closed as the API
+[ticket-real-pipelines] sample tickets per pipeline: {"Cotizaciones Proyectos":{"open":36,"closed":0},"Cotizaciones SACA":{"open":21,"closed":3},"Cotizaciones Acristala":{"open":11,"closed":1},"Cotizaciones Kafer":{"open":9,"closed":3}}
+[ticket-real-pipelines] list: selector with the 4 real pipelines; board of Cotizaciones SACA shows its 8 statuses
+[ticket-real-pipelines] record 1 (Cotizaciones Proyectos): 7 real stages, current «Sin Contactar»
+[ticket-real-pipelines] record 3 (Cotizaciones SACA): 8 real stages, current «Generación de Negocio»
+[ticket-real-pipelines] record 4 (Cotizaciones Acristala): 8 real stages, current «Asignación a un cotizador»
+[ticket-real-pipelines] record 7 (Cotizaciones Kafer): 4 real stages, current «Cotizacion Realizada»
+[ticket-real-pipelines] record: pipeline changed to Cotizaciones Kafer → status Solicitud de Cotizacion, 4 real stages, status options follow
+[ticket-real-pipelines] migration supabase/pipeline_stages_real.sql: 4 ticket pipelines, 27 statuses, legacy remap
+[ticket-real-pipelines] OK

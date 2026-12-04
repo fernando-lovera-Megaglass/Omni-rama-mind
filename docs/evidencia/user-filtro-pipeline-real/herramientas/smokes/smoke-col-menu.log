@@ -1,0 +1,26 @@
+[col-menu] columns: name, email, phone, owner, assoc_company, status, created
+[col-menu] menu: Orden ascendente | Orden descendente | Filtrar por esta columna | Configura una propiedad inteligente (off) | Ver información de la columna | Editar resaltado condicional | Inmovilizar columna | Agregar columna | Eliminar columna
+[col-menu] icons: 9
+[col-menu] menu opens: true
+[col-menu] sorted: phone ↑
+[col-menu] desc icon: ↓
+[col-menu] adv drawer open: true | preset property: owner | operator: anyof | value checkboxes: 3
+[col-menu] info open: true | title: Correo |  NombreCorreo Nombre internoemail Tipo de campoCorreo GrupoInformación del contacto Quién la rellenaEl usuario (se puede editar en la tabla y en la ficha) Regis
+[col-menu] popover open: true | title: Resaltado condicional | note: Los valores se basan en todos los datos de esta columna
+[col-menu] scale steps: 5 | styles: 9 | selected: purple | ends: Máx.Med.Mín. | remove hidden: true
+[col-menu] style click updates preview: true | selected now: green
+[col-menu] popover closed: true | stored: {"created":{"style":"green"}}
+[col-menu] created cells highlighted: 25 of 25 | distinct shades on this page: 5 | header tinted: true
+[col-menu] shade of newest row: 0 | shade of oldest row on the page: 4 (0 = darkest)
+[col-menu] text column note: Esta columna no tiene valores numéricos ni fechas: todas las celdas con valor se resaltan por igual
+[col-menu] phone highlighted: 25 | rows with phone: 25
+[col-menu] remove button shown now: true
+[col-menu] phone highlights after removal: 0 | rules left: created
+[col-menu] frozen count: 3 | frozen headers: 3 | last marked: phone | table class: true
+[col-menu] offsets: --fzl:48px; --fzl:328px; --fzl:608px;
+[col-menu] menu label on frozen column: Liberar columna | on the next one: Inmovilizar columna
+[col-menu] after release frozen count: 2 | gear toggle shows check: true
+[col-menu] gear toggle -> frozen count: 0 | frozen headers: 0
+[col-menu] columns editor open: true
+[col-menu] after remove: 6 (was 7 ) | email gone: true
+[col-menu] OK

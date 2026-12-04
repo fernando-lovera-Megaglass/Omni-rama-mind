@@ -383,7 +383,7 @@ export const PROPERTIES = {
       ['amount', 'Importe', 'currency'],
       ['deal_currency_code', 'Moneda', 'enum', CURRENCIES],
       ['amount_in_home_currency', 'Importe en moneda de la empresa', 'currency'],
-      ['pipeline', 'Pipeline', 'enum', ['Pipeline de ventas', 'Pipeline de renovaciones']],
+      ['pipeline', 'Pipeline', 'enum'], // the choices are the account's real pipelines (dealPipelineDefs), never a static list
       ['stage', 'Etapa del negocio', 'stage'],
       ['closeDate', 'Fecha de cierre', 'date'],
       ['owner', 'Propietario del negocio', 'user', OWNER_OPTS],
@@ -651,7 +651,7 @@ export const PROPERTIES = {
     g('Información del ticket', [
       ['name', 'Nombre del ticket', 'text'],
       ['description', 'Descripción del ticket', 'text'],
-      ['pipeline', 'Pipeline', 'enum', ['Cotizaciones Proyectos', 'Cotizaciones SACA', 'Cotizaciones Acristala', 'Cotizaciones Kafer']],
+      ['pipeline', 'Pipeline', 'enum'], // the choices are the account's real pipelines (ticketPipelineDefs), never a static list
       ['status', 'Estado del ticket', 'status'],
       ['priority', 'Prioridad', 'priority'],
       ['owner', 'Propietario del ticket', 'user', OWNER_OPTS],

@@ -2623,7 +2623,8 @@ export function mountList(cfg) {
   // ---------- advanced filters (shared editor: filter-editor.js) ----------
   const ownValueOptions = (key) => {
     const p = props[key];
-    if (p && Array.isArray(p.options) && p.options.length && ['enum', 'user', 'bool'].includes(p.kind)) return p.options.map((o) => (Array.isArray(o) ? [o[1], o[1]] : [o, o]));
+    // «pipeline» resolves to the account's real pipelines in filter-editor.js (never the catalog's static list).
+    if (key !== 'pipeline' && p && Array.isArray(p.options) && p.options.length && ['enum', 'user', 'bool'].includes(p.kind)) return p.options.map((o) => (Array.isArray(o) ? [o[1], o[1]] : [o, o]));
     const f = cfg.filters.find((x) => x.key === key);
     if (f && f.options) return f.options.map(([, l]) => [l, l]);
     return null;

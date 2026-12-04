@@ -1,0 +1,27 @@
+{
+  "fase": "antes",
+  "width": 1280,
+  "type": "deals",
+  "totalSinFiltro": "30 negocios",
+  "desplegable": [
+    "FUERZA DE VENTAS",
+    "SACA SUMINISTRO",
+    "SACA Instalaciones",
+    "Proyectos Nacionales Desarrolladores",
+    "Ventas Extranjero",
+    "JFC Cargo Destino",
+    "Acristala obras",
+    "Acristala Proyectos"
+  ],
+  "conteoDesplegable": "6 negocios",
+  "operador": "anyof",
+  "casillas": [
+    "Pipeline de ventas",
+    "Pipeline de renovaciones"
+  ],
+  "casillaMarcada": "Pipeline de ventas",
+  "conteoFiltro": "0 negocios",
+  "filas": 0,
+  "pipelinesEnFilas": [],
+  "vacio": true
+}

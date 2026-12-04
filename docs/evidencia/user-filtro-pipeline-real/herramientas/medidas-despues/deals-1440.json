@@ -1,0 +1,35 @@
+{
+  "fase": "despues",
+  "width": 1440,
+  "type": "deals",
+  "totalSinFiltro": "30 negocios",
+  "desplegable": [
+    "FUERZA DE VENTAS",
+    "SACA SUMINISTRO",
+    "SACA Instalaciones",
+    "Proyectos Nacionales Desarrolladores",
+    "Ventas Extranjero",
+    "JFC Cargo Destino",
+    "Acristala obras",
+    "Acristala Proyectos"
+  ],
+  "conteoDesplegable": "6 negocios",
+  "operador": "anyof",
+  "casillas": [
+    "FUERZA DE VENTAS",
+    "SACA SUMINISTRO",
+    "SACA Instalaciones",
+    "Proyectos Nacionales Desarrolladores",
+    "Ventas Extranjero",
+    "JFC Cargo Destino",
+    "Acristala obras",
+    "Acristala Proyectos"
+  ],
+  "casillaMarcada": "FUERZA DE VENTAS",
+  "conteoFiltro": "6 negocios",
+  "filas": 6,
+  "pipelinesEnFilas": [
+    "FUERZA DE VENTAS✎"
+  ],
+  "vacio": false
+}

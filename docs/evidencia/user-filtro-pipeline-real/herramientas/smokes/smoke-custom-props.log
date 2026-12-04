@@ -1,0 +1,13 @@
+[custom-props] live: true | group: Información de Megaglass | items: 19 | kinds: text,number
+[custom-props] ticket custom prop: URL del portal | tasks fall back to localStorage: custom_turno
+[custom-props] sample decoration skipped: true true | catalogue prop still decorated: true
+[custom-props] column editor has custom props: true true | total options: 228
+[custom-props] column editor groups include the Megaglass group: true
+[custom-props] cell of the custom column: Sofía R. | editable: true
+[custom-props] filter popover lists: true true | group header: true
+[custom-props] create form fields: email, first, last, jobTitle, owner, state, country, phone, mobilephone, hs_buying_role, asesor_de_ventas, nombre_del_proyecto, cell_phone
+[custom-props] created with custom values: Diego G. · Torre Reforma · cell_phone=undefined
+[custom-props] advanced section: true | rows: 19 | Asesor: Sofía R. | Latitud: 19.4326 | Mapsly: --
+[custom-props] writer called: 1 | type: contacts | rows: 20 | new row: {"objeto":"contact","name":"custom_zona","label":"Zona","type":"enum","options":{"values":["Norte","Sur"],"rules":{"required":false,"unique":false,"sensitive":false,"readOnly":false,"maxLength":null}},"group_name":"Información de Megaglass","description":"","in_form":true,"archived":false,"archived_at":null}
+[custom-props] round trip: true
+[custom-props] OK

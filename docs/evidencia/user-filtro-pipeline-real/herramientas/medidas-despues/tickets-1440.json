@@ -1,0 +1,27 @@
+{
+  "fase": "despues",
+  "width": 1440,
+  "type": "tickets",
+  "totalSinFiltro": "84 tickets",
+  "desplegable": [
+    "Cotizaciones Proyectos",
+    "Cotizaciones SACA",
+    "Cotizaciones Acristala",
+    "Cotizaciones Kafer"
+  ],
+  "conteoDesplegable": "36 tickets",
+  "operador": "anyof",
+  "casillas": [
+    "Cotizaciones Proyectos",
+    "Cotizaciones SACA",
+    "Cotizaciones Acristala",
+    "Cotizaciones Kafer"
+  ],
+  "casillaMarcada": "Cotizaciones Proyectos",
+  "conteoFiltro": "36 tickets",
+  "filas": 25,
+  "pipelinesEnFilas": [
+    "Cotizaciones Proyectos✎"
+  ],
+  "vacio": false
+}

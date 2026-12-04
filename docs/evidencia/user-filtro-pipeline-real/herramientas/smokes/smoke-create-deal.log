@@ -1,0 +1,27 @@
+[create-deal] add button: Agregar negocios | menu? false
+[create-deal] open? true | title: Crear negocio | path: /deals/
+[create-deal] fields: name, pipeline, stage, amount, deal_currency_code, closeDate, owner, description, created
+[create-deal] defaults: pipeline FUERZA DE VENTAS | stage oferta (OFERTA A+W) | currency MXN prefix MX$ | owner Fernando L. | created 2026-12-04 | close "" | date inputs: date date | textarea: TEXTAREA
+[create-deal] labels: Nombre del negocio * | Descripción de la oferta | Fecha de creación
+[create-deal] SACA stages: Oferta A+W | Entrega de presupuesto | Negociación con el cliente … | selected: oferta_aw
+[create-deal] USD prefix: US$
+[create-deal] disabled at start: true true
+[create-deal] contact hits for "ana": 6 | Ana Ruizana.ruiz@cristalesnorte.com | Diego Serranodiego.serrano@ventanasmonterrey.com
+[create-deal] picked: Ana Ruiz | rows: 1 | label: Sin etiqueta | labels: Sin etiqueta, Facturación, Contacto técnico, Responsable de la decisión, Socio | checkbox: true | text: Agregar actividad de la cronología de este objeto (Contacto) | search cleared: true | results hidden: true
+[create-deal] second contact: Luis Garduño | label: Responsable de la decisión | log: false
+[create-deal] company hits for "cristal": 2 | Cristales Nortecristalesnorte.com | Cristales Albacristalesalba.com
+[create-deal] companies: Cristales Norte → Principal | Vidrios Delta → Sin etiqueta | checkbox text: Agregar actividad de la cronología de este objeto (Empresa)
+[create-deal] after making the second primary: Sin etiqueta | Principal
+[create-deal] items: 2 | amounts: $18,000 | $751.50 | total: $18,751.50 | focus on the new row name: true
+[create-deal] record: FUERZA DE VENTAS · oferta · 18751.5 MXN · Fernando L. · close 2026-12-15 · created 2026-11-05 · "Oferta de fachada con vidrio templado."
+[create-deal] associations: contactId 44 | contacts [44,1] {"1":"Sin etiqueta","44":"Responsable de la decisión"} | companyId 2 Vidrios Delta | companies [1,2] {"1":"Sin etiqueta","2":"Principal"} | stageEnteredAt: 2026-11-07T06:00:00.000Z
+[create-deal] line items: Vidrio templado 10 mm × 12 @ 1500 MXN | Herraje de acero × 3 @ 250.5 MXN | total: 18751.5
+[create-deal] timeline: contact 1 → Negocio «Fachada de vidrio Torre Prueba» creado y asociado a este contacto. | contact 2 → Etapa del ciclo de vida cambiada a «Oportunidad» por el negocio «Fachada de vidrio Torre Prueba». | company → Negocio «Fachada de vidrio Torre Prueba» creado y asociado a esta empresa (Principal). | deal → Negocio creado a partir de Creación manual con 2 elementos de pedido.
+[create-deal] mirrored: [1001] [1001]
+[create-deal] toast: Negocio creado · Ver negocio | total: 151 (was 150) | panel open: true | cleared: false
+[create-deal] Crear: closed? true | total: 152 | defaults applied: oferta · close 2026-12-07 · 0
+[create-deal] board card column: oferta | count oferta: 6
+[create-deal] from the column: open? true | pipeline FUERZA DE VENTAS | stage cotizacion
+[create-deal] Cancelar closes and clears: true | total unchanged: true
+[create-deal] record card: ⌄ Elementos de pedido (2) | rows: Vidrio templado 10 mm | 12 | $1,500 | $18,000 | EditarQuitar // Herraje de acero | 3 | $250.50 | $751.50 | EditarQuitar | total: $18,751.50
+[create-deal] OK

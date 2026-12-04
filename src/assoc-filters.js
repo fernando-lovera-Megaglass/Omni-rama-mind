@@ -1,7 +1,7 @@
 // Association filters for the list pages ("Filtros avanzados"): which other objects a record is linked
 // to, how to reach the linked records (implied keys plus the associations added on the record page,
 // with their labels), and how a property of a linked record reads as text for comparisons.
-import { ALL, allDealStages, allTicketStatuses, TASK_STATUSES, PRIORITIES, STATUSES, assocLabels, formatDate, formatMoney, strip } from './data.js';
+import { ALL, allDealStages, allTicketStatuses, dealPipelineDefs, ticketPipelineDefs, TASK_STATUSES, PRIORITIES, STATUSES, assocLabels, formatDate, formatMoney, strip } from './data.js';
 import { propertyGroups, propertyMap } from './properties.js';
 import { evalCondition, conditionValues, kindGroup } from './filter-ops.js';
 
@@ -99,6 +99,12 @@ export function assocValueOptions(kind, key) {
     if (kind === 'contacts') return Object.values(STATUSES).map((s) => [s[0], s[0]]);
     if (kind === 'tickets') return allTicketStatuses().map((s) => [s[1], s[1]]);
     if (kind === 'tasks') return TASK_STATUSES.map((s) => [s[1], s[1]]);
+  }
+  // The pipelines are the account's real ones (the seed plus the ones created in Ajustes), never a static list
+  // (4-dic-2026: the catalog offered «Pipeline de ventas» / «Pipeline de renovaciones», which no deal has).
+  if (key === 'pipeline') {
+    if (kind === 'deals') return dealPipelineDefs().map((d) => [d.name, d.name]);
+    if (kind === 'tickets') return ticketPipelineDefs().map((d) => [d.name, d.name]);
   }
   if (Array.isArray(p.options) && p.options.length) return p.options.map((o) => (Array.isArray(o) ? [o[1], o[1]] : [o, o]));
   return null;
