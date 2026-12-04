@@ -7,6 +7,7 @@ import { propertyGroups, propertyMap } from './properties.js';
 import { associationsFor, associationLabelOptions, assocPropertyGroups, assocValueOptions, assocConditionMatches, assocKindGroup, assocText, SINGULAR } from './assoc-filters.js';
 import { opsFor, kindGroup, normalizeOp, evalCondition, conditionValues, NO_VALUE_OPS, TWO_VALUE_OPS, MULTI_OPS, DAYS_OPS } from './filter-ops.js';
 import { EVENTS_ASSOC, EVENTS_LABEL, eventPropertyGroups, eventValueOptions, eventKindGroup, eventMatcher } from './event-filters.js';
+import { enhancePropertySelects } from './property-select.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 export const SEGMENT_ASSOC = '__segment';
@@ -82,13 +83,15 @@ export function createFilterEditor({ type, container, summary, get, set, onChang
   const valueOptions = (key) => (ownValueOptions ? ownValueOptions(key) : null) || ownValueOptionsOf(type, key);
   const condGroup = (c) => (c.key ? (c.assoc === SEGMENT_ASSOC ? 'enum' : c.assoc === EVENTS_ASSOC ? eventKindGroup(c.key) : c.assoc ? assocKindGroup(c.assoc, c.key) : kindGroup(ownKindOf(type, c.key, fallbackKind))) : 'text');
   const condChoices = (c) => (c.key ? (c.assoc === SEGMENT_ASSOC ? (segmentOptions ? segmentOptions() : []) : c.assoc === EVENTS_ASSOC ? eventValueOptions(c.key) : c.assoc ? assocValueOptions(c.assoc, c.key) : valueOptions(c.key)) : null);
-  const eventPropertyOptions = (selected) => eventPropertyGroups().map((grp) => `<optgroup label="${esc(grp.title)}">${grp.items.map(([k, l]) => `<option value="${k}" ${selected === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</optgroup>`).join('');
+  // The property <select>s carry the kind of each option (data-kind): the selector (.psel) draws the type icon from it.
+  const option = (k, l, kind, selected) => `<option value="${k}" data-kind="${esc(kind || 'text')}" ${selected === k ? 'selected' : ''}>${esc(l)}</option>`;
+  const eventPropertyOptions = (selected) => eventPropertyGroups().map((grp) => `<optgroup label="${esc(grp.title)}">${grp.items.map(([k, l]) => option(k, l, eventKindGroup(k), selected)).join('')}</optgroup>`).join('');
   const propertyOptions = (selected) => {
-    const grouped = groups.map((grp) => `<optgroup label="${esc(grp.title)}">${grp.items.map(([k, l]) => `<option value="${k}" ${selected === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</optgroup>`).join('');
+    const grouped = groups.map((grp) => `<optgroup label="${esc(grp.title)}">${grp.items.map(([k, l]) => option(k, l, ownKindOf(type, k, fallbackKind), selected)).join('')}</optgroup>`).join('');
     const extra = (extraProperties || []).filter(([k]) => !propertyMap(type)[k]);
-    return grouped + (extra.length ? `<optgroup label="Otras">${extra.map(([k, l]) => `<option value="${k}" ${selected === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</optgroup>` : '');
+    return grouped + (extra.length ? `<optgroup label="Otras">${extra.map(([k, l]) => option(k, l, ownKindOf(type, k, fallbackKind), selected)).join('')}</optgroup>` : '');
   };
-  const assocPropertyOptions = (kind, selected) => assocPropertyGroups(kind).map((grp) => `<optgroup label="${esc(grp.title)}">${grp.items.map(([k, l]) => `<option value="${k}" ${selected === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</optgroup>`).join('');
+  const assocPropertyOptions = (kind, selected) => assocPropertyGroups(kind).map((grp) => `<optgroup label="${esc(grp.title)}">${grp.items.map(([k, l]) => option(k, l, assocKindGroup(kind, k), selected)).join('')}</optgroup>`).join('');
   const summaryText = (conds) => {
     const live = conds.filter((c) => c.key);
     const liveGroups = new Set(live.map((c) => c.group)).size;
@@ -136,7 +139,7 @@ export function createFilterEditor({ type, container, summary, get, set, onChang
           <button class="icon-btn advc__remove" type="button" data-remove aria-label="Quitar condición">×</button>
         </div>
         <div class="advc__row${wide ? ' advc__row--wide' : ''}">
-          ${isSeg ? '<input type="hidden" data-k="key" value="membership" /><span class="advc__fixed">Pertenencia</span>' : `<select data-k="key" aria-label="Propiedad"><option value="">Propiedad…</option>${isEvent ? eventPropertyOptions(c.key) : a ? assocPropertyOptions(a.key, c.key) : propertyOptions(c.key)}</select>`}
+          ${isSeg ? '<input type="hidden" data-k="key" value="membership" /><span class="advc__fixed">Pertenencia</span>' : `<select data-k="key" data-prop-select aria-label="Propiedad"><option value="">Propiedad…</option>${isEvent ? eventPropertyOptions(c.key) : a ? assocPropertyOptions(a.key, c.key) : propertyOptions(c.key)}</select>`}
           <select data-k="op" aria-label="Condición" ${c.key ? '' : 'disabled'}>${ops.map(([v, l]) => `<option value="${v}" ${c.op === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
           ${value}
         </div>
@@ -169,6 +172,8 @@ export function createFilterEditor({ type, container, summary, get, set, onChang
           <button class="link-btn advg__add" type="button" data-add-cond="${g}" ${full ? 'disabled title="Límite de 250 filtros"' : ''}>+ Añadir condición (Y)</button>
         </section>`;
     }).join('');
+    // The property pickers (own, associated record's and events') over their native selects (property-select.js).
+    enhancePropertySelects(container);
     if (summary) summary.textContent = summaryText(conds) + (counts.total ? ` · ${counts.total}/${LIMITS.conditions} filtros${counts.associated ? ` (${counts.associated}/${LIMITS.associated} asociados)` : ''}` : '');
   }
   const changed = () => { if (onChange) onChange(get()); };

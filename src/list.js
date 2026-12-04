@@ -14,7 +14,8 @@ import { isFollowing, toggleFollow } from './follows.js';
 // Generic object list: views, filter menus, search, sort, paging, selection,
 // column editor (full property catalog), advanced filters, CSV export/import, create drawer.
 import { wireMenus, closeMenus, toast, linkHtml, wireLinkTooltips, recordToastAction } from './shell.js';
-import { ACT_ICONS, FIELD_ICONS } from './action-icons.js';
+import { ACT_ICONS } from './action-icons.js';
+import { enhancePropertySelect, propertyIconHtml } from './property-select.js';
 import { ownerHtml, companyAvatarHtml } from './owner.js';
 import { acardSettings, kindLabel, kindValue, hasPrimary, withAssocLabels, primaryFirst, assocLabelOf, assocLabelHtml } from './assoc-card.js';
 import { tlHtml, tlItemHtml, tlTitle, tlKey } from './timeline.js';
@@ -699,11 +700,8 @@ export function mountList(cfg) {
             <p class="muted adv-summary" id="adv-summary"></p>
             <div id="adv-groups"></div>
             <div class="allf__addwrap">
-              <button class="btn btn--ghost btn--sm" type="button" id="allf-add" data-allf="add" aria-haspopup="true" aria-expanded="false">+ Agregar filtro</button>
-              <div class="allf__pop" id="allf-pop" hidden>
-                <input type="search" id="allf-q" placeholder="Buscar propiedades de ${esc(SINGULAR[cfg.type] || cfg.singular || cfg.title).toLowerCase()}" aria-label="Buscar propiedades" autocomplete="off" />
-                <div id="allf-pop-list"></div>
-              </div>
+              <button class="btn btn--ghost btn--sm" type="button" id="allf-add" data-allf="add" aria-haspopup="listbox" aria-expanded="false">+ Agregar filtro</button>
+              <select id="allf-prop" data-prop-select aria-label="Propiedad"><option value="">Propiedad…</option></select>
             </div>
             <button class="link-btn" type="button" id="adv-add-group">+ Añadir grupo de filtros (O)</button>
           </section>
@@ -2493,7 +2491,7 @@ export function mountList(cfg) {
             <div class="colgrp__items">
               ${items
                 .map(
-                  ([k, l]) => `<label class="colopt"><input type="checkbox" data-key="${k}" ${draft.includes(k) ? 'checked' : ''} /><span>${l}</span></label>`,
+                  ([k, l]) => `<label class="colopt"><input type="checkbox" data-key="${k}" ${draft.includes(k) ? 'checked' : ''} />${propertyIconHtml(ownKind(k))}<span>${l}</span></label>`,
                 )
                 .join('')}
             </div>
@@ -2505,7 +2503,7 @@ export function mountList(cfg) {
       groupHtml +
       (extra.length
         ? `<section class="colgrp is-open"><button class="colgrp__head" type="button"><span class="colgrp__chev">▾</span>Otras columnas <span class="muted">${extra.length}</span></button><div class="colgrp__items">${extra
-            .map((c) => `<label class="colopt"><input type="checkbox" data-key="${c.key}" ${draft.includes(c.key) ? 'checked' : ''} /><span>${c.label}</span></label>`)
+            .map((c) => `<label class="colopt"><input type="checkbox" data-key="${c.key}" ${draft.includes(c.key) ? 'checked' : ''} />${propertyIconHtml(ownKind(c.key))}<span>${c.label}</span></label>`)
             .join('')}</div></section>`
         : '') ||
       '<p class="muted">Ninguna propiedad coincide con la búsqueda.</p>';
@@ -2661,29 +2659,13 @@ export function mountList(cfg) {
       }).join('')
       : '<p class="muted allf__none">Sin filtros de asociación.</p>';
   }
-  const KIND_ICON = (kind) => {
-    const group = kindGroup(kind);
-    const title = { date: 'Fecha', number: 'Número', bool: 'Casilla', enum: 'Lista', text: 'Texto' }[group];
-    return [FIELD_ICONS[kind] || FIELD_ICONS[group] || FIELD_ICONS.text, group, title];
-  };
-  function renderPropPop(q = '') {
-    const listEl = $('allf-pop-list');
-    if (!listEl) return;
-    const needle = strip(q);
-    const groups = propertyGroups(cfg.type).map((g) => ({ title: g.title, items: g.items.filter(([k, l]) => !needle || strip(l).includes(needle) || strip(k).includes(needle)) })).filter((g) => g.items.length);
-    listEl.innerHTML = groups.length
-      ? groups.map((g) => `<div class="allf__cat">${esc(g.title)}</div>${g.items.map(([k, l]) => { const [icon, cls, title] = KIND_ICON(ownKind(k)); return `<button class="allf__prop" type="button" data-allf-prop="${esc(k)}"><span class="allf__ico allf__ico--${cls}" title="${title}">${icon}</span><span>${esc(l)}</span></button>`; }).join('')}`).join('')
-      : '<p class="muted allf__empty">Ninguna propiedad coincide con la búsqueda.</p>';
-  }
-  function togglePropPop(open) {
-    const pop = $('allf-pop');
-    if (!pop) return;
-    const show = open === undefined ? pop.hidden : open;
-    pop.hidden = !show;
-    $('allf-add').setAttribute('aria-expanded', String(show));
-    if (show) { $('allf-q').value = ''; renderPropPop(''); setTimeout(() => { const q = $('allf-q'); if (q) q.focus(); }, 0); }
-  }
-  // "+ Agregar filtro": the chosen property becomes a condition of the last group (filters stack with Y).
+  // "+ Agregar filtro": the same property selector as the condition rows (.psel, property-select.js) hanging
+  // under the button; its hidden <select> lists every property of the object with its kind, and the chosen
+  // property becomes a condition of the last group (filters stack with Y).
+  const propSel = $('allf-prop');
+  propSel.innerHTML = `<option value="">Propiedad…</option>${propertyGroups(cfg.type).map((g) => `<optgroup label="${esc(g.title)}">${g.items.map(([k, l]) => `<option value="${esc(k)}" data-kind="${esc(ownKind(k))}">${esc(l)}</option>`).join('')}</optgroup>`).join('')}`;
+  enhancePropertySelect(propSel, { trigger: $('allf-add'), wrap: propSel.closest('.allf__addwrap') });
+  propSel.addEventListener('change', () => { const key = propSel.value; if (!key) return; propSel.value = ''; addFilterFor(key); });
   function addFilterFor(key) {
     const own = state.advanced.filter((c) => c.section !== 'assoc');
     const target = own.length ? Math.max(...own.map((c) => Number(c.group) || 0)) : 0;
@@ -2691,7 +2673,6 @@ export function mountList(cfg) {
     const blank = state.advanced.findIndex((c) => c.section !== 'assoc' && !c.key && (Number(c.group) || 0) === target);
     if (blank >= 0) state.advanced[blank] = cond; else state.advanced.push(cond);
     renderAdvRows();
-    togglePropPop(false);
     const row = [...$('adv-groups').querySelectorAll('.advc')].pop();
     row?.querySelector('[data-k="op"]')?.focus();
   }
@@ -2700,22 +2681,18 @@ export function mountList(cfg) {
     const b = e.target.closest('[data-allf]');
     if (b) {
       e.preventDefault();
-      if (b.dataset.allf === 'add') togglePropPop();
-      else if (b.dataset.allf === 'add-assoc') {
+      // data-allf="add" opens its own selector (property-select.js)
+      if (b.dataset.allf === 'add-assoc') {
         if (!assocChoices.length) { toast('Este objeto no tiene asociaciones que filtrar'); return; }
         state.advanced.push({ ...newCondition(0), assoc: assocChoices[0].key, key: 'name', op: 'filled', section: 'assoc' });
         renderAssocRows();
       }
       return;
     }
-    const prop = e.target.closest('[data-allf-prop]');
-    if (prop) { addFilterFor(prop.dataset.allfProp); return; }
     const rm = e.target.closest('[data-ak="rm"]');
     if (rm) { state.advanced.splice(Number(rm.closest('.allf__assoc').dataset.i), 1); renderAssocRows(); return; }
-    if (!e.target.closest('.allf__addwrap')) togglePropPop(false);
   });
   $('adv-drawer').addEventListener('input', (e) => {
-    if (e.target.id === 'allf-q') { renderPropPop(e.target.value); return; }
     const row = e.target.closest('.allf__assoc');
     if (!row || !e.target.dataset.ak) return;
     const c = state.advanced[Number(row.dataset.i)];

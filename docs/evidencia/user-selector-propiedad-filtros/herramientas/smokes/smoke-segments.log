@@ -1,0 +1,34 @@
+[segments] nav entry: ../segments/ | live store: false
+[segments] title: Segmentos 142 segmentos | 142 segmentos | buttons: Configuración de administración | Importación | Creación rápida | Crear segmento
+[segments] create links: ./editor/?object=contacts | ./editor/?object=companies | ./editor/?object=deals | ./editor/?object=tickets | ./editor/ | ./editor/?type=static
+[segments] columns: Nombre | Tamaño de la lista | Tipo | Objeto | Última actualización (CST) | Creador | Carpeta | Se usa en (total) | rows: 25 | pages: 6
+[segments] first row link: ./editor/?id=1 | active sample "Clientes" size: 35 | expected: 35
+[segments] search PVC -> 2
+[segments] folder column: Campañas 2026
+[segments] clone: active · filters 1 · size 35 | total: 143
+[segments] converted: static | members fixed: 35
+[segments] chooser objects: contacts,companies,deals,tickets
+[segments] editor: Activo · Contactos | name input: true | filter groups: 1 | preview: 420 contactos
+[segments] name set: Instaladores de Monterrey con correo
+[segments] categories: Propiedades | Afiliaciones | Eventos | options: Contacto (este registro) / Empresa asociada / Negocio asociado / Ticket asociado / Afiliación a segmentos / Actividades, llamadas y correos (cronología)
+[segments] preview after customer_type = Instalador: 84 | expected: 84
+[segments] with city in Monterrey; Guadalajara: 14 contactos | expected: 14
+[segments] association filter summary: 3 condiciones en 1 grupo · 1 por asociación
+[segments] groups after clone: 2 | O separators: 1
+[segments] filter counter: 3/250 · 1/60 asociados
+[segments] membership options (contact segments): 37
+[segments] with O group "miembro de Clientes": 35 | at least Clientes size: 35
+[segments] AI proposal: customer_type:anyof:Distribuidor | email:filled: | city:contains:monterrey
+[segments] save dialog: Guardar segmento | type radios: 2 | tabs: Detalles/Acceso
+[segments] description: Segmento activo de contactos que cumplen 3 condiciones. Se actualiza solo: los r
+[segments] saved: active · contacts · 3 filters · folder Campañas 2026 · campaign Promoción otoño · access {"view":"teams","edit":"all","teams":["Ventas Norte"]} · size 7 · processed true
+[segments] editor meta: Procesado · 7 registros | uses menu items: Enviar correo de marketing | Inscribir en un workflow | Crear audiencia de anuncios | Encuesta de satisfacción(off) | Clonar
+[segments] static dialog type: true
+[segments] static saved: static · members 4 · expected 4 | preview rows: 4 | remove buttons: 4
+[segments] after removing one: 3
+[segments] candidate found: true
+[segments] after adding: 4 | includes other: true
+[segments] list row: 4 Estática
+[segments] import segment: Importación: segmentos · contacts · active · size 2
+[segments] contacts advanced filter editor: 1 group(s) | 1 condición en 1 grupo · 1/250 filtros
+[segments] OK

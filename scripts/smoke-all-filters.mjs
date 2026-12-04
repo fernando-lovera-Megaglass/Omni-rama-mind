@@ -61,18 +61,20 @@ if (total() !== byName) fail('association: name filter');
 
 // ---------- "+ Agregar filtro" popover ----------
 click(document.querySelector('[data-action="advanced"]'));
+// «+ Agregar filtro» is the property selector (.psel, src/property-select.js) hanging under the button (3-dic-2026)
+const pop = () => drawer.querySelector('.allf__addwrap .psel__panel');
 click($('allf-add'));
-log('popover open:', !$('allf-pop').hidden, '| categories:', drawer.querySelectorAll('.allf__cat').length, '| properties:', drawer.querySelectorAll('.allf__prop').length, '| icon kinds:', [...new Set([...drawer.querySelectorAll('.allf__ico')].map((i) => i.className.split('--')[1]))].join(','));
-if ($('allf-pop').hidden || drawer.querySelectorAll('.allf__cat').length < 2 || !['text', 'date', 'number', 'enum'].every((k) => drawer.querySelector(`.allf__ico--${k}`))) fail('popover with categories and type icons');
-input($('allf-q'), 'ciudad');
-const found = [...drawer.querySelectorAll('.allf__prop')].map((b) => b.dataset.allfProp);
+log('popover open:', !pop().hidden, '| categories:', pop().querySelectorAll('.psel__cat').length, '| properties:', pop().querySelectorAll('.psel__opt').length, '| icon kinds:', [...new Set([...pop().querySelectorAll('.psel__opt')].map((i) => i.dataset.group))].join(','));
+if (pop().hidden || pop().querySelectorAll('.psel__cat').length < 2 || !['text', 'date', 'number', 'enum'].every((k) => pop().querySelector(`.psel__opt[data-group="${k}"] .psel__ico svg`))) fail('popover with categories and type icons');
+input(pop().querySelector('.psel__search input'), 'ciudad');
+const found = [...pop().querySelectorAll('.psel__opt')].map((b) => b.dataset.value);
 log('search "ciudad" →', found.join(','));
 if (!found.includes('city') || found.length > 3) fail('popover search');
-click(drawer.querySelector('[data-allf-prop="city"]'));
+click(pop().querySelector('.psel__opt[data-value="city"]'));
 const rowsNow = [...$('adv-groups').querySelectorAll('.advc')];
 const cityRow = rowsNow.find((r) => r.querySelector('[data-k="key"]')?.value === 'city');
-log('after choosing city: popover hidden', $('allf-pop').hidden, '| rows:', rowsNow.length, '| ops:', cityRow && [...cityRow.querySelector('[data-k="op"]').options].map((o) => o.value).join(','));
-if (!$('allf-pop').hidden || !cityRow || !/in,nin,contains,ncontains,starts,ends,filled,empty/.test([...cityRow.querySelector('[data-k="op"]').options].map((o) => o.value).join(','))) fail('text operators');
+log('after choosing city: popover hidden', pop().hidden, '| rows:', rowsNow.length, '| ops:', cityRow && [...cityRow.querySelector('[data-k="op"]').options].map((o) => o.value).join(','));
+if (!pop().hidden || !cityRow || !/in,nin,contains,ncontains,starts,ends,filled,empty/.test([...cityRow.querySelector('[data-k="op"]').options].map((o) => o.value).join(','))) fail('text operators');
 input(cityRow.querySelector('[data-k="op"]'), 'contains');
 const cityRow2 = [...$('adv-groups').querySelectorAll('.advc')].find((r) => r.querySelector('[data-k="key"]')?.value === 'city');
 input(cityRow2.querySelector('[data-k="value"]'), 'Madrid');
@@ -83,7 +85,7 @@ if (total() !== both) fail('association Y advanced condition');
 // a second advanced filter (date) stacks with Y; operators per type
 click(document.querySelector('[data-action="advanced"]'));
 click($('allf-add'));
-click(drawer.querySelector('[data-allf-prop="created"]'));
+click(pop().querySelector('.psel__opt[data-value="created"]'));
 const dateRow = [...$('adv-groups').querySelectorAll('.advc')].find((r) => r.querySelector('[data-k="key"]')?.value === 'created');
 const dateOps = [...dateRow.querySelector('[data-k="op"]').options].map((o) => o.value);
 log('date operators:', dateOps.join(','));

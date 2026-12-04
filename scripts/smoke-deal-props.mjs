@@ -69,10 +69,10 @@ log('cotizador column cell:', cell ? text(cell).replace(/\s*✎$/, '') : 'missin
 if (!cell || text(cell).replace(/\s*✎$/, '') !== 'Sofía R.') fail('the custom column should show the real value');
 click(document.querySelector('[data-action="advanced"]'));
 click($('allf-add'));
-const popText = text($('allf-pop'));
+const popText = text(document.querySelector('.allf__addwrap .psel__panel')); // property selector (.psel, 3-dic-2026)
 log('filter popover lists:', /Cotizador/.test(popText), /Fecha ganado/.test(popText), /Folio AW Management/.test(popText), '| group header:', popText.includes(GROUP));
 if (!/Cotizador/.test(popText) || !/Fecha ganado/.test(popText) || !popText.includes(GROUP)) fail('the filter popover should list the deal properties');
-click(document.querySelector('[data-allf-prop="fecha_ganado"]'));
+click(document.querySelector('.allf__addwrap .psel__opt[data-value="fecha_ganado"]'));
 const fRow = [...document.querySelectorAll('#adv-drawer [data-k="op"], .allf [data-k="op"]')].pop();
 log('fecha_ganado operators:', fRow && [...fRow.options].map((o) => o.value).slice(0, 6).join(','));
 if (!fRow || ![...fRow.options].some((o) => o.value === 'before' || o.value === 'lastdays' || o.value === 'between')) fail('a date property gets date operators');

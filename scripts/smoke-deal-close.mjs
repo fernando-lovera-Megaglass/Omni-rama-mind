@@ -113,7 +113,7 @@ assert.equal(data.findRecord('deals', d.id).closedWonReason, 'Servicio');
 data.setField('deals', d.id, 'stage', d.stage);
 click(document.querySelector('[data-action="advanced"]'));
 click($('allf-add'));
-for (const key of keys) assert(document.querySelector(`[data-allf-prop="${key}"]`));
+for (const key of keys) assert(document.querySelector(`.allf__addwrap .psel__opt[data-value="${key}"]`)); // property selector (.psel, 3-dic-2026)
 await wait(20);
 // Bulk changes keep completed moves and leave cancelled records selected for retry.
 const second = data.allDeals().find(r => r.id !== d.id && r.pipeline === d.pipeline && !data.isClosedStage(r.stage));

@@ -1,0 +1,37 @@
+[WebServer] (node:76111) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 26 tests using 1 worker
+
+(node:76113) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [w1440] › tests/filtro-pais-decoracion.spec.js:7:1 › Contactos: la columna «País» no trae valores inventados y el filtro País = MEXICO deja el estado vacío (856ms)
+  ✓   2 [w1440] › tests/radio-crear-vista.spec.js:11:3 › «Crear vista» de contacts: radios de 16px con el color de enlace, se eligen y la vista se crea (638ms)
+  ✓   3 [w1440] › tests/radio-crear-vista.spec.js:11:3 › «Crear vista» de companies: radios de 16px con el color de enlace, se eligen y la vista se crea (616ms)
+  ✓   4 [w1440] › tests/radio-crear-vista.spec.js:11:3 › «Crear vista» de deals: radios de 16px con el color de enlace, se eligen y la vista se crea (624ms)
+  ✓   5 [w1440] › tests/radio-crear-vista.spec.js:38:1 › panel «Todos los filtros» de Contactos: las casillas de «es cualquiera de» no se deforman (608ms)
+  ✓   6 [w1440] › tests/selector-propiedad-filtros.spec.js:45:1 › Negocios › Todos los filtros: la fila de condición abre el selector con buscador e iconos y elige con Enter (727ms)
+  ✓   7 [w1440] › tests/selector-propiedad-filtros.spec.js:87:1 › Negocios › propiedad de un registro asociado y «+ Agregar filtro» usan el mismo selector (819ms)
+  ✓   8 [w1440] › tests/selector-propiedad-filtros.spec.js:114:1 › Editor de segmentos de negocios: la misma fila de condición con el selector (515ms)
+  ✓   9 [w1440] › tests/selector-propiedad-filtros.spec.js:126:1 › Editor de columnas de negocios: icono de tipo de 16px en --c-link delante de cada propiedad (608ms)
+  ✓  10 [w1440] › tests/selector-propietario.spec.js:55:3 › Selector de propietario ligero › ficha de contacto: trigger ligero, menú anclado, elegir cambia el valor y persiste (867ms)
+  ✓  11 [w1440] › tests/selector-propietario.spec.js:84:3 › Selector de propietario ligero › ficha de empresa: todas las opciones con avatar; Escape y clic fuera cierran (771ms)
+  ✓  12 [w1440] › tests/selector-propietario.spec.js:100:3 › Selector de propietario ligero › lista de contactos: «Asignar» (campo con borde) y editor de celda abren el mismo menú (865ms)
+  ✓  13 [w1440] › tests/selector-propietario.spec.js:129:3 › Selector de propietario ligero › el buscador solo aparece con más de 8 personas (533ms)
+(node:76130) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  14 [w1280] › tests/filtro-pais-decoracion.spec.js:7:1 › Contactos: la columna «País» no trae valores inventados y el filtro País = MEXICO deja el estado vacío (866ms)
+  ✓  15 [w1280] › tests/radio-crear-vista.spec.js:11:3 › «Crear vista» de contacts: radios de 16px con el color de enlace, se eligen y la vista se crea (620ms)
+  ✓  16 [w1280] › tests/radio-crear-vista.spec.js:11:3 › «Crear vista» de companies: radios de 16px con el color de enlace, se eligen y la vista se crea (598ms)
+  ✓  17 [w1280] › tests/radio-crear-vista.spec.js:11:3 › «Crear vista» de deals: radios de 16px con el color de enlace, se eligen y la vista se crea (610ms)
+  ✓  18 [w1280] › tests/radio-crear-vista.spec.js:38:1 › panel «Todos los filtros» de Contactos: las casillas de «es cualquiera de» no se deforman (569ms)
+  ✓  19 [w1280] › tests/selector-propiedad-filtros.spec.js:45:1 › Negocios › Todos los filtros: la fila de condición abre el selector con buscador e iconos y elige con Enter (761ms)
+  ✓  20 [w1280] › tests/selector-propiedad-filtros.spec.js:87:1 › Negocios › propiedad de un registro asociado y «+ Agregar filtro» usan el mismo selector (838ms)
+  ✓  21 [w1280] › tests/selector-propiedad-filtros.spec.js:114:1 › Editor de segmentos de negocios: la misma fila de condición con el selector (571ms)
+  ✓  22 [w1280] › tests/selector-propiedad-filtros.spec.js:126:1 › Editor de columnas de negocios: icono de tipo de 16px en --c-link delante de cada propiedad (627ms)
+  ✓  23 [w1280] › tests/selector-propietario.spec.js:55:3 › Selector de propietario ligero › ficha de contacto: trigger ligero, menú anclado, elegir cambia el valor y persiste (834ms)
+  ✓  24 [w1280] › tests/selector-propietario.spec.js:84:3 › Selector de propietario ligero › ficha de empresa: todas las opciones con avatar; Escape y clic fuera cierran (792ms)
+  ✓  25 [w1280] › tests/selector-propietario.spec.js:100:3 › Selector de propietario ligero › lista de contactos: «Asignar» (campo con borde) y editor de celda abren el mismo menú (868ms)
+  ✓  26 [w1280] › tests/selector-propietario.spec.js:129:3 › Selector de propietario ligero › el buscador solo aparece con más de 8 personas (540ms)
+
+  26 passed (19.8s)

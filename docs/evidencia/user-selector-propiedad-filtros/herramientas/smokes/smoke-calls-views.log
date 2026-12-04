@@ -1,0 +1,5 @@
+[calls-views] pestañas del sistema: Todas las llamadas · Llamadas grabadas; eliminar/renombrar deshabilitados; 3 llamadas
+[calls-views] «Conectadas este mes»: 1 llamadas, guardada con dateRange=month, status=Conectado, activa
+[calls-views] recarga: pestaña activa con filtros; cambiar de pestaña aplica/quita filtros de golpe
+[calls-views] renombrada, cambios guardados (orden por duración), duplicada con los mismos filtros, eliminada; las del sistema siguen
+[calls-views] OK

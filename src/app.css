@@ -14978,97 +14978,8 @@ body.has-slideover {
   margin: var(--sp-10) 0;
 }
 
-.allf__pop {
-  position: absolute;
-  left: 0;
-  top: calc(100% + 6px);
-  z-index: 5;
-  width: 360px;
-  max-width: 100%;
-  max-height: 380px;
-  overflow: auto;
-  padding: var(--sp-10);
-  background: var(--c-white);
-  border: 1px solid var(--c-border);
-  border-radius: var(--r-md);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
-}
-
-.allf__pop[hidden] {
-  display: none;
-}
-
-.allf__pop input[type='search'] {
-  width: 100%;
-  height: 36px;
-  margin-bottom: var(--sp-8);
-  padding: 0 var(--sp-10);
-  border: 1px solid var(--c-border);
-  border-radius: var(--r-sm);
-  font: inherit;
-}
-
-.allf__cat {
-  margin: var(--sp-8) 0 var(--sp-4);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--c-muted);
-}
-
-.allf__prop {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-8);
-  width: 100%;
-  padding: 6px var(--sp-8);
-  border: 0;
-  border-radius: var(--r-sm);
-  background: transparent;
-  color: var(--c-text);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.allf__prop:hover {
-  background: var(--c-head);
-}
-
-.allf__ico {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  min-width: 28px;
-  padding: 1px 4px;
-  border-radius: 4px;
-  background: var(--c-soft);
-  color: var(--c-muted);
-}
-
-.allf__ico svg {
-  width: 18px;
-  height: 18px;
-}
-
-.allf__ico--date {
-  background: var(--c-tag-open);
-}
-
-.allf__ico--number {
-  background: var(--c-tag-done);
-}
-
-.allf__ico--bool {
-  background: #ece9f8;
-}
-
-.allf__empty {
-  margin: var(--sp-8);
-  font-size: var(--fs-xs);
-}
+/* El popover propio de «+ Agregar filtro» (.allf__pop, .allf__cat, .allf__prop, .allf__ico) se sustituyó el 3-dic-2026 por
+   el selector de propiedad .psel (más arriba, junto a .osel): un solo selector de propiedad en el sistema. */
 
 .qchip__x {
   width: 20px;
@@ -19303,6 +19214,202 @@ body.has-slideover {
 }
 
 .osel__empty {
+  padding: var(--sp-10) calc(var(--sp-8) + var(--sp-4));
+  font-size: var(--fs-sm);
+}
+
+/* ---------- Selector de propiedad (filtros): buscador + icono de tipo por propiedad, sobre el <select> nativo ---------- */
+/* Pedido por el usuario (3-dic-2026; DESIGN.md §2 «Selector de propiedad (filtros)»), calcado del selector de propietario
+   (.osel): el trigger es la variante con borde a la altura de la fila de condición (36px) y el menú se ancla bajo él. Un
+   solo componente para las filas .advc (propiedad propia, asociada y de eventos, en listas y segmentos) y para
+   «+ Agregar filtro» (.psel--pop: el botón existente es el trigger). src/property-select.js. */
+.psel {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.psel--pop {
+  width: auto;
+}
+
+.psel__native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.psel__btn {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+  width: 100%;
+  height: 36px;
+  padding: 0 var(--sp-8);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  background: var(--c-white);
+  color: var(--c-text);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  text-align: left;
+  cursor: pointer;
+}
+
+.psel__btn:hover,
+.psel.is-open .psel__btn {
+  border-color: var(--c-link);
+}
+
+.psel__btn:focus-visible {
+  outline: 2px solid var(--c-link);
+  outline-offset: 1px;
+}
+
+.psel__btn .psel__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.psel__btn .psel__arrow {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  margin-left: auto;
+}
+
+/* Icono de tipo del catálogo (FIELD_ICONS) en --c-link: 16px en las opciones y en el editor de columnas, 15px en el
+   trigger de 36 (el glifo de los botones --sm). */
+.psel__ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: var(--c-link);
+}
+
+.psel__ico svg {
+  width: 16px;
+  height: 16px;
+  opacity: 0.85;
+}
+
+.psel__btn .psel__ico svg {
+  width: 15px;
+  height: 15px;
+}
+
+.psel__panel {
+  position: absolute;
+  top: calc(100% + var(--sp-4));
+  left: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  min-width: 260px;
+  max-height: 340px;
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+}
+
+.psel__panel[hidden] {
+  display: none;
+}
+
+.psel__search {
+  flex: none;
+  padding: var(--sp-8);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.psel__search input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  height: 34px;
+  padding: 0 var(--sp-10);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.psel__list {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--sp-4) 0;
+}
+
+/* Cabecera de categoría (los <optgroup> del select), como la del popover «+ Agregar filtro» de antes. */
+.psel__cat {
+  margin: var(--sp-8) 0 var(--sp-4);
+  padding: 0 calc(var(--sp-8) + var(--sp-4));
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+/* Opciones de 36px con el icono de tipo a la izquierda; la elegida con fondo --c-tag-new, 600 y ✓ a la derecha. */
+.psel__panel .psel__opt {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+  width: 100%;
+  height: 36px;
+  padding: 0 calc(var(--sp-8) + var(--sp-4)); /* 12px con tokens, como las opciones de .osel */
+  border: 0;
+  background: transparent;
+  color: var(--c-text);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  text-align: left;
+  cursor: pointer;
+}
+
+.psel__opt .psel__text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.psel__panel .psel__opt .psel__check {
+  margin-left: auto;
+  color: var(--c-link);
+  font-weight: 700;
+  visibility: hidden;
+}
+
+.psel__opt:hover,
+.psel__opt:focus {
+  background: var(--c-row-hover);
+  outline: none;
+}
+
+.psel__opt.is-selected {
+  background: var(--c-tag-new);
+  font-weight: 600;
+}
+
+.psel__panel .psel__opt.is-selected .psel__check {
+  visibility: visible;
+}
+
+.psel__empty {
   padding: var(--sp-10) calc(var(--sp-8) + var(--sp-4));
   font-size: var(--fs-sm);
 }

@@ -84,7 +84,7 @@ if (!cell || cellText !== 'Sofía R.' || !cell.classList.contains('cell--editabl
 // advanced filters: the "+ Agregar filtro" popover
 click(document.querySelector('[data-action="advanced"]'));
 click(document.getElementById('allf-add'));
-const popText = text(document.querySelector('#allf-pop'));
+const popText = text(document.querySelector('.allf__addwrap .psel__panel')); // property selector (.psel, 3-dic-2026)
 log('filter popover lists:', /Asesor de ventas/.test(popText), /Latitud/.test(popText), '| group header:', popText.includes(GROUP));
 if (!/Asesor de ventas/.test(popText) || !/Latitud/.test(popText)) fail('the filter popover should list the custom properties');
 // 4) "Crear contacto": only the in_form ones, after the standard fields

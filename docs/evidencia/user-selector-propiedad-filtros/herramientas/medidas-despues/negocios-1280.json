@@ -1,0 +1,294 @@
+{
+  "fase": "despues",
+  "width": 1280,
+  "filaVacia": {
+    "nativeVisible": false,
+    "native": {
+      "w": 191.3,
+      "h": 36,
+      "x": 669,
+      "y": 585,
+      "border": "rgb(223, 227, 235)",
+      "bg": "rgb(255, 255, 255)",
+      "radius": "6px"
+    },
+    "value": "",
+    "options": 142,
+    "trigger": {
+      "w": 191.3,
+      "h": 36,
+      "x": 669,
+      "y": 585,
+      "border": "rgb(223, 227, 235)",
+      "bg": "rgb(255, 255, 255)",
+      "radius": "6px"
+    },
+    "triggerIcon": null,
+    "triggerLabel": "Propiedad…",
+    "panel": {
+      "w": 0,
+      "h": 0,
+      "x": 0,
+      "y": 0,
+      "border": "rgb(223, 227, 235)",
+      "bg": "rgb(255, 255, 255)",
+      "radius": "8px"
+    },
+    "panelHidden": true,
+    "search": true,
+    "cats": 0,
+    "opts": 0,
+    "optH": null,
+    "iconSize": null,
+    "iconColor": null,
+    "selected": []
+  },
+  "menuAbierto": {
+    "nativeVisible": false,
+    "native": {
+      "w": 191.3,
+      "h": 36,
+      "x": 669,
+      "y": 585,
+      "border": "rgb(223, 227, 235)",
+      "bg": "rgb(255, 255, 255)",
+      "radius": "6px"
+    },
+    "value": "",
+    "options": 142,
+    "trigger": {
+      "w": 191.3,
+      "h": 36,
+      "x": 669,
+      "y": 585,
+      "border": "rgb(0, 97, 98)",
+      "bg": "rgb(255, 255, 255)",
+      "radius": "6px"
+    },
+    "triggerIcon": null,
+    "triggerLabel": "Propiedad…",
+    "panel": {
+      "w": 402.1,
+      "h": 340,
+      "x": 669,
+      "y": 625,
+      "border": "rgb(223, 227, 235)",
+      "bg": "rgb(255, 255, 255)",
+      "radius": "8px"
+    },
+    "panelHidden": false,
+    "search": true,
+    "cats": 9,
+    "opts": 141,
+    "optH": 36,
+    "iconSize": 16,
+    "iconColor": "rgb(0, 97, 98)",
+    "selected": []
+  },
+  "busqueda": {
+    "nativeVisible": false,
+    "native": {
+      "w": 191.3,
+      "h": 36,
+      "x": 669,
+      "y": 585,
+      "border": "rgb(223, 227, 235)",
+      "bg": "rgb(255, 255, 255)",
+      "radius": "6px"
+    },
+    "value": "",
+    "options": 142,
+    "trigger": {
+      "w": 191.3,
+      "h": 36,
+      "x": 669,
+      "y": 585,
+      "border": "rgb(0, 97, 98)",
+      "bg": "rgb(255, 255, 255)",
+      "radius": "6px"
+    },
+    "triggerIcon": null,
+    "triggerLabel": "Propiedad…",
+    "panel": {
+      "w": 383.9,
+      "h": 340,
+      "x": 669,
+      "y": 625,
+      "border": "rgb(223, 227, 235)",
+      "bg": "rgb(255, 255, 255)",
+      "radius": "8px"
+    },
+    "panelHidden": false,
+    "search": true,
+    "cats": 2,
+    "opts": 6,
+    "optH": 36,
+    "iconSize": 16,
+    "iconColor": "rgb(0, 97, 98)",
+    "selected": []
+  },
+  "filaImporte": {
+    "nativeVisible": false,
+    "native": {
+      "w": 191.3,
+      "h": 36,
+      "x": 669,
+      "y": 585,
+      "border": "rgb(223, 227, 235)",
+      "bg": "rgb(255, 255, 255)",
+      "radius": "6px"
+    },
+    "value": "amount",
+    "options": 142,
+    "trigger": {
+      "w": 191.3,
+      "h": 36,
+      "x": 669,
+      "y": 585,
+      "border": "rgb(0, 97, 98)",
+      "bg": "rgb(255, 255, 255)",
+      "radius": "6px"
+    },
+    "triggerIcon": {
+      "w": 15,
+      "h": 15,
+      "x": 678,
+      "y": 596,
+      "border": "rgb(0, 97, 98)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px"
+    },
+    "triggerLabel": "Importe",
+    "panel": {
+      "w": 0,
+      "h": 0,
+      "x": 0,
+      "y": 0,
+      "border": "rgb(223, 227, 235)",
+      "bg": "rgb(255, 255, 255)",
+      "radius": "8px"
+    },
+    "panelHidden": true,
+    "search": true,
+    "cats": 0,
+    "opts": 0,
+    "optH": null,
+    "iconSize": null,
+    "iconColor": null,
+    "selected": []
+  },
+  "reabierto": {
+    "nativeVisible": false,
+    "native": {
+      "w": 191.3,
+      "h": 36,
+      "x": 669,
+      "y": 585,
+      "border": "rgb(223, 227, 235)",
+      "bg": "rgb(255, 255, 255)",
+      "radius": "6px"
+    },
+    "value": "amount",
+    "options": 142,
+    "trigger": {
+      "w": 191.3,
+      "h": 36,
+      "x": 669,
+      "y": 585,
+      "border": "rgb(0, 97, 98)",
+      "bg": "rgb(255, 255, 255)",
+      "radius": "6px"
+    },
+    "triggerIcon": {
+      "w": 15,
+      "h": 15,
+      "x": 678,
+      "y": 596,
+      "border": "rgb(0, 97, 98)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "radius": "0px"
+    },
+    "triggerLabel": "Importe",
+    "panel": {
+      "w": 402.1,
+      "h": 340,
+      "x": 669,
+      "y": 625,
+      "border": "rgb(223, 227, 235)",
+      "bg": "rgb(255, 255, 255)",
+      "radius": "8px"
+    },
+    "panelHidden": false,
+    "search": true,
+    "cats": 9,
+    "opts": 141,
+    "optH": 36,
+    "iconSize": 16,
+    "iconColor": "rgb(0, 97, 98)",
+    "selected": [
+      "amount"
+    ]
+  },
+  "asociada": {
+    "nativeVisible": false,
+    "native": {
+      "w": 191.3,
+      "h": 36,
+      "x": 591,
+      "y": 585,
+      "border": "rgb(223, 227, 235)",
+      "bg": "rgb(255, 255, 255)",
+      "radius": "6px"
+    },
+    "value": "",
+    "options": 228,
+    "trigger": {
+      "w": 191.3,
+      "h": 36,
+      "x": 591,
+      "y": 585,
+      "border": "rgb(0, 97, 98)",
+      "bg": "rgb(255, 255, 255)",
+      "radius": "6px"
+    },
+    "triggerIcon": null,
+    "triggerLabel": "Propiedad…",
+    "panel": {
+      "w": 762.4,
+      "h": 340,
+      "x": 591,
+      "y": 625,
+      "border": "rgb(223, 227, 235)",
+      "bg": "rgb(255, 255, 255)",
+      "radius": "8px"
+    },
+    "panelHidden": false,
+    "search": true,
+    "cats": 11,
+    "opts": 227,
+    "optH": 36,
+    "iconSize": 16,
+    "iconColor": "rgb(0, 97, 98)",
+    "selected": []
+  },
+  "agregar": {
+    "w": 402,
+    "h": 340,
+    "search": true,
+    "cats": 8,
+    "opts": 138,
+    "icons": 138
+  },
+  "segmentos": {
+    "psel": true,
+    "triggerH": 36,
+    "panelVisible": true,
+    "opts": 138
+  },
+  "columnas": {
+    "filas": 141,
+    "conIcono": 141,
+    "iconSize": 0,
+    "iconColor": "rgb(0, 97, 98)"
+  }
+}
