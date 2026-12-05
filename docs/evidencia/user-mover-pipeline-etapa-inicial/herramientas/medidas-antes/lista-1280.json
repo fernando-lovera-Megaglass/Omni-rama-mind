@@ -1,0 +1,21 @@
+{
+  "fase": "antes",
+  "width": 1280,
+  "celda": "FUERZA DE VENTAS",
+  "etapaCeldaAntes": "Evalua",
+  "opciones": [
+    "FUERZA DE VENTAS",
+    "SACA SUMINISTRO",
+    "SACA Instalaciones",
+    "Proyectos Nacionales Desarrolladores",
+    "Ventas Extranjero",
+    "JFC Cargo Destino",
+    "Acristala obras",
+    "Acristala Proyectos"
+  ],
+  "selectorEtapa": 1,
+  "destino": "SACA SUMINISTRO",
+  "selectorEtapaTrasCambiar": 1,
+  "celdaDespues": "SACA SUMINISTRO",
+  "etapaCeldaDespues": "Oferta A+W"
+}

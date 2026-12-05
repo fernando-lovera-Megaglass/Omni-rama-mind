@@ -1995,8 +1995,8 @@ function commitEdit(form) {
   if (!el) return;
   // File property: the chosen file is uploaded as an attachment of this record and the property keeps its id.
   if (el.type === 'file') { const f = el.files && el.files[0]; if (f) attachFileProperty(form, key, f); else cancelEdit(form); return; }
-  // A deal's pipeline is saved together with the stage chosen for the destination pipeline.
-  if (type === 'deals' && key === 'pipeline') { savePipeline(el.value, form.querySelector('[data-edit-stage]')?.value || '', form); return; }
+  // A deal's pipeline: the stage goes by itself to the first open stage of the destination pipeline.
+  if (type === 'deals' && key === 'pipeline') { savePipeline(el.value, form); return; }
   let value = el.value;
   if (el.type === 'number') value = value === '' ? '' : Number(value) || 0;
   if (el.type === 'date') value = value ? new Date(`${value}T12:00:00`).toISOString() : '';
@@ -2011,11 +2011,9 @@ function cancelEdit(form) {
   const inPanel = Boolean(form.closest('#allprops-panel'));
   if (inPanel) renderAllPropsPanel(); else renderProps();
 }
-// Moving a deal to another pipeline (asked by the user, 4-dic-2026): the stage must exist in the destination, so the
-// pipeline editor carries a second select with the destination's stages (the current stage when that pipeline has
-// it, otherwise its first open one) and both are saved together.
-const proposedStage = (pipeline, stage) => { const stages = stagesFor(pipeline); return stages.some((s) => s[0] === stage) ? stage : (stages.find((s) => !isClosedStage(s[0])) || stages[0] || [''])[0]; };
-const pipelineStageHtml = (pipeline, stage) => `<label class="props__stage"><span class="muted">Etapa en «${esc(pipeline || '—')}»</span><select data-edit-stage aria-label="Etapa del negocio en el pipeline destino">${stagesFor(pipeline).map(([k, l]) => `<option value="${esc(k)}" ${k === proposedStage(pipeline, stage) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
+// Moving a deal to another pipeline (asked by the user, 4-dic-2026): only the pipeline is chosen; the stage goes by
+// itself to the first open stage of the destination (user's correction, 4-dic-2026), never asked for.
+const firstOpenStage = (pipeline) => { const stages = stagesFor(pipeline); return (stages.find((s) => !isClosedStage(s[0])) || stages[0] || [''])[0]; };
 function wirePipelineEditor(form) {
   const sel = form && form.querySelector('[data-edit="pipeline"]');
   if (!sel) return;
@@ -2023,17 +2021,15 @@ function wirePipelineEditor(form) {
   const current = rec.pipeline || '';
   sel.innerHTML = dealPipelineDefs().map((p) => `<option value="${esc(p.name)}" ${p.name === current ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
   if (current && !dealPipelineDefs().some((p) => p.name === current)) sel.insertAdjacentHTML('afterbegin', `<option value="${esc(current)}" selected>${esc(current)}</option>`);
-  sel.insertAdjacentHTML('afterend', pipelineStageHtml(sel.value, rec.stage));
-  sel.addEventListener('change', () => { form.querySelector('.props__stage')?.remove(); sel.insertAdjacentHTML('afterend', pipelineStageHtml(sel.value, rec.stage)); });
 }
-// Pipeline + stage: the stage goes through changeDealStage (the destination pipeline's rules, closed reasons); if it
-// is refused the pipeline goes back, so the deal never keeps a stage its pipeline doesn't have. One activity says
-// «Pipeline cambiado de X a Y» (and the stage when it changed).
-async function savePipeline(pipeline, stage, form) {
+// Pipeline + initial stage: the stage goes through changeDealStage (the destination pipeline's rules, closed
+// reasons); if it is refused the pipeline goes back, so the deal never keeps a stage its pipeline doesn't have. One
+// activity says «Pipeline cambiado de X a Y» (and the stage when it changed). Saving the same pipeline changes nothing.
+async function savePipeline(pipeline, form) {
   const from = rec.pipeline || '';
   const fromStage = rec.stage;
-  const to = proposedStage(pipeline, stage);
-  if (pipeline === from && to === fromStage) { cancelEdit(form); return; }
+  const to = pipeline !== from ? firstOpenStage(pipeline) : fromStage;
+  if (pipeline === from) { cancelEdit(form); return; }
   try { await validatePropertyValues(type, { pipeline, stage: to }, { id: rec.id }); } catch (e) { toast(e.message); return; }
   if (pipeline !== from) { try { setField(type, rec.id, 'pipeline', pipeline); } catch (e) { toast(e.message || String(e)); renderAll(); return; } }
   rec = findRecord(type, id);

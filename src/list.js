@@ -2038,10 +2038,9 @@ export function mountList(cfg) {
     pop.style.left = `${left}px`;
     pop.style.top = `${top}px`;
   }
-  // The destination pipeline's stages for the pipeline cell editor: the deal's current stage when that pipeline has
-  // it, otherwise its first open stage (never a stage the pipeline doesn't have).
-  const proposedStage = (pipeline, stage) => { const stages = stagesFor(pipeline); return stages.some((s) => s[0] === stage) ? stage : (stages.find((s) => !isClosedStage(s[0])) || stages[0] || [''])[0]; };
-  const pipelineStageHtml = (pipeline, stage) => `<label class="cellpop__stage"><span>Etapa en «${esc(pipeline || '—')}»</span><select class="cellpop__input" id="cp-stage" aria-label="Etapa del negocio en el pipeline destino">${stagesFor(pipeline).map(([k, l]) => `<option value="${esc(k)}" ${k === proposedStage(pipeline, stage) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
+  // A deal moved to another pipeline from the cell (user, 4-dic-2026) goes by itself to the destination's first open
+  // stage (never a stage the pipeline doesn't have); the editor only asks for the pipeline.
+  const firstOpenStage = (pipeline) => { const stages = stagesFor(pipeline); return (stages.find((s) => !isClosedStage(s[0])) || stages[0] || [''])[0]; };
   function openCellEditor(td) {
     const key = td.dataset.key;
     if (isSystem(key)) return;
@@ -2060,9 +2059,6 @@ export function mountList(cfg) {
     } else if (ek.kind === 'select') {
       const userKind = key === 'owner' || (props[key] && props[key].kind === 'user');
       body = `<select class="cellpop__input" id="cp-value"${userKind ? ' data-owner-select' : ''}><option value="">--</option>${ek.options.map(([val, l]) => `<option value="${esc(val)}" ${String(val) === String(v) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
-      // Moving a deal to another pipeline (user, 4-dic-2026): the stage must exist in the destination, so a second
-      // select offers the destination's stages; pipeline and stage are saved together (saveCell).
-      if (cfg.type === 'deals' && key === 'pipeline') body += `<div id="cp-stage-wrap">${pipelineStageHtml(v, r.stage)}</div>`;
     } else if (ek.kind === 'textarea') {
       body = `<textarea class="cellpop__input" id="cp-value" rows="4">${esc(v)}</textarea>`;
     } else if (ek.kind === 'date') {
@@ -2081,7 +2077,6 @@ export function mountList(cfg) {
     enhancePhoneInputs(pop);
     $('cellpop-save').disabled = true;
     cell.initial = currentValue();
-    cell.initialStage = cfg.type === 'deals' && key === 'pipeline' ? r.stage : undefined;
     placePopover(td);
     wireMenus(pop);
     const first = pop.querySelector('#cp-phone, .osel__btn, #cp-value');
@@ -2109,8 +2104,7 @@ export function mountList(cfg) {
       ok = val === '' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
       $('cp-err').hidden = ok;
     }
-    const stageChanged = Boolean($('cp-stage')) && $('cp-stage').value !== String(cell.initialStage ?? '');
-    const changed = JSON.stringify(currentValue()) !== JSON.stringify(cell.initial) || stageChanged;
+    const changed = JSON.stringify(currentValue()) !== JSON.stringify(cell.initial);
     $('cellpop-save').disabled = !(ok && changed);
     return ok;
   }
@@ -2128,11 +2122,12 @@ export function mountList(cfg) {
     try { await validatePropertyValues(cfg.type, { [cell.key]: value }, { id: cell.id }); } catch (e) { toast(e.message); return; }
     if (cell !== editing) return;
     if (cfg.type === 'deals' && cell.key === 'pipeline') {
-      // Pipeline + stage together: the stage goes through changeDealStage (the destination pipeline's rules); if it
-      // is refused the pipeline goes back, so the deal never keeps a stage its pipeline doesn't have.
+      // Another pipeline: the stage goes by itself to its first open stage through changeDealStage (the destination
+      // pipeline's rules); if it is refused the pipeline goes back, so the deal never keeps a stage its pipeline
+      // doesn't have. The same pipeline saved again changes nothing.
       const fromStage = r.stage;
-      const to = proposedStage(value, $('cp-stage') ? $('cp-stage').value : fromStage);
-      if (value === from && to === fromStage) { closeCellEditor(); return; }
+      const to = value !== from ? firstOpenStage(value) : fromStage;
+      if (value === from) { closeCellEditor(); return; }
       if (value !== from) { try { setField('deals', cell.id, 'pipeline', value); } catch (e) { toast(e.message || String(e)); cell = null; render(); return; } }
       if (to !== fromStage && !await changeDealStage(recordById(cell.id), to)) {
         if (value !== from) setField('deals', cell.id, 'pipeline', from);
@@ -2176,11 +2171,7 @@ export function mountList(cfg) {
     else if (b.dataset.cp === 'save') saveCell();
   });
   pop.addEventListener('input', validate);
-  pop.addEventListener('change', (e) => {
-    // Another pipeline chosen: the stage select shows that pipeline's stages.
-    if (cell && cfg.type === 'deals' && cell.key === 'pipeline' && e.target.id === 'cp-value') { const wrap = $('cp-stage-wrap'); if (wrap) wrap.innerHTML = pipelineStageHtml(e.target.value, cell.initialStage); }
-    validate();
-  });
+  pop.addEventListener('change', validate);
   pop.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') {
       e.preventDefault();

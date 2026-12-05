@@ -1,0 +1,84 @@
+{
+  "fase": "despues",
+  "width": 1440,
+  "pipeline": "FUERZA DE VENTAS",
+  "etapasAntes": [
+    {
+      "key": "oferta",
+      "label": "OFERTA A+W",
+      "current": false
+    },
+    {
+      "key": "cotizacion",
+      "label": "Proyecto en Cotización por parte del cliente",
+      "current": false
+    },
+    {
+      "key": "ganado_cliente",
+      "label": "Proyecto Ganado por el cliente",
+      "current": false
+    },
+    {
+      "key": "evalua",
+      "label": "Evalua",
+      "current": true
+    },
+    {
+      "key": "won",
+      "label": "Ganado",
+      "current": false
+    }
+  ],
+  "opcionesPipeline": [
+    "FUERZA DE VENTAS",
+    "SACA SUMINISTRO",
+    "SACA Instalaciones",
+    "Proyectos Nacionales Desarrolladores",
+    "Ventas Extranjero",
+    "JFC Cargo Destino",
+    "Acristala obras",
+    "Acristala Proyectos"
+  ],
+  "selectorEtapa": 0,
+  "selects": 1,
+  "selectorEtapaTrasCambiar": 0,
+  "pipelineDespues": "SACA SUMINISTRO",
+  "etapasDespues": [
+    {
+      "key": "oferta_aw",
+      "label": "Oferta A+W",
+      "current": true
+    },
+    {
+      "key": "presupuesto",
+      "label": "Entrega de presupuesto",
+      "current": false
+    },
+    {
+      "key": "negociacion",
+      "label": "Negociación con el cliente",
+      "current": false
+    },
+    {
+      "key": "recotizacion",
+      "label": "Re-Cotizacion",
+      "current": false
+    },
+    {
+      "key": "contrato_factura",
+      "label": "Generacion de contrato y factura",
+      "current": false
+    },
+    {
+      "key": "produccion",
+      "label": "En Producción",
+      "current": false
+    },
+    {
+      "key": "won",
+      "label": "Ganados",
+      "current": false
+    }
+  ],
+  "actividad": "Pipeline cambiado de «FUERZA DE VENTAS» a «SACA SUMINISTRO» y etapa de «Evalua» a «Oferta A+W»."
+}
