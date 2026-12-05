@@ -1,0 +1,776 @@
+[
+ {
+  "w": 1440,
+  "id": "inicio-sesion",
+  "url": "/",
+  "pageOverflow": false,
+  "scrollW": 1440,
+  "innerW": 1440,
+  "outside": [],
+  "cutText": [],
+  "errors": []
+ },
+ {
+  "w": 1440,
+  "id": "informes",
+  "url": "/reports/",
+  "pageOverflow": false,
+  "scrollW": 1440,
+  "innerW": 1440,
+  "outside": [],
+  "cutText": [],
+  "errors": []
+ },
+ {
+  "w": 1440,
+  "id": "contactos-lista",
+  "url": "/contacts/",
+  "pageOverflow": false,
+  "scrollW": 1440,
+  "innerW": 1440,
+  "outside": [],
+  "cutText": [
+   "Estado del lead",
+   "Fecha de creación",
+   "Nuevo",
+   "7 nov 2026"
+  ],
+  "errors": []
+ },
+ {
+  "w": 1440,
+  "id": "contactos-ficha",
+  "url": "/contacts/record/?id=1",
+  "pageOverflow": false,
+  "scrollW": 1440,
+  "innerW": 1440,
+  "outside": [],
+  "cutText": [
+   "Todas las propiedades",
+   "Crear negocio",
+   "Pipeline",
+   "Etapa del negocio"
+  ],
+  "errors": []
+ },
+ {
+  "w": 1440,
+  "id": "empresas-lista",
+  "url": "/companies/",
+  "pageOverflow": false,
+  "scrollW": 1440,
+  "innerW": 1440,
+  "outside": [],
+  "cutText": [
+   "Contactos",
+   "Negocios abiertos",
+   "Fecha de creación",
+   "10 jul 2026"
+  ],
+  "errors": []
+ },
+ {
+  "w": 1440,
+  "id": "empresas-ficha",
+  "url": "/companies/record/?id=1",
+  "pageOverflow": false,
+  "scrollW": 1440,
+  "innerW": 1440,
+  "outside": [],
+  "cutText": [
+   "Todas las propiedades",
+   "Crear negocio",
+   "Pipeline",
+   "Etapa del negocio"
+  ],
+  "errors": []
+ },
+ {
+  "w": 1440,
+  "id": "negocios-lista",
+  "url": "/deals/",
+  "pageOverflow": false,
+  "scrollW": 1440,
+  "innerW": 1440,
+  "outside": [],
+  "cutText": [
+   "Valor de los nuevos negocios",
+   "$148.09 mil",
+   "Antigüedad media de los negocios",
+   "5,7 meses"
+  ],
+  "errors": []
+ },
+ {
+  "w": 1440,
+  "id": "negocios-ficha",
+  "url": "/deals/record/?id=1",
+  "pageOverflow": false,
+  "scrollW": 1440,
+  "innerW": 1440,
+  "outside": [],
+  "cutText": [
+   "Todas las propiedades",
+   "Crear negocio",
+   "Pipeline",
+   "Etapa del negocio"
+  ],
+  "errors": []
+ },
+ {
+  "w": 1440,
+  "id": "tickets-lista",
+  "url": "/tickets/",
+  "pageOverflow": false,
+  "scrollW": 1440,
+  "innerW": 1440,
+  "outside": [],
+  "cutText": [
+   "Fuente",
+   "Fecha de creación",
+   "7 nov 2026",
+   "7 nov 2026"
+  ],
+  "errors": []
+ },
+ {
+  "w": 1440,
+  "id": "tickets-ficha",
+  "url": "/tickets/record/?id=1",
+  "pageOverflow": false,
+  "scrollW": 1440,
+  "innerW": 1440,
+  "outside": [],
+  "cutText": [
+   "Todas las propiedades",
+   "Generación de Negocio",
+   "Cerrado",
+   "Crear negocio"
+  ],
+  "errors": []
+ },
+ {
+  "w": 1440,
+  "id": "tareas-lista",
+  "url": "/tasks/",
+  "pageOverflow": false,
+  "scrollW": 1440,
+  "innerW": 1440,
+  "outside": [],
+  "cutText": [
+   "Asignada a",
+   "Cola",
+   "Completada",
+   "Fernando L."
+  ],
+  "errors": []
+ },
+ {
+  "w": 1440,
+  "id": "tareas-ficha",
+  "url": "/tasks/record/?id=1",
+  "pageOverflow": false,
+  "scrollW": 1440,
+  "innerW": 1440,
+  "outside": [],
+  "cutText": [
+   "Todas las propiedades",
+   "Crear negocio",
+   "Pipeline",
+   "Etapa del negocio"
+  ],
+  "errors": []
+ },
+ {
+  "w": 1440,
+  "id": "diseno-de-registro",
+  "url": "/layout/?type=contacts",
+  "pageOverflow": false,
+  "scrollW": 1440,
+  "innerW": 1440,
+  "outside": [],
+  "cutText": [],
+  "errors": []
+ },
+ {
+  "w": 1440,
+  "id": "administrar-vistas",
+  "url": "/views/",
+  "pageOverflow": false,
+  "scrollW": 1440,
+  "innerW": 1440,
+  "outside": [],
+  "cutText": [],
+  "errors": []
+ },
+ {
+  "w": 1440,
+  "id": "configuracion",
+  "url": "/settings/",
+  "pageOverflow": false,
+  "scrollW": 1440,
+  "innerW": 1440,
+  "outside": [],
+  "cutText": [
+   "Automatización"
+  ],
+  "errors": []
+ },
+ {
+  "w": 1440,
+  "id": "datos",
+  "url": "/data/",
+  "pageOverflow": false,
+  "scrollW": 1440,
+  "innerW": 1440,
+  "outside": [],
+  "cutText": [
+   "Fecha y hora de creación del objeto",
+   "Acciones"
+  ],
+  "errors": []
+ },
+ {
+  "w": 1440,
+  "id": "datos-importar",
+  "url": "/data/import/?from=contacts",
+  "pageOverflow": false,
+  "scrollW": 1440,
+  "innerW": 1440,
+  "outside": [],
+  "cutText": [],
+  "errors": []
+ },
+ {
+  "w": 1440,
+  "id": "segmentos",
+  "url": "/segments/",
+  "pageOverflow": false,
+  "scrollW": 1440,
+  "innerW": 1440,
+  "outside": [],
+  "cutText": [],
+  "errors": []
+ },
+ {
+  "w": 1440,
+  "id": "segmento-crear",
+  "url": "/segments/editor/",
+  "pageOverflow": false,
+  "scrollW": 1440,
+  "innerW": 1440,
+  "outside": [],
+  "cutText": [],
+  "errors": []
+ },
+ {
+  "w": 1440,
+  "id": "bandeja",
+  "url": "/inbox/",
+  "pageOverflow": false,
+  "scrollW": 1440,
+  "innerW": 1440,
+  "outside": [],
+  "cutText": [
+   "Crear ticket",
+   "Pipeline",
+   "Estado del ticket",
+   "Descripción"
+  ],
+  "errors": []
+ },
+ {
+  "w": 1440,
+  "id": "llamadas",
+  "url": "/calls/",
+  "pageOverflow": false,
+  "scrollW": 1440,
+  "innerW": 1440,
+  "outside": [],
+  "cutText": [],
+  "errors": []
+ },
+ {
+  "w": 1440,
+  "id": "marketing-preferencias",
+  "url": "/marketing/preferences/",
+  "pageOverflow": false,
+  "scrollW": 1440,
+  "innerW": 1440,
+  "outside": [],
+  "cutText": [],
+  "errors": []
+ },
+ {
+  "w": 1440,
+  "id": "marketing-correo",
+  "url": "/marketing/email/",
+  "pageOverflow": false,
+  "scrollW": 1440,
+  "innerW": 1440,
+  "outside": [],
+  "cutText": [
+   "Editar",
+   "Clonar",
+   "(programado)",
+   "Editar"
+  ],
+  "errors": []
+ },
+ {
+  "w": 1440,
+  "id": "plantillas",
+  "url": "/templates/",
+  "pageOverflow": false,
+  "scrollW": 1440,
+  "innerW": 1440,
+  "outside": [],
+  "cutText": [],
+  "errors": []
+ },
+ {
+  "w": 1440,
+  "id": "fragmentos",
+  "url": "/snippets/",
+  "pageOverflow": false,
+  "scrollW": 1440,
+  "innerW": 1440,
+  "outside": [],
+  "cutText": [],
+  "errors": []
+ },
+ {
+  "w": 1440,
+  "id": "secuencias",
+  "url": "/sequences/",
+  "pageOverflow": false,
+  "scrollW": 1440,
+  "innerW": 1440,
+  "outside": [],
+  "cutText": [],
+  "errors": []
+ },
+ {
+  "w": 1440,
+  "id": "secuencia-crear",
+  "url": "/sequences/create/",
+  "pageOverflow": false,
+  "scrollW": 1440,
+  "innerW": 1440,
+  "outside": [],
+  "cutText": [],
+  "errors": []
+ },
+ {
+  "w": 1440,
+  "id": "workflows",
+  "url": "/automation/",
+  "pageOverflow": false,
+  "scrollW": 1440,
+  "innerW": 1440,
+  "outside": [],
+  "cutText": [],
+  "errors": []
+ },
+ {
+  "w": 1440,
+  "id": "workflow-editor",
+  "url": "/automation/editor/?id=d9000000-0000-4000-8000-000000000003",
+  "pageOverflow": false,
+  "scrollW": 1440,
+  "innerW": 1440,
+  "outside": [],
+  "cutText": [],
+  "errors": []
+ },
+ {
+  "w": 1280,
+  "id": "inicio-sesion",
+  "url": "/",
+  "pageOverflow": false,
+  "scrollW": 1280,
+  "innerW": 1280,
+  "outside": [],
+  "cutText": [],
+  "errors": []
+ },
+ {
+  "w": 1280,
+  "id": "informes",
+  "url": "/reports/",
+  "pageOverflow": true,
+  "scrollW": 1345,
+  "innerW": 1280,
+  "outside": [],
+  "cutText": [
+   "Tasa de cierre",
+   "25 %",
+   "▼ 25 % frente al periodo anterior"
+  ],
+  "errors": []
+ },
+ {
+  "w": 1280,
+  "id": "contactos-lista",
+  "url": "/contacts/",
+  "pageOverflow": false,
+  "scrollW": 1280,
+  "innerW": 1280,
+  "outside": [],
+  "cutText": [
+   "Contacto → Empresas",
+   "Estado del lead",
+   "Fecha de creación",
+   "Cristales Norte"
+  ],
+  "errors": []
+ },
+ {
+  "w": 1280,
+  "id": "contactos-ficha",
+  "url": "/contacts/record/?id=1",
+  "pageOverflow": false,
+  "scrollW": 1280,
+  "innerW": 1280,
+  "outside": [],
+  "cutText": [
+   "Todas las propiedades",
+   "Crear negocio",
+   "Pipeline",
+   "Etapa del negocio"
+  ],
+  "errors": []
+ },
+ {
+  "w": 1280,
+  "id": "empresas-lista",
+  "url": "/companies/",
+  "pageOverflow": false,
+  "scrollW": 1280,
+  "innerW": 1280,
+  "outside": [],
+  "cutText": [
+   "Ciudad",
+   "Contactos",
+   "Negocios abiertos",
+   "Fecha de creación"
+  ],
+  "errors": []
+ },
+ {
+  "w": 1280,
+  "id": "empresas-ficha",
+  "url": "/companies/record/?id=1",
+  "pageOverflow": false,
+  "scrollW": 1280,
+  "innerW": 1280,
+  "outside": [],
+  "cutText": [
+   "Todas las propiedades",
+   "Crear negocio",
+   "Pipeline",
+   "Etapa del negocio"
+  ],
+  "errors": []
+ },
+ {
+  "w": 1280,
+  "id": "negocios-lista",
+  "url": "/deals/",
+  "pageOverflow": false,
+  "scrollW": 1280,
+  "innerW": 1280,
+  "outside": [],
+  "cutText": [
+   "Ingresos de cierre ganados",
+   "$1.54 M",
+   "Valor de los nuevos negocios",
+   "$148.09 mil"
+  ],
+  "errors": []
+ },
+ {
+  "w": 1280,
+  "id": "negocios-ficha",
+  "url": "/deals/record/?id=1",
+  "pageOverflow": false,
+  "scrollW": 1280,
+  "innerW": 1280,
+  "outside": [],
+  "cutText": [
+   "Todas las propiedades",
+   "Crear negocio",
+   "Pipeline",
+   "Etapa del negocio"
+  ],
+  "errors": []
+ },
+ {
+  "w": 1280,
+  "id": "tickets-lista",
+  "url": "/tickets/",
+  "pageOverflow": false,
+  "scrollW": 1280,
+  "innerW": 1280,
+  "outside": [],
+  "cutText": [
+   "Propietario del ticket",
+   "Fuente",
+   "Fecha de creación",
+   "Fernando L."
+  ],
+  "errors": []
+ },
+ {
+  "w": 1280,
+  "id": "tickets-ficha",
+  "url": "/tickets/record/?id=1",
+  "pageOverflow": false,
+  "scrollW": 1280,
+  "innerW": 1280,
+  "outside": [],
+  "cutText": [
+   "Todas las propiedades",
+   "Generación de Negocio",
+   "Cerrado",
+   "Crear negocio"
+  ],
+  "errors": []
+ },
+ {
+  "w": 1280,
+  "id": "tareas-lista",
+  "url": "/tasks/",
+  "pageOverflow": false,
+  "scrollW": 1280,
+  "innerW": 1280,
+  "outside": [],
+  "cutText": [
+   "Estado",
+   "Asignada a",
+   "Cola",
+   "Completada"
+  ],
+  "errors": []
+ },
+ {
+  "w": 1280,
+  "id": "tareas-ficha",
+  "url": "/tasks/record/?id=1",
+  "pageOverflow": false,
+  "scrollW": 1280,
+  "innerW": 1280,
+  "outside": [],
+  "cutText": [
+   "Todas las propiedades",
+   "Crear negocio",
+   "Pipeline",
+   "Etapa del negocio"
+  ],
+  "errors": []
+ },
+ {
+  "w": 1280,
+  "id": "diseno-de-registro",
+  "url": "/layout/?type=contacts",
+  "pageOverflow": false,
+  "scrollW": 1280,
+  "innerW": 1280,
+  "outside": [],
+  "cutText": [],
+  "errors": []
+ },
+ {
+  "w": 1280,
+  "id": "administrar-vistas",
+  "url": "/views/",
+  "pageOverflow": false,
+  "scrollW": 1280,
+  "innerW": 1280,
+  "outside": [],
+  "cutText": [],
+  "errors": []
+ },
+ {
+  "w": 1280,
+  "id": "configuracion",
+  "url": "/settings/",
+  "pageOverflow": false,
+  "scrollW": 1280,
+  "innerW": 1280,
+  "outside": [],
+  "cutText": [
+   "Seguridad",
+   "Automatización"
+  ],
+  "errors": []
+ },
+ {
+  "w": 1280,
+  "id": "datos",
+  "url": "/data/",
+  "pageOverflow": false,
+  "scrollW": 1280,
+  "innerW": 1280,
+  "outside": [],
+  "cutText": [
+   "Creado por ID de usuario",
+   "Fecha y hora de creación del objeto",
+   "Acciones"
+  ],
+  "errors": []
+ },
+ {
+  "w": 1280,
+  "id": "datos-importar",
+  "url": "/data/import/?from=contacts",
+  "pageOverflow": false,
+  "scrollW": 1280,
+  "innerW": 1280,
+  "outside": [],
+  "cutText": [],
+  "errors": []
+ },
+ {
+  "w": 1280,
+  "id": "segmentos",
+  "url": "/segments/",
+  "pageOverflow": false,
+  "scrollW": 1280,
+  "innerW": 1280,
+  "outside": [],
+  "cutText": [],
+  "errors": []
+ },
+ {
+  "w": 1280,
+  "id": "segmento-crear",
+  "url": "/segments/editor/",
+  "pageOverflow": false,
+  "scrollW": 1280,
+  "innerW": 1280,
+  "outside": [],
+  "cutText": [],
+  "errors": []
+ },
+ {
+  "w": 1280,
+  "id": "bandeja",
+  "url": "/inbox/",
+  "pageOverflow": false,
+  "scrollW": 1280,
+  "innerW": 1280,
+  "outside": [],
+  "cutText": [
+   "Crear ticket",
+   "Pipeline",
+   "Estado del ticket",
+   "Descripción"
+  ],
+  "errors": []
+ },
+ {
+  "w": 1280,
+  "id": "llamadas",
+  "url": "/calls/",
+  "pageOverflow": false,
+  "scrollW": 1280,
+  "innerW": 1280,
+  "outside": [],
+  "cutText": [],
+  "errors": []
+ },
+ {
+  "w": 1280,
+  "id": "marketing-preferencias",
+  "url": "/marketing/preferences/",
+  "pageOverflow": false,
+  "scrollW": 1280,
+  "innerW": 1280,
+  "outside": [],
+  "cutText": [],
+  "errors": []
+ },
+ {
+  "w": 1280,
+  "id": "marketing-correo",
+  "url": "/marketing/email/",
+  "pageOverflow": false,
+  "scrollW": 1280,
+  "innerW": 1280,
+  "outside": [],
+  "cutText": [
+   "Fernando L.",
+   "Editar",
+   "Clonar",
+   "Sofía R."
+  ],
+  "errors": []
+ },
+ {
+  "w": 1280,
+  "id": "plantillas",
+  "url": "/templates/",
+  "pageOverflow": true,
+  "scrollW": 1309,
+  "innerW": 1280,
+  "outside": [],
+  "cutText": [],
+  "errors": []
+ },
+ {
+  "w": 1280,
+  "id": "fragmentos",
+  "url": "/snippets/",
+  "pageOverflow": false,
+  "scrollW": 1280,
+  "innerW": 1280,
+  "outside": [],
+  "cutText": [],
+  "errors": []
+ },
+ {
+  "w": 1280,
+  "id": "secuencias",
+  "url": "/sequences/",
+  "pageOverflow": false,
+  "scrollW": 1280,
+  "innerW": 1280,
+  "outside": [],
+  "cutText": [],
+  "errors": []
+ },
+ {
+  "w": 1280,
+  "id": "secuencia-crear",
+  "url": "/sequences/create/",
+  "pageOverflow": false,
+  "scrollW": 1280,
+  "innerW": 1280,
+  "outside": [],
+  "cutText": [],
+  "errors": []
+ },
+ {
+  "w": 1280,
+  "id": "workflows",
+  "url": "/automation/",
+  "pageOverflow": false,
+  "scrollW": 1280,
+  "innerW": 1280,
+  "outside": [],
+  "cutText": [],
+  "errors": []
+ },
+ {
+  "w": 1280,
+  "id": "workflow-editor",
+  "url": "/automation/editor/?id=d9000000-0000-4000-8000-000000000003",
+  "pageOverflow": false,
+  "scrollW": 1280,
+  "innerW": 1280,
+  "outside": [],
+  "cutText": [],
+  "errors": []
+ }
+]

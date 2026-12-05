@@ -1,0 +1,251 @@
+- generic [active] [ref=f3e1]:
+  - complementary [ref=f3e2]:
+    - link "Omni · Inicio" [ref=f3e3] [cursor=pointer]:
+      - /url: ../../
+    - navigation "Principal" [ref=f3e5]:
+      - link "Marcadores" [ref=f3e6] [cursor=pointer]:
+        - /url: "#"
+      - link "Espacios" [ref=f3e11] [cursor=pointer]:
+        - /url: ../../reports/
+      - link "CRM 3 sin leer" [ref=f3e15] [cursor=pointer]:
+        - /url: ../../contacts/
+        - generic [ref=f3e17]: CRM
+        - generic "3 sin leer" [ref=f3e18]: "3"
+      - link "Marketing" [ref=f3e20] [cursor=pointer]:
+        - /url: ../../marketing/email/
+      - link "Contenido" [ref=f3e24] [cursor=pointer]:
+        - /url: "#"
+      - link "Comercio" [ref=f3e28] [cursor=pointer]:
+        - /url: "#"
+      - link "Ventas" [ref=f3e32] [cursor=pointer]:
+        - /url: ../../deals/
+      - link "Servicio" [ref=f3e36] [cursor=pointer]:
+        - /url: ../../tickets/
+      - link "Automatizaciones" [ref=f3e40] [cursor=pointer]:
+        - /url: ../../automation/
+      - link "Informes" [ref=f3e44] [cursor=pointer]:
+        - /url: ../../reports/
+      - link "Gestión de datos" [ref=f3e48] [cursor=pointer]:
+        - /url: ../../data/
+      - link "Biblioteca" [ref=f3e52] [cursor=pointer]:
+        - /url: ../../templates/
+    - navigation "Más" [ref=f3e55]:
+      - link "Copilot" [ref=f3e57] [cursor=pointer]:
+        - /url: "#"
+      - link "Marketplace" [ref=f3e61] [cursor=pointer]:
+        - /url: "#"
+      - button "Expandir navegación" [ref=f3e64] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f3e65]: ›
+  - generic [ref=f3e66]:
+    - banner [ref=f3e67]:
+      - combobox "Buscar en Omni" [ref=f3e69]
+      - button "✦ Asistente de Omni" [ref=f3e71] [cursor=pointer]:
+        - generic [ref=f3e72]: ✦
+        - text: Asistente de Omni
+      - generic [ref=f3e73]:
+        - button "Mejorar" [ref=f3e74] [cursor=pointer]
+        - button "Crear" [ref=f3e77] [cursor=pointer]
+        - button "Llamadas" [ref=f3e79] [cursor=pointer]
+        - button "Marketplace" [ref=f3e81] [cursor=pointer]
+        - button "Notificaciones" [ref=f3e84] [cursor=pointer]:
+          - generic [ref=f3e86]: "2"
+        - button "Ayuda" [ref=f3e88] [cursor=pointer]
+        - button "Cambiar tema" [ref=f3e90] [cursor=pointer]
+        - link "Configuración" [ref=f3e92] [cursor=pointer]:
+          - /url: ../../settings/
+        - button "M Megaglass" [ref=f3e96] [cursor=pointer]:
+          - generic [ref=f3e97]: M
+          - generic [ref=f3e98]: Megaglass
+    - main [ref=f3e100]:
+      - generic [ref=f3e101]:
+        - generic [ref=f3e102]:
+          - generic [ref=f3e103]:
+            - generic [aria-hidden] [ref=f3e104]: Información
+            - button "Contraer columna izquierda" [expanded] [ref=f3e105] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f3e106]: ‹
+          - generic [ref=f3e107]:
+            - generic [ref=f3e108]:
+              - generic [ref=f3e109]:
+                - link "‹ Tareas" [ref=f3e110] [cursor=pointer]:
+                  - /url: ../../tasks/
+                - button "Acciones" [ref=f3e112] [cursor=pointer]
+              - generic [ref=f3e114]:
+                - generic [ref=f3e115]: LA
+                - generic [ref=f3e116]:
+                  - heading [level=1] [ref=f3e117]:
+                    - text: Llamar a Ana Ruiz
+                    - button "Editar nombre" [ref=f3e118] [cursor=pointer]: ✎
+                  - paragraph [ref=f3e119]: Llamada · vence 1 nov 2026
+                  - paragraph
+                  - paragraph
+              - generic [ref=f3e120]:
+                - button "Nota" [ref=f3e121] [cursor=pointer]
+                - button "Correo" [ref=f3e126] [cursor=pointer]
+                - button "Llamar" [ref=f3e131] [cursor=pointer]
+                - button "Tarea" [ref=f3e135] [cursor=pointer]
+                - button "Reunión" [ref=f3e140] [cursor=pointer]
+                - button "Más" [ref=f3e146] [cursor=pointer]
+            - generic [ref=f3e153]:
+              - generic "Arrastrar para mover la tarjeta" [ref=f3e154]: ⋮⋮
+              - generic [ref=f3e155]:
+                - button "⌄ Acerca de este objeto" [ref=f3e156] [cursor=pointer]:
+                  - generic [ref=f3e157]: ⌄
+                  - generic [ref=f3e158]: Acerca de este objeto
+                - generic [ref=f3e159]:
+                  - button "Acciones" [ref=f3e161] [cursor=pointer]
+                  - button "Personalizar la tarjeta" [ref=f3e163] [cursor=pointer]
+              - generic [ref=f3e165]:
+                - generic [ref=f3e166]:
+                  - term [ref=f3e167]: Notas
+                  - definition [ref=f3e168]:
+                    - generic [ref=f3e169]: "--"
+                    - button "Editar Notas" [ref=f3e170] [cursor=pointer]: ✎
+                - generic [ref=f3e171]:
+                  - term [ref=f3e172]: Estado
+                  - definition [ref=f3e173]:
+                    - text: Completada
+                    - button "Editar Estado" [ref=f3e174] [cursor=pointer]: ✎
+                - generic [ref=f3e175]:
+                  - term [ref=f3e176]: Tipo de tarea
+                  - definition [ref=f3e177]:
+                    - text: Llamada
+                    - button "Editar Tipo de tarea" [ref=f3e178] [cursor=pointer]: ✎
+                - generic [ref=f3e179]:
+                  - term [ref=f3e180]: Fecha de vencimiento
+                  - definition [ref=f3e181]:
+                    - text: 1 nov 2026
+                    - button "Editar Fecha de vencimiento" [ref=f3e182] [cursor=pointer]: ✎
+                - generic [ref=f3e183]:
+                  - term [ref=f3e184]: Recordatorio
+                  - definition [ref=f3e185]:
+                    - generic [ref=f3e186]: "--"
+                    - button "Editar Recordatorio" [ref=f3e187] [cursor=pointer]: ✎
+                - generic [ref=f3e188]:
+                  - term [ref=f3e189]: Prioridad
+                  - definition [ref=f3e190]:
+                    - text: Baja
+                    - button "Editar Prioridad" [ref=f3e191] [cursor=pointer]: ✎
+                - generic [ref=f3e192]:
+                  - term [ref=f3e193]: Asignada a
+                  - definition [ref=f3e194]:
+                    - generic [ref=f3e195]:
+                      - generic [aria-hidden] [ref=f3e196]: FL
+                      - generic [ref=f3e197]: Fernando L.
+                    - button "Editar Asignada a" [ref=f3e198] [cursor=pointer]: ✎
+                - generic [ref=f3e199]:
+                  - term [ref=f3e200]: Repetir
+                  - definition [ref=f3e201]:
+                    - generic [ref=f3e202]: "--"
+                    - button "Editar Repetir" [ref=f3e203] [cursor=pointer]: ✎
+                - generic [ref=f3e204]:
+                  - term [ref=f3e205]: Fecha de creación
+                  - definition [ref=f3e206]: 3 nov 2026
+                - generic [ref=f3e207]:
+                  - term [ref=f3e208]: Contactos
+                  - definition [ref=f3e209]:
+                    - link "Ana Ruiz" [ref=f3e210] [cursor=pointer]:
+                      - /url: ../../contacts/record/?id=1
+                - generic [ref=f3e211]:
+                  - term [ref=f3e212]: Empresas
+                  - definition [ref=f3e213]: —
+                - generic [ref=f3e214]:
+                  - term [ref=f3e215]: Negocios
+                  - definition [ref=f3e216]: —
+                - generic [ref=f3e217]:
+                  - term [ref=f3e218]: Tickets
+                  - definition [ref=f3e219]: —
+              - paragraph [ref=f3e220]:
+                - button "Ver todas las propiedades" [ref=f3e221] [cursor=pointer]
+                - button "Personalizar" [ref=f3e222] [cursor=pointer]
+        - generic [ref=f3e223]:
+          - tablist [ref=f3e224]:
+            - tab "Información destacada" [ref=f3e225] [cursor=pointer]
+            - tab "Descripción" [ref=f3e226] [cursor=pointer]
+            - tab "Actividades" [ref=f3e227] [cursor=pointer]
+            - tab "Información avanzada" [ref=f3e228] [cursor=pointer]
+            - button "⚙ Personalizar" [ref=f3e229] [cursor=pointer]
+          - generic [ref=f3e230]:
+            - button "Reabrir tarea" [ref=f3e232] [cursor=pointer]
+            - generic [ref=f3e233]:
+              - heading "Subtareas 0/0" [level=3] [ref=f3e234]:
+                - text: Subtareas
+                - generic [ref=f3e235]: 0/0
+              - progressbar "Progreso de subtareas" [ref=f3e236]
+              - list
+              - generic [ref=f3e237]:
+                - textbox "Nombre de la subtarea" [ref=f3e238]:
+                  - /placeholder: Agregar subtarea
+                - button "Agregar" [ref=f3e239] [cursor=pointer]
+            - generic [ref=f3e240]:
+              - heading "Vista general" [level=2] [ref=f3e241]
+              - generic [ref=f3e242]:
+                - generic "Arrastrar para mover la tarjeta" [ref=f3e243]: ⋮⋮
+                - generic [ref=f3e244]:
+                  - heading "Resumen de tareas" [level=3] [ref=f3e245]
+                  - generic [ref=f3e246]:
+                    - generic [ref=f3e247]: Datos del registro
+                    - button "Configurar" [ref=f3e248] [cursor=pointer]: ⚙
+                - generic [ref=f3e249]:
+                  - generic [ref=f3e250]:
+                    - text: Generado 4 de diciembre de 2026 00:11
+                    - button "Regenerar" [ref=f3e251] [cursor=pointer]: ↻
+                  - paragraph [ref=f3e252]: "Registro: Llamar a Ana Ruiz."
+                  - paragraph [ref=f3e253]: "Fecha de creación: 3 nov 2026."
+                  - paragraph [ref=f3e254]: "Propietario: Fernando L.."
+                  - paragraph [ref=f3e255]: Sin datos suficientes todavía
+                  - generic [ref=f3e256]:
+                    - generic [ref=f3e257]: Propiedades y cronología del registro
+                    - button "Útil" [ref=f3e260] [cursor=pointer]
+                    - button "No útil" [ref=f3e264] [cursor=pointer]
+                    - button "Copiar" [ref=f3e269] [cursor=pointer]
+                  - button "✦ Hacer una pregunta" [ref=f3e273] [cursor=pointer]
+              - generic [ref=f3e274]:
+                - generic "Arrastrar para mover la tarjeta" [ref=f3e275]: ⋮⋮
+                - generic [ref=f3e276]:
+                  - heading "Actividades recientes" [level=3] [ref=f3e277]
+                  - generic [ref=f3e278]: Datos del registro
+                - list [ref=f3e281]:
+                  - listitem [ref=f3e282]: Noviembre 2026
+                  - listitem [ref=f3e283]:
+                    - generic [ref=f3e288]:
+                      - link "Registro creado" [ref=f3e290] [cursor=pointer]:
+                        - /url: "#activity=%3A1793685600000%3Acreated"
+                      - generic [ref=f3e291]:
+                        - generic [ref=f3e292]: 3 nov 2026
+                        - generic [ref=f3e293]: · Sistema
+              - heading "Salud" [level=2] [ref=f3e294]
+              - generic [ref=f3e295]:
+                - generic "Arrastrar para mover la tarjeta" [ref=f3e296]: ⋮⋮
+                - heading "Sentimiento" [level=3] [ref=f3e298]
+                - paragraph [ref=f3e299]: Sin datos suficientes todavía
+              - generic [ref=f3e300]:
+                - generic "Arrastrar para mover la tarjeta" [ref=f3e301]: ⋮⋮
+                - heading "Desafíos" [level=3] [ref=f3e303]
+                - paragraph [ref=f3e304]: Sin datos suficientes todavía
+              - generic [ref=f3e305]:
+                - generic "Arrastrar para mover la tarjeta" [ref=f3e306]: ⋮⋮
+                - heading "Comentarios positivos" [level=3] [ref=f3e308]
+                - paragraph [ref=f3e309]: Sin datos suficientes todavía
+              - heading "Calidad de los datos" [level=2] [ref=f3e310]
+              - generic [ref=f3e311]:
+                - generic "Arrastrar para mover la tarjeta" [ref=f3e312]: ⋮⋮
+                - heading "Datos faltantes" [level=3] [ref=f3e313]
+                - paragraph [ref=f3e314]:
+                  - text: Faltan
+                  - strong [ref=f3e315]: "3"
+                  - text: "datos en este registro:"
+                - list [ref=f3e316]:
+                  - listitem [ref=f3e317]:
+                    - button "Notas +" [ref=f3e318] [cursor=pointer]
+                  - listitem [ref=f3e319]:
+                    - button "Recordatorio +" [ref=f3e320] [cursor=pointer]
+                  - listitem [ref=f3e321]:
+                    - button "Repetir +" [ref=f3e322] [cursor=pointer]
+              - generic [ref=f3e323]:
+                - generic "Arrastrar para mover la tarjeta" [ref=f3e324]: ⋮⋮
+                - heading "Registros duplicados" [level=3] [ref=f3e325]
+                - paragraph [ref=f3e326]: No se han detectado registros duplicados. ✓
+        - generic [ref=f3e328]:
+          - button "Expandir columna derecha" [ref=f3e329] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f3e330]: ‹
+          - generic [aria-hidden] [ref=f3e331]: Asociaciones

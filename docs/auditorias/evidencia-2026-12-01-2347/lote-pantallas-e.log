@@ -1,0 +1,25 @@
+
+Running 16 tests using 1 worker
+
+(node:74878) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: marketing-preferencias › visual (632ms)
+  ✓   2 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: marketing-preferencias › funcional: botones y enlaces responden, sin errores en consola (557ms)
+  ✓   3 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: marketing-correo › visual (1.1s)
+  ✓   4 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: marketing-correo › funcional: botones y enlaces responden, sin errores en consola (21.8s)
+  ✓   5 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: plantillas › visual (953ms)
+  ✓   6 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: plantillas › funcional: botones y enlaces responden, sin errores en consola (12.8s)
+  ✓   7 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: fragmentos › visual (912ms)
+  ✓   8 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: fragmentos › funcional: botones y enlaces responden, sin errores en consola (10.7s)
+(node:74900) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   9 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: marketing-preferencias › visual (621ms)
+  ✓  10 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: marketing-preferencias › funcional: botones y enlaces responden, sin errores en consola (555ms)
+  ✓  11 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: marketing-correo › visual (875ms)
+  ✓  12 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: marketing-correo › funcional: botones y enlaces responden, sin errores en consola (21.8s)
+  ✓  13 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: plantillas › visual (904ms)
+  ✓  14 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: plantillas › funcional: botones y enlaces responden, sin errores en consola (12.7s)
+  ✓  15 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: fragmentos › visual (888ms)
+  ✓  16 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: fragmentos › funcional: botones y enlaces responden, sin errores en consola (10.6s)
+
+  16 passed (1.7m)

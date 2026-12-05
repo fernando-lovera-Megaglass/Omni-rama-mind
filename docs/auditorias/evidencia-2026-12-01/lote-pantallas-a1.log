@@ -1,0 +1,117 @@
+
+Running 16 tests using 1 worker
+
+(node:29548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: inicio-sesion › visual (1.1s)
+  ✓   2 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: inicio-sesion › funcional: botones y enlaces responden, sin errores en consola (9.2s)
+  ✓   3 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: informes › visual (793ms)
+  ✓   4 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: informes › funcional: botones y enlaces responden, sin errores en consola (9.9s)
+  ✘   5 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: contactos-ficha › visual (1.3s)
+(node:29558) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: contactos-ficha › funcional: botones y enlaces responden, sin errores en consola (24.1s)
+  ✓   7 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: empresas-lista › visual (1.0s)
+  ✓   8 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: empresas-lista › funcional: botones y enlaces responden, sin errores en consola (23.7s)
+(node:29577) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   9 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: inicio-sesion › visual (813ms)
+  ✓  10 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: inicio-sesion › funcional: botones y enlaces responden, sin errores en consola (9.3s)
+  ✓  11 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: informes › visual (797ms)
+  ✓  12 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: informes › funcional: botones y enlaces responden, sin errores en consola (9.8s)
+  ✘  13 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: contactos-ficha › visual (1.2s)
+(node:29590) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  14 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: contactos-ficha › funcional: botones y enlaces responden, sin errores en consola (24.0s)
+  ✓  15 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: empresas-lista › visual (1.0s)
+  ✓  16 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: empresas-lista › funcional: botones y enlaces responden, sin errores en consola (23.8s)
+
+
+  1) [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: contactos-ficha › visual ──────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      125 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: contactos-ficha.png
+
+    Call log:
+      - Expect "toHaveScreenshot(contactos-ficha.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 125 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 125 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      141 |     test('visual', async ({ page }) => {
+      142 |       await open(page, route);
+    > 143 |       await expect(page).toHaveScreenshot(`${route.id}.png`, { fullPage: false, animations: 'disabled', caret: 'hide' });
+          |                          ^
+      144 |     });
+      145 |
+      146 |     test('funcional: botones y enlaces responden, sin errores en consola', async ({ page, context }) => {
+        at /Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/pantallas.spec.js:143:26
+
+    attachment #1: contactos-ficha (image/png) ─────────────────────────────────────────────────────
+    Expected: tests/pantallas.spec.js-snapshots/contactos-ficha-w1440-darwin.png
+    Received: test-results/pantallas-Pantalla-contactos-ficha-visual-w1440/contactos-ficha-actual.png
+    Diff:     test-results/pantallas-Pantalla-contactos-ficha-visual-w1440/contactos-ficha-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/pantallas-Pantalla-contactos-ficha-visual-w1440/error-context.md
+
+  2) [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: contactos-ficha › visual ──────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      32 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: contactos-ficha.png
+
+    Call log:
+      - Expect "toHaveScreenshot(contactos-ficha.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 32 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 32 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      141 |     test('visual', async ({ page }) => {
+      142 |       await open(page, route);
+    > 143 |       await expect(page).toHaveScreenshot(`${route.id}.png`, { fullPage: false, animations: 'disabled', caret: 'hide' });
+          |                          ^
+      144 |     });
+      145 |
+      146 |     test('funcional: botones y enlaces responden, sin errores en consola', async ({ page, context }) => {
+        at /Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/pantallas.spec.js:143:26
+
+    attachment #1: contactos-ficha (image/png) ─────────────────────────────────────────────────────
+    Expected: tests/pantallas.spec.js-snapshots/contactos-ficha-w1280-darwin.png
+    Received: test-results/pantallas-Pantalla-contactos-ficha-visual-w1280/contactos-ficha-actual.png
+    Diff:     test-results/pantallas-Pantalla-contactos-ficha-visual-w1280/contactos-ficha-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/pantallas-Pantalla-contactos-ficha-visual-w1280/error-context.md
+
+  2 failed
+    [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: contactos-ficha › visual ───────────────────
+    [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: contactos-ficha › visual ───────────────────
+  14 passed (2.4m)

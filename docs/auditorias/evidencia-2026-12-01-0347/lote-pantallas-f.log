@@ -1,0 +1,72 @@
+
+Running 16 tests using 1 worker
+
+(node:35940) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   1 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: marketing-correo › visual (1.3s)
+(node:35946) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: marketing-correo › funcional: botones y enlaces responden, sin errores en consola (21.8s)
+  ✓   3 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: plantillas › visual (928ms)
+  ✓   4 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: plantillas › funcional: botones y enlaces responden, sin errores en consola (12.8s)
+  ✓   5 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: fragmentos › visual (894ms)
+  ✓   6 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: fragmentos › funcional: botones y enlaces responden, sin errores en consola (10.7s)
+  ✓   7 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: secuencias › visual (919ms)
+  ✓   8 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: secuencias › funcional: botones y enlaces responden, sin errores en consola (9.6s)
+(node:35972) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   9 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: marketing-correo › visual (880ms)
+  ✓  10 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: marketing-correo › funcional: botones y enlaces responden, sin errores en consola (21.9s)
+  ✓  11 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: plantillas › visual (903ms)
+  ✓  12 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: plantillas › funcional: botones y enlaces responden, sin errores en consola (12.7s)
+  ✓  13 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: fragmentos › visual (905ms)
+  ✓  14 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: fragmentos › funcional: botones y enlaces responden, sin errores en consola (10.7s)
+  ✓  15 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: secuencias › visual (905ms)
+  ✓  16 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: secuencias › funcional: botones y enlaces responden, sin errores en consola (9.6s)
+
+
+  1) [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: marketing-correo › visual ─────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      344 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: marketing-correo.png
+
+    Call log:
+      - Expect "toHaveScreenshot(marketing-correo.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 344 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 344 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      141 |     test('visual', async ({ page }) => {
+      142 |       await open(page, route);
+    > 143 |       await expect(page).toHaveScreenshot(`${route.id}.png`, { fullPage: false, animations: 'disabled', caret: 'hide' });
+          |                          ^
+      144 |     });
+      145 |
+      146 |     test('funcional: botones y enlaces responden, sin errores en consola', async ({ page, context }) => {
+        at /Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/pantallas.spec.js:143:26
+
+    attachment #1: marketing-correo (image/png) ────────────────────────────────────────────────────
+    Expected: tests/pantallas.spec.js-snapshots/marketing-correo-w1440-darwin.png
+    Received: test-results/pantallas-Pantalla-marketing-correo-visual-w1440/marketing-correo-actual.png
+    Diff:     test-results/pantallas-Pantalla-marketing-correo-visual-w1440/marketing-correo-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/pantallas-Pantalla-marketing-correo-visual-w1440/error-context.md
+
+  1 failed
+    [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: marketing-correo › visual ──────────────────
+  15 passed (2.0m)

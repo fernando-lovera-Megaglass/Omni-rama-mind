@@ -1,0 +1,20 @@
+{
+  "Notas +": {
+    "visible": true,
+    "errs": [
+      "Cannot read properties of null (reading 'scrollIntoView')"
+    ]
+  },
+  "Recordatorio +": {
+    "visible": true,
+    "errs": [
+      "Cannot read properties of null (reading 'scrollIntoView')"
+    ]
+  },
+  "Repetir +": {
+    "visible": true,
+    "errs": [
+      "Cannot read properties of null (reading 'scrollIntoView')"
+    ]
+  }
+}

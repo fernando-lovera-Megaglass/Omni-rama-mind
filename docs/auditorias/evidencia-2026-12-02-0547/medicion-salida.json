@@ -1,0 +1,27 @@
+{
+  "desbordes": [
+    "informes @1280: docW=1345 (exceso 65px)",
+    "plantillas @1280: docW=1309 (exceso 29px)"
+  ],
+  "errConsola": [],
+  "med": {
+    "informes1280": {
+      "nKpis": 4,
+      "k4right": 1345,
+      "docW": 1345,
+      "win": 1280
+    },
+    "plantillas1280": {
+      "wrapW": 838,
+      "tableW": 923.6,
+      "docW": 1309,
+      "win": 1280
+    },
+    "negocioFicha1440": {
+      "btnRight": 1419,
+      "cardRight": 1408,
+      "docW": 1440,
+      "gridCols": "340px 592px 340px"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+
+Running 20 tests using 1 worker
+
+(node:25494) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: plantillas › visual (967ms)
+  ✓   2 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: plantillas › funcional: botones y enlaces responden, sin errores en consola (12.7s)
+  ✓   3 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: fragmentos › visual (886ms)
+  ✓   4 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: fragmentos › funcional: botones y enlaces responden, sin errores en consola (10.7s)
+  ✓   5 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: secuencias › visual (912ms)
+  ✓   6 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: secuencias › funcional: botones y enlaces responden, sin errores en consola (9.7s)
+  ✓   7 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: secuencia-crear › visual (841ms)
+  ✓   8 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: secuencia-crear › funcional: botones y enlaces responden, sin errores en consola (11.8s)
+  ✓   9 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: workflows › visual (928ms)
+  ✓  10 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: workflows › funcional: botones y enlaces responden, sin errores en consola (15.5s)
+(node:25530) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  11 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: plantillas › visual (1.1s)
+  ✓  12 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: plantillas › funcional: botones y enlaces responden, sin errores en consola (12.8s)
+  ✓  13 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: fragmentos › visual (843ms)
+  ✓  14 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: fragmentos › funcional: botones y enlaces responden, sin errores en consola (10.5s)
+  ✓  15 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: secuencias › visual (899ms)
+  ✓  16 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: secuencias › funcional: botones y enlaces responden, sin errores en consola (9.6s)
+  ✓  17 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: secuencia-crear › visual (843ms)
+  ✓  18 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: secuencia-crear › funcional: botones y enlaces responden, sin errores en consola (11.8s)
+  ✓  19 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: workflows › visual (923ms)
+  ✓  20 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: workflows › funcional: botones y enlaces responden, sin errores en consola (15.5s)
+
+  20 passed (2.2m)

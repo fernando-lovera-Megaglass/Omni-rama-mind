@@ -1,0 +1,29 @@
+
+Running 20 tests using 1 worker
+
+(node:30170) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: administrar-vistas › visual (847ms)
+  ✓   2 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: administrar-vistas › funcional: botones y enlaces responden, sin errores en consola (5.3s)
+  ✓   3 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: configuracion › visual (878ms)
+  ✓   4 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: configuracion › funcional: botones y enlaces responden, sin errores en consola (15.8s)
+  ✓   5 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: datos › visual (899ms)
+  ✓   6 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: datos › funcional: botones y enlaces responden, sin errores en consola (11.2s)
+  ✓   7 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: datos-importar › visual (870ms)
+  ✓   8 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: datos-importar › funcional: botones y enlaces responden, sin errores en consola (4.4s)
+  ✓   9 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: segmentos › visual (915ms)
+  ✓  10 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: segmentos › funcional: botones y enlaces responden, sin errores en consola (28.0s)
+(node:30194) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  11 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: administrar-vistas › visual (853ms)
+  ✓  12 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: administrar-vistas › funcional: botones y enlaces responden, sin errores en consola (5.4s)
+  ✓  13 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: configuracion › visual (935ms)
+  ✓  14 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: configuracion › funcional: botones y enlaces responden, sin errores en consola (15.9s)
+  ✓  15 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: datos › visual (907ms)
+  ✓  16 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: datos › funcional: botones y enlaces responden, sin errores en consola (11.3s)
+  ✓  17 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: datos-importar › visual (876ms)
+  ✓  18 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: datos-importar › funcional: botones y enlaces responden, sin errores en consola (4.4s)
+  ✓  19 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: segmentos › visual (910ms)
+  ✓  20 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: segmentos › funcional: botones y enlaces responden, sin errores en consola (28.0s)
+
+  20 passed (2.3m)

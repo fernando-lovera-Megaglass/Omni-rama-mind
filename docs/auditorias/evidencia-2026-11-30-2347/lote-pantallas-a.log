@@ -1,0 +1,46 @@
+
+Running 28 tests using 1 worker
+
+(node:24331) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: inicio-sesion › visual (831ms)
+  ✓   2 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: inicio-sesion › funcional: botones y enlaces responden, sin errores en consola (9.2s)
+  ✓   3 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: informes › visual (773ms)
+  ✓   4 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: informes › funcional: botones y enlaces responden, sin errores en consola (9.8s)
+  ✘   5 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: contactos-ficha › visual (1.3s)
+(node:24340) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: contactos-ficha › funcional: botones y enlaces responden, sin errores en consola (24.1s)
+  ✓   7 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: empresas-lista › visual (1.0s)
+  ✓   8 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: empresas-lista › funcional: botones y enlaces responden, sin errores en consola (23.7s)
+  ✘   9 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: empresas-ficha › visual (1.4s)
+(node:24355) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  10 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: empresas-ficha › funcional: botones y enlaces responden, sin errores en consola (24.2s)
+  ✓  11 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: negocios-lista › visual (1.0s)
+  ✓  12 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: negocios-lista › funcional: botones y enlaces responden, sin errores en consola (24.2s)
+  ✘  13 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: negocios-ficha › visual (1.7s)
+(node:24402) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  14 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: negocios-ficha › funcional: botones y enlaces responden, sin errores en consola (25.9s)
+(node:24412) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  15 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: inicio-sesion › visual (819ms)
+  ✓  16 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: inicio-sesion › funcional: botones y enlaces responden, sin errores en consola (9.3s)
+  ✓  17 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: informes › visual (803ms)
+  ✓  18 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: informes › funcional: botones y enlaces responden, sin errores en consola (9.8s)
+  ✘  19 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: contactos-ficha › visual (1.3s)
+(node:24432) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  20 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: contactos-ficha › funcional: botones y enlaces responden, sin errores en consola (24.1s)
+  ✓  21 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: empresas-lista › visual (982ms)
+  ✓  22 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: empresas-lista › funcional: botones y enlaces responden, sin errores en consola (23.7s)
+  ✘  23 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: empresas-ficha › visual (1.2s)
+(node:24446) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  24 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: empresas-ficha › funcional: botones y enlaces responden, sin errores en consola (23.8s)
+  ✓  25 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: negocios-lista › visual (997ms)
+  ✓  26 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: negocios-lista › funcional: botones y enlaces responden, sin errores en consola (24.2s)
+  ✘  27 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: negocios-ficha › visual (1.2s)
+(node:24547) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

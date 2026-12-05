@@ -1,0 +1,76 @@
+
+Running 20 tests using 1 worker
+
+(node:30507) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: plantillas › visual (931ms)
+  ✓   2 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: plantillas › funcional: botones y enlaces responden, sin errores en consola (12.6s)
+  ✓   3 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: fragmentos › visual (890ms)
+  ✓   4 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: fragmentos › funcional: botones y enlaces responden, sin errores en consola (10.7s)
+  ✓   5 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: secuencias › visual (893ms)
+  ✓   6 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: secuencias › funcional: botones y enlaces responden, sin errores en consola (9.7s)
+  ✓   7 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: secuencia-crear › visual (858ms)
+  ✓   8 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: secuencia-crear › funcional: botones y enlaces responden, sin errores en consola (11.7s)
+  ✓   9 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: workflows › visual (931ms)
+  ✓  10 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: workflows › funcional: botones y enlaces responden, sin errores en consola (15.6s)
+(node:30536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  11 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: plantillas › visual (1.2s)
+(node:30541) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  12 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: plantillas › funcional: botones y enlaces responden, sin errores en consola (12.8s)
+  ✓  13 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: fragmentos › visual (886ms)
+  ✓  14 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: fragmentos › funcional: botones y enlaces responden, sin errores en consola (10.7s)
+  ✓  15 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: secuencias › visual (888ms)
+  ✓  16 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: secuencias › funcional: botones y enlaces responden, sin errores en consola (9.7s)
+  ✓  17 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: secuencia-crear › visual (823ms)
+  ✓  18 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: secuencia-crear › funcional: botones y enlaces responden, sin errores en consola (11.7s)
+  ✓  19 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: workflows › visual (941ms)
+  ✓  20 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: workflows › funcional: botones y enlaces responden, sin errores en consola (15.6s)
+
+
+  1) [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: plantillas › visual ───────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      461 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: plantillas.png
+
+    Call log:
+      - Expect "toHaveScreenshot(plantillas.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 461 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 461 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      141 |     test('visual', async ({ page }) => {
+      142 |       await open(page, route);
+    > 143 |       await expect(page).toHaveScreenshot(`${route.id}.png`, { fullPage: false, animations: 'disabled', caret: 'hide' });
+          |                          ^
+      144 |     });
+      145 |
+      146 |     test('funcional: botones y enlaces responden, sin errores en consola', async ({ page, context }) => {
+        at /Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/pantallas.spec.js:143:26
+
+    attachment #1: plantillas (image/png) ──────────────────────────────────────────────────────────
+    Expected: tests/pantallas.spec.js-snapshots/plantillas-w1280-darwin.png
+    Received: test-results/pantallas-Pantalla-plantillas-visual-w1280/plantillas-actual.png
+    Diff:     test-results/pantallas-Pantalla-plantillas-visual-w1280/plantillas-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/pantallas-Pantalla-plantillas-visual-w1280/error-context.md
+
+  1 failed
+    [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: plantillas › visual ────────────────────────
+  19 passed (2.2m)

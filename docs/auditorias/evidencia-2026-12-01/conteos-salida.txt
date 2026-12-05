@@ -1,0 +1,36 @@
+1. hex fuera de :root/dark: 432 ocurrencias, 160 valores, en 395 líneas
+   más repetidos: #d94c53 30, #fff 18, #cbd6e2 17, #0091ae 14, #e3e8ee 12, #ff7a59 11, #f3f6f9 10, #1f9a63 9, #6b7a8d 9, #7fd1de 8, #b5551c 8
+2. hex de 6 dígitos en src/*.js: 105
+3. «✎»: 12 totales, 9 visibles: ['segments.js:75', 'workflow-editor.js:114', 'segment-editor.js:72', 'list.js:78', 'list.js:523', 'record.js:66', 'settings.js:751', 'settings.js:840', 'settings.js:1106']
+4. glifos: ⧉×6 · 🔒×5 · ✉×4 · ▶×8 · ⚙×3 · ↶×1 · ▭×2 · ❚❚×1 · 📅×1 · ⚠×9 · 📌×3 · 🔥×3
+   ⚙ en: ['layout.js:24', 'record.js:1031', 'record.js:1103']
+   ↶/↷ en: ['segments.js:78']
+5. font-size fuera de tokens: 214 reglas -> {'15px': 63, '12px': 34, '18px': 27, '13px': 23, '20px': 19, '11px': 14, '10px': 12, '24px': 7, '17px': 5, '9px': 3, '28px': 2, '26px': 2, '44px': 1, '7px': 1, '64px': 1}
+6. tokens usados sin definir: 15 -> {'--muted': 9, '--dtag': 5, '--accent': 4, '--c-hover': 3, '--c-brand': 2, '--c-text-2': 2, '--fzl': 1, '--chan': 1, '--c-accent': 1, '--depth': 1, '--d': 1, '--sp-12': 1, '--c-danger': 1, '--ok': 1, '--text': 1}
+7. --sp-12: ['app.css:19041']
+8. .btn--green: css ['app.css:15823', 'app.css:15829'] · js ['snippets.js:45']
+9. border-radius literales: 80 -> {'3px': 19, '4px': 12, '6px': 10, '8px': 8, '2px': 5, '999px': 5, '10px': 3, '5px': 3, '12px': 3, '0': 3, '7px': 2, '14px': 2, '3px 3px 0 0': 1, '6px 6px 2px 2px': 1, '9px': 1, '11px': 1, '0 0 8px 8px': 1}
+10. 12px literal en padding/margin/gap: 100 líneas
+11. reglas h1 con font: []
+12. .avatar--sm: [(661, '.avatar--sm {'), (4824, '.table--compact .avatar--sm,'), (11669, '.uname .avatar--sm {')]
+13. font-weight:700 en 22 reglas; index.html carga wght@300;400;500;600
+14. selectores .ico fuera de 20/16/13: [(328, '14px', '.ico--inline { width: 14px; height: 14px; vertical-align: -2px; }'), (18881, '19px', '.callbox__ico .ico { width: 19px; height: 19px; opacity: 1; }'), (20988, '32px', 'body[data-type="contacts"] .card__head--about .icon-btn--round { width: 32px; he'), (20995, '15px', 'body[data-type="contacts"] .icon-btn--sm[data-action="edit-quick"] svg { display'), (328, '14px', '.ico--inline'), (1714, '32px', '.icon-btn'), (4119, '15px', '.thmenu .menu__item .ico'), (4726, '18px', '.icon-btn--ico .ico'), (7291, '40px', '/* Regla de centrado (DESIGN.md §2 «Botón de icono redondo», 30-nov-20'), (7317, '32px', '.icon-btn--sm'), (7328, '15px', '.icon-btn--sm .ico,\n.icon-btn--sm svg'), (8699, '22px', '.icon-btn--xs'), (9127, '34px', '.card__head--about .icon-btn--round'), (12467, '18px', '.pmoves .icon-btn'), (13400, '18px', '.compose__tools .icon-btn > svg'), (18881, '19px', '.callbox__ico .ico'), (20988, '32px', 'body[data-type="contacts"] .card__head--about .icon-btn--round'), (20995, '15px', 'body[data-type="contacts"] .pencil svg,\nbody[data-type="contacts"] .ic')]
+15. alturas botones/campos fuera de 40/32 (lista cruda): 31
+    ('.search .ico', 'height', '16px')
+    ('.seg__crit select,\n.seg__crit input,\n#seg-modal select,\n#seg', 'height', '38px')
+    ('.sedit__ai-row input', 'height', '34px')
+    ('#sedit-modal select', 'height', '38px')
+    ('.pmenu__search input', 'height', '42px')
+    ('.cd-assoc__label select', 'height', '34px')
+    ('.cd-items input', 'height', '34px')
+    ('.pill .ico--filter', 'height', '16px')
+    ('/* Pie de lista (DESIGN.md §2, aprobado 30-nov-2026): los ic', 'height', '15px')
+    ('.table__check input', 'height', '16px')
+    ('.pill--next', 'height', '48px')
+    ('.cardprops__selected', 'height', '300px')
+    ('/* Botones de icono de 32px (no redondos) del editor: glifo ', 'height', '16px')
+    ('.ginput', 'height', '48px')
+    ('.gphone select', 'height', '48px')
+16. settings.js href="#": [(221, False), (379, True), (960, True), (1048, False), (1054, False), (1107, True), (1128, True)]
+17a. duplicates.js:70 -> export const fixPhone = (s) => { const v = String(s || '').trim(); if (!v) return v; const n = normalizePhone(
+17b. list.js:2877 -> }

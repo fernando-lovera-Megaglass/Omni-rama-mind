@@ -1,0 +1,17 @@
+
+Running 8 tests using 1 worker
+
+(node:25713) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: workflow-editor › visual (896ms)
+  ✓  2 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: workflow-editor › funcional: botones y enlaces responden, sin errores en consola (10.1s)
+  ✓  3 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: workflow-crear › visual (855ms)
+  ✓  4 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: workflow-crear › funcional: botones y enlaces responden, sin errores en consola (3.4s)
+(node:25721) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: workflow-editor › visual (861ms)
+  ✓  6 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: workflow-editor › funcional: botones y enlaces responden, sin errores en consola (10.1s)
+  ✓  7 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: workflow-crear › visual (892ms)
+  ✓  8 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: workflow-crear › funcional: botones y enlaces responden, sin errores en consola (3.4s)
+
+  8 passed (31.2s)

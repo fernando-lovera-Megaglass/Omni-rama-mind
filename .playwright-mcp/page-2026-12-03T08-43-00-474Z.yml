@@ -1,0 +1,123 @@
+- generic [active] [ref=f5e1]:
+  - complementary [ref=f5e2]:
+    - link "Omni · Inicio" [ref=f5e3] [cursor=pointer]:
+      - /url: ../
+    - navigation "Principal" [ref=f5e5]:
+      - link "Marcadores" [ref=f5e6] [cursor=pointer]:
+        - /url: "#"
+      - link "Espacios" [ref=f5e11] [cursor=pointer]:
+        - /url: ../reports/
+      - link "CRM 3 sin leer" [ref=f5e15] [cursor=pointer]:
+        - /url: ../contacts/
+        - generic [ref=f5e17]: CRM
+        - generic "3 sin leer" [ref=f5e18]: "3"
+      - link "Marketing" [ref=f5e20] [cursor=pointer]:
+        - /url: ../marketing/email/
+      - link "Contenido" [ref=f5e24] [cursor=pointer]:
+        - /url: "#"
+      - link "Comercio" [ref=f5e28] [cursor=pointer]:
+        - /url: "#"
+      - link "Ventas" [ref=f5e32] [cursor=pointer]:
+        - /url: ../deals/
+      - link "Servicio" [ref=f5e36] [cursor=pointer]:
+        - /url: ../tickets/
+      - link "Automatizaciones" [ref=f5e40] [cursor=pointer]:
+        - /url: ../automation/
+      - link "Informes" [ref=f5e44] [cursor=pointer]:
+        - /url: ../reports/
+      - link "Gestión de datos" [ref=f5e48] [cursor=pointer]:
+        - /url: ../data/
+      - link "Biblioteca" [ref=f5e52] [cursor=pointer]:
+        - /url: ../templates/
+    - navigation "Más" [ref=f5e55]:
+      - link "Copilot" [ref=f5e57] [cursor=pointer]:
+        - /url: "#"
+      - link "Marketplace" [ref=f5e61] [cursor=pointer]:
+        - /url: "#"
+      - button "Expandir navegación" [ref=f5e64] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f5e65]: ›
+  - generic [ref=f5e66]:
+    - banner [ref=f5e67]:
+      - combobox "Buscar en Omni" [ref=f5e69]
+      - button "✦ Asistente de Omni" [ref=f5e71] [cursor=pointer]:
+        - generic [ref=f5e72]: ✦
+        - text: Asistente de Omni
+      - generic [ref=f5e73]:
+        - button "Mejorar" [ref=f5e74] [cursor=pointer]
+        - button "Crear" [ref=f5e77] [cursor=pointer]
+        - button "Llamadas" [ref=f5e79] [cursor=pointer]
+        - button "Marketplace" [ref=f5e81] [cursor=pointer]
+        - button "Notificaciones" [ref=f5e84] [cursor=pointer]:
+          - generic [ref=f5e86]: "2"
+        - button "Ayuda" [ref=f5e88] [cursor=pointer]
+        - button "Cambiar tema" [ref=f5e90] [cursor=pointer]
+        - link "Configuración" [ref=f5e92] [cursor=pointer]:
+          - /url: ../settings/
+        - button "M Megaglass" [ref=f5e96] [cursor=pointer]:
+          - generic [ref=f5e97]: M
+          - generic [ref=f5e98]: Megaglass
+    - main [ref=f5e100]:
+      - heading "Integración de datos" [level=1] [ref=f5e102]
+      - generic [ref=f5e103]:
+        - generic [ref=f5e104]:
+          - generic [ref=f5e105]:
+            - heading "Importar un archivo" [level=2] [ref=f5e110]
+            - paragraph [ref=f5e111]: Importación puntual de un archivo directamente al CRM.
+            - link "Importar datos" [ref=f5e112] [cursor=pointer]:
+              - /url: ./import/
+          - generic [ref=f5e113]:
+            - heading "Sincronizar desde aplicaciones" [level=2] [ref=f5e118]
+            - paragraph [ref=f5e119]: Trae datos de Google al CRM mediante sincronización manual.
+            - button "Conectar una aplicación" [ref=f5e120] [cursor=pointer]
+          - generic [ref=f5e121]:
+            - heading "Transfiere tus datos" [level=2] [ref=f5e126]
+            - paragraph [ref=f5e127]:
+              - text: Transfiere tus datos sin problemas con la herramienta de transferencia inteligente.
+              - link "Más información ↗" [ref=f5e128] [cursor=pointer]:
+                - /url: "#"
+            - button "Transferir datos" [ref=f5e129] [cursor=pointer]
+          - generic [ref=f5e130]:
+            - generic [ref=f5e131]: Beta
+            - heading "Potencia las campañas" [level=2] [ref=f5e136]
+            - paragraph [ref=f5e137]: Unifica los datos de todas las fuentes y actívalos en cualquier lugar de Omni.
+            - button "Aumentar de nivel a Data Hub" [ref=f5e138] [cursor=pointer]:
+              - text: Aumentar de nivel a Data Hub
+              - generic [aria-hidden] [ref=f5e139]: 🔒
+        - generic [ref=f5e140]:
+          - generic [ref=f5e141]:
+            - heading "Monitoriza las importaciones y sincronizaciones" [level=2] [ref=f5e142]
+            - button "Aplicaciones conectadas" [ref=f5e143] [cursor=pointer]
+          - tablist [ref=f5e144]:
+            - tab "Importaciones de archivos" [ref=f5e145] [cursor=pointer]
+            - tab "Sincronizaciones de aplicaciones" [ref=f5e146] [cursor=pointer]
+            - tab "Sincronizaciones de Data Studio" [ref=f5e147] [cursor=pointer]
+          - generic [ref=f5e148]:
+            - generic [ref=f5e149]:
+              - generic [ref=f5e150]:
+                - button "Sistema de la importación" [ref=f5e152] [cursor=pointer]
+                - button "Fuente de la importación" [ref=f5e155] [cursor=pointer]
+                - button "Creado por ID de usuario" [ref=f5e158] [cursor=pointer]
+                - button "Fecha y hora de creación del objeto" [ref=f5e161] [cursor=pointer]
+              - button "Editar columnas" [ref=f5e163] [cursor=pointer]
+            - searchbox "Buscar importaciones" [ref=f5e165]
+            - table [ref=f5e168]:
+              - rowgroup [ref=f5e169]:
+                - row [ref=f5e170]:
+                  - columnheader "Nombre de la importación" [ref=f5e171]
+                  - columnheader "Import State" [ref=f5e172]
+                  - columnheader "New Records" [ref=f5e173]
+                  - columnheader "Registros actualizados" [ref=f5e174]
+                  - columnheader "New Associations" [ref=f5e175]
+                  - columnheader "Errors" [ref=f5e176]
+                  - columnheader "Creado por ID de usuario" [ref=f5e177]
+                  - columnheader "Fecha y hora de creación del objeto" [ref=f5e178]
+                  - columnheader "Acciones" [ref=f5e179]
+              - rowgroup [ref=f5e180]:
+                - row [ref=f5e181]:
+                  - cell [ref=f5e182]:
+                    - status [ref=f5e183]:
+                      - heading "Aún no has importado datos" [level=3] [ref=f5e195]
+                      - paragraph [ref=f5e196]: Las importaciones que hagas aparecerán aquí con su estado, sus recuentos y sus errores. Empieza con Importar datos.
+                      - link "Importar datos" [ref=f5e198] [cursor=pointer]:
+                        - /url: ./import/
+            - paragraph [ref=f5e199]: 0 importaciones

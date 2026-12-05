@@ -1,0 +1,866 @@
+- generic [active] [ref=f1e1]:
+  - complementary [ref=f1e2]:
+    - link "Omni · Inicio" [ref=f1e3] [cursor=pointer]:
+      - /url: ../
+    - navigation "Principal" [ref=f1e5]:
+      - link "Marcadores" [ref=f1e6] [cursor=pointer]:
+        - /url: "#"
+      - link "Espacios" [ref=f1e11] [cursor=pointer]:
+        - /url: ../reports/
+      - link "CRM 3 sin leer" [ref=f1e15] [cursor=pointer]:
+        - /url: ../contacts/
+        - generic [ref=f1e17]: CRM
+        - generic "3 sin leer" [ref=f1e18]: "3"
+      - link "Marketing" [ref=f1e20] [cursor=pointer]:
+        - /url: ../marketing/email/
+      - link "Contenido" [ref=f1e24] [cursor=pointer]:
+        - /url: "#"
+      - link "Comercio" [ref=f1e28] [cursor=pointer]:
+        - /url: "#"
+      - link "Ventas" [ref=f1e32] [cursor=pointer]:
+        - /url: ../deals/
+      - link "Servicio" [ref=f1e36] [cursor=pointer]:
+        - /url: ../tickets/
+      - link "Automatizaciones" [ref=f1e40] [cursor=pointer]:
+        - /url: ../automation/
+      - link "Informes" [ref=f1e44] [cursor=pointer]:
+        - /url: ../reports/
+      - link "Gestión de datos" [ref=f1e48] [cursor=pointer]:
+        - /url: ../data/
+      - link "Biblioteca" [ref=f1e52] [cursor=pointer]:
+        - /url: ../templates/
+    - navigation "Más" [ref=f1e55]:
+      - link "Copilot" [ref=f1e57] [cursor=pointer]:
+        - /url: "#"
+      - link "Marketplace" [ref=f1e61] [cursor=pointer]:
+        - /url: "#"
+      - button "Expandir navegación" [ref=f1e64] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f1e65]: ›
+  - generic [ref=f1e66]:
+    - banner [ref=f1e67]:
+      - combobox "Buscar en Omni" [ref=f1e69]
+      - button "✦ Asistente de Omni" [ref=f1e71] [cursor=pointer]:
+        - generic [ref=f1e72]: ✦
+        - text: Asistente de Omni
+      - generic [ref=f1e73]:
+        - button "Mejorar" [ref=f1e74] [cursor=pointer]
+        - button "Crear" [ref=f1e77] [cursor=pointer]
+        - button "Llamadas" [ref=f1e79] [cursor=pointer]
+        - button "Marketplace" [ref=f1e81] [cursor=pointer]
+        - button "Notificaciones" [ref=f1e84] [cursor=pointer]:
+          - generic [ref=f1e86]: "2"
+        - button "Ayuda" [ref=f1e88] [cursor=pointer]
+        - button "Cambiar tema" [ref=f1e90] [cursor=pointer]
+        - link "Configuración" [ref=f1e92] [cursor=pointer]:
+          - /url: ../settings/
+        - button "M Megaglass" [ref=f1e96] [cursor=pointer]:
+          - generic [ref=f1e97]: M
+          - generic [ref=f1e98]: Megaglass
+    - main [ref=f1e100]:
+      - generic [ref=f1e101]:
+        - generic [ref=f1e102]:
+          - button [ref=f1e104] [cursor=pointer]:
+            - heading "Contactos" [level=1] [ref=f1e105]
+          - generic [ref=f1e107]:
+            - button "Acciones" [ref=f1e109] [cursor=pointer]
+            - button "Agregar contactos" [ref=f1e111] [cursor=pointer]
+        - generic [ref=f1e112]:
+          - tablist [ref=f1e113]:
+            - generic [ref=f1e114]:
+              - tab "Todos los contactos" [ref=f1e115] [cursor=pointer]
+              - button "Opciones de la vista" [ref=f1e118] [cursor=pointer]
+            - generic [ref=f1e120]:
+              - tab "Mis contactos" [ref=f1e121] [cursor=pointer]
+              - button "Cerrar pestaña" [ref=f1e123] [cursor=pointer]: ×
+            - generic [ref=f1e124]:
+              - tab "Contactos sin asignar" [ref=f1e125] [cursor=pointer]
+              - button "Cerrar pestaña" [ref=f1e127] [cursor=pointer]: ×
+            - generic [ref=f1e128]:
+              - tab "Creados este mes" [ref=f1e129] [cursor=pointer]
+              - button "Cerrar pestaña" [ref=f1e131] [cursor=pointer]: ×
+            - generic [ref=f1e132]:
+              - tab "Contactos trabajados" [ref=f1e133] [cursor=pointer]
+              - button "Cerrar pestaña" [ref=f1e135] [cursor=pointer]: ×
+            - generic [ref=f1e136]:
+              - tab "50 TOP Glaziers" [ref=f1e137] [cursor=pointer]
+              - button "Cerrar pestaña" [ref=f1e139] [cursor=pointer]: ×
+            - generic [ref=f1e140]:
+              - tab "Glaziers Florida" [ref=f1e141] [cursor=pointer]
+              - button "Cerrar pestaña" [ref=f1e143] [cursor=pointer]: ×
+            - generic [ref=f1e144]:
+              - tab "Glaziers Arizona" [ref=f1e145] [cursor=pointer]
+              - button "Cerrar pestaña" [ref=f1e147] [cursor=pointer]: ×
+            - button "Añadir vista (8/50)" [ref=f1e149] [cursor=pointer]: +
+          - link "Todas las vistas" [ref=f1e150] [cursor=pointer]:
+            - /url: "#"
+        - generic [ref=f1e151]:
+          - generic [ref=f1e152]:
+            - generic [ref=f1e153]:
+              - searchbox "Buscar" [ref=f1e156]
+              - button "Filtro" [ref=f1e157] [cursor=pointer]
+              - 'button "⇅ Ordenar por: Fecha de creación ↓" [ref=f1e160] [cursor=pointer]'
+            - generic [ref=f1e161]:
+              - group "Modo de vista" [ref=f1e162]:
+                - button "Vista de panel" [ref=f1e163] [cursor=pointer]
+                - button "Vista de tabla" [ref=f1e165] [cursor=pointer]
+              - button "Ver configuración" [ref=f1e168] [cursor=pointer]
+              - button "Mostrar u ocultar filtros" [ref=f1e170] [cursor=pointer]:
+                - generic [ref=f1e171]: ︿
+          - generic [ref=f1e173]:
+            - button "Propietario del contacto" [ref=f1e175] [cursor=pointer]
+            - button "Fecha de creación" [ref=f1e178] [cursor=pointer]
+            - button "Última actividad" [ref=f1e181] [cursor=pointer]
+            - button "Estado del lead" [ref=f1e184] [cursor=pointer]
+            - button "Etapa del ciclo de vida" [ref=f1e187] [cursor=pointer]
+            - button "Añadir filtro" [ref=f1e189] [cursor=pointer]: +
+            - button "Editar filtros rápidos" [ref=f1e190] [cursor=pointer]
+            - generic [ref=f1e193]:
+              - button "Filtros avanzados 0" [ref=f1e194] [cursor=pointer]:
+                - text: Filtros avanzados
+                - generic [ref=f1e196]: "0"
+              - button "Quitar filtros avanzados" [ref=f1e197] [cursor=pointer]: ×
+          - table [ref=f1e199]:
+            - rowgroup [ref=f1e210]:
+              - row [ref=f1e211]:
+                - columnheader "Seleccionar todo" [ref=f1e212]:
+                  - checkbox "Seleccionar todo" [ref=f1e213] [cursor=pointer]
+                - columnheader "Nombre ⇅ Opciones de columna" [ref=f1e214]:
+                  - generic [ref=f1e215]:
+                    - button "Nombre ⇅" [ref=f1e216]:
+                      - generic [ref=f1e217]: Nombre
+                      - generic [ref=f1e218]: ⇅
+                    - button "Opciones de columna" [ref=f1e220] [cursor=pointer]: ⋮
+                    - generic "Arrastra para cambiar el ancho" [ref=f1e221]
+                - columnheader "Correo ⇅ Opciones de columna" [ref=f1e222]:
+                  - generic [ref=f1e223]:
+                    - button "Correo ⇅" [ref=f1e224]:
+                      - generic [ref=f1e225]: Correo
+                      - generic [ref=f1e226]: ⇅
+                    - button "Opciones de columna" [ref=f1e228] [cursor=pointer]: ⋮
+                    - generic "Arrastra para cambiar el ancho" [ref=f1e229]
+                - columnheader "Número de teléfono ⇅ Opciones de columna" [ref=f1e230]:
+                  - generic [ref=f1e231]:
+                    - button "Número de teléfono ⇅" [ref=f1e232]:
+                      - generic [ref=f1e233]: Número de teléfono
+                      - generic [ref=f1e234]: ⇅
+                    - button "Opciones de columna" [ref=f1e236] [cursor=pointer]: ⋮
+                    - generic "Arrastra para cambiar el ancho" [ref=f1e237]
+                - columnheader "Propietario del contacto ⇅ Opciones de columna" [ref=f1e238]:
+                  - generic [ref=f1e239]:
+                    - button "Propietario del contacto ⇅" [ref=f1e240]:
+                      - generic [ref=f1e241]: Propietario del contacto
+                      - generic [ref=f1e242]: ⇅
+                    - button "Opciones de columna" [ref=f1e244] [cursor=pointer]: ⋮
+                    - generic "Arrastra para cambiar el ancho" [ref=f1e245]
+                - columnheader "Contacto → Empresas ⇅ Opciones de columna" [ref=f1e246]:
+                  - generic [ref=f1e247]:
+                    - button "Contacto → Empresas ⇅" [ref=f1e248]:
+                      - generic [ref=f1e249]: Contacto → Empresas
+                      - generic [ref=f1e250]: ⇅
+                    - button "Opciones de columna" [ref=f1e252] [cursor=pointer]: ⋮
+                    - generic "Arrastra para cambiar el ancho" [ref=f1e253]
+                - columnheader "Estado del lead ⇅ Opciones de columna" [ref=f1e254]:
+                  - generic [ref=f1e255]:
+                    - button "Estado del lead ⇅" [ref=f1e256]:
+                      - generic [ref=f1e257]: Estado del lead
+                      - generic [ref=f1e258]: ⇅
+                    - button "Opciones de columna" [ref=f1e260] [cursor=pointer]: ⋮
+                    - generic "Arrastra para cambiar el ancho" [ref=f1e261]
+                - columnheader "Fecha de creación ↓ ↕ Opciones de columna" [ref=f1e262]:
+                  - generic [ref=f1e263]:
+                    - button "Fecha de creación ↓ ↕" [ref=f1e264]:
+                      - generic [ref=f1e265]: Fecha de creación
+                      - generic [ref=f1e266]: ↓
+                      - text: ↕
+                    - button "Opciones de columna" [ref=f1e268] [cursor=pointer]: ⋮
+                    - generic "Arrastra para cambiar el ancho" [ref=f1e269]
+                - columnheader "Añadir columna" [ref=f1e270]:
+                  - button "Añadir columna" [ref=f1e271] [cursor=pointer]: +
+            - rowgroup [ref=f1e272]:
+              - row [ref=f1e273]:
+                - cell [ref=f1e274]:
+                  - checkbox "Seleccionar" [ref=f1e275] [cursor=pointer]
+                - cell "AR Ana Ruiz Vista previa" [ref=f1e276]:
+                  - generic [ref=f1e277]:
+                    - generic [ref=f1e279]:
+                      - generic [ref=f1e280]: AR
+                      - link "Ana Ruiz" [ref=f1e281] [cursor=pointer]:
+                        - /url: ./record/?id=1
+                    - button "Vista previa" [ref=f1e282] [cursor=pointer]
+                - cell [ref=f1e286]:
+                  - link "ana.ruiz@cristalesnorte.com" [ref=f1e287] [cursor=pointer]:
+                    - /url: mailto:ana.ruiz@cristalesnorte.com
+                - cell [ref=f1e292]:
+                  - link "+57 1 321 4008" [ref=f1e293] [cursor=pointer]:
+                    - /url: tel:+5713214008
+                - cell "Fernando L." [ref=f1e297]:
+                  - generic [ref=f1e298]:
+                    - generic [aria-hidden] [ref=f1e299]: FL
+                    - generic [ref=f1e300]: Fernando L.
+                - cell "CN Cristales Norte" [ref=f1e304]:
+                  - generic [ref=f1e305]:
+                    - generic [ref=f1e306]: CN
+                    - link "Cristales Norte" [ref=f1e307] [cursor=pointer]:
+                      - /url: ../companies/record/?id=1
+                - cell "Nuevo" [ref=f1e308]
+                - cell "7 nov 2026" [ref=f1e313]
+                - cell [ref=f1e315]
+              - row [ref=f1e316]:
+                - cell [ref=f1e317]:
+                  - checkbox "Seleccionar" [ref=f1e318] [cursor=pointer]
+                - cell "CS Camila Serrano Vista previa" [ref=f1e319]:
+                  - generic [ref=f1e320]:
+                    - generic [ref=f1e322]:
+                      - generic [ref=f1e323]: CS
+                      - link "Camila Serrano" [ref=f1e324] [cursor=pointer]:
+                        - /url: ./record/?id=378
+                    - button "Vista previa" [ref=f1e325] [cursor=pointer]
+                - cell [ref=f1e329]:
+                  - link "camila.serrano@hotmail.com" [ref=f1e330] [cursor=pointer]:
+                    - /url: mailto:camila.serrano@hotmail.com
+                - cell [ref=f1e335]
+                - cell "Sofía R." [ref=f1e339]:
+                  - generic [ref=f1e340]:
+                    - generic [aria-hidden] [ref=f1e341]: SR
+                    - generic [ref=f1e342]: Sofía R.
+                - cell "--" [ref=f1e346]
+                - cell "Sin estado" [ref=f1e347]
+                - cell "6 nov 2026" [ref=f1e352]
+                - cell [ref=f1e354]
+              - row [ref=f1e355]:
+                - cell [ref=f1e356]:
+                  - checkbox "Seleccionar" [ref=f1e357] [cursor=pointer]
+                - cell "AP Alicia Prieto Vista previa" [ref=f1e358]:
+                  - generic [ref=f1e359]:
+                    - generic [ref=f1e361]:
+                      - generic [ref=f1e362]: AP
+                      - link "Alicia Prieto" [ref=f1e363] [cursor=pointer]:
+                        - /url: ./record/?id=55
+                    - button "Vista previa" [ref=f1e364] [cursor=pointer]
+                - cell [ref=f1e368]
+                - cell [ref=f1e372]:
+                  - link "+52 55 5288 5288" [ref=f1e373] [cursor=pointer]:
+                    - /url: tel:+525552885288
+                - cell "Diego G." [ref=f1e377]:
+                  - generic [ref=f1e378]:
+                    - generic [aria-hidden] [ref=f1e379]: DG
+                    - generic [ref=f1e380]: Diego G.
+                - cell "CA Cristales Alba" [ref=f1e384]:
+                  - generic [ref=f1e385]:
+                    - generic [ref=f1e386]: CA
+                    - link "Cristales Alba" [ref=f1e387] [cursor=pointer]:
+                      - /url: ../companies/record/?id=19
+                - cell "Conectado" [ref=f1e388]
+                - cell "5 nov 2026" [ref=f1e393]
+                - cell [ref=f1e395]
+              - row [ref=f1e396]:
+                - cell [ref=f1e397]:
+                  - checkbox "Seleccionar" [ref=f1e398] [cursor=pointer]
+                - cell "CR Carmen Ruiz Vista previa" [ref=f1e399]:
+                  - generic [ref=f1e400]:
+                    - generic [ref=f1e402]:
+                      - generic [ref=f1e403]: CR
+                      - link "Carmen Ruiz" [ref=f1e404] [cursor=pointer]:
+                        - /url: ./record/?id=109
+                    - button "Vista previa" [ref=f1e405] [cursor=pointer]
+                - cell [ref=f1e409]:
+                  - link "carmen.ruiz@cristalesnorte.com" [ref=f1e410] [cursor=pointer]:
+                    - /url: mailto:carmen.ruiz@cristalesnorte.com
+                - cell [ref=f1e415]:
+                  - link "+34 672 629 769" [ref=f1e416] [cursor=pointer]:
+                    - /url: tel:+34672629769
+                - cell "Sin asignar" [ref=f1e420]
+                - cell "CN Cristales Norte" [ref=f1e430]:
+                  - generic [ref=f1e431]:
+                    - generic [ref=f1e432]: CN
+                    - link "Cristales Norte" [ref=f1e433] [cursor=pointer]:
+                      - /url: ../companies/record/?id=1
+                - cell "Abierto" [ref=f1e434]
+                - cell "3 nov 2026" [ref=f1e439]
+                - cell [ref=f1e441]
+              - row [ref=f1e442]:
+                - cell [ref=f1e443]:
+                  - checkbox "Seleccionar" [ref=f1e444] [cursor=pointer]
+                - cell "GP Guadalupe Prieto Vista previa" [ref=f1e445]:
+                  - generic [ref=f1e446]:
+                    - generic [ref=f1e448]:
+                      - generic [ref=f1e449]: GP
+                      - link "Guadalupe Prieto" [ref=f1e450] [cursor=pointer]:
+                        - /url: ./record/?id=163
+                    - button "Vista previa" [ref=f1e451] [cursor=pointer]
+                - cell [ref=f1e455]:
+                  - link "guadalupe.prieto@cristalesalba.com" [ref=f1e456] [cursor=pointer]:
+                    - /url: mailto:guadalupe.prieto@cristalesalba.com
+                - cell [ref=f1e461]:
+                  - link "+34 656 228 600" [ref=f1e462] [cursor=pointer]:
+                    - /url: tel:+34656228600
+                - cell "Sofía R." [ref=f1e466]:
+                  - generic [ref=f1e467]:
+                    - generic [aria-hidden] [ref=f1e468]: SR
+                    - generic [ref=f1e469]: Sofía R.
+                - cell "CA Cristales Alba" [ref=f1e473]:
+                  - generic [ref=f1e474]:
+                    - generic [ref=f1e475]: CA
+                    - link "Cristales Alba" [ref=f1e476] [cursor=pointer]:
+                      - /url: ../companies/record/?id=19
+                - cell "Sin estado" [ref=f1e477]
+                - cell "1 nov 2026" [ref=f1e482]
+                - cell [ref=f1e484]
+              - row [ref=f1e485]:
+                - cell [ref=f1e486]:
+                  - checkbox "Seleccionar" [ref=f1e487] [cursor=pointer]
+                - cell "PR Paula Ruiz Vista previa" [ref=f1e488]:
+                  - generic [ref=f1e489]:
+                    - generic [ref=f1e491]:
+                      - generic [ref=f1e492]: PR
+                      - link "Paula Ruiz" [ref=f1e493] [cursor=pointer]:
+                        - /url: ./record/?id=217
+                    - button "Vista previa" [ref=f1e494] [cursor=pointer]
+                - cell [ref=f1e498]:
+                  - link "paula.ruiz@cristalesnorte.com" [ref=f1e499] [cursor=pointer]:
+                    - /url: mailto:paula.ruiz@cristalesnorte.com
+                - cell [ref=f1e504]
+                - cell "Laura M." [ref=f1e508]:
+                  - generic [ref=f1e509]:
+                    - generic [aria-hidden] [ref=f1e510]: LM
+                    - generic [ref=f1e511]: Laura M.
+                - cell "CN Cristales Norte" [ref=f1e515]:
+                  - generic [ref=f1e516]:
+                    - generic [ref=f1e517]: CN
+                    - link "Cristales Norte" [ref=f1e518] [cursor=pointer]:
+                      - /url: ../companies/record/?id=1
+                - cell "En progreso" [ref=f1e519]
+                - cell "30 oct 2026" [ref=f1e524]
+                - cell [ref=f1e526]
+              - row [ref=f1e527]:
+                - cell [ref=f1e528]:
+                  - checkbox "Seleccionar" [ref=f1e529] [cursor=pointer]
+                - cell "SP Santiago Prieto Vista previa" [ref=f1e530]:
+                  - generic [ref=f1e531]:
+                    - generic [ref=f1e533]:
+                      - generic [ref=f1e534]: SP
+                      - link "Santiago Prieto" [ref=f1e535] [cursor=pointer]:
+                        - /url: ./record/?id=271
+                    - button "Vista previa" [ref=f1e536] [cursor=pointer]
+                - cell [ref=f1e540]:
+                  - link "santiago.prieto@cristalesalba.com" [ref=f1e541] [cursor=pointer]:
+                    - /url: mailto:santiago.prieto@cristalesalba.com
+                - cell [ref=f1e546]:
+                  - link "+34 918 663 270" [ref=f1e547] [cursor=pointer]:
+                    - /url: tel:+34918663270
+                - cell "Fernando L." [ref=f1e551]:
+                  - generic [ref=f1e552]:
+                    - generic [aria-hidden] [ref=f1e553]: FL
+                    - generic [ref=f1e554]: Fernando L.
+                - cell "CA Cristales Alba" [ref=f1e558]:
+                  - generic [ref=f1e559]:
+                    - generic [ref=f1e560]: CA
+                    - link "Cristales Alba" [ref=f1e561] [cursor=pointer]:
+                      - /url: ../companies/record/?id=19
+                - cell "Nuevo" [ref=f1e562]
+                - cell "28 oct 2026" [ref=f1e567]
+                - cell [ref=f1e569]
+              - row [ref=f1e570]:
+                - cell [ref=f1e571]:
+                  - checkbox "Seleccionar" [ref=f1e572] [cursor=pointer]
+                - cell "IR Irene Ruiz Vista previa" [ref=f1e573]:
+                  - generic [ref=f1e574]:
+                    - generic [ref=f1e576]:
+                      - generic [ref=f1e577]: IR
+                      - link "Irene Ruiz" [ref=f1e578] [cursor=pointer]:
+                        - /url: ./record/?id=325
+                    - button "Vista previa" [ref=f1e579] [cursor=pointer]
+                - cell [ref=f1e583]:
+                  - link "irene.ruiz+seed325@cristalesnorte.com" [ref=f1e584] [cursor=pointer]:
+                    - /url: mailto:irene.ruiz+seed325@cristalesnorte.com
+                - cell [ref=f1e589]:
+                  - link "+34 644 071 689" [ref=f1e590] [cursor=pointer]:
+                    - /url: tel:+34644071689
+                - cell "Diego G." [ref=f1e594]:
+                  - generic [ref=f1e595]:
+                    - generic [aria-hidden] [ref=f1e596]: DG
+                    - generic [ref=f1e597]: Diego G.
+                - cell "CN Cristales Norte" [ref=f1e601]:
+                  - generic [ref=f1e602]:
+                    - generic [ref=f1e603]: CN
+                    - link "Cristales Norte" [ref=f1e604] [cursor=pointer]:
+                      - /url: ../companies/record/?id=1
+                - cell "Conectado" [ref=f1e605]
+                - cell "26 oct 2026" [ref=f1e610]
+                - cell [ref=f1e612]
+              - row [ref=f1e613]:
+                - cell [ref=f1e614]:
+                  - checkbox "Seleccionar" [ref=f1e615] [cursor=pointer]
+                - cell "DS Diego Serrano Vista previa" [ref=f1e616]:
+                  - generic [ref=f1e617]:
+                    - generic [ref=f1e619]:
+                      - generic [ref=f1e620]: DS
+                      - link "Diego Serrano" [ref=f1e621] [cursor=pointer]:
+                        - /url: ./record/?id=2
+                    - button "Vista previa" [ref=f1e622] [cursor=pointer]
+                - cell [ref=f1e626]:
+                  - link "diego.serrano@ventanasmonterrey.com" [ref=f1e627] [cursor=pointer]:
+                    - /url: mailto:diego.serrano@ventanasmonterrey.com
+                - cell [ref=f1e632]:
+                  - link "+34 644 659 520" [ref=f1e633] [cursor=pointer]:
+                    - /url: tel:+34644659520
+                - cell "Laura M." [ref=f1e637]:
+                  - generic [ref=f1e638]:
+                    - generic [aria-hidden] [ref=f1e639]: LM
+                    - generic [ref=f1e640]: Laura M.
+                - cell "VM Ventanas Monterrey" [ref=f1e644]:
+                  - generic [ref=f1e645]:
+                    - generic [ref=f1e646]: VM
+                    - link "Ventanas Monterrey" [ref=f1e647] [cursor=pointer]:
+                      - /url: ../companies/record/?id=4
+                - cell "En progreso" [ref=f1e648]
+                - cell "25 oct 2026" [ref=f1e653]
+                - cell [ref=f1e655]
+              - row [ref=f1e656]:
+                - cell [ref=f1e657]:
+                  - checkbox "Seleccionar" [ref=f1e658] [cursor=pointer]
+                - cell "ÓP Óscar Prieto Vista previa" [ref=f1e659]:
+                  - generic [ref=f1e660]:
+                    - generic [ref=f1e662]:
+                      - generic [ref=f1e663]: ÓP
+                      - link "Óscar Prieto" [ref=f1e664] [cursor=pointer]:
+                        - /url: ./record/?id=379
+                    - button "Vista previa" [ref=f1e665] [cursor=pointer]
+                - cell [ref=f1e669]:
+                  - link "oscar.prieto+seed379@cristalesalba.com" [ref=f1e670] [cursor=pointer]:
+                    - /url: mailto:oscar.prieto+seed379@cristalesalba.com
+                - cell [ref=f1e675]:
+                  - link "+34 685 174 661" [ref=f1e676] [cursor=pointer]:
+                    - /url: tel:+34685174661
+                - cell "Sin asignar" [ref=f1e680]
+                - cell "CA Cristales Alba" [ref=f1e690]:
+                  - generic [ref=f1e691]:
+                    - generic [ref=f1e692]: CA
+                    - link "Cristales Alba" [ref=f1e693] [cursor=pointer]:
+                      - /url: ../companies/record/?id=19
+                - cell "Abierto" [ref=f1e694]
+                - cell "24 oct 2026" [ref=f1e699]
+                - cell [ref=f1e701]
+              - row [ref=f1e702]:
+                - cell [ref=f1e703]:
+                  - checkbox "Seleccionar" [ref=f1e704] [cursor=pointer]
+                - cell "XG Ximena Garduño Vista previa" [ref=f1e705]:
+                  - generic [ref=f1e706]:
+                    - generic [ref=f1e708]:
+                      - generic [ref=f1e709]: XG
+                      - link "Ximena Garduño" [ref=f1e710] [cursor=pointer]:
+                        - /url: ./record/?id=56
+                    - button "Vista previa" [ref=f1e711] [cursor=pointer]
+                - cell [ref=f1e715]:
+                  - link "ximena.garduno@ventanasandina.com" [ref=f1e716] [cursor=pointer]:
+                    - /url: mailto:ximena.garduno@ventanasandina.com
+                - cell [ref=f1e721]
+                - cell "Fernando L." [ref=f1e725]:
+                  - generic [ref=f1e726]:
+                    - generic [aria-hidden] [ref=f1e727]: FL
+                    - generic [ref=f1e728]: Fernando L.
+                - cell "VA Ventanas Andina" [ref=f1e732]:
+                  - generic [ref=f1e733]:
+                    - generic [ref=f1e734]: VA
+                    - link "Ventanas Andina" [ref=f1e735] [cursor=pointer]:
+                      - /url: ../companies/record/?id=22
+                - cell "Nuevo" [ref=f1e736]
+                - cell "23 oct 2026" [ref=f1e741]
+                - cell [ref=f1e743]
+              - row [ref=f1e744]:
+                - cell [ref=f1e745]:
+                  - checkbox "Seleccionar" [ref=f1e746] [cursor=pointer]
+                - cell "ÁS Álvaro Serrano Vista previa" [ref=f1e747]:
+                  - generic [ref=f1e748]:
+                    - generic [ref=f1e750]:
+                      - generic [ref=f1e751]: ÁS
+                      - link "Álvaro Serrano" [ref=f1e752] [cursor=pointer]:
+                        - /url: ./record/?id=110
+                    - button "Vista previa" [ref=f1e753] [cursor=pointer]
+                - cell [ref=f1e757]
+                - cell [ref=f1e761]:
+                  - link "+57 1 292 6828" [ref=f1e762] [cursor=pointer]:
+                    - /url: tel:+5712926828
+                - cell "Diego G." [ref=f1e766]:
+                  - generic [ref=f1e767]:
+                    - generic [aria-hidden] [ref=f1e768]: DG
+                    - generic [ref=f1e769]: Diego G.
+                - cell "VM Ventanas Monterrey" [ref=f1e773]:
+                  - generic [ref=f1e774]:
+                    - generic [ref=f1e775]: VM
+                    - link "Ventanas Monterrey" [ref=f1e776] [cursor=pointer]:
+                      - /url: ../companies/record/?id=4
+                - cell "Conectado" [ref=f1e777]
+                - cell "21 oct 2026" [ref=f1e782]
+                - cell [ref=f1e784]
+              - row [ref=f1e785]:
+                - cell [ref=f1e786]:
+                  - checkbox "Seleccionar" [ref=f1e787] [cursor=pointer]
+                - cell "RG Renata Garduño Vista previa" [ref=f1e788]:
+                  - generic [ref=f1e789]:
+                    - generic [ref=f1e791]:
+                      - generic [ref=f1e792]: RG
+                      - link "Renata Garduño" [ref=f1e793] [cursor=pointer]:
+                        - /url: ./record/?id=164
+                    - button "Vista previa" [ref=f1e794] [cursor=pointer]
+                - cell [ref=f1e798]:
+                  - link "renata.garduno@ventanasandina.com" [ref=f1e799] [cursor=pointer]:
+                    - /url: mailto:renata.garduno@ventanasandina.com
+                - cell [ref=f1e804]:
+                  - link "+57 1 347 1310" [ref=f1e805] [cursor=pointer]:
+                    - /url: tel:+5713471310
+                - cell "Sin asignar" [ref=f1e809]
+                - cell "VA Ventanas Andina" [ref=f1e819]:
+                  - generic [ref=f1e820]:
+                    - generic [ref=f1e821]: VA
+                    - link "Ventanas Andina" [ref=f1e822] [cursor=pointer]:
+                      - /url: ../companies/record/?id=22
+                - cell "Abierto" [ref=f1e823]
+                - cell "19 oct 2026" [ref=f1e828]
+                - cell [ref=f1e830]
+              - row [ref=f1e831]:
+                - cell [ref=f1e832]:
+                  - checkbox "Seleccionar" [ref=f1e833] [cursor=pointer]
+                - cell "MS Mario Serrano Vista previa" [ref=f1e834]:
+                  - generic [ref=f1e835]:
+                    - generic [ref=f1e837]:
+                      - generic [ref=f1e838]: MS
+                      - link "Mario Serrano" [ref=f1e839] [cursor=pointer]:
+                        - /url: ./record/?id=218
+                    - button "Vista previa" [ref=f1e840] [cursor=pointer]
+                - cell [ref=f1e844]:
+                  - link "mario.serrano@ventanasmonterrey.com" [ref=f1e845] [cursor=pointer]:
+                    - /url: mailto:mario.serrano@ventanasmonterrey.com
+                - cell [ref=f1e850]:
+                  - link "+52 81 0922 0922" [ref=f1e851] [cursor=pointer]:
+                    - /url: tel:+528109220922
+                - cell "Sofía R." [ref=f1e855]:
+                  - generic [ref=f1e856]:
+                    - generic [aria-hidden] [ref=f1e857]: SR
+                    - generic [ref=f1e858]: Sofía R.
+                - cell "VM Ventanas Monterrey" [ref=f1e862]:
+                  - generic [ref=f1e863]:
+                    - generic [ref=f1e864]: VM
+                    - link "Ventanas Monterrey" [ref=f1e865] [cursor=pointer]:
+                      - /url: ../companies/record/?id=4
+                - cell "Sin estado" [ref=f1e866]
+                - cell "17 oct 2026" [ref=f1e871]
+                - cell [ref=f1e873]
+              - row [ref=f1e874]:
+                - cell [ref=f1e875]:
+                  - checkbox "Seleccionar" [ref=f1e876] [cursor=pointer]
+                - cell "VG Verónica Garduño Vista previa" [ref=f1e877]:
+                  - generic [ref=f1e878]:
+                    - generic [ref=f1e880]:
+                      - generic [ref=f1e881]: VG
+                      - link "Verónica Garduño" [ref=f1e882] [cursor=pointer]:
+                        - /url: ./record/?id=272
+                    - button "Vista previa" [ref=f1e883] [cursor=pointer]
+                - cell [ref=f1e887]:
+                  - link "veronica.garduno@ventanasandina.com" [ref=f1e888] [cursor=pointer]:
+                    - /url: mailto:veronica.garduno@ventanasandina.com
+                - cell [ref=f1e893]:
+                  - link "+34 621 720 616" [ref=f1e894] [cursor=pointer]:
+                    - /url: tel:+34621720616
+                - cell "Laura M." [ref=f1e898]:
+                  - generic [ref=f1e899]:
+                    - generic [aria-hidden] [ref=f1e900]: LM
+                    - generic [ref=f1e901]: Laura M.
+                - cell "VA Ventanas Andina" [ref=f1e905]:
+                  - generic [ref=f1e906]:
+                    - generic [ref=f1e907]: VA
+                    - link "Ventanas Andina" [ref=f1e908] [cursor=pointer]:
+                      - /url: ../companies/record/?id=22
+                - cell "En progreso" [ref=f1e909]
+                - cell "15 oct 2026" [ref=f1e914]
+                - cell [ref=f1e916]
+              - row [ref=f1e917]:
+                - cell [ref=f1e918]:
+                  - checkbox "Seleccionar" [ref=f1e919] [cursor=pointer]
+                - cell "DS Daniel Serrano Vista previa" [ref=f1e920]:
+                  - generic [ref=f1e921]:
+                    - generic [ref=f1e923]:
+                      - generic [ref=f1e924]: DS
+                      - link "Daniel Serrano" [ref=f1e925] [cursor=pointer]:
+                        - /url: ./record/?id=326
+                    - button "Vista previa" [ref=f1e926] [cursor=pointer]
+                - cell [ref=f1e930]:
+                  - link "daniel.serrano+seed326@ventanasmonterrey.com" [ref=f1e931] [cursor=pointer]:
+                    - /url: mailto:daniel.serrano+seed326@ventanasmonterrey.com
+                - cell [ref=f1e936]:
+                  - link "+57 1 462 9676" [ref=f1e937] [cursor=pointer]:
+                    - /url: tel:+5714629676
+                - cell "Fernando L." [ref=f1e941]:
+                  - generic [ref=f1e942]:
+                    - generic [aria-hidden] [ref=f1e943]: FL
+                    - generic [ref=f1e944]: Fernando L.
+                - cell "VM Ventanas Monterrey" [ref=f1e948]:
+                  - generic [ref=f1e949]:
+                    - generic [ref=f1e950]: VM
+                    - link "Ventanas Monterrey" [ref=f1e951] [cursor=pointer]:
+                      - /url: ../companies/record/?id=4
+                - cell "Nuevo" [ref=f1e952]
+                - cell "13 oct 2026" [ref=f1e957]
+                - cell [ref=f1e959]
+              - row [ref=f1e960]:
+                - cell [ref=f1e961]:
+                  - checkbox "Seleccionar" [ref=f1e962] [cursor=pointer]
+                - cell "NP Nuria Prieto Vista previa" [ref=f1e963]:
+                  - generic [ref=f1e964]:
+                    - generic [ref=f1e966]:
+                      - generic [ref=f1e967]: NP
+                      - link "Nuria Prieto" [ref=f1e968] [cursor=pointer]:
+                        - /url: ./record/?id=3
+                    - button "Vista previa" [ref=f1e969] [cursor=pointer]
+                - cell [ref=f1e973]:
+                  - link "nuria.prieto@hogarsolsl.com" [ref=f1e974] [cursor=pointer]:
+                    - /url: mailto:nuria.prieto@hogarsolsl.com
+                - cell [ref=f1e979]:
+                  - link "+52 81 7974 7974" [ref=f1e980] [cursor=pointer]:
+                    - /url: tel:+528179747974
+                - cell "Sofía R." [ref=f1e984]:
+                  - generic [ref=f1e985]:
+                    - generic [aria-hidden] [ref=f1e986]: SR
+                    - generic [ref=f1e987]: Sofía R.
+                - cell "HS Hogar Sol S.L." [ref=f1e991]:
+                  - generic [ref=f1e992]:
+                    - generic [ref=f1e993]: HS
+                    - link "Hogar Sol S.L." [ref=f1e994] [cursor=pointer]:
+                      - /url: ../companies/record/?id=7
+                - cell "Sin estado" [ref=f1e995]
+                - cell "12 oct 2026" [ref=f1e1000]
+                - cell [ref=f1e1002]
+              - row [ref=f1e1003]:
+                - cell [ref=f1e1004]:
+                  - checkbox "Seleccionar" [ref=f1e1005] [cursor=pointer]
+                - cell "PG Pedro Garduño Vista previa" [ref=f1e1006]:
+                  - generic [ref=f1e1007]:
+                    - generic [ref=f1e1009]:
+                      - generic [ref=f1e1010]: PG
+                      - link "Pedro Garduño" [ref=f1e1011] [cursor=pointer]:
+                        - /url: ./record/?id=380
+                    - button "Vista previa" [ref=f1e1012] [cursor=pointer]
+                - cell [ref=f1e1016]:
+                  - link "pedro.garduno+seed380@ventanasandina.com" [ref=f1e1017] [cursor=pointer]:
+                    - /url: mailto:pedro.garduno+seed380@ventanasandina.com
+                - cell [ref=f1e1022]:
+                  - link "+34 978 573 924" [ref=f1e1023] [cursor=pointer]:
+                    - /url: tel:+34978573924
+                - cell "Diego G." [ref=f1e1027]:
+                  - generic [ref=f1e1028]:
+                    - generic [aria-hidden] [ref=f1e1029]: DG
+                    - generic [ref=f1e1030]: Diego G.
+                - cell "VA Ventanas Andina" [ref=f1e1034]:
+                  - generic [ref=f1e1035]:
+                    - generic [ref=f1e1036]: VA
+                    - link "Ventanas Andina" [ref=f1e1037] [cursor=pointer]:
+                      - /url: ../companies/record/?id=22
+                - cell "Conectado" [ref=f1e1038]
+                - cell "11 oct 2026" [ref=f1e1043]
+                - cell [ref=f1e1045]
+              - row [ref=f1e1046]:
+                - cell [ref=f1e1047]:
+                  - checkbox "Seleccionar" [ref=f1e1048] [cursor=pointer]
+                - cell "ER Emilio Ruiz Vista previa" [ref=f1e1049]:
+                  - generic [ref=f1e1050]:
+                    - generic [ref=f1e1052]:
+                      - generic [ref=f1e1053]: ER
+                      - link "Emilio Ruiz" [ref=f1e1054] [cursor=pointer]:
+                        - /url: ./record/?id=57
+                    - button "Vista previa" [ref=f1e1055] [cursor=pointer]
+                - cell [ref=f1e1059]:
+                  - link "emilio.ruiz@hogariberica.com" [ref=f1e1060] [cursor=pointer]:
+                    - /url: mailto:emilio.ruiz@hogariberica.com
+                - cell [ref=f1e1065]:
+                  - link "+34 994 337 729" [ref=f1e1066] [cursor=pointer]:
+                    - /url: tel:+34994337729
+                - cell "Laura M." [ref=f1e1070]:
+                  - generic [ref=f1e1071]:
+                    - generic [aria-hidden] [ref=f1e1072]: LM
+                    - generic [ref=f1e1073]: Laura M.
+                - cell "HI Hogar Ibérica" [ref=f1e1077]:
+                  - generic [ref=f1e1078]:
+                    - generic [ref=f1e1079]: HI
+                    - link "Hogar Ibérica" [ref=f1e1080] [cursor=pointer]:
+                      - /url: ../companies/record/?id=25
+                - cell "En progreso" [ref=f1e1081]
+                - cell "10 oct 2026" [ref=f1e1086]
+                - cell [ref=f1e1088]
+              - row [ref=f1e1089]:
+                - cell [ref=f1e1090]:
+                  - checkbox "Seleccionar" [ref=f1e1091] [cursor=pointer]
+                - cell "CP Clara Prieto Vista previa" [ref=f1e1092]:
+                  - generic [ref=f1e1093]:
+                    - generic [ref=f1e1095]:
+                      - generic [ref=f1e1096]: CP
+                      - link "Clara Prieto" [ref=f1e1097] [cursor=pointer]:
+                        - /url: ./record/?id=111
+                    - button "Vista previa" [ref=f1e1098] [cursor=pointer]
+                - cell [ref=f1e1102]:
+                  - link "clara.prieto@hogarsolsl.com" [ref=f1e1103] [cursor=pointer]:
+                    - /url: mailto:clara.prieto@hogarsolsl.com
+                - cell [ref=f1e1108]:
+                  - link "+34 677 586 424" [ref=f1e1109] [cursor=pointer]:
+                    - /url: tel:+34677586424
+                - cell "Fernando L." [ref=f1e1113]:
+                  - generic [ref=f1e1114]:
+                    - generic [aria-hidden] [ref=f1e1115]: FL
+                    - generic [ref=f1e1116]: Fernando L.
+                - cell "HS Hogar Sol S.L." [ref=f1e1120]:
+                  - generic [ref=f1e1121]:
+                    - generic [ref=f1e1122]: HS
+                    - link "Hogar Sol S.L." [ref=f1e1123] [cursor=pointer]:
+                      - /url: ../companies/record/?id=7
+                - cell "Nuevo" [ref=f1e1124]
+                - cell "8 oct 2026" [ref=f1e1129]
+                - cell [ref=f1e1131]
+              - row [ref=f1e1132]:
+                - cell [ref=f1e1133]:
+                  - checkbox "Seleccionar" [ref=f1e1134] [cursor=pointer]
+                - cell "IR Ignacio Ruiz Vista previa" [ref=f1e1135]:
+                  - generic [ref=f1e1136]:
+                    - generic [ref=f1e1138]:
+                      - generic [ref=f1e1139]: IR
+                      - link "Ignacio Ruiz" [ref=f1e1140] [cursor=pointer]:
+                        - /url: ./record/?id=165
+                    - button "Vista previa" [ref=f1e1141] [cursor=pointer]
+                - cell [ref=f1e1145]
+                - cell [ref=f1e1149]:
+                  - link "+34 938 158 942" [ref=f1e1150] [cursor=pointer]:
+                    - /url: tel:+34938158942
+                - cell "Diego G." [ref=f1e1154]:
+                  - generic [ref=f1e1155]:
+                    - generic [aria-hidden] [ref=f1e1156]: DG
+                    - generic [ref=f1e1157]: Diego G.
+                - cell "HI Hogar Ibérica" [ref=f1e1161]:
+                  - generic [ref=f1e1162]:
+                    - generic [ref=f1e1163]: HI
+                    - link "Hogar Ibérica" [ref=f1e1164] [cursor=pointer]:
+                      - /url: ../companies/record/?id=25
+                - cell "Conectado" [ref=f1e1165]
+                - cell "6 oct 2026" [ref=f1e1170]
+                - cell [ref=f1e1172]
+              - row [ref=f1e1173]:
+                - cell [ref=f1e1174]:
+                  - checkbox "Seleccionar" [ref=f1e1175] [cursor=pointer]
+                - cell "EP Eva Prieto Vista previa" [ref=f1e1176]:
+                  - generic [ref=f1e1177]:
+                    - generic [ref=f1e1179]:
+                      - generic [ref=f1e1180]: EP
+                      - link "Eva Prieto" [ref=f1e1181] [cursor=pointer]:
+                        - /url: ./record/?id=219
+                    - button "Vista previa" [ref=f1e1182] [cursor=pointer]
+                - cell [ref=f1e1186]:
+                  - link "eva.prieto@hogarsolsl.com" [ref=f1e1187] [cursor=pointer]:
+                    - /url: mailto:eva.prieto@hogarsolsl.com
+                - cell [ref=f1e1192]:
+                  - link "+52 55 8700 8700" [ref=f1e1193] [cursor=pointer]:
+                    - /url: tel:+525587008700
+                - cell "Sin asignar" [ref=f1e1197]
+                - cell "HS Hogar Sol S.L." [ref=f1e1207]:
+                  - generic [ref=f1e1208]:
+                    - generic [ref=f1e1209]: HS
+                    - link "Hogar Sol S.L." [ref=f1e1210] [cursor=pointer]:
+                      - /url: ../companies/record/?id=7
+                - cell "Abierto" [ref=f1e1211]
+                - cell "4 oct 2026" [ref=f1e1216]
+                - cell [ref=f1e1218]
+              - row [ref=f1e1219]:
+                - cell [ref=f1e1220]:
+                  - checkbox "Seleccionar" [ref=f1e1221] [cursor=pointer]
+                - cell "LR Lucía Ruiz Vista previa" [ref=f1e1222]:
+                  - generic [ref=f1e1223]:
+                    - generic [ref=f1e1225]:
+                      - generic [ref=f1e1226]: LR
+                      - link "Lucía Ruiz" [ref=f1e1227] [cursor=pointer]:
+                        - /url: ./record/?id=273
+                    - button "Vista previa" [ref=f1e1228] [cursor=pointer]
+                - cell [ref=f1e1232]:
+                  - link "lucia.ruiz@hogariberica.com" [ref=f1e1233] [cursor=pointer]:
+                    - /url: mailto:lucia.ruiz@hogariberica.com
+                - cell [ref=f1e1238]
+                - cell "Sofía R." [ref=f1e1242]:
+                  - generic [ref=f1e1243]:
+                    - generic [aria-hidden] [ref=f1e1244]: SR
+                    - generic [ref=f1e1245]: Sofía R.
+                - cell "HI Hogar Ibérica" [ref=f1e1249]:
+                  - generic [ref=f1e1250]:
+                    - generic [ref=f1e1251]: HI
+                    - link "Hogar Ibérica" [ref=f1e1252] [cursor=pointer]:
+                      - /url: ../companies/record/?id=25
+                - cell "Sin estado" [ref=f1e1253]
+                - cell "2 oct 2026" [ref=f1e1258]
+                - cell [ref=f1e1260]
+              - row [ref=f1e1261]:
+                - cell [ref=f1e1262]:
+                  - checkbox "Seleccionar" [ref=f1e1263] [cursor=pointer]
+                - cell "MJ María José Prieto Vista previa" [ref=f1e1264]:
+                  - generic [ref=f1e1265]:
+                    - generic [ref=f1e1267]:
+                      - generic [ref=f1e1268]: MJ
+                      - link "María José Prieto" [ref=f1e1269] [cursor=pointer]:
+                        - /url: ./record/?id=327
+                    - button "Vista previa" [ref=f1e1270] [cursor=pointer]
+                - cell [ref=f1e1274]:
+                  - link "maria.jose.prieto@hogarsolsl.com" [ref=f1e1275] [cursor=pointer]:
+                    - /url: mailto:maria.jose.prieto@hogarsolsl.com
+                - cell [ref=f1e1280]:
+                  - link "+1 (617) 755-4587" [ref=f1e1281] [cursor=pointer]:
+                    - /url: tel:+16177554587
+                - cell "Laura M." [ref=f1e1285]:
+                  - generic [ref=f1e1286]:
+                    - generic [aria-hidden] [ref=f1e1287]: LM
+                    - generic [ref=f1e1288]: Laura M.
+                - cell "HS Hogar Sol S.L." [ref=f1e1292]:
+                  - generic [ref=f1e1293]:
+                    - generic [ref=f1e1294]: HS
+                    - link "Hogar Sol S.L." [ref=f1e1295] [cursor=pointer]:
+                      - /url: ../companies/record/?id=7
+                - cell "En progreso" [ref=f1e1296]
+                - cell "30 sep 2026" [ref=f1e1301]
+                - cell [ref=f1e1303]
+              - row [ref=f1e1304]:
+                - cell [ref=f1e1305]:
+                  - checkbox "Seleccionar" [ref=f1e1306] [cursor=pointer]
+                - cell "AG Andrés Garduño Vista previa" [ref=f1e1307]:
+                  - generic [ref=f1e1308]:
+                    - generic [ref=f1e1310]:
+                      - generic [ref=f1e1311]: AG
+                      - link "Andrés Garduño" [ref=f1e1312] [cursor=pointer]:
+                        - /url: ./record/?id=4
+                    - button "Vista previa" [ref=f1e1313] [cursor=pointer]
+                - cell [ref=f1e1317]:
+                  - link "andres.garduno@fachadasdelsur.com" [ref=f1e1318] [cursor=pointer]:
+                    - /url: mailto:andres.garduno@fachadasdelsur.com
+                - cell [ref=f1e1323]:
+                  - link "+1 (617) 852-1688" [ref=f1e1324] [cursor=pointer]:
+                    - /url: tel:+16178521688
+                - cell "Sin asignar" [ref=f1e1328]
+                - cell "FD Fachadas del Sur" [ref=f1e1338]:
+                  - generic [ref=f1e1339]:
+                    - generic [ref=f1e1340]: FD
+                    - link "Fachadas del Sur" [ref=f1e1341] [cursor=pointer]:
+                      - /url: ../companies/record/?id=10
+                - cell "Abierto" [ref=f1e1342]
+                - cell "29 sep 2026" [ref=f1e1347]
+                - cell [ref=f1e1349]
+          - navigation "Paginación" [ref=f1e1351]:
+            - button "‹ Anterior" [disabled] [ref=f1e1352]
+            - generic [ref=f1e1353]:
+              - button "1" [ref=f1e1354] [cursor=pointer]
+              - button "2" [ref=f1e1355] [cursor=pointer]
+              - button "3" [ref=f1e1356] [cursor=pointer]
+              - button "4" [ref=f1e1357] [cursor=pointer]
+              - button "5" [ref=f1e1358] [cursor=pointer]
+              - generic [aria-hidden] [ref=f1e1359]: …
+              - button "17" [ref=f1e1360] [cursor=pointer]
+            - button "Siguiente ›" [ref=f1e1361] [cursor=pointer]
+            - button "25 por página" [ref=f1e1363] [cursor=pointer]
+        - generic [ref=f1e1365]:
+          - generic [ref=f1e1366]: 420 contactos
+          - generic [ref=f1e1367]:
+            - button "Actualizar" [ref=f1e1368] [cursor=pointer]
+            - button "Exportar" [ref=f1e1372] [cursor=pointer]
+            - generic [ref=f1e1376]:
+              - button "Deshacer cambio de columnas" [disabled] [ref=f1e1377]
+              - button "Clonar vista" [ref=f1e1381] [cursor=pointer]
