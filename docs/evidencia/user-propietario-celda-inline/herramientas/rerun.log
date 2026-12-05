@@ -1,0 +1,13 @@
+[WebServer] (node:41909) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:41911) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [w1440] › tests/contactos.spec.js:12:3 › Contactos — lista › visual (595ms)
+  ✓  2 [w1440] › tests/contactos.spec.js:22:3 › Contactos — lista › funcional: buscar y abrir un contacto (879ms)
+  ✓  3 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: tareas-lista › visual (973ms)
+  ✓  4 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: tareas-lista › funcional: botones y enlaces responden, sin errores en consola (26.2s)
+
+  4 passed (29.9s)

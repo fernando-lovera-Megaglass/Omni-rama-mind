@@ -1,0 +1,15 @@
+[WebServer] (node:39017) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+(node:39019) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[antes 1440] {"antes":"Fernando L.","celda":{"x":913,"y":397,"w":220,"h":48},"cellpopVisible":true,"oselEnCelda":0,"titulo":"Editar Propietario del contacto","botones":3,"opciones":["Sin asignar✓","FLFernando L.✓","SRSofía R.✓","DGDiego G.✓","LMLaura M.✓"],"despues":"Sofía R."}
+  ✓  1 [w1440] › ../../../../../../private/tmp/pci-w/tests/capturas.spec.js:25:1 › antes: celda Propietario de la lista de Contactos (1.4s)
+(node:39024) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[antes 1280] {"antes":"Fernando L.","celda":{"x":913,"y":449,"w":220,"h":48},"cellpopVisible":true,"oselEnCelda":0,"titulo":"Editar Propietario del contacto","botones":3,"opciones":["Sin asignar✓","FLFernando L.✓","SRSofía R.✓","DGDiego G.✓","LMLaura M.✓"],"despues":"Sofía R."}
+  ✓  2 [w1280] › ../../../../../../private/tmp/pci-w/tests/capturas.spec.js:25:1 › antes: celda Propietario de la lista de Contactos (1.4s)
+
+  2 passed (4.3s)

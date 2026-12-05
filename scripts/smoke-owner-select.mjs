@@ -120,18 +120,27 @@ $('bulk-form').dispatchEvent(new window.Event('submit', { bubbles: true, cancela
 await wait(5);
 if (rows.some((r) => data.findRecord('contacts', r.dataset.id).owner !== 'Diego G.')) fail('bulk assign did not apply');
 log('bulk «Asignar»: dropdown with avatars, pick Diego G. → applied to the selected rows');
-// inline cell editor
+// inline owner cell (4-dic-2026): the cell itself becomes the selector with its menu open; picking saves at once
 const ownerTd = q('#table tbody td[data-key="owner"].cell--editable');
 if (!ownerTd) fail('no editable owner cell');
+const ownerId = ownerTd.dataset.id;
 click(ownerTd);
-const cpSel = q('#cellpop select#cp-value');
+await wait(10); // the menu opens right after the click has bubbled
+if (!$('cellpop').hidden) fail('the owner cell must not open the generic cell editor');
+const cpSel = ownerTd.querySelector('select[data-owner-select]');
+if (!cpSel) fail('owner selector inside the cell');
 const o4 = oselOf(cpSel);
+if (!o4.wrap.classList.contains('is-open')) fail('the menu opens at once');
+click(o4.btn); // closed again so checkOptions can open it itself
 checkOptions(o4, 'cell editor');
 const noneOpt = o4.opts().find((b) => text(b).includes('Sin asignar'));
 if (!noneOpt || !noneOpt.querySelector('.avatar--empty')) fail('cell editor: «--» must read as «Sin asignar» with the empty avatar');
 click(o4.opts().find((b) => text(b).includes('Laura M.')));
-if (cpSel.value !== 'Laura M.' || $('cellpop-save').disabled) fail('cell editor: pick must enable save');
-log('cell editor: dropdown with avatars, «Sin asignar» placeholder, pick enables Guardar');
+await wait(10);
+if (data.findRecord('contacts', ownerId).owner !== 'Laura M.') fail('cell editor: pick must save at once');
+const tdAfter = q(`#table tbody td[data-key="owner"][data-id="${ownerId}"]`);
+if (!tdAfter || tdAfter.querySelector('.osel') || !text(tdAfter).includes('Laura M.')) fail('the cell goes back to rest with the new owner');
+log('cell editor: the cell becomes the dropdown with avatars (open), «Sin asignar» placeholder, pick saves at once');
 
 // ===== 3) Generic create drawer (tickets) =====
 useDom('<!doctype html><body class="app"><aside id="sidenav"></aside><header id="topbar"></header><main id="list-root"></main><div id="scrim"></div></body>', 'http://localhost/tickets/');

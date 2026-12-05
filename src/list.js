@@ -3140,9 +3140,69 @@ export function mountList(cfg) {
     }
     if (!e.target.closest('a, input, button, select')) {
       const td = e.target.closest('td.cell--editable');
-      if (td) openCellEditor(td);
+      if (td && isOwnerKey(td.dataset.key)) openOwnerCell(td);
+      else if (td) openCellEditor(td);
     }
   });
+  // Propietario inline (asked by the user, 4-dic-2026): the cell itself becomes the owner selector (.osel with
+  // border, DESIGN.md «Selector de propietario») with its menu open under the cell; picking a person saves at once
+  // (setField + activity in the record's timeline) and the row repaints; Esc or a click outside cancels without
+  // saving. Every other property keeps the generic cell editor (.cellpop).
+  let ownerCell = null; // { td, id, key, from }
+  function isOwnerKey(key) { return key === 'owner' || Boolean(props[key] && props[key].kind === 'user'); }
+  function placeOwnerMenu() {
+    if (!ownerCell) return;
+    const btn = ownerCell.td.querySelector('.osel__btn');
+    const panel = ownerCell.td.querySelector('.osel__panel');
+    if (!btn || !panel) return;
+    const r = btn.getBoundingClientRect();
+    panel.style.top = `${Math.round(r.bottom + 4)}px`;
+    panel.style.left = `${Math.round(r.left)}px`;
+  }
+  function cancelOwnerCell() {
+    if (!ownerCell) return;
+    ownerCell = null;
+    render();
+  }
+  async function saveOwnerCell(value) {
+    if (!ownerCell) return;
+    const { id, key, from } = ownerCell;
+    if (String(value) === String(from ?? '')) { cancelOwnerCell(); return; }
+    try { await validatePropertyValues(cfg.type, { [key]: value }, { id }); } catch (e) { toast(e.message); cancelOwnerCell(); return; }
+    if (!ownerCell || ownerCell.id !== id) return;
+    try { setField(cfg.type, id, key, value); } catch (e) { toast(e.message || String(e)); cancelOwnerCell(); return; }
+    addHistoryEntry(cfg.type, id, key, from, value, labelOf(key));
+    ownerCell = null;
+    render();
+    toast(`"${labelOf(key)}" actualizado`);
+  }
+  function openOwnerCell(td) {
+    if (ownerCell) cancelOwnerCell();
+    closeCellEditor();
+    const key = td.dataset.key;
+    const r = recordById(td.dataset.id);
+    if (!r) return;
+    const ek = editorKind(key);
+    const v = r[key] ?? '';
+    td.classList.add('is-editing');
+    td.innerHTML = `<select data-owner-select class="cell-osel" aria-label="${esc(labelOf(key))}"><option value="">--</option>${(ek.options || []).map(([val, l]) => `<option value="${esc(val)}" ${String(val) === String(v) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+    enhanceOwnerSelects(td);
+    const wrap = td.querySelector('.osel');
+    const sel = td.querySelector('select');
+    if (!wrap || !sel) { render(); return; }
+    wrap.classList.add('osel--cell');
+    ownerCell = { td, id: Number(r.id), key, from: v };
+    sel.addEventListener('change', () => saveOwnerCell(sel.value));
+    // The same person chosen again: nothing to save, the cell goes back to rest.
+    wrap.addEventListener('click', (e) => { const o = e.target.closest('.osel__opt'); if (o && String(o.dataset.value) === String(sel.value)) setTimeout(cancelOwnerCell, 0); });
+    td.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); cancelOwnerCell(); } });
+    // The menu opens at once — after the click that opened the cell has finished bubbling (the selector's own
+    // outside-click handler would close it otherwise).
+    setTimeout(() => { if (ownerCell && ownerCell.td === td && wrap.isConnected) { wrap.querySelector('.osel__btn').click(); placeOwnerMenu(); } }, 0);
+  }
+  document.addEventListener('click', (e) => { if (ownerCell && e.target.isConnected && !ownerCell.td.contains(e.target)) cancelOwnerCell(); });
+  window.addEventListener('resize', () => { if (ownerCell) placeOwnerMenu(); });
+  $('table-wrap')?.addEventListener('scroll', () => { if (ownerCell) placeOwnerMenu(); });
   document.addEventListener('keydown', (e) => {
     if (e.key === '/' && !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.altKey && !document.activeElement.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) {
       e.preventDefault();

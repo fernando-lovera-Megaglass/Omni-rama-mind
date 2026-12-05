@@ -149,18 +149,19 @@ if (phoneTd) {
 }
 const selTd = cells().find((td) => td.dataset.key === 'owner');
 if (selTd) {
+  // The owner cell edits inline (4-dic-2026): the cell itself is the selector, picking saves at once (no .cellpop).
   click(selTd);
-  const sel = $('cp-value');
-  log('select editor options:', sel && sel.options.length, '| title:', $('cellpop-title').textContent);
+  await new Promise((r) => setTimeout(r, 10));
+  const sel = selTd.querySelector('select[data-owner-select]');
+  log('owner cell editor options:', sel && sel.options.length, '| popover hidden:', $('cellpop').hidden);
+  assert.ok(sel && $('cellpop').hidden, 'Owner cell must edit inline, without the floating editor');
   const option = [...sel.options].find((o) => o.value && o.value !== sel.value);
   assert.ok(option, 'Expected a different select value');
-  sel.value = option.value;
-  sel.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
-  click($('cellpop-save'));
-  await waitFor(() => $('cellpop').hidden, 'Inline save did not finish');
+  click(selTd.querySelector(`.osel__opt[data-value="${option.value}"]`));
+  await waitFor(() => !document.querySelector(`td[data-key="owner"][data-id="${selTd.dataset.id}"] .osel`), 'Inline owner save did not finish');
   assert.equal(data.findRecord(page, selTd.dataset.id).owner, option.value, 'Owner must be persisted');
   const after = document.querySelector(`td[data-key="${selTd.dataset.key}"][data-id="${selTd.dataset.id}"]`);
-  log('select saved:', after ? after.textContent.trim() : '(row moved by view filter)', '| popover closed:', $('cellpop').hidden);
+  log('owner saved:', after ? after.textContent.trim() : '(row moved by view filter)');
 }
 
 // column resize by dragging the edge, reorder via header menu, undo

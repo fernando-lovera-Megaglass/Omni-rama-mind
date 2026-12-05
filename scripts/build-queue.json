@@ -3479,7 +3479,7 @@
   },
   {
    "id": "user-propietario-celda-inline",
-   "status": "queued",
+   "status": "review",
    "createdAt": "2026-12-04T19:20:00",
    "requestedBy": "user",
    "title": "Propietario: editar sobre la misma celda de la lista (sin panel flotante)",

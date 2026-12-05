@@ -1,0 +1,5 @@
+[deal-stage-column] 25 rows: stage cells show only the stage (e.g. «Evalua»), pipeline column «FUERZA DE VENTAS», stage column 190 px
+[deal-stage-column] colours: won → is-won / tag--done, lost → is-lost; dot and badge modes without the pipeline
+[deal-stage-column] sort by stage: Cita programada … Perdidos
+[deal-stage-column] inline edit: ganado_cliente → oferta, cell «OFERTA A+W»
+[deal-stage-column] OK

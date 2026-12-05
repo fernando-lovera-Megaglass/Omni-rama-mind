@@ -1,0 +1,21 @@
+[readonly] contacts: 122 of 227 properties are system-filled | e.g. Source account ID · Source app ID · Average Zoom webinar attendance duration · Total number of Zoom webinars attended · Last registered Zoom webinar
+[readonly] deals: 67 of 138 properties are system-filled 
+[readonly] companies: 95 of 169 properties are system-filled 
+[readonly] tickets: 12 of 25 properties are system-filled 
+[readonly] tasks: 4 of 12 properties are system-filled 
+[readonly] columns: name, phone, num_notes, num_contacted_notes, hubspotscore, source, created
+[readonly] num_notes -> locked: true | editable: false | lock icon: true | title: Valor calculado por el sistema (solo lectura)
+[readonly] num_contacted_notes -> locked: true | editable: false | lock icon: true | title: Valor calculado por el sistema (solo lectura)
+[readonly] hubspotscore -> locked: true | editable: false | lock icon: true | title: Valor calculado por el sistema (solo lectura)
+[readonly] source -> locked: true | editable: false | lock icon: true | title: Valor calculado por el sistema (solo lectura)
+[readonly] created -> locked: true | editable: false | lock icon: true | title: Valor calculado por el sistema (solo lectura)
+[readonly] phone -> editable: true | locked: false
+[readonly] click on a locked cell opens the editor: false
+[readonly] click on phone opens the editor: true
+[readonly] info: El sistema, automáticamente · solo lectura
+[readonly] card num_notes: shown | edit button: false
+[readonly] card source: shown | edit button: false
+[readonly] card hs_analytics_num_visits: shown | edit button: false
+[readonly] card created: shown | edit button: false
+[readonly] card phone edit button: true | card email edit button: true
+[readonly] OK

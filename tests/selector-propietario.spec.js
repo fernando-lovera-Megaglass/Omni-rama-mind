@@ -114,16 +114,16 @@ test.describe('Selector de propietario ligero', () => {
     await expect(field.locator('select')).toHaveValue('Diego G.');
     await page.locator('#bulk-modal').getByRole('button', { name: 'Cancelar' }).click();
     await expect(page.locator('#bulk-modal.is-open')).toHaveCount(0);
-    // Editor de celda (clic en la celda del propietario).
+    // Celda del propietario: la propia celda se convierte en el selector con el menú ya abierto (4-dic-2026), sin .cellpop.
     const cell = page.locator('#rows tr[data-id]').first().locator('td[data-key="owner"].cell--editable');
     await expect(cell).toHaveCount(1);
     await cell.click();
-    const pop = page.locator('#cellpop .osel');
+    const pop = cell.locator('.osel');
     await expect(pop.locator('.osel__btn')).toBeVisible();
-    await pop.locator('.osel__btn').click();
+    await expect(page.locator('#cellpop')).toBeHidden();
     await expectMenu(pop);
     await page.keyboard.press('Escape');
-    await expect(pop.locator('.osel__panel')).toBeHidden();
+    await expect(page.locator('#rows tr[data-id]').first().locator('td[data-key="owner"] .osel')).toHaveCount(0);
   });
 
   test('el buscador solo aparece con más de 8 personas', async ({ page }) => {

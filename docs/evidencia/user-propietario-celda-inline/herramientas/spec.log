@@ -1,0 +1,15 @@
+[WebServer] (node:40452) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:40455) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [w1440] › tests/propietario-celda-inline.spec.js:13:1 › Contactos: la celda Propietario edita sobre sí misma, guarda al elegir y Esc cancela (1.0s)
+  ✓  2 [w1440] › tests/propietario-celda-inline.spec.js:72:1 › Contactos: las demás propiedades conservan el editor de celda flotante (504ms)
+(node:40461) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [w1280] › tests/propietario-celda-inline.spec.js:13:1 › Contactos: la celda Propietario edita sobre sí misma, guarda al elegir y Esc cancela (1.0s)
+  ✓  4 [w1280] › tests/propietario-celda-inline.spec.js:72:1 › Contactos: las demás propiedades conservan el editor de celda flotante (505ms)
+
+  4 passed (4.6s)

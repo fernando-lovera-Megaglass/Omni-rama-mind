@@ -1,0 +1,6 @@
+[phone] format: +34 612 345 678 · +1 (305) 555-0100, ext. 12 · +52 55 1234 5678 · raw text kept · tel: href with prefix
+[phone] record: country selector (flag + prefix), formats while typing, validates, extension, saved as +1 (305) 555-0100, ext. 12
+[phone] raw mode («Eliminar formato de número») keeps the text; header shows the formatted phone
+[phone] create panel: phone + mobile fields with the editor; FormData gets +52 55 1234 5678
+[phone] list: cells show the formatted phone with tel: link; inline editor saved +57 611 222 333, ext. 4
+[phone] OK

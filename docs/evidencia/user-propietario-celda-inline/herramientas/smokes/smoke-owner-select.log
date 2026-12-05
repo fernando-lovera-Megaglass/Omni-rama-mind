@@ -1,0 +1,8 @@
+[owner-select] record: owner editor = dropdown with avatars, 5 people → no search box, focus on the chosen one, pick Laura M., change + save stored
+[owner-select] create panel (contacts): dropdown with avatars, pick → form.elements.owner
+[owner-select] bulk «Asignar»: dropdown with avatars, pick Diego G. → applied to the selected rows
+[owner-select] cell editor: the cell becomes the dropdown with avatars (open), «Sin asignar» placeholder, pick saves at once
+[owner-select] generic create drawer (tickets): dropdown with avatars
+[owner-select] inbox: «Asignar a» dropdown with avatars, pick → conversation assigned
+[owner-select] sequence enrolment: «Inscribir como» dropdown with avatars
+[owner-select] OK

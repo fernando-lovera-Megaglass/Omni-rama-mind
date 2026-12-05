@@ -19083,7 +19083,8 @@ body.has-slideover {
 /* Donde el contexto pide un campo de formulario (formularios Crear…, Asignar, Ajustes, editor de celda): la
    variante con borde, 40px de alto y ancho completo; el menú conserva las medidas nuevas. */
 .field .osel__btn,
-.osel--sm .osel__btn {
+.osel--sm .osel__btn,
+.osel--cell .osel__btn {
   display: flex;
   width: 100%;
   height: 40px;
@@ -19095,22 +19096,26 @@ body.has-slideover {
 }
 
 .field .osel__btn .owner__name,
-.osel--sm .osel__btn .owner__name {
+.osel--sm .osel__btn .owner__name,
+.osel--cell .osel__btn .owner__name {
   font-weight: 400;
 }
 
 .field .osel__btn .owner,
-.osel--sm .osel__btn .owner {
+.osel--sm .osel__btn .owner,
+.osel--cell .osel__btn .owner {
   flex: 1;
 }
 
 .field .osel__btn .osel__arrow,
-.osel--sm .osel__btn .osel__arrow {
+.osel--sm .osel__btn .osel__arrow,
+.osel--cell .osel__btn .osel__arrow {
   margin-left: auto;
 }
 
 .field .osel.is-open .osel__btn,
-.osel--sm.is-open .osel__btn {
+.osel--sm.is-open .osel__btn,
+.osel--cell.is-open .osel__btn {
   border-color: var(--c-link);
   background: var(--c-white);
 }
@@ -19140,6 +19145,21 @@ body.has-slideover {
 
 .osel__panel[hidden] {
   display: none;
+}
+
+/* Celda Propietario de las listas (pedido por el usuario, 4-dic-2026): la propia celda es el selector con borde
+   (40px dentro de la fila de 48) y su menú se ancla bajo la celda fuera del desplazamiento de la tabla (posición fija
+   calculada en src/list.js, como el editor de celda). */
+.osel--cell {
+  display: block;
+  white-space: normal;
+}
+
+.osel--cell .osel__panel {
+  position: fixed;
+  left: auto;
+  right: auto;
+  z-index: 120;
 }
 
 .osel__search {

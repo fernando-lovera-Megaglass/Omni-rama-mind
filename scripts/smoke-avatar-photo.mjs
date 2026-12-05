@@ -117,11 +117,11 @@ if (!withPhoto.length || !withPhoto.every((td) => td.querySelector('.owner .avat
 if (others.some((td) => td.querySelector('.avatar--img')) || !others.every((td) => /^[A-ZÁÉÍÓÚ]{1,2}$/.test(text(td.querySelector('.avatar'))))) fail('other owners keep their initials');
 // the inline owner editor (avatar dropdown) offers the photo
 click(withPhoto[0]);
-const cpSel = q('#cellpop select#cp-value');
+const cpSel = withPhoto[0].querySelector('select[data-owner-select]'); // the cell itself is the selector (4-dic-2026)
 if (!cpSel) fail('owner cell editor');
-const osel = cpSel.closest('.osel') || cpSel.parentElement.querySelector('.osel') || q('#cellpop .osel');
+const osel = cpSel.closest('.osel') || withPhoto[0].querySelector('.osel');
 if (!osel) fail('owner dropdown');
-click(osel.querySelector('.osel__btn'));
+if (!osel.classList.contains('is-open')) click(osel.querySelector('.osel__btn'));
 const opt = [...osel.querySelectorAll('.osel__opt')].find((b) => text(b).includes('Sofía R.'));
 if (!opt || !opt.querySelector('.avatar--img') || !osel.querySelector('.osel__btn .avatar--img')) fail('owner dropdown: Sofía R. with photo (option and closed field)');
 log(`contacts list after reload: ${withPhoto.length} owner cells with the photo, ${others.length} with initials; owner dropdown shows it; top bar too`);

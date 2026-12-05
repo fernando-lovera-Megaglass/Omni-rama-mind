@@ -1,0 +1,19 @@
+[avatar-photo] migration: public bucket avatars with per-user folders, profiles.avatar_url, team reads profiles
+[avatar-photo] profile: no hard-coded name; file → cropper (zoom 1,8×) → saved; registered for «Sofía R.», e-mail, full name; top bar shows the photo
+[avatar-photo] Configuración › Usuarios: Sofía R. with her photo, the rest with initials; Gravatar address computed
+[avatar-photo] contacts list after reload: 5 owner cells with the photo, 15 with initials; owner dropdown shows it; top bar too
+TypeError: Cannot read properties of null (reading 'hidden')
+    at Proxy.<anonymous> (file:///Users/fernandolovera/Documents/Craft%20Anything/app-hubspot-com/app/src/list.js:1980:20)
+    at Proxy.callTheUserObjectsOperation (/Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/node_modules/jsdom/lib/generated/idl/EventListener.js:26:30)
+    at innerInvokeEventListeners (/Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:392:16)
+    at invokeEventListeners (/Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:337:3)
+    at HTMLButtonElementImpl._dispatch (/Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:286:9)
+    at fireAnEvent (/Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/node_modules/jsdom/lib/jsdom/living/helpers/events.js:16:36)
+    at HTMLButtonElementImpl.click (/Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/node_modules/jsdom/lib/jsdom/living/nodes/HTMLElement-impl.js:84:5)
+    at HTMLButtonElement.click (/Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/node_modules/jsdom/lib/generated/idl/HTMLElement.js:122:20)
+    at Timeout._onTimeout (file:///Users/fernandolovera/Documents/Craft%20Anything/app-hubspot-com/app/src/list.js:3201:117)
+    at listOnTimeout (node:internal/timers:685:17)
+[avatar-photo] record page: owner row with the photo
+[avatar-photo] calls page: no call assigned to Sofía R. in the sample (helper shared)
+[avatar-photo] Storage: upload avatars/u-sofia/avatar.png (upsert) + profiles.avatar_url; removal clears bucket, profile and registry; no session → local copy
+[avatar-photo] OK

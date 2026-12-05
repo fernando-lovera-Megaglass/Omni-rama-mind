@@ -1,0 +1,23 @@
+{
+  "fase": "antes",
+  "width": 1440,
+  "antes": "Fernando L.",
+  "celda": {
+    "x": 913,
+    "y": 397,
+    "w": 220,
+    "h": 48
+  },
+  "cellpopVisible": true,
+  "oselEnCelda": 0,
+  "titulo": "Editar Propietario del contacto",
+  "botones": 3,
+  "opciones": [
+    "Sin asignar✓",
+    "FLFernando L.✓",
+    "SRSofía R.✓",
+    "DGDiego G.✓",
+    "LMLaura M.✓"
+  ],
+  "despues": "Sofía R."
+}
