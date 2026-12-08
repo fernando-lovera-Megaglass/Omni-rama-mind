@@ -1,0 +1,21 @@
+[WebServer] (node:38905) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 10 tests using 1 worker
+
+(node:38907) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [w1440] › tests/tira-metricas-borde.spec.js:12:3 › companies: la tira de métricas es una sola caja con divisores (526ms)
+  ✓   2 [w1440] › tests/tira-metricas-borde.spec.js:12:3 › contacts: la tira de métricas es una sola caja con divisores (476ms)
+  ✓   3 [w1440] › tests/tira-metricas-borde.spec.js:12:3 › deals: la tira de métricas es una sola caja con divisores (457ms)
+  ✓   4 [w1440] › tests/tira-metricas-borde.spec.js:45:3 › informes: las tarjetas sueltas conservan su borde completo y su radio (276ms)
+  ✓   5 [w1440] › tests/tira-metricas-borde.spec.js:45:3 › marketing: las tarjetas sueltas conservan su borde completo y su radio (291ms)
+(node:38923) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 [w1280] › tests/tira-metricas-borde.spec.js:12:3 › companies: la tira de métricas es una sola caja con divisores (492ms)
+  ✓   7 [w1280] › tests/tira-metricas-borde.spec.js:12:3 › contacts: la tira de métricas es una sola caja con divisores (475ms)
+  ✓   8 [w1280] › tests/tira-metricas-borde.spec.js:12:3 › deals: la tira de métricas es una sola caja con divisores (475ms)
+  ✓   9 [w1280] › tests/tira-metricas-borde.spec.js:45:3 › informes: las tarjetas sueltas conservan su borde completo y su radio (274ms)
+  ✓  10 [w1280] › tests/tira-metricas-borde.spec.js:45:3 › marketing: las tarjetas sueltas conservan su borde completo y su radio (291ms)
+
+  10 passed (5.6s)

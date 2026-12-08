@@ -1,0 +1,88 @@
+{
+  "fase": "despues",
+  "width": 1440,
+  "type": "companies",
+  "kpis": [
+    {
+      "w": 1270,
+      "h": 76,
+      "top": "1px",
+      "right": "1px",
+      "bottom": "1px",
+      "left": "1px",
+      "radius": "8px",
+      "bg": "rgb(255, 255, 255)",
+      "display": "flex",
+      "padding": "0px"
+    }
+  ],
+  "kpi": [
+    {
+      "w": 300,
+      "h": 74,
+      "top": "0px",
+      "right": "1px",
+      "bottom": "0px",
+      "left": "0px",
+      "radius": "0px",
+      "bg": "rgb(255, 255, 255)",
+      "display": "flex",
+      "padding": "8px 24px 8px 32px"
+    },
+    {
+      "w": 300,
+      "h": 74,
+      "top": "0px",
+      "right": "1px",
+      "bottom": "0px",
+      "left": "0px",
+      "radius": "0px",
+      "bg": "rgb(255, 255, 255)",
+      "display": "flex",
+      "padding": "8px 24px 8px 32px"
+    },
+    {
+      "w": 300,
+      "h": 74,
+      "top": "0px",
+      "right": "1px",
+      "bottom": "0px",
+      "left": "0px",
+      "radius": "0px",
+      "bg": "rgb(255, 255, 255)",
+      "display": "flex",
+      "padding": "8px 24px 8px 32px"
+    }
+  ],
+  "last": {
+    "right": "0px",
+    "left": "0px"
+  },
+  "nav": [
+    {
+      "w": 32,
+      "h": 32,
+      "top": "1px",
+      "right": "1px",
+      "bottom": "1px",
+      "left": "1px",
+      "radius": "50%",
+      "bg": "rgb(255, 255, 255)",
+      "display": "block",
+      "padding": "1px 6px"
+    },
+    {
+      "w": 32,
+      "h": 32,
+      "top": "1px",
+      "right": "1px",
+      "bottom": "1px",
+      "left": "1px",
+      "radius": "50%",
+      "bg": "rgb(255, 255, 255)",
+      "display": "block",
+      "padding": "1px 6px"
+    }
+  ],
+  "count": 6
+}

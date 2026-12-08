@@ -5181,6 +5181,26 @@ td.cell--hl .cell__pen {
   border-right: 0;
 }
 
+/* Tira de métricas de las listas (DESIGN.md §2 «Tira de métricas (listas)», pedido por el usuario 8-dic-2026): la caja
+   es la tira entera (.kpis: borde 1px --c-border y radio --r-md); dentro de .kpis__track cada métrica no lleva borde
+   propio ni radio — solo el divisor a la derecha, y la última sin él —, así no hay dobles líneas ni esquinas que se
+   pellizquen. Las tarjetas sueltas .kpi (informes, Ajustes › Calidad de los datos y la tira estática de marketing,
+   .kpis--static) conservan su borde completo y su radio de la regla general. */
+.kpis__track > .kpi {
+  border: 0;
+  border-right: 1px solid var(--c-border);
+  border-radius: 0;
+}
+
+.kpis__track > .kpi:last-child {
+  border-right: 0;
+}
+
+.kpis--static .kpis__track > .kpi {
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+}
+
 .kpi__head {
   display: flex;
   align-items: center;

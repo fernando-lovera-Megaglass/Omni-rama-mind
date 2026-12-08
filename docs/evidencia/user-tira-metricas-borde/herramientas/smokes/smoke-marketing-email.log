@@ -1,0 +1,28 @@
+[marketing] seed: 6 | counts: {"all":6,"borrador":1,"programado":1,"enviado":3,"archivado":1} | nav: ../../marketing/email/
+[marketing] tabs: Todos 6 | Borradores 1 | Programado 1 | Enviados 3 | Archivados 1
+[marketing] columns: Nombre del correo | Entregado | Tasa de apertura | Tasa de clics | Última actualización | Última actualización por | Fecha de publicación/envío
+[marketing] Enviados rows: 3 | boletín row: 407 / 27,5 % / 2,2 %
+[marketing] row actions: Editar | Clonar | Acciones | Archivar | Exportar | Eliminar
+[marketing] toolbar filters: mk-folder,mk-tipo,mk-by | chip labels: Carpeta | Tipo | Actualizado por
+[marketing] tipo filter: 1 | chip: Tipo: Automatizado | folder options: Boletines,Eventos,Promociones,Saludos
+[marketing] after clone: 7 | [Prueba] Boletín de diciembre (borrador) (copia) | estado: borrador
+[marketing] after delete: 6
+[marketing] method dialog: Método de envío | Normal / Automatizado / Blog
+[marketing] templates: Seleccionar plantilla | categories: Todas las plantillas, Guardadas, Boletín informativo, Evento, Saludo, Promoción, Texto sin formato | cards: 12 | blank: true
+[marketing] Evento cards: Invitación a evento
+[marketing] preview iframe: true true true
+[marketing] editor: true | name: Boletín mensual Megaglass | modules: 6 | palette: ¶Texto, ▭Botón, ◎Redes sociales, <>HTML, ▣Imagen, ▶Video, —Divisor
+[marketing] header fields: true true true true | zones: 7 | footer: Megaglass · Av. de la Industria 120, Mon
+[marketing] after drop: button | editing opened: true
+[marketing] inline edit: Ver el catálogo 2027 | view updated: true
+[marketing] sections: ☰Encabezado: título y texto | ☰Texto + botón | ☰Imagen + texto | ☰Divisor + redes sociales
+[marketing] autosaved: Boletín de prueba automatizada | Asunto de prueba | boletin@megaglass.us | status: Guardado 11:08
+[marketing] preview: true | test form: true
+[marketing] correo de prueba de "Boletín de prueba automatizada" a ana.ruiz@cristalesnorte.com (simulado)
+[marketing] checklist: ok:Destinatarios | ok:Asunto | ok:Remitente | ok:Contenido | send enabled: true
+[marketing] sent: enviado | enviados: 382 of 382 | entregados: 373 | aperturas: 103 | clics: 11 | toast: Correo enviado a 382 contactos | view: manage enviado
+[marketing] contact timeline: email | Correo de marketing: Boletín de prueba automatizada | Marketing
+[marketing] scheduled: programado | 2026-12-09
+[marketing] snapshot for the worker: 382 contact ids | sender matched by de_email
+[marketing] analyze: Correos enviados=1318 | Tasa de entrega=97,1 % | Tasa de apertura=27,7 % | Tasa de clics=2,5 % | bars: 5 (3 enviados + 1 archivado enviado + el de la prueba) | totals: 1318 97.1 27.7 2.5
+[marketing] OK

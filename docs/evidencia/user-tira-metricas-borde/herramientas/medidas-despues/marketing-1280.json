@@ -1,0 +1,58 @@
+{
+  "fase": "despues",
+  "width": 1280,
+  "id": "marketing",
+  "count": 4,
+  "kpis": [
+    {
+      "w": 1112,
+      "h": 234,
+      "top": "1px",
+      "right": "1px",
+      "bottom": "1px",
+      "left": "1px",
+      "radius": "8px",
+      "bg": "rgb(255, 255, 255)",
+      "display": "flex",
+      "padding": "0px"
+    }
+  ],
+  "kpi": [
+    {
+      "w": 300,
+      "h": 100,
+      "top": "1px",
+      "right": "1px",
+      "bottom": "1px",
+      "left": "1px",
+      "radius": "8px",
+      "bg": "rgb(255, 255, 255)",
+      "display": "flex",
+      "padding": "8px 24px 8px 32px"
+    },
+    {
+      "w": 300,
+      "h": 100,
+      "top": "1px",
+      "right": "1px",
+      "bottom": "1px",
+      "left": "1px",
+      "radius": "8px",
+      "bg": "rgb(255, 255, 255)",
+      "display": "flex",
+      "padding": "8px 24px 8px 32px"
+    },
+    {
+      "w": 300,
+      "h": 100,
+      "top": "1px",
+      "right": "1px",
+      "bottom": "1px",
+      "left": "1px",
+      "radius": "8px",
+      "bg": "rgb(255, 255, 255)",
+      "display": "flex",
+      "padding": "8px 24px 8px 32px"
+    }
+  ]
+}

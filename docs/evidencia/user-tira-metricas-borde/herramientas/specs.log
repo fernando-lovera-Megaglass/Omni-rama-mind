@@ -1,0 +1,97 @@
+[WebServer] (node:38462) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 20 tests using 1 worker
+
+(node:38464) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [w1440] › tests/listfoot-iconos-catalogo.spec.js:20:3 › pie de la lista de contacts: cuatro botones con iconos del catálogo (633ms)
+  ✓   2 [w1440] › tests/listfoot-iconos-catalogo.spec.js:20:3 › pie de la lista de companies: cuatro botones con iconos del catálogo (560ms)
+  ✓   3 [w1440] › tests/listfoot-iconos-catalogo.spec.js:20:3 › pie de la lista de deals: cuatro botones con iconos del catálogo (513ms)
+  ✓   4 [w1440] › tests/listfoot-iconos-catalogo.spec.js:20:3 › pie de la lista de tickets: cuatro botones con iconos del catálogo (459ms)
+  ✓   5 [w1440] › tests/listfoot-iconos-catalogo.spec.js:20:3 › pie de la lista de tasks: cuatro botones con iconos del catálogo (552ms)
+  ✓   6 [w1440] › tests/tira-metricas-borde.spec.js:12:3 › companies: la tira de métricas es una sola caja con divisores (475ms)
+  ✓   7 [w1440] › tests/tira-metricas-borde.spec.js:12:3 › contacts: la tira de métricas es una sola caja con divisores (457ms)
+  ✓   8 [w1440] › tests/tira-metricas-borde.spec.js:12:3 › deals: la tira de métricas es una sola caja con divisores (491ms)
+  ✘   9 [w1440] › tests/tira-metricas-borde.spec.js:45:3 › informes: las tarjetas sueltas conservan su borde completo y su radio (293ms)
+(node:38477) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  10 [w1440] › tests/tira-metricas-borde.spec.js:45:3 › marketing: las tarjetas sueltas conservan su borde completo y su radio (323ms)
+(node:38482) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  11 [w1280] › tests/listfoot-iconos-catalogo.spec.js:20:3 › pie de la lista de contacts: cuatro botones con iconos del catálogo (609ms)
+  ✓  12 [w1280] › tests/listfoot-iconos-catalogo.spec.js:20:3 › pie de la lista de companies: cuatro botones con iconos del catálogo (897ms)
+  ✓  13 [w1280] › tests/listfoot-iconos-catalogo.spec.js:20:3 › pie de la lista de deals: cuatro botones con iconos del catálogo (559ms)
+  ✓  14 [w1280] › tests/listfoot-iconos-catalogo.spec.js:20:3 › pie de la lista de tickets: cuatro botones con iconos del catálogo (532ms)
+  ✓  15 [w1280] › tests/listfoot-iconos-catalogo.spec.js:20:3 › pie de la lista de tasks: cuatro botones con iconos del catálogo (520ms)
+  ✓  16 [w1280] › tests/tira-metricas-borde.spec.js:12:3 › companies: la tira de métricas es una sola caja con divisores (540ms)
+  ✓  17 [w1280] › tests/tira-metricas-borde.spec.js:12:3 › contacts: la tira de métricas es una sola caja con divisores (457ms)
+  ✓  18 [w1280] › tests/tira-metricas-borde.spec.js:12:3 › deals: la tira de métricas es una sola caja con divisores (506ms)
+  ✘  19 [w1280] › tests/tira-metricas-borde.spec.js:45:3 › informes: las tarjetas sueltas conservan su borde completo y su radio (287ms)
+(node:38505) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  20 [w1280] › tests/tira-metricas-borde.spec.js:45:3 › marketing: las tarjetas sueltas conservan su borde completo y su radio (391ms)
+
+
+  1) [w1440] › tests/tira-metricas-borde.spec.js:45:3 › informes: las tarjetas sueltas conservan su borde completo y su radio 
+
+    Error: tarjeta 4
+
+    expect(received).toMatchObject(expected)
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "bottom": "1px",
+        "left": "1px",
+        "radius": "8px",
+    -   "right": "1px",
+    +   "right": "0px",
+        "top": "1px",
+      }
+
+      49 |     const n = await cards.count();
+      50 |     expect(n).toBeGreaterThanOrEqual(2);
+    > 51 |     for (let i = 0; i < n; i++) expect(await sides(cards.nth(i)), `tarjeta ${i + 1}`).toMatchObject({ top: '1px', right: '1px', bottom: '1px', left: '1px', radius: '8px' });
+         |                                                                                       ^
+      52 |   });
+      53 | }
+      54 |
+        at /Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/tira-metricas-borde.spec.js:51:87
+
+    Error Context: test-results/tira-metricas-borde-inform-5a63d-u-borde-completo-y-su-radio-w1440/error-context.md
+
+  2) [w1280] › tests/tira-metricas-borde.spec.js:45:3 › informes: las tarjetas sueltas conservan su borde completo y su radio 
+
+    Error: tarjeta 4
+
+    expect(received).toMatchObject(expected)
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "bottom": "1px",
+        "left": "1px",
+        "radius": "8px",
+    -   "right": "1px",
+    +   "right": "0px",
+        "top": "1px",
+      }
+
+      49 |     const n = await cards.count();
+      50 |     expect(n).toBeGreaterThanOrEqual(2);
+    > 51 |     for (let i = 0; i < n; i++) expect(await sides(cards.nth(i)), `tarjeta ${i + 1}`).toMatchObject({ top: '1px', right: '1px', bottom: '1px', left: '1px', radius: '8px' });
+         |                                                                                       ^
+      52 |   });
+      53 | }
+      54 |
+        at /Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/tira-metricas-borde.spec.js:51:87
+
+    Error Context: test-results/tira-metricas-borde-inform-5a63d-u-borde-completo-y-su-radio-w1280/error-context.md
+
+  2 failed
+    [w1440] › tests/tira-metricas-borde.spec.js:45:3 › informes: las tarjetas sueltas conservan su borde completo y su radio 
+    [w1280] › tests/tira-metricas-borde.spec.js:45:3 › informes: las tarjetas sueltas conservan su borde completo y su radio 
+  18 passed (12.2s)

@@ -1,0 +1,18 @@
+[reports] range 7: 2026-11-01 → 2026-11-08 | 7 day buckets | button "Últimos 7 días"
+[reports]   ventas: creados 3 (exp 3) · ingresos $0 (exp $0) · contactos 5 (exp 5) · cierre — (won 0/0)
+[reports] range 30: 2026-10-09 → 2026-11-08 | 5 week buckets | button "Últimos 30 días"
+[reports]   ventas: creados 13 (exp 13) · ingresos $1.32 M (exp $1.32 M) · contactos 19 (exp 19) · cierre 25 % (won 1/4)
+[reports]   deltas: ▲ 8 % frente al periodo anterior | ▲ 52 % frente al periodo anterior | ▲ 6 % frente al periodo anterior | ▼ 25 % frente al periodo anterior
+[reports] range 90: 2026-08-10 → 2026-11-08 | 13 week buckets | button "Últimos 90 días"
+[reports]   ventas: creados 38 (exp 38) · ingresos $2.18 M (exp $2.18 M) · contactos 55 (exp 55) · cierre 33 % (won 2/6)
+[reports] range 365: 2026-01-01 → 2026-11-08 | 11 month buckets | button "Este año"
+[reports]   ventas: creados 124 (exp 124) · ingresos $2.18 M (exp $2.18 M) · contactos 191 (exp 191) · cierre 33 % (won 2/6)
+[reports] marketing: contactos 55 (exp 55) · leads 35 (exp 35) · correos 0 · empresas 0 (exp 0) | cards: 4
+[reports]   leads por fuente: Búsqueda orgánica 11 20 % | Redes sociales 11 20 % | Correo 11 20 % | Referencias 11 20 % | Tráfico directo 11 20 %
+[reports]   empresas por sector rows: 6
+[reports] servicio: abiertos 77 (exp 77) · creados 64 (exp 64) · cerrados 7 · tareas 8 (exp 8) | cards: 4
+[reports]   tickets por estado: Sin Contactar 11 17 % | Primer contacto 0 0 % | Asignado a un Vendedor 2 3 % | Generación de cotizacion 10 16 % | Instalación (S.A.C.A.) 0 0 % | Generación de Negocio 13 20 % | Cerrado 2 3 % | Envio de cotización 3 5 % | Análisis de Costos 5 8 % | Envió de Análisis/Cotización 2 3 % | Recepción de información 2 3 % | Asignación a un cotizador 2 3 % | Espera de informacion Pendiente 1 2 % | Cotización de Materiales 1 2 % | Modificación de cotización 0 0 % | Solicitud de Cotizacion 2 3 % | Vendedor Asignado 3 5 % | Cotizacion Realizada 2 3 % | Cotizacion Enviada 3 5 % | Nuevo 0 0 % | En espera de contacto 0 0 % | En espera de nosotros 0 0 % | Cerrado 0 0 %
+[reports]   tareas por tipo: Llamada1074 | Correo772 | Tarea772
+[reports] servicio 7 días: creados 9 | empty notes: 0
+[reports] after adding a won deal (7 días): ingresos $5.00 mil (exp $5.00 mil)
+[reports] OK
