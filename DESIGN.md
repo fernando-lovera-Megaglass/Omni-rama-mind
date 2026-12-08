@@ -349,7 +349,13 @@ definición oficial y la meta de la migración por módulos:
   icono de 32) y «Personalizar» (barra de pestañas) con el icono del sistema `.ico--gear` 16px. En las filas de
   tarjeta de asociación el valor y su copiar van juntos (`.assoc-card__value`): si no caben junto a la etiqueta bajan
   de línea como unidad (§6 regla 1), nunca el icono solo.
-- **Negocios, Tickets y Tareas**: pendientes; conservan ✎ ⧉ ↻ ⚙ hasta su propia tarea.
+- **Negocios** (lista, vista de panel y ficha, 8-dic-2026, pedido del usuario «corrige el front end para estos»):
+  homogeneizado igual que Contactos y Empresas (mismas reglas de `body[data-type="deals"]`, también en la lista):
+  `edit` donde iba ✎ (título, filas de propiedades incluida la fila Pipeline, celdas de la lista, «Editar» de la barra
+  masiva), `copy` 13px junto al valor en las tarjetas de asociación (`.assoc-card__value`), `refresh` 13px en «Regenerar»
+  y `.ico--gear` 16px en «Configurar» y «Personalizar». La barra de etapas de la ficha y las tarjetas del panel no
+  tenían ninguno de esos cuatro caracteres; sus «⋮ ‹ + ↗ ✦» son los pendientes comunes de abajo.
+- **Tickets y Tareas**: pendientes; conservan ✎ ⧉ ↻ ⚙ hasta su propia tarea.
 - **Pendiente en todos los módulos** (caracteres que siguen usándose como icono, por una tarea aparte): «⋯» (más
   opciones), «↑ ↓ ⇅» (ordenar), «︿» (mostrar u ocultar filtros), «+» (añadir filtro / columna / crear tareas),
   «↗» (enlace externo), «⋮» (menú de columna y acciones de actividad), «✦» (asistente).

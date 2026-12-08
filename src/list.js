@@ -74,9 +74,10 @@ function normalizeHighlights(h) {
 
 export function mountList(cfg) {
   const root = document.getElementById('list-root');
-  // Icono «Modificar» (DESIGN.md §3, aprobado 25-nov-2026): la lista de Contactos ya migró (27-nov-2026); los demás
-  // objetos conservan el carácter ✎ hasta su propia tarea de homogeneización.
-  const PEN = ['contacts', 'companies'].includes(cfg.type) ? ACT_ICONS.edit : '✎'; // Empresas migró el 2-dic-2026
+  // Icono «Modificar» (DESIGN.md §3, aprobado 25-nov-2026): las listas de Contactos (27-nov-2026), Empresas (2-dic-2026)
+  // y Negocios (8-dic-2026) ya migraron; Tickets y Tareas conservan el carácter ✎ hasta su propia tarea de homogeneización.
+  const HOMOGENEOUS = ['contacts', 'companies', 'deals'].includes(cfg.type);
+  const PEN = HOMOGENEOUS ? ACT_ICONS.edit : '✎';
   const prefs = getPrefs(cfg.type);
   const groups = propertyGroups(cfg.type);
   const props = propertyMap(cfg.type);
@@ -521,7 +522,7 @@ export function mountList(cfg) {
         <button class="bulk__clear" type="button" data-action="bulk-clear" aria-label="Limpiar selección" title="Limpiar selección">×</button>
         <span class="bulk__actions">
           ${bulkActions.includes('assign') ? '<button class="bulk__btn" type="button" data-action="bulk-assign"><span aria-hidden="true">→</span> Asignar</button>' : ''}
-          ${bulkActions.includes('edit') ? `<button class="bulk__btn" type="button" data-action="bulk-edit">${['contacts', 'companies'].includes(cfg.type) ? `<span class="bulk__ico" aria-hidden="true">${ACT_ICONS.edit}</span>` : '<span aria-hidden="true">✎</span>'} Editar</button>` : ''}
+          ${bulkActions.includes('edit') ? `<button class="bulk__btn" type="button" data-action="bulk-edit">${HOMOGENEOUS ? `<span class="bulk__ico" aria-hidden="true">${ACT_ICONS.edit}</span>` : '<span aria-hidden="true">✎</span>'} Editar</button>` : ''}
           ${bulkActions.includes('delete') ? `<button class="bulk__btn" type="button" data-action="delete"><span class="bulk__ico" aria-hidden="true">${ACT_ICONS.trash}</span> Eliminar</button>` : ''}
           ${bulkActions.includes('tasks') ? '<button class="bulk__btn" type="button" data-action="bulk-tasks"><span aria-hidden="true">+</span> Crear tareas</button>' : ''}
           ${bulkActions.some((a) => ['enroll', 'workflow', 'segment', 'export'].includes(a)) ? `<span class="menu">

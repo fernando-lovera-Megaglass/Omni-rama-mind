@@ -1,0 +1,81 @@
+{
+  "bodyType": null,
+  "editQuick": {
+    "btn": {
+      "w": 32,
+      "h": 32,
+      "opacity": 1
+    },
+    "glyph": "✎",
+    "svg": null
+  },
+  "cellPen": {
+    "glyph": "✎",
+    "svg": null
+  },
+  "vsettings": {
+    "btn": {
+      "w": 40,
+      "h": 40,
+      "opacity": 1
+    },
+    "ico": {
+      "w": 16,
+      "h": 16,
+      "opacity": 1
+    }
+  },
+  "collapse": {
+    "btn": {
+      "w": 40,
+      "h": 40,
+      "opacity": 1
+    },
+    "glyph": "︿Ocultar filtros"
+  },
+  "advanced": {
+    "btn": {
+      "w": 32,
+      "h": 32,
+      "opacity": 1
+    },
+    "glyph": "+"
+  },
+  "extIcon": null,
+  "thIco": null,
+  "foot": [
+    {
+      "action": "refresh",
+      "glyph": "svg",
+      "h": 40
+    },
+    {
+      "action": "export",
+      "glyph": "svg",
+      "h": 40
+    },
+    {
+      "action": "undo-layout",
+      "glyph": "svg",
+      "h": 40
+    },
+    {
+      "action": "view-clone",
+      "glyph": "svg",
+      "h": 40
+    }
+  ],
+  "bulkEditGlyph": "✎ Editar",
+  "glyphs": {
+    "✎": 126,
+    "⧉": 0,
+    "↻": 0,
+    "⚙": 0,
+    "⋯": 0,
+    "↑": 1,
+    "↓": 0,
+    "︿": 0,
+    "↗": 3,
+    "⋮": 9
+  }
+}

@@ -1,0 +1,6 @@
+[assoc-card-labels] estático: 29 reglas con overflow-wrap: anywhere; ninguna en un contenedor flex con hijos que compitan; etiqueta de fila nowrap y sin encoger
+[assoc-card-labels] contacts: 14 filas etiqueta + valor en las tarjetas de asociación (incluida «Etapa del negocio:» con su selector)
+[assoc-card-labels] companies: 28 filas etiqueta + valor en las tarjetas de asociación (incluida «Etapa del negocio:» con su selector)
+[assoc-card-labels] deals: 4 filas etiqueta + valor en las tarjetas de asociación
+[assoc-card-labels] tickets: 2 filas etiqueta + valor en las tarjetas de asociación
+[assoc-card-labels] OK

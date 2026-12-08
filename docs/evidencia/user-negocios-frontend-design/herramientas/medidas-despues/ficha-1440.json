@@ -1,0 +1,176 @@
+{
+  "bodyType": "deals",
+  "grid": {
+    "cols": "340px 592px 340px",
+    "gap": "16px",
+    "display": "grid"
+  },
+  "left": {
+    "w": 340,
+    "h": 1451,
+    "display": "block",
+    "opacity": 1
+  },
+  "right": {
+    "w": 340,
+    "h": 2207.6,
+    "display": "block",
+    "opacity": 1
+  },
+  "center": {
+    "w": 592,
+    "h": 1683,
+    "display": "block",
+    "opacity": 1
+  },
+  "assocRows": [
+    68,
+    68,
+    68,
+    68
+  ],
+  "timeline": true,
+  "titlePen": {
+    "btn": {
+      "w": 15,
+      "h": 15,
+      "display": "flex",
+      "opacity": 1
+    },
+    "glyph": "svg",
+    "svg": {
+      "w": 15,
+      "h": 15,
+      "display": "block",
+      "opacity": 0.85
+    }
+  },
+  "mailCopy": {
+    "btn": null,
+    "glyph": null,
+    "svg": null
+  },
+  "phoneCopy": {
+    "btn": null,
+    "glyph": null,
+    "svg": null
+  },
+  "assocCopy": {
+    "btn": {
+      "w": 13,
+      "h": 13,
+      "display": "flex",
+      "opacity": 1
+    },
+    "glyph": "svg",
+    "svg": {
+      "w": 13,
+      "h": 13,
+      "display": "block",
+      "opacity": 0.85
+    }
+  },
+  "regen": {
+    "btn": {
+      "w": 22,
+      "h": 22,
+      "display": "flex",
+      "opacity": 1
+    },
+    "glyph": "svg",
+    "svg": {
+      "w": 13,
+      "h": 13,
+      "display": "block",
+      "opacity": 0.85
+    }
+  },
+  "configure": {
+    "btn": {
+      "w": 32,
+      "h": 32,
+      "display": "flex",
+      "opacity": 1
+    },
+    "glyph": "ico.ico--gear",
+    "ico": {
+      "w": 16,
+      "h": 16,
+      "display": "block",
+      "opacity": 0.85
+    }
+  },
+  "customize": {
+    "btn": {
+      "w": 108.2,
+      "h": 52,
+      "display": "flex",
+      "opacity": 1
+    },
+    "text": "Personalizar",
+    "ico": {
+      "w": 16,
+      "h": 16,
+      "display": "block",
+      "opacity": 0.85
+    }
+  },
+  "aboutGear": {
+    "btn": {
+      "w": 32,
+      "h": 32,
+      "display": "flex",
+      "opacity": 1
+    },
+    "ico": {
+      "w": 15,
+      "h": 15,
+      "display": "block",
+      "opacity": 0.85
+    }
+  },
+  "propsPen": {
+    "btn": {
+      "w": 21,
+      "h": 20,
+      "display": "flex",
+      "opacity": 0
+    },
+    "glyph": "svg",
+    "svg": {
+      "w": 13,
+      "h": 13,
+      "display": "block",
+      "opacity": 0.85
+    }
+  },
+  "moreBtn": null,
+  "glyphs": {
+    "✎": 0,
+    "⧉": 0,
+    "↻": 0,
+    "⚙": 0,
+    "⋯": 0,
+    "↑": 0,
+    "↓": 4,
+    "︿": 0,
+    "↗": 3,
+    "⋮": 1
+  },
+  "stages": {
+    "n": 5,
+    "texts": [
+      "OFERTA A+W",
+      "Proyecto en Cotización por parte del cliente",
+      "Proyecto Ganado por el cliente",
+      "Evalua",
+      "Ganado"
+    ],
+    "glyphButtons": 0
+  },
+  "pipelineRow": {
+    "text": "Pipeline FUERZA DE VENTAS",
+    "pen": "svg",
+    "penH": 20
+  }
+}

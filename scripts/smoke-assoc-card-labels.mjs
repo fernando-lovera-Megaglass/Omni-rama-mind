@@ -23,7 +23,18 @@ while ((m = re.exec(css))) {
   const selectors = m[1].replace(/\s+/g, ' ').trim();
   if (!selectors || selectors.startsWith('@')) continue;
   const decls = Object.fromEntries(m[2].split(';').map((d) => d.trim()).filter(Boolean).map((d) => { const i = d.indexOf(':'); return [d.slice(0, i).trim(), d.slice(i + 1).trim()]; }));
-  selectors.split(',').map((s) => s.trim()).forEach((selector) => rules.push({ selector, decls }));
+  splitSelectors(selectors).forEach((selector) => rules.push({ selector, decls }));
+}
+// A selector list splits at top-level commas only: the commas inside `:is(...)` (the per-module scopes of DESIGN.md
+// §5, e.g. `body:is([data-type="companies"], [data-type="deals"]) .x`) belong to one selector.
+function splitSelectors(list) {
+  const out = []; let depth = 0; let cur = '';
+  for (const ch of list) {
+    if (ch === '(') depth += 1; else if (ch === ')') depth -= 1;
+    if (ch === ',' && depth === 0) { out.push(cur); cur = ''; } else cur += ch;
+  }
+  out.push(cur);
+  return out.map((s) => s.trim()).filter(Boolean);
 }
 const declsOf = (selector) => Object.assign({}, ...rules.filter((r) => r.selector === selector).map((r) => r.decls));
 
