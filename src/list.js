@@ -74,9 +74,9 @@ function normalizeHighlights(h) {
 
 export function mountList(cfg) {
   const root = document.getElementById('list-root');
-  // Icono «Modificar» (DESIGN.md §3, aprobado 25-nov-2026): las listas de Contactos (27-nov-2026), Empresas (2-dic-2026)
-  // y Negocios (8-dic-2026) ya migraron; Tickets y Tareas conservan el carácter ✎ hasta su propia tarea de homogeneización.
-  const HOMOGENEOUS = ['contacts', 'companies', 'deals'].includes(cfg.type);
+  // Icono «Modificar» (DESIGN.md §3, aprobado 25-nov-2026): las listas de Contactos (27-nov-2026), Empresas (2-dic-2026),
+  // Negocios (8-dic-2026) y Tickets (9-dic-2026) ya migraron; Tareas conserva el carácter ✎ hasta su propia tarea.
+  const HOMOGENEOUS = ['contacts', 'companies', 'deals', 'tickets'].includes(cfg.type);
   const PEN = HOMOGENEOUS ? ACT_ICONS.edit : '✎';
   const prefs = getPrefs(cfg.type);
   const groups = propertyGroups(cfg.type);

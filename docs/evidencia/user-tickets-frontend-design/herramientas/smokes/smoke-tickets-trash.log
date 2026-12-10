@@ -1,0 +1,8 @@
+[tickets-trash] static: tickets soft-deleted (mapping, column, migration aplicada, server exclusion); tasks not recycled
+[tickets-trash] Acciones menu: Exportar | Restaurar registros eliminados | Editar propiedades en lote | Editar columnas | Importar
+[tickets-trash] list delete: «Cristal roto en entrega» out of the list, in the trash since 2026-12-10
+[tickets-trash] board: deleted ticket not shown
+[tickets-trash] trash: listed with its date; restored to Cotizaciones Proyectos / sin_contactar
+Not implemented: navigation to another Document
+[tickets-trash] record delete: ticket in the trash, restored again
+[tickets-trash] OK

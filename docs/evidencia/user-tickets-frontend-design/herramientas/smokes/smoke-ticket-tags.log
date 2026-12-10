@@ -1,0 +1,7 @@
+[ticket-tags] Ajustes › Tickets › Pipelines: pestaña «Etiquetas de Ticket» (filtro, 0 de 50, presets Prioridad alta / Sin propietario / Antiguo) y la misma pestaña en el editor del pipeline
+[ticket-tags] preset «Prioridad alta» → «VIP» 💎 azul con filtro «Prioridad es cualquiera de Alta», guardada en crm:ticket_tags
+[ticket-tags] motor: VIP en 2 tickets de prioridad alta; no en los demás
+[ticket-tags] tablero y tabla de tickets: chip «💎VIP» azul en las tarjetas y la columna de los tickets de prioridad alta, no en los demás
+[ticket-tags] cambio en vivo: un ticket que pasa a alta gana el chip; editar la etiqueta recolorea al instante; eliminarla la quita de todas las tarjetas
+[ticket-tags] eliminar desde Ajustes: tabla y contador a 0; las etiquetas de negocio (3 semillas) siguen aparte
+[ticket-tags] OK

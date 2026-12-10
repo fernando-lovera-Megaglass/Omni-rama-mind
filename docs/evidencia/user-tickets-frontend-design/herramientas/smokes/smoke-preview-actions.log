@@ -1,0 +1,70 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Nota de prueba/. Input:
+
+'Actividades recientesHoy\n' +
+  '      \n' +
+  '      \n' +
+  '        Nota\n' +
+  '        18:24· Tú\n' +
+  '      \n' +
+  '    Próximas actividades (0)No hay actividades programadas.Empresas (1)\n' +
+  '              CNCristales Norte\n' +
+  '              Nombre de dominio de la empresa: cristalesnorte.com Número de teléfono: +34 974 542 329 \n' +
+  '              Principal\n' +
+  '            Ver todos los elementos asociados del tipo Empresas ↗Negocios (2)\n' +
+  '              IVInstalación ventanas Cristales Norte\n' +
+  '              Importe: EUR 900 Fecha de cierre: 28 sep 2026 Etapa del negocio: Evalua \n' +
+  '              Principal\n' +
+  '            \n' +
+  '              IVInstalación ventanas Cerramientos Bajío\n' +
+  '              Importe: EUR 62,304 Fecha de cierre: 7 feb 2027 Etapa del negocio: Oferta A+W \n' +
+  '              \n' +
+  '            Ver todos los elementos asociados del tipo Negocios ↗Tickets (2)\n' +
+  '              CRCristal roto en entrega\n' +
+  '              Estado del ticket: Sin Contactar Prioridad: Baja \n' +
+  '              Principal\n' +
+  '            \n' +
+  '              CRCristal roto en entrega\n' +
+  '              Estado del ticket: Generación de Negocio Prioridad: Baja \n' +
+  '              \n' +
+  '            Ver todos los elementos asociados del tipo Tickets ↗'
+
+    at file:///Users/fernandolovera/Documents/Craft%20Anything/app-hubspot-com/app/scripts/smoke-preview-actions.mjs:24:8 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'Actividades recientesHoy\n' +
+    '      \n' +
+    '      \n' +
+    '        Nota\n' +
+    '        18:24· Tú\n' +
+    '      \n' +
+    '    Próximas actividades (0)No hay actividades programadas.Empresas (1)\n' +
+    '              CNCristales Norte\n' +
+    '              Nombre de dominio de la empresa: cristalesnorte.com Número de teléfono: +34 974 542 329 \n' +
+    '              Principal\n' +
+    '            Ver todos los elementos asociados del tipo Empresas ↗Negocios (2)\n' +
+    '              IVInstalación ventanas Cristales Norte\n' +
+    '              Importe: EUR 900 Fecha de cierre: 28 sep 2026 Etapa del negocio: Evalua \n' +
+    '              Principal\n' +
+    '            \n' +
+    '              IVInstalación ventanas Cerramientos Bajío\n' +
+    '              Importe: EUR 62,304 Fecha de cierre: 7 feb 2027 Etapa del negocio: Oferta A+W \n' +
+    '              \n' +
+    '            Ver todos los elementos asociados del tipo Negocios ↗Tickets (2)\n' +
+    '              CRCristal roto en entrega\n' +
+    '              Estado del ticket: Sin Contactar Prioridad: Baja \n' +
+    '              Principal\n' +
+    '            \n' +
+    '              CRCristal roto en entrega\n' +
+    '              Estado del ticket: Generación de Negocio Prioridad: Baja \n' +
+    '              \n' +
+    '            Ver todos los elementos asociados del tipo Tickets ↗',
+  expected: /Nota de prueba/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v24.22.1

@@ -1,0 +1,12 @@
+[pipelines] pipelines: FUERZA DE VENTAS (7) | SACA SUMINISTRO (9) | SACA Instalaciones (12) | Proyectos Nacionales Desarrolladores (8) | Ventas Extranjero (9) | JFC Cargo Destino (4) | Acristala obras (9) | Acristala Proyectos (7)
+[pipelines] FUERZA DE VENTAS probabilities: oferta:10,cotizacion:30,ganado_cliente:40,evalua:80,won:100,lost:0,deleted:0 | catalogue follows it: true
+[pipelines] mapping: presupuesto instalacion appointment propuesta_aceptada evalua won
+[pipelines] deals: 150 | outside their pipeline stages: 0 | per pipeline: FUERZA=33 SACA=32 SACA=26 Proyectos=17 Ventas=18 JFC=8 Acristala=8 Acristala=8
+[pipelines] selector: FUERZA DE VENTAS | SACA SUMINISTRO | SACA Instalaciones | Proyectos Nacionales Desarrolladores | Ventas Extranjero | JFC Cargo Destino | Acristala obras | Acristala Proyectos
+[pipelines] Acristala obras columns: Base de Datos | Contacto concretado (llamada, coreo, visita) | Información recibida | Cotización trabajada (Enviada) | Contrato-Factura | Cierre ganado | Cierre perdido | Instaladores | Cierre de obra
+[pipelines] JFC columns: Cotización | Envio de Cotizacion | Ganada | Perdida | footer probability: (40%)
+[pipelines] after save: oferta_aw:Oferta A+W:15 | OFERTA A+W (editada) | catalogue label: OFERTA A+W (editada) | stored locally: true
+[pipelines] rows: 8 | first: {"objeto":"deal","nombre":"FUERZA DE VENTAS","orden":0,"descripcion":"","extra":{"labels":2,"publicId":102418,"forecastCategories":{}}} | stage: {"clave":"oferta","nombre":"OFERTA A+W (editada)","probabilidad":10,"orden":0,"descripcion":""}
+[pipelines] back from rows: 8 | FUERZA DE VENTAS 102418 500 | oferta_aw:Oferta A+W:15 | labels kept: 2
+[pipelines] upgraded: generacion_cotizacion,cotizacion_enviada,ganado_cliente,envio_muestra,envio_orden_compra,won,lost,cotizacion_duplicada,muestras | required: {"cotizacion_enviada":["Importe"]}
+[pipelines] OK

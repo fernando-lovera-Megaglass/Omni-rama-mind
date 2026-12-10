@@ -1,0 +1,163 @@
+{
+  "bodyType": "tickets",
+  "grid": {
+    "cols": "300px 768px 44px",
+    "gap": "16px",
+    "display": "grid"
+  },
+  "left": {
+    "w": 300,
+    "h": 1228,
+    "display": "block",
+    "opacity": 1
+  },
+  "right": {
+    "w": 44,
+    "h": 180,
+    "display": "block",
+    "opacity": 1
+  },
+  "center": {
+    "w": 768,
+    "h": 1700,
+    "display": "block",
+    "opacity": 1
+  },
+  "assocRows": [
+    0,
+    0
+  ],
+  "timeline": true,
+  "titlePen": {
+    "btn": {
+      "w": 11,
+      "h": 18,
+      "display": "block",
+      "opacity": 1
+    },
+    "glyph": "✎",
+    "svg": null
+  },
+  "mailCopy": {
+    "btn": null,
+    "glyph": null,
+    "svg": null
+  },
+  "phoneCopy": {
+    "btn": null,
+    "glyph": null,
+    "svg": null
+  },
+  "assocCopy": {
+    "btn": {
+      "w": 0,
+      "h": 0,
+      "display": "block",
+      "opacity": 1
+    },
+    "glyph": "⧉",
+    "svg": null
+  },
+  "regen": {
+    "btn": {
+      "w": 22,
+      "h": 22,
+      "display": "block",
+      "opacity": 1
+    },
+    "glyph": "↻",
+    "svg": null
+  },
+  "configure": {
+    "btn": {
+      "w": 32,
+      "h": 32,
+      "display": "block",
+      "opacity": 1
+    },
+    "glyph": "⚙",
+    "ico": null
+  },
+  "customize": {
+    "btn": {
+      "w": 99.8,
+      "h": 52,
+      "display": "block",
+      "opacity": 1
+    },
+    "text": "⚙ Personalizar",
+    "ico": null
+  },
+  "aboutGear": {
+    "btn": {
+      "w": 29.4,
+      "h": 34,
+      "display": "flex",
+      "opacity": 1
+    },
+    "ico": {
+      "w": 15,
+      "h": 15,
+      "display": "block",
+      "opacity": 0.85
+    }
+  },
+  "propsPen": {
+    "btn": {
+      "w": 19,
+      "h": 18,
+      "display": "block",
+      "opacity": 0
+    },
+    "glyph": "✎",
+    "svg": null
+  },
+  "moreBtn": null,
+  "glyphs": {
+    "✎": 9,
+    "⧉": 2,
+    "↻": 1,
+    "⚙": 2,
+    "⋯": 0,
+    "↑": 0,
+    "↓": 2,
+    "︿": 0,
+    "↗": 2,
+    "⋮": 1
+  },
+  "rightExpanded": {
+    "w": 1144,
+    "assocRows": [
+      40,
+      40
+    ],
+    "assocCopy": {
+      "w": 10.4,
+      "h": 17,
+      "glyph": "⧉"
+    }
+  },
+  "stages": {
+    "n": 7,
+    "texts": [
+      "Sin Contactar",
+      "Primer contacto",
+      "Asignado a un Vendedor",
+      "Generación de cotizacion",
+      "Instalación (S.A.C.A.)",
+      "Generación de Negocio",
+      "Cerrado"
+    ],
+    "glyphButtons": 0
+  },
+  "pipelineRow": {
+    "text": "Pipeline Cotizaciones Proyectos✎",
+    "pen": "✎",
+    "penH": 18
+  },
+  "statusRow": {
+    "text": "Estado del ticket Sin Contactar✎",
+    "pen": "✎",
+    "penH": 18
+  }
+}

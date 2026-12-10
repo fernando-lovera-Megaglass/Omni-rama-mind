@@ -1,0 +1,101 @@
+{
+  "bodyType": "tickets",
+  "editQuick": {
+    "btn": {
+      "w": 32,
+      "h": 32,
+      "opacity": 1
+    },
+    "glyph": "svg",
+    "svg": {
+      "w": 15,
+      "h": 15,
+      "opacity": 0.85
+    }
+  },
+  "cellPen": {
+    "glyph": "svg",
+    "svg": {
+      "w": 13,
+      "h": 13,
+      "opacity": 0.85
+    }
+  },
+  "vsettings": {
+    "btn": {
+      "w": 40,
+      "h": 40,
+      "opacity": 1
+    },
+    "ico": {
+      "w": 16,
+      "h": 16,
+      "opacity": 0.85
+    }
+  },
+  "collapse": {
+    "btn": {
+      "w": 40,
+      "h": 40,
+      "opacity": 1
+    },
+    "glyph": "︿Ocultar filtros"
+  },
+  "advanced": {
+    "btn": {
+      "w": 32,
+      "h": 32,
+      "opacity": 1
+    },
+    "glyph": "+"
+  },
+  "extIcon": null,
+  "thIco": null,
+  "foot": [
+    {
+      "action": "refresh",
+      "glyph": "svg",
+      "h": 40
+    },
+    {
+      "action": "export",
+      "glyph": "svg",
+      "h": 40
+    },
+    {
+      "action": "undo-layout",
+      "glyph": "svg",
+      "h": 40
+    },
+    {
+      "action": "view-clone",
+      "glyph": "svg",
+      "h": 40
+    }
+  ],
+  "bulkEditGlyph": "svg",
+  "glyphs": {
+    "✎": 0,
+    "⧉": 0,
+    "↻": 0,
+    "⚙": 0,
+    "⋯": 0,
+    "↑": 0,
+    "↓": 1,
+    "︿": 0,
+    "↗": 3,
+    "⋮": 8
+  },
+  "pipelineMenu": {
+    "open": true,
+    "pill": "Todos los pipelines",
+    "items": [
+      "Todos los pipelines77 abiertos · 7 cerrados84",
+      "Cotizaciones Proyectos36 abiertos · 0 cerrados36",
+      "Cotizaciones SACA21 abiertos · 3 cerrados24",
+      "Cotizaciones Acristala11 abiertos · 1 cerrado12",
+      "Cotizaciones Kafer9 abiertos · 3 cerrados12"
+    ],
+    "foot": "Administrar pipelines ↗"
+  }
+}

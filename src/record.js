@@ -61,23 +61,24 @@ import { mountQueueBar, dueText, dueClass, completeTaskWithLog } from './task-qu
 import { datetimeInput, reminderText } from './task-reminders.js';
 
 const type = document.body.dataset.type;
-// Módulos homogeneizados (DESIGN.md §3 y §5): Contactos (27-nov-2026), Empresas (2-dic-2026) y Negocios (8-dic-2026);
-// Tickets y Tareas conservan los caracteres ✎ ⧉ ↻ ⚙ hasta su propia tarea de homogeneización.
-const HOMOGENEOUS = ['contacts', 'companies', 'deals'].includes(type);
+// Módulos homogeneizados (DESIGN.md §3 y §5): Contactos (27-nov-2026), Empresas (2-dic-2026), Negocios (8-dic-2026) y
+// Tickets (9-dic-2026); Tareas conserva los caracteres ✎ ⧉ ↻ ⚙ hasta su propia tarea de homogeneización.
+const HOMOGENEOUS = ['contacts', 'companies', 'deals', 'tickets'].includes(type);
 // Icono «Modificar» (DESIGN.md §3, aprobado 25-nov-2026) donde iba el carácter ✎.
 const PEN = HOMOGENEOUS ? ACT_ICONS.edit : '✎';
-// Copiar, regenerar y engranaje (DESIGN.md §3, sin caracteres como icono): Empresas desde el 2-dic-2026 y Negocios desde
-// el 8-dic-2026; el engranaje es el icono del sistema .ico--gear, el mismo de «Ver configuración» y «Personalizar la tarjeta».
-const GLYPH = ['companies', 'deals'].includes(type)
+// Copiar, regenerar y engranaje (DESIGN.md §3, sin caracteres como icono): Empresas desde el 2-dic-2026, Negocios desde
+// el 8-dic-2026 y Tickets desde el 9-dic-2026; el engranaje es el icono del sistema .ico--gear, el mismo de «Ver
+// configuración» y «Personalizar la tarjeta».
+const GLYPH = ['companies', 'deals', 'tickets'].includes(type)
   ? { copy: ACT_ICONS.copy, refresh: ACT_ICONS.refresh, gear: '<span class="ico ico--gear" aria-hidden="true"></span>' }
   : { copy: '⧉', refresh: '↻', gear: '⚙' };
 const root = '../../';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
-// Valor (+ copiar) de una fila de tarjeta de asociación. En Empresas y Negocios van juntos en .assoc-card__value: si no
-// caben junto a la etiqueta bajan de línea como unidad (DESIGN.md §6 regla 1) y el icono nunca queda solo en otra línea.
+// Valor (+ copiar) de una fila de tarjeta de asociación. En Empresas, Negocios y Tickets van juntos en .assoc-card__value:
+// si no caben junto a la etiqueta bajan de línea como unidad (DESIGN.md §6 regla 1) y el icono nunca queda solo en otra línea.
 const valueWithCopy = (valueHtml, raw) => {
   const btn = `<button class="copy" type="button" data-copy="${esc(raw)}" aria-label="Copiar">${GLYPH.copy}</button>`;
-  return ['companies', 'deals'].includes(type) ? `<span class="assoc-card__value">${valueHtml} ${btn}</span>` : `${valueHtml} ${btn}`;
+  return ['companies', 'deals', 'tickets'].includes(type) ? `<span class="assoc-card__value">${valueHtml} ${btn}</span>` : `${valueHtml} ${btn}`;
 };
 const opt = (list) => list.map((x) => (Array.isArray(x) ? [x[0], x[1]] : [x, x]));
 const ownerOpts = opt(OWNERS);

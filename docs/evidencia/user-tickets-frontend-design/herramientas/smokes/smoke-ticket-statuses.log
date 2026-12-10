@@ -1,0 +1,25 @@
+[ticket-statuses] pipelines: Cotizaciones Proyectos [Sin Contactar:open, Primer contacto:open, Asignado a un Vendedor:open, Generación de cotizacion:open, Instalación (S.A.C.A.):open, Generación de Negocio:open, Cerrado:closed] | Cotizaciones SACA [Sin Contactar:open, Asignado a un vendedor:open, Generación de cotizacion:open, Envio de cotización:open, Análisis de Costos:open, Envió de Análisis/Cotización:open, Generación de Negocio:open, Cerrado:closed] | Cotizaciones Acristala [Recepción de información:open, Asignación a un cotizador:open, Generación de cotización:open, Espera de informacion Pendiente:open, Cotización de Materiales:open, Modificación de cotización:closed, Análisis de costos:open, Envió de cotizacion:open] | Cotizaciones Kafer [Solicitud de Cotizacion:open, Vendedor Asignado:open, Cotizacion Realizada:open, Cotizacion Enviada:closed]
+[ticket-statuses] first open: sin_contactar | label: Primer contacto | closed? true false
+[ticket-statuses] open/closed per pipeline: {"Cotizaciones Proyectos":{"open":36,"closed":0},"Cotizaciones SACA":{"open":21,"closed":3},"Cotizaciones Acristala":{"open":11,"closed":1},"Cotizaciones Kafer":{"open":9,"closed":3}}
+[ticket-statuses] ticket with contact → 1 Cristales Norte (expected Cristales Norte) | note: Empresa "Cristales Norte" asociada automáticamente: es la empresa principal del contacto Ana Ruiz.
+[ticket-statuses] without contact → none
+[ticket-statuses] after associating a contact → 1 Cristales Norte
+[ticket-statuses] switch off → none disabled
+[ticket-statuses] import plan: 2:create=primer_contacto 3:create=modificacion_cotizacion 4:skip(INVALID_DEAL_STAGE)=Estado inventado 5:skip(INVALID_PIPELINE)=Sin Contactar
+[ticket-statuses] selector items: Todos los pipelines82 abiertos · 7 cerrados89 | Cotizaciones Proyectos40 abiertos · 0 cerrados40 | Cotizaciones SACA21 abiertos · 3 cerrados24
+[ticket-statuses] board columns (Cotizaciones Proyectos): sin_contactar | primer_contacto | asignado_vendedor | generacion_cotizacion | instalacion_saca | generacion_negocio | cerrado
+[ticket-statuses] created from the list: Cotizaciones Acristala · modificacion_cotizacion · empresa Cristales Norte | toast: Ticket creado · Ver ticket | form values: Cotizaciones Proyectos sin_contactar | contacts chosen: 0
+[ticket-statuses] record stages: Sin Contactar | Primer contacto | Asignado a un Vendedor | Generación de cotizacion | Instalación (S.A.C.A.) | Generación de Negocio | Cerrado | note: Pipeline «Cotizaciones Proyectos» · 6 estados abiertos y 1 cerrado
+[ticket-statuses] assoc cards: contacts, companies, deals, tasks | company shown: Cristales Norte
+[ticket-statuses] after closing: status cerrado | subtitle: Cerrado · Prioridad media
+[ticket-statuses] settings rows: 4 | status chips of the first row: 7 | autoCompany checkbox: false
+[ticket-statuses] editor rows: 7 | types: open,open,open,open,open,open,closed
+[ticket-statuses] after save: Sin contactar aún:open, Primer contacto:open, Asignado a un Vendedor:closed, Generación de cotizacion:open, Instalación (S.A.C.A.):open, Generación de Negocio:open, Cerrado:closed
+[ticket-statuses] after add: sin_contactar:open, primer_contacto:open, escalado_a_ingenieria:open, asignado_vendedor:closed, generacion_cotizacion:open, instalacion_saca:open, generacion_negocio:open, cerrado:closed
+[ticket-statuses] after remove: sin_contactar,primer_contacto,asignado_vendedor,generacion_cotizacion,instalacion_saca,generacion_negocio,cerrado
+[ticket-statuses] after clone: Cotizaciones Proyectos | Cotizaciones SACA | Cotizaciones Acristala | Cotizaciones Kafer | Cotizaciones Proyectos (copia)
+[ticket-statuses] after rename: Cotizaciones Proyectos | Cotizaciones SACA | Cotizaciones Acristala | Cotizaciones Kafer | Soporte Kafer
+[ticket-statuses] new pipeline statuses: Nuevo, En espera de contacto, En espera de nosotros, Cerrado
+[ticket-statuses] autoCompany switch on the config tab: true | checked: true
+[ticket-statuses] after turning it off: false
+[ticket-statuses] OK
