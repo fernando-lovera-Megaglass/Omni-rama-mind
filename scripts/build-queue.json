@@ -3529,7 +3529,7 @@
   },
   {
    "id": "user-tareas-frontend-design",
-   "status": "building",
+   "status": "review",
    "createdAt": "2026-12-08T13:50:00",
    "requestedBy": "user",
    "title": "Tareas: homogeneizar el frontend segun DESIGN.md (iconos del catalogo, fichas, lista)",

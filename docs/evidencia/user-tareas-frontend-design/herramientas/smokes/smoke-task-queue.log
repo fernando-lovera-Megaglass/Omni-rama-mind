@@ -1,0 +1,25 @@
+[task-queue:list] tabs: Todas las tareas | Vencen hoy | Atrasadas | Próximas | Completadas
+[task-queue:list] start button: Iniciar 49 tareas | pending total: 49
+[task-queue:list] due=Hoy: rows 4 (expected 4) | chip "Fecha de vencimiento: Hoy"
+[task-queue:list] due=Vencidas: rows 28 (expected 28) | chip "Fecha de vencimiento: Vencidas"
+[task-queue:list] due=Próximos 7 días: rows 28 (expected 28) | chip "Fecha de vencimiento: Próximos 7 días"
+[task-queue:list] due=Sin fecha: rows 0 (expected 0) | chip "Fecha de vencimiento: Sin fecha"
+[task-queue:list] view Vencen hoy: 3 rows (expected 3) | button "Iniciar 3 tareas"
+[task-queue:list] view Atrasadas: 22 rows (expected 22) | button "Iniciar 22 tareas"
+[task-queue:list] view Próximas: 24 rows (expected 24) | button "Iniciar 24 tareas"
+[task-queue:list] queue started: 3 tasks, index 0, label "Vencen hoy" | went to: ../contacts/record/?id=25&task=7
+[task-queue:list] banner: Cola en curso: tarea 1 de 3 · 0 completadas (Vencen hoy). Siguiente: Llamar a Irene Ruiz ·
+[task-queue:list] [list] OK
+[task-queue:record] record: Irene Ruiz | bar hidden? false | pos: Tarea 1 de 3 | title: Llamar a Irene Ruiz
+[task-queue:record] meta: Vence hoy · Llamada · Prioridad baja · Asignada a DGDiego G. · DGDiego G. · DG · Diego G. · Contacto: Irene Ruiz · Cola: Vencen hoy
+[task-queue:record] completed from card: status done | completedAt set? true | bar tag: Completada | button: Siguiente
+[task-queue:record] after complete: index 1 | done [ 7 ] | task status done | went to: ../../contacts/record/?id=85&task=22 | pos: Tarea 2 de 3
+[task-queue:record] after skip: index 2 | skipped [ 22 ]
+[task-queue:record] finished: true | text: ✓ Completaste 1 de 3 tareas · 1 omitida | requeue button? true
+[task-queue:record] requeued: 1 task(s), label Vencen hoy · omitidas | pos: Tarea 1 de 1
+[task-queue:record] after exit: bar hidden? true | state: null
+[task-queue:record] [record] OK
+[task-queue:taskpage] task page: Llamar a Irene Ruiz | bar hidden? false | "Ir a la tarea" offered? false
+[task-queue:taskpage] after "Marcar como completada": status done | bar tag: Completada | button: Terminar
+[task-queue:taskpage] [taskpage] OK
+[task-queue] OK

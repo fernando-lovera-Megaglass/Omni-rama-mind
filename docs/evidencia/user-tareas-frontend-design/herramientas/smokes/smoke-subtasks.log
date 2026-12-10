@@ -1,0 +1,2 @@
+PASS: crear 3 subtareas, completar 2, progreso 2/3; ocultas de listas.
+PASS: sugerencia explícita, reapertura, mapeo SQL y borrado en cascada.

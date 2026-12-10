@@ -1,0 +1,31 @@
+[WebServer] (node:13646) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 20 tests using 1 worker
+
+(node:13648) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [w1440] › tests/contactos.spec.js:12:3 › Contactos — lista › visual (576ms)
+  ✓   2 [w1440] › tests/contactos.spec.js:22:3 › Contactos — lista › funcional: buscar y abrir un contacto (935ms)
+  ✓   3 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: empresas-lista › visual (1.0s)
+  ✓   4 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: empresas-lista › funcional: botones y enlaces responden, sin errores en consola (23.8s)
+  ✓   5 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: empresas-ficha › visual (942ms)
+  ✓   6 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: empresas-ficha › funcional: botones y enlaces responden, sin errores en consola (24.3s)
+  ✓   7 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: datos › visual (925ms)
+  ✓   8 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: datos › funcional: botones y enlaces responden, sin errores en consola (11.2s)
+  ✓   9 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: workflow-editor › visual (878ms)
+  ✓  10 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: workflow-editor › funcional: botones y enlaces responden, sin errores en consola (10.1s)
+(node:13667) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  11 [w1280] › tests/contactos.spec.js:12:3 › Contactos — lista › visual (574ms)
+  ✓  12 [w1280] › tests/contactos.spec.js:22:3 › Contactos — lista › funcional: buscar y abrir un contacto (875ms)
+  ✓  13 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: empresas-lista › visual (960ms)
+  ✓  14 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: empresas-lista › funcional: botones y enlaces responden, sin errores en consola (24.1s)
+  ✓  15 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: empresas-ficha › visual (924ms)
+  ✓  16 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: empresas-ficha › funcional: botones y enlaces responden, sin errores en consola (24.2s)
+  ✓  17 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: datos › visual (942ms)
+  ✓  18 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: datos › funcional: botones y enlaces responden, sin errores en consola (11.2s)
+  ✓  19 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: workflow-editor › visual (853ms)
+  ✓  20 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: workflow-editor › funcional: botones y enlaces responden, sin errores en consola (10.0s)
+
+  20 passed (2.5m)

@@ -1,0 +1,7 @@
+[task-recurrence] helpers: daily/weekly/monthly/yearly with clamping; normalisation
+[task-recurrence] weekly: done → next for 17 dic 2026, reminder 2026-12-17T15:00, note on Ana Ruiz
+[task-recurrence] no recurrence → nothing; monthly 31 ene → 28 feb
+[task-recurrence] list: drawer «Repetir», column «Repetir» = Semanal, checkbox → next occurrence listed
+[task-recurrence] record: Repetir shown and edited to Mensual
+[task-recurrence] contact record card: checkbox → next occurrence (monthly, 21 dic)
+[task-recurrence] OK

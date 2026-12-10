@@ -1,0 +1,16 @@
+[record-sidebars] stylesheet: 300px sides, 560px centre, 44px rails, animated grid, tabs never shrink, old toggle gone
+[record-sidebars] centre width · 1440px, ambas abiertas: before 632px → now 672px
+[record-sidebars] centre width · 1440px, derecha plegada: before 632px → now 928px
+[record-sidebars] centre width · 1440px, ambas plegadas: before 632px → now 1184px
+[record-sidebars] centre width · 1280px, derecha plegada (sola, la 1.ª vez): before 828px → now 768px
+[record-sidebars] centre width · 1280px, derecha abierta (se apila debajo): before 828px → now 828px
+[record-sidebars] centre width · 1280px, ambas plegadas: before 828px → now 1024px
+[record-sidebars] centre width · 1512px (MacBook 14"), ambas abiertas: before 704px → now 744px
+[record-sidebars] centre width · 1512px (MacBook 14"), derecha plegada: before 704px → now 1000px
+[record-sidebars] contacts: toggles on both columns, fold/unfold, per-module persistence, review-assoc reopens
+[record-sidebars] companies: toggles on both columns, fold/unfold, per-module persistence, review-assoc reopens
+[record-sidebars] deals: toggles on both columns, fold/unfold, per-module persistence, review-assoc reopens
+[record-sidebars] tickets: toggles on both columns, fold/unfold, per-module persistence, review-assoc reopens
+[record-sidebars] narrow window: right column folds once by itself, the person's choice wins afterwards
+[record-sidebars] tabs: all visible when they fit, overflow into «Más», pick from the menu, scroll as the last resort
+[record-sidebars] PASS: collapsible side columns on contacts, companies, deals, tickets with per-module memory, narrow-window auto-fold, and a tab bar that never squeezes

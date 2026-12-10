@@ -1,0 +1,194 @@
+{
+  "bodyType": "tasks",
+  "grid": {
+    "cols": "300px 768px 44px",
+    "gap": "16px",
+    "display": "grid"
+  },
+  "left": {
+    "w": 300,
+    "h": 1464,
+    "display": "block",
+    "opacity": 1
+  },
+  "right": {
+    "w": 44,
+    "h": 180,
+    "display": "block",
+    "opacity": 1
+  },
+  "center": {
+    "w": 768,
+    "h": 1621,
+    "display": "block",
+    "opacity": 1
+  },
+  "assocRows": [
+    0,
+    0
+  ],
+  "timeline": true,
+  "titlePen": {
+    "btn": {
+      "w": 15,
+      "h": 15,
+      "display": "flex",
+      "opacity": 1
+    },
+    "glyph": "svg",
+    "svg": {
+      "w": 15,
+      "h": 15,
+      "display": "block",
+      "opacity": 0.85
+    }
+  },
+  "mailCopy": {
+    "btn": null,
+    "glyph": null,
+    "svg": null
+  },
+  "phoneCopy": {
+    "btn": null,
+    "glyph": null,
+    "svg": null
+  },
+  "assocCopy": {
+    "btn": {
+      "w": 0,
+      "h": 0,
+      "display": "flex",
+      "opacity": 1
+    },
+    "glyph": "svg",
+    "svg": {
+      "w": 0,
+      "h": 0,
+      "display": "block",
+      "opacity": 0.85
+    }
+  },
+  "regen": {
+    "btn": {
+      "w": 22,
+      "h": 22,
+      "display": "flex",
+      "opacity": 1
+    },
+    "glyph": "svg",
+    "svg": {
+      "w": 13,
+      "h": 13,
+      "display": "block",
+      "opacity": 0.85
+    }
+  },
+  "configure": {
+    "btn": {
+      "w": 32,
+      "h": 32,
+      "display": "flex",
+      "opacity": 1
+    },
+    "glyph": "ico.ico--gear",
+    "ico": {
+      "w": 16,
+      "h": 16,
+      "display": "block",
+      "opacity": 0.85
+    }
+  },
+  "customize": {
+    "btn": {
+      "w": 108.2,
+      "h": 52,
+      "display": "flex",
+      "opacity": 1
+    },
+    "text": "Personalizar",
+    "ico": {
+      "w": 16,
+      "h": 16,
+      "display": "block",
+      "opacity": 0.85
+    }
+  },
+  "aboutGear": {
+    "btn": {
+      "w": 32,
+      "h": 32,
+      "display": "flex",
+      "opacity": 1
+    },
+    "ico": {
+      "w": 15,
+      "h": 15,
+      "display": "block",
+      "opacity": 0.85
+    }
+  },
+  "propsPen": {
+    "btn": {
+      "w": 21,
+      "h": 20,
+      "display": "flex",
+      "opacity": 0
+    },
+    "glyph": "svg",
+    "svg": {
+      "w": 13,
+      "h": 13,
+      "display": "block",
+      "opacity": 0.85
+    }
+  },
+  "moreBtn": null,
+  "glyphs": {
+    "✎": 0,
+    "⧉": 0,
+    "↻": 0,
+    "⚙": 0,
+    "⋯": 0,
+    "↑": 0,
+    "↓": 2,
+    "︿": 0,
+    "↗": 2,
+    "⋮": 1
+  },
+  "rightExpanded": {
+    "w": 1144,
+    "assocRows": [
+      40,
+      40
+    ],
+    "assocCopy": {
+      "w": 13,
+      "h": 13,
+      "glyph": "svg"
+    }
+  },
+  "stages": {
+    "n": 1,
+    "texts": [
+      "Reabrir tarea"
+    ],
+    "glyphButtons": 0
+  },
+  "subtasks": {
+    "n": 1,
+    "texts": [
+      "Agregar"
+    ]
+  },
+  "plusButtons": [],
+  "pipelineRow": {
+    "text": "Prioridad Baja",
+    "pen": "svg",
+    "penH": 20
+  },
+  "statusRow": {
+    "text": "Estado Completada",
+    "pen": "svg",
+    "penH": 20
+  }
+}

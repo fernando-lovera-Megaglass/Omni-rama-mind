@@ -361,7 +361,14 @@ definición oficial y la meta de la migración por módulos:
   en las tarjetas de asociación, `refresh` 13px en «Regenerar» y `.ico--gear` 16px en «Configurar» y «Personalizar».
   La barra de estados de la ficha, el selector de pipeline de la lista (pastilla + menú) y las tarjetas del panel no
   tenían ninguno de esos cuatro caracteres; sus «⋮ ‹ + ↗» y el «✓» de las columnas cerradas son los pendientes comunes.
-- **Tareas**: pendiente; conserva ✎ ⧉ ↻ ⚙ hasta su propia tarea.
+- **Tareas** (lista, vista de panel y ficha, 9-dic-2026, mismo pedido): homogeneizado igual que Tickets (mismas
+  reglas de `body[data-type="tasks"]`, también en la lista): `edit` donde iba ✎ (título, filas de propiedades incluidas
+  Estado y Prioridad, celdas de la lista, «Editar» de la barra masiva), `copy` 13px junto al valor en las tarjetas de
+  asociación, `refresh` 13px en «Regenerar» y `.ico--gear` 16px en «Configurar» y «Personalizar». «Marcar como
+  completada» / «Reabrir tarea», el panel de subtareas, las colas de la lista (filtro «Cola», «Administrar colas»,
+  «Iniciar N tareas») y las tarjetas del panel no tenían ninguno de esos cuatro caracteres; sus «⋮ ‹ + ↗» y los «‹ ›»
+  de la barra de cola son los pendientes comunes. Con Tareas quedan homogeneizados los cinco módulos; solo Contactos
+  conserva ⧉ ↻ ⚙ en su ficha (pendiente de su propia tarea).
 - **Pendiente en todos los módulos** (caracteres que siguen usándose como icono, por una tarea aparte): «⋯» (más
   opciones), «↑ ↓ ⇅» (ordenar), «︿» (mostrar u ocultar filtros), «+» (añadir filtro / columna / crear tareas),
   «↗» (enlace externo), «⋮» (menú de columna y acciones de actividad), «✦» (asistente).

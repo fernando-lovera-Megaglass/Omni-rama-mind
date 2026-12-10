@@ -1,0 +1,19 @@
+[WebServer] (node:12228) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 8 tests using 1 worker
+
+(node:12230) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [w1440] › tests/frontend-tareas.spec.js:24:3 › Tareas — homogeneización (lista) › lápices, iconos, colas, filtros y pie de la lista (1.2s)
+  ✓  2 [w1440] › tests/frontend-tareas.spec.js:97:3 › Tareas — homogeneización (lista) › «Editar filtros rápidos» lleva a Ajustes (550ms)
+  ✓  3 [w1440] › tests/frontend-tareas.spec.js:104:3 › Tareas — homogeneización (lista) › vista de panel: sin ✎ ⧉ ↻ ⚙ y con las acciones de la tarjeta del catálogo (619ms)
+  ✓  4 [w1440] › tests/frontend-tareas.spec.js:124:3 › Tareas — homogeneización (ficha) › cuadrícula, iconos del catálogo y botones de la ficha (850ms)
+(node:12238) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [w1280] › tests/frontend-tareas.spec.js:24:3 › Tareas — homogeneización (lista) › lápices, iconos, colas, filtros y pie de la lista (1.0s)
+  ✓  6 [w1280] › tests/frontend-tareas.spec.js:97:3 › Tareas — homogeneización (lista) › «Editar filtros rápidos» lleva a Ajustes (518ms)
+  ✓  7 [w1280] › tests/frontend-tareas.spec.js:104:3 › Tareas — homogeneización (lista) › vista de panel: sin ✎ ⧉ ↻ ⚙ y con las acciones de la tarjeta del catálogo (617ms)
+  ✓  8 [w1280] › tests/frontend-tareas.spec.js:124:3 › Tareas — homogeneización (ficha) › cuadrícula, iconos del catálogo y botones de la ficha (912ms)
+
+  8 passed (7.9s)

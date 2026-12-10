@@ -1,0 +1,6 @@
+[task-reminders] list: default «1 hora antes» from Ajustes, drawer with Recordatorio (default first) + custom date-time; saved as 11 dic 2026 a las 09:00 (1 día antes), 13 dic 2026 a las 15:30 (custom), none
+[task-reminders] 1 minute: not due at 30 s, fired at 60 s → permission asked once, browser notification with body/tag, bubble with link + chime (2 notes), bell entry, marked fired, no repeat at 2 min / 1 h; completed tasks skipped
+[task-reminders] checker: a due reminder fired by the interval without any call
+[task-reminders] record: Recordatorio «… · avisado» → datetime-local editor → saved 1 dic 2026 08:15 and re-armed (fired flag cleared)
+[task-reminders] settings: «Permitir» asks the browser and shows «Permitidas por el navegador»
+[task-reminders] OK
