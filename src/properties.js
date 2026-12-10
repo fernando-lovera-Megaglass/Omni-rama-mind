@@ -2,6 +2,7 @@
 // the way the column editor shows them. Each item: [key, label, type, options].
 // Types: text, number, currency, percent, date, datetime, enum, bool, user, email, phone, url, id.
 import { SEED_CONTACT_PROPERTIES, SEED_COMPANY_PROPERTIES, SEED_BY_TYPE, SEED_GROUP } from './custom-properties.js';
+import { propertyOverride, baseOptionDefs, applyOptionOverride, optionLabelOf } from './property-options.js';
 
 const OWNER_OPTS = ['Fernando L.', 'Sofía R.', 'Sin asignar'];
 const YESNO = ['Sí', 'No'];
@@ -819,8 +820,37 @@ export function isSystemProperty(type, key) {
 
 export function propertyList(type) {
   const customKeys = new Set(customProperties(type).map((p) => p.key));
-  return propertyGroups(type).flatMap((grp) => grp.items.map(([key, label, kind, options]) => ({ ...customProperties(type).find((p) => p.key === key), key, label, kind, options, hubspot: HUBSPOT_CUSTOM_METADATA[type]?.[key], group: grp.title, system: isSystemProperty(type, key), custom: customKeys.has(key) })));
+  return propertyGroups(type).flatMap((grp) => grp.items.map(([key, label, kind, options]) => withPropertyOverride(type, { ...customProperties(type).find((p) => p.key === key), key, label, kind, options, hubspot: HUBSPOT_CUSTOM_METADATA[type]?.[key], group: grp.title, system: isSystemProperty(type, key), custom: customKeys.has(key) })));
 }
+// Opciones efectivas de una propiedad de selección (catálogo + cambios de Configuración › Propiedades,
+// src/property-options.js): `optionDefs` (todas, con `hidden`), `choices` ([valor, etiqueta] de las activas),
+// `options` (valores activos: la forma que ya leían listas, fichas, filtros y formularios), `defaultValue` (al crear
+// registros) y `overridden` (la persona cambió las opciones). Con metadatos de HubSpot, `hubspot.options` también
+// refleja los cambios (la ficha los lee con su `hidden`). La descripción editada de una propiedad del sistema también.
+function withPropertyOverride(type, p) {
+  const ov = propertyOverride(type, p.key);
+  const hasOptions = p.kind === 'enum' || Boolean(p.hubspot && Array.isArray(p.hubspot.options) && p.hubspot.options.length);
+  if (!ov && !hasOptions) return p;
+  const out = { ...p };
+  if (ov) {
+    if (ov.desc !== undefined && ov.desc !== null && !p.custom) out.desc = ov.desc;
+    out.defaultValue = ov.default || '';
+    out.overridden = Array.isArray(ov.options);
+  }
+  if (hasOptions) {
+    const defs = applyOptionOverride(baseOptionDefs(p.hubspot, p.options), ov);
+    out.optionDefs = defs;
+    out.choices = defs.filter((d) => !d.hidden).map((d) => [d.value, d.label]);
+    // `options` keeps every value (archived ones included, as the catalog always did); what is offered to choose
+    // comes from `choices`.
+    if (defs.length) out.options = defs.map((d) => d.value);
+    if (p.hubspot && Array.isArray(p.hubspot.options) && p.hubspot.options.length) out.hubspot = { ...p.hubspot, options: defs.map((d, i) => ({ label: d.label, value: d.value, hidden: d.hidden, displayOrder: i })) };
+  }
+  return out;
+}
+// Etiqueta que muestra un valor guardado de una propiedad de selección (una opción renombrada o archivada sigue
+// leyéndose con su etiqueta); sin definiciones, el valor tal cual.
+export const optionLabel = (p, v) => (p && Array.isArray(p.optionDefs) && p.optionDefs.length ? optionLabelOf(p.optionDefs, v) : v);
 
 export function propertyMap(type) {
   return Object.fromEntries(propertyList(type).map((p) => [p.key, p]));

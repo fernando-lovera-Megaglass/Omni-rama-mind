@@ -1,0 +1,4 @@
+[ticket-custom-props] catalog: municipio (text), source_incoming_expired (number, hidden), source_incoming_phone (text, hidden), vendedor_solicitante (enum) = API snapshot; migration written (not applied)
+[ticket-custom-props] record card: Municipio → «Monterrey» saved; Vendedor solicitante → «Sofía R.» saved from the dropdown
+[ticket-custom-props] all properties: the 4 appear with their real names in «Información del ticket», Source Incoming Phone edited from the panel, search works
+[ticket-custom-props] OK

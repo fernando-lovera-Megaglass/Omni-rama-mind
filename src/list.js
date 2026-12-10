@@ -28,7 +28,7 @@ import { exportColumns, buildExport, downloadBlob, defaultExportName, EXPORT_FOR
 import { findDuplicateGroups, suggestedKeep, formatFixes } from './duplicates.js';
 import { segments as allSegments, addSegment, addStaticMembers, segmentMembers } from './segments-data.js';
 import { defaultTabs, deletedViews, saveDeletedViews } from './std-views.js';
-import { propertyGroups, propertyMap } from './properties.js';
+import { propertyGroups, propertyMap, optionLabel } from './properties.js';
 import { associationsFor, associationLabelOptions, assocPropertyGroups, assocValueOptions, assocConditionMatches, assocKindGroup, SINGULAR } from './assoc-filters.js';
 import { opsFor, kindGroup, evalCondition, conditionValues } from './filter-ops.js';
 import { createFilterEditor, newCondition, SEGMENT_ASSOC } from './filter-editor.js';
@@ -320,6 +320,9 @@ export function mountList(cfg) {
     const v = r[c.key];
     if (k && v !== undefined && v !== null && v !== '') return linkHtml(k, String(v));
     if (isDateColumn(c) && v && !Number.isNaN(new Date(v).getTime())) return `<span class="cell__date" title="${esc(formatDateTime(v))}">${esc(cellText(c, r))}</span>`;
+    // Selection properties show the option's label (renamed or archived options keep reading well).
+    const p = props[c.key];
+    if (p && p.kind === 'enum' && Array.isArray(p.optionDefs) && p.optionDefs.length && !c.text && v !== undefined && v !== null && v !== '') return esc(optionLabel(p, v));
     return esc(cellText(c, r));
   };
   // The number a cell counts as on the colour scale: sort value (numbers, money, dates as timestamps) or nothing.
@@ -504,7 +507,7 @@ export function mountList(cfg) {
               <button class="qchip" type="button" data-filter="${f.key}" data-label="${esc(f.label)}" aria-haspopup="true">${f.label} <span class="caret"></span></button>
               <div class="menu__panel">
                 <button class="menu__item" type="button" data-filter="${f.key}" data-value="">Todos</button>
-                ${f.options.map(([v, l]) => `<button class="menu__item" type="button" data-filter="${f.key}" data-value="${esc(v)}">${l}</button>`).join('')}
+                ${(props[f.key] && props[f.key].overridden && props[f.key].choices ? props[f.key].choices : f.options).map(([v, l]) => `<button class="menu__item" type="button" data-filter="${f.key}" data-value="${esc(v)}">${esc(l)}</button>`).join('')}
               </div>
             </div>`,
             )
@@ -633,7 +636,7 @@ export function mountList(cfg) {
       <div class="drawer__panel" role="dialog" aria-labelledby="create-title">
         <div class="drawer__head"><h2 id="create-title">${cfg.createLabel}</h2><button class="drawer__close" type="button" data-close="create-drawer" aria-label="Cerrar">×</button></div>
         <form class="drawer__body" id="create-form">
-          ${cfg.createFields.map(fieldHtml).join('')}${customFieldsHtml(cfg.type)}
+          ${cfg.createFields.map((f) => fieldHtml(f, props[f.name])).join('')}${customFieldsHtml(cfg.type)}
         </form>
         <div class="drawer__foot">
           <button class="btn btn--primary" type="submit" form="create-form">Crear</button>
@@ -2010,10 +2013,11 @@ export function mountList(cfg) {
     return Boolean((cfg.editors && cfg.editors[key]) || props[key] || key === 'name');
   }
   function editorKind(key) {
-    if (cfg.editors && cfg.editors[key]) return { kind: 'select', options: cfg.editors[key] };
+    // Opciones editadas en Configuración › Propiedades (src/property-options.js) ganan a la lista fija del editor propio.
+    if (cfg.editors && cfg.editors[key] && !(props[key] && props[key].overridden && props[key].choices)) return { kind: 'select', options: cfg.editors[key] };
     const p = props[key];
     if (!p) return { kind: 'text' };
-    if (['enum', 'user', 'bool'].includes(p.kind)) return { kind: 'select', options: (p.options || []).map((o) => [o, o]) };
+    if (['enum', 'user', 'bool'].includes(p.kind)) return { kind: 'select', options: p.choices || (p.options || []).map((o) => [o, o]) };
     if (p.kind === 'phone') return { kind: 'phone' };
     if (p.kind === 'email') return { kind: 'email' };
     if (['number', 'currency', 'percent', 'score'].includes(p.kind)) return { kind: 'number' };
@@ -2060,7 +2064,9 @@ export function mountList(cfg) {
       body = `<input class="cellpop__input" id="cp-value" type="tel" data-phone-prefix="cp" value="${esc(v)}" />`;
     } else if (ek.kind === 'select') {
       const userKind = key === 'owner' || (props[key] && props[key].kind === 'user');
-      body = `<select class="cellpop__input" id="cp-value"${userKind ? ' data-owner-select' : ''}><option value="">--</option>${ek.options.map(([val, l]) => `<option value="${esc(val)}" ${String(val) === String(v) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+      // The current value stays selectable even if its option was archived (Configuración › Propiedades).
+      const opts = v === '' || ek.options.some(([val]) => String(val) === String(v)) ? ek.options : [...ek.options, [v, optionLabel(props[key], v)]];
+      body = `<select class="cellpop__input" id="cp-value"${userKind ? ' data-owner-select' : ''}><option value="">--</option>${opts.map(([val, l]) => `<option value="${esc(val)}" ${String(val) === String(v) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
     } else if (ek.kind === 'textarea') {
       body = `<textarea class="cellpop__input" id="cp-value" rows="4">${esc(v)}</textarea>`;
     } else if (ek.kind === 'date') {
@@ -2650,7 +2656,7 @@ export function mountList(cfg) {
   const ownValueOptions = (key) => {
     const p = props[key];
     // «pipeline» resolves to the account's real pipelines in filter-editor.js (never the catalog's static list).
-    if (key !== 'pipeline' && p && Array.isArray(p.options) && p.options.length && ['enum', 'user', 'bool'].includes(p.kind)) return p.options.map((o) => (Array.isArray(o) ? [o[1], o[1]] : [o, o]));
+    if (key !== 'pipeline' && p && Array.isArray(p.options) && p.options.length && ['enum', 'user', 'bool'].includes(p.kind)) return p.choices || p.options.map((o) => (Array.isArray(o) ? [o[1], o[1]] : [o, o]));
     const f = cfg.filters.find((x) => x.key === key);
     if (f && f.options) return f.options.map(([, l]) => [l, l]);
     return null;
@@ -2797,7 +2803,7 @@ export function mountList(cfg) {
     Object.keys(cfg.editors || {}).forEach((key) => { if (!skip.has(key) && !isSystem(key)) out.push({ key, label: (props[key] && props[key].label) || (cfg.columns.find((c) => c.key === key) || { label: key }).label, kind: 'enum', options: cfg.editors[key] }); });
     Object.values(props).forEach((p) => {
       if (skip.has(p.key) || out.some((x) => x.key === p.key) || !kinds.has(p.kind) || p.system || isSystem(p.key)) return;
-      const options = Array.isArray(p.options) && p.options.length ? p.options.map((o) => (Array.isArray(o) ? [o[0], o[1]] : [o, o])) : p.kind === 'bool' ? [['Sí', 'Sí'], ['No', 'No']] : null;
+      const options = p.choices && p.choices.length ? p.choices : Array.isArray(p.options) && p.options.length ? p.options.map((o) => (Array.isArray(o) ? [o[0], o[1]] : [o, o])) : p.kind === 'bool' ? [['Sí', 'Sí'], ['No', 'No']] : null;
       out.push({ key: p.key, label: p.label, kind: p.kind, options });
     });
     return out;
@@ -3524,12 +3530,16 @@ export function mountList(cfg) {
   return { render, state, filtered, setMode };
 }
 
-function fieldHtml(f) {
+// `p` is the catalog entry of the field (Configuración › Propiedades): edited options replace the fixed list and the
+// default value comes selected.
+function fieldHtml(f, p) {
   if (f.type === 'textarea') {
     return `<label class="field"><span>${esc(f.label)}</span><textarea name="${esc(f.name)}" rows="4" ${f.required ? 'required' : ''} placeholder="${esc(f.placeholder || '')}"></textarea></label>`;
   }
   if (f.type === 'select') {
-    return `<label class="field"><span>${f.label}</span><select name="${f.name}">${f.options.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></label>`;
+    const options = p && p.overridden && p.choices ? [...(f.options.some(([v]) => v === '') ? [['', '--']] : []), ...p.choices] : f.options;
+    const def = p && p.defaultValue ? String(p.defaultValue) : '';
+    return `<label class="field"><span>${f.label}</span><select name="${f.name}">${options.map(([v, l]) => `<option value="${esc(v)}"${def && String(v) === def ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
   }
   return `<label class="field"><span>${f.label}</span><input name="${f.name}" type="${f.type || 'text'}" ${f.required ? 'required' : ''} placeholder="${f.placeholder || ''}" /></label>`;
 }

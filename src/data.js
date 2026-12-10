@@ -5,7 +5,8 @@ export { getDemoBootstrapStatus } from './demo-bootstrap.js';
 // When VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY are set, records live in
 // Supabase and all edits go to the database. Without them, edits, additions
 // and deletions are kept in localStorage so the demo remembers them.
-import { customProperties, propertyList, loadCustomProperties, setCustomPropertyWriter, localCustomProperties, clearLocalCustomProperties, customPropToDb, purgeArchivedLocalProperties, CUSTOM_OBJECT_NAME, SEED_BY_TYPE } from './properties.js';
+import { setPropertyOverrideStore } from './property-options.js';
+import { customProperties, propertyList, loadCustomProperties, setCustomPropertyWriter, localCustomProperties,clearLocalCustomProperties, customPropToDb, purgeArchivedLocalProperties, CUSTOM_OBJECT_NAME, SEED_BY_TYPE } from './properties.js';
 import { REAL_DEAL_PIPELINES, LEGACY_STAGE_MAP, DEFAULT_PIPELINE_NAME, REAL_TICKET_PIPELINES, LEGACY_TICKET_MAP } from './pipelines-seed.js';
 import { supabase, DB_MODE, createAnonProbe } from './supabaseClient.js';
 import { requireSession, signOut, siteRoot } from './auth.js';
@@ -2640,6 +2641,9 @@ export function setSetting(key, value, { scope } = {}) {
 // The follow lists («Seguir» on records) and the record / preview layouts («Personalizar») use the same
 // per-user settings when the table is live.
 bindFollowSettings({ live: settingsLive, get: getSetting, set: setSetting });
+// Las opciones editadas de las propiedades (Configuración › Propiedades, src/property-options.js) son de toda la
+// cuenta: account_settings cuando la tabla está viva; sin ella, el módulo usa su copia en localStorage.
+setPropertyOverrideStore({ read: (key) => (settingsLive() ? getSetting(key) : null), write: (key, value) => setSetting(key, value, { scope: 'global' }) });
 bindLayoutSettings({ live: settingsLive, get: getSetting, set: setSetting });
 // Las vistas de registro por equipo (Configuración › Objetos › Personalización de registros, editor /layout/)
 // viven en record_views (supabase/record_views.sql); se leen con la sesión (initFromSupabase) y hasta entonces

@@ -4,7 +4,7 @@ import { validatePropertyValues } from './data.js';
 // Apellidos are filled, duplicate detection while typing (Supabase ilike, or the local records), a warning
 // when the e-mail already belongs to a contact, and the insert through data.js (the contacts table).
 import { addRecord, allContacts, OWNERS, TODAY, strip } from './data.js';
-import { formCustomProperties } from './properties.js';
+import { formCustomProperties, propertyMap } from './properties.js';
 import { supabase } from './supabaseClient.js';
 import { toast, recordToastAction } from './shell.js';
 import { authEnabled, currentUser } from './auth.js';
@@ -83,8 +83,8 @@ function fieldHtml([name, label, kind, required]) {
   const req = required ? ' <span class="cc-req" aria-hidden="true">*</span>' : '';
   const lab = `<span>${esc(label)}${req}</span>`;
   if (kind === 'owner') return `<label class="field">${lab}<select name="${name}">${OWNERS.map((o) => `<option value="${esc(o)}">${esc(o)}</option>`).join('')}</select></label>`;
-  if (kind === 'country') return `<label class="field">${lab}<select name="${name}"><option value="">--</option>${COUNTRIES.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select></label>`;
-  if (kind === 'role') return `<label class="field">${lab}<select name="${name}"><option value="">--</option>${BUYING_ROLES.map((r) => `<option value="${esc(r)}">${esc(r)}</option>`).join('')}</select></label>`;
+  if (kind === 'country') return `<label class="field">${lab}<select name="${name}">${choiceOptions(catalogChoices('contacts', name, COUNTRIES))}</select></label>`;
+  if (kind === 'role') return `<label class="field">${lab}<select name="${name}">${choiceOptions(catalogChoices('contacts', name, BUYING_ROLES))}</select></label>`;
   return `<label class="field">${lab}<input name="${name}" type="${kind}" ${required ? 'required aria-required="true"' : ''} autocomplete="off" /></label>`;
 }
 // Custom properties flagged "visible" in Configuración › Propiedades are asked for after the standard fields.
@@ -94,10 +94,18 @@ function customFieldHtml(p) {
   // Files are attached from the record and computed kinds are filled by the system: not asked for here.
   if (['file', 'calculation', 'rollup', 'sync'].includes(p.kind)) return '';
   if (p.kind === 'user') return `<label class="field" data-custom="${esc(p.key)}">${lab}<select name="${esc(p.key)}" data-owner-select><option value="">--</option>${OWNERS.map((o) => `<option value="${esc(o)}">${esc(o)}</option>`).join('')}</select></label>`;
-  if (p.kind === 'enum' || p.kind === 'bool') return `<label class="field" data-custom="${esc(p.key)}">${lab}<select name="${esc(p.key)}"><option value="">--</option>${(p.options || (p.kind === 'bool' ? ['Sí', 'No'] : [])).map((o) => `<option value="${esc(o)}">${esc(o)}</option>`).join('')}</select></label>`;
+  if (p.kind === 'enum' || p.kind === 'bool') return `<label class="field" data-custom="${esc(p.key)}">${lab}<select name="${esc(p.key)}">${choiceOptions({ choices: p.choices || (p.options || (p.kind === 'bool' ? ['Sí', 'No'] : [])).map((o) => [o, o]), def: p.defaultValue || '' })}</select></label>`;
   return `<label class="field" data-custom="${esc(p.key)}">${lab}<input name="${esc(p.key)}" type="${INPUT_TYPE[p.kind] || 'text'}" ${p.kind === 'number' || p.kind === 'currency' ? 'step="any"' : ''} autocomplete="off" /></label>`;
 }
-export const customFieldsHtml = (type) => formCustomProperties(type).map(customFieldHtml).join('');
+// The catalog entry carries the edited options and the default value (Configuración › Propiedades).
+export const customFieldsHtml = (type) => { const map = propertyMap(type); return formCustomProperties(type).map((p) => customFieldHtml({ ...p, ...(map[p.key] || {}) })).join(''); };
+// Options of a standard select of the create panels: the catalog's edited choices (Configuración › Propiedades)
+// when the person changed them, else the panel's own list; with the default value, if any.
+export function catalogChoices(type, key, fallback) {
+  const p = propertyMap(type)[key];
+  return { choices: p && p.overridden && p.choices ? p.choices : fallback.map((c) => [c, c]), def: p && p.defaultValue ? String(p.defaultValue) : '' };
+}
+export const choiceOptions = ({ choices, def }) => `<option value="">--</option>${choices.map(([v, l]) => `<option value="${esc(v)}"${def && String(v) === def ? ' selected' : ''}>${esc(l)}</option>`).join('')}`;
 
 export function mountCreateContact({ root = document.getElementById('list-root') || document.body, list = null, onCreated = null, debounceMs = 300, recordHref = (id) => `./record/?id=${id}` } = {}) {
   const el = document.createElement('div');

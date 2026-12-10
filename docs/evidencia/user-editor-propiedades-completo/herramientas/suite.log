@@ -1,0 +1,561 @@
+[WebServer] (node:18128) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 322 tests using 1 worker
+
+(node:18130) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓    1 [w1440] › tests/actividades-sin-renombrar.spec.js:25:1 › las pestañas fijas solo muestran la nota «Pestaña fija»; las demás conservan sus acciones (896ms)
+  ✓    2 [w1440] › tests/asociado-a-pildoras.spec.js:23:5 › «Asociado a» del cuadro de actividad › contacto: fila de píldoras según DESIGN.md, menú «+ Asociar», tope de 4 y «+N más» (990ms)
+  ✓    3 [w1440] › tests/asociado-a-pildoras.spec.js:23:5 › «Asociado a» del cuadro de actividad › negocio: fila de píldoras según DESIGN.md, menú «+ Asociar», tope de 4 y «+N más» (1.0s)
+  ✓    4 [w1440] › tests/asociado-a-pildoras.spec.js:23:5 › «Asociado a» del cuadro de actividad › ticket: fila de píldoras según DESIGN.md, menú «+ Asociar», tope de 4 y «+N más» (933ms)
+  ✓    5 [w1440] › tests/asociado-a-pildoras.spec.js:106:3 › «Asociado a» del cuadro de actividad › modal de reunión del contacto: la misma fila; Escape cierra el menú sin cerrar el modal (535ms)
+  ✓    6 [w1440] › tests/contactos.spec.js:12:3 › Contactos — lista › visual (568ms)
+  ✓    7 [w1440] › tests/contactos.spec.js:22:3 › Contactos — lista › funcional: buscar y abrir un contacto (812ms)
+  ✓    8 [w1440] › tests/desasociar-principal.spec.js:8:1 › ficha de contacto: Desasociar empresa principal → tarjeta, cronología y toast coinciden y persiste (661ms)
+  ✓    9 [w1440] › tests/editor-actividades-fija.spec.js:25:3 › Editor de diseño del registro — «Actividades» como pestaña fija › siempre presente, con chevron, sin «Eliminar», contenido fijo y reordenable (1.0s)
+  ✓   10 [w1440] › tests/editor-actividades-fija.spec.js:71:3 › Editor de diseño del registro — «Actividades» como pestaña fija › una vista guardada sin la pestaña la recupera como fija, sin marcar la vista como cambiada (815ms)
+  ✓   11 [w1440] › tests/editor-columnas-espejo.spec.js:26:3 › Editor de diseño del registro — la cuadrícula de la ficha › columnas 340 / mín. 560 / 340 con separación 16px, como la ficha, y descripciones enteras (556ms)
+  ✓   12 [w1440] › tests/editor-columnas-espejo.spec.js:46:3 › Editor de diseño del registro — la cuadrícula de la ficha › por debajo del mínimo del centro (1200px) la columna derecha se apila bajo el centro, como en la ficha (327ms)
+  ✓   13 [w1440] › tests/editor-propiedades.spec.js:28:3 › Editor de propiedad (Ajustes › Propiedades) › propiedad de selección de Omni: detalles, gestor de opciones, persistencia y ficha (1.7s)
+  ✓   14 [w1440] › tests/editor-propiedades.spec.js:119:3 › Editor de propiedad (Ajustes › Propiedades) › propiedad personalizada: etiqueta, reglas, opciones con valor predeterminado y formulario de creación (1.1s)
+  ✓   15 [w1440] › tests/editor-propiedades.spec.js:156:3 › Editor de propiedad (Ajustes › Propiedades) › las propiedades gestionadas en otra pantalla lo dicen y no muestran el gestor (580ms)
+  ✓   16 [w1440] › tests/editor-registro-diseno.spec.js:22:3 › Editor de diseño del registro — DESIGN.md › textos de las tarjetas en español, con el nombre real y sin cortes (327ms)
+  ✓   17 [w1440] › tests/editor-registro-diseno.spec.js:33:3 › Editor de diseño del registro — DESIGN.md › tarjetas, cabecera, pestañas y estado de guardado con los componentes del sistema (879ms)
+  ✓   18 [w1440] › tests/editor-tabs-barra-completa.spec.js:26:3 › Editor de diseño del registro — barra de pestañas completa › las pestañas estiran a llenar la barra, cada una con su chevron; «+» y reordenar fijos al final (592ms)
+  ✓   19 [w1440] › tests/editor-tabs-barra-completa.spec.js:52:3 › Editor de diseño del registro — barra de pestañas completa › el chevron abre el menú de ESA pestaña; la pestaña cambia de pestaña; «Eliminar» solo en las no fijas (868ms)
+  ✓   20 [w1440] › tests/editor-tres-mejoras.spec.js:19:3 › Editor de diseño del registro — tres mejoras › deshacer / rehacer con iconos del catálogo; ningún botón fuera de la tabla (460ms)
+  ✓   21 [w1440] › tests/editor-tres-mejoras.spec.js:52:3 › Editor de diseño del registro — tres mejoras › la subcabecera «Editar diseño / Configuración» es exactamente la barra de pestañas de ficha (396ms)
+  ✓   22 [w1440] › tests/empresa-principal.spec.js:34:3 › Empresa principal — ficha › contacto con dos empresas (Alicia Prieto, id 55): la principal primero y con «Principal» (735ms)
+  ✓   23 [w1440] › tests/empresa-principal.spec.js:50:3 › Empresa principal — ficha › empresa con varios contactos (id 1): el contacto principal primero y con «Principal» (744ms)
+  ✓   24 [w1440] › tests/empresa-principal.spec.js:60:3 › Empresa principal — ficha › negocio (id 1): tarjetas de contactos y empresas con la etiqueta «Principal» en la primera fila (726ms)
+  ✓   25 [w1440] › tests/empresa-principal.spec.js:73:3 › Empresa principal — lista de Contactos › la celda de Empresa va en una línea y la fila de Alicia Prieto mide como las demás (776ms)
+  ✓   26 [w1440] › tests/filtro-pais-decoracion.spec.js:7:1 › Contactos: la columna «País» no trae valores inventados y el filtro País = MEXICO deja el estado vacío (780ms)
+  ✓   27 [w1440] › tests/filtro-pipeline-real.spec.js:11:3 › deals: Pipeline «es cualquiera de» ofrece los pipelines reales y filtra como el desplegable (915ms)
+  ✓   28 [w1440] › tests/filtro-pipeline-real.spec.js:11:3 › tickets: Pipeline «es cualquiera de» ofrece los pipelines reales y filtra como el desplegable (972ms)
+  ✓   29 [w1440] › tests/frontend-contactos.spec.js:13:3 › Contactos — homogeneización (lista) › botones, iconos y lápices de la lista (911ms)
+  ✓   30 [w1440] › tests/frontend-contactos.spec.js:89:3 › Contactos — homogeneización (lista) › «Editar filtros rápidos» lleva a Ajustes (515ms)
+  ✓   31 [w1440] › tests/frontend-contactos.spec.js:98:3 › Contactos — homogeneización (ficha) › botones, iconos, lápices y teléfonos de la ficha (660ms)
+  ✓   32 [w1440] › tests/frontend-empresas.spec.js:19:3 › Empresas — homogeneización (lista) › lápices, iconos y pie de la lista (928ms)
+  ✓   33 [w1440] › tests/frontend-empresas.spec.js:79:3 › Empresas — homogeneización (lista) › «Editar filtros rápidos» lleva a Ajustes (513ms)
+  ✓   34 [w1440] › tests/frontend-empresas.spec.js:88:3 › Empresas — homogeneización (ficha) › cuadrícula, iconos del catálogo y botones de la ficha (709ms)
+  ✓   35 [w1440] › tests/frontend-negocios.spec.js:21:3 › Negocios — homogeneización (lista) › lápices, iconos y pie de la lista (862ms)
+  ✓   36 [w1440] › tests/frontend-negocios.spec.js:85:3 › Negocios — homogeneización (lista) › «Editar filtros rápidos» lleva a Ajustes (518ms)
+  ✓   37 [w1440] › tests/frontend-negocios.spec.js:92:3 › Negocios — homogeneización (lista) › vista de panel: sin ✎ ⧉ ↻ ⚙ y con las acciones de la tarjeta del catálogo (951ms)
+  ✓   38 [w1440] › tests/frontend-negocios.spec.js:111:3 › Negocios — homogeneización (ficha) › cuadrícula, iconos del catálogo y botones de la ficha (751ms)
+  ✓   39 [w1440] › tests/frontend-tareas.spec.js:24:3 › Tareas — homogeneización (lista) › lápices, iconos, colas, filtros y pie de la lista (954ms)
+  ✓   40 [w1440] › tests/frontend-tareas.spec.js:97:3 › Tareas — homogeneización (lista) › «Editar filtros rápidos» lleva a Ajustes (502ms)
+  ✓   41 [w1440] › tests/frontend-tareas.spec.js:104:3 › Tareas — homogeneización (lista) › vista de panel: sin ✎ ⧉ ↻ ⚙ y con las acciones de la tarjeta del catálogo (576ms)
+  ✓   42 [w1440] › tests/frontend-tareas.spec.js:124:3 › Tareas — homogeneización (ficha) › cuadrícula, iconos del catálogo y botones de la ficha (793ms)
+  ✓   43 [w1440] › tests/frontend-tickets.spec.js:22:3 › Tickets — homogeneización (lista) › lápices, iconos, selector de pipeline y pie de la lista (1.1s)
+  ✓   44 [w1440] › tests/frontend-tickets.spec.js:98:3 › Tickets — homogeneización (lista) › «Editar filtros rápidos» lleva a Ajustes (503ms)
+  ✓   45 [w1440] › tests/frontend-tickets.spec.js:105:3 › Tickets — homogeneización (lista) › vista de panel: sin ✎ ⧉ ↻ ⚙ y con las acciones de la tarjeta del catálogo (948ms)
+  ✓   46 [w1440] › tests/frontend-tickets.spec.js:124:3 › Tickets — homogeneización (ficha) › cuadrícula, iconos del catálogo y botones de la ficha (835ms)
+  ✓   47 [w1440] › tests/icono-papelera.spec.js:14:3 › Icono de papelera (trash) en lugar del emoji › lista de contactos: «Eliminar» de la barra masiva y la entrada «Restaurar registros eliminados» (717ms)
+  ✓   48 [w1440] › tests/icono-papelera.spec.js:46:3 › Icono de papelera (trash) en lugar del emoji › lista de negocios (menú ⋮): la entrada de papelera también lleva el icono (524ms)
+  ✓   49 [w1440] › tests/icono-papelera.spec.js:57:3 › Icono de papelera (trash) en lugar del emoji › Ajustes › etapas del ciclo de vida: «Eliminar etapa» con el icono y su confirmación (447ms)
+  ✓   50 [w1440] › tests/icono-papelera.spec.js:80:3 › Icono de papelera (trash) en lugar del emoji › Ajustes › editor de lógica: «Eliminar grupo» con el icono y quita el grupo (500ms)
+  ✓   51 [w1440] › tests/icono-papelera.spec.js:99:3 › Icono de papelera (trash) en lugar del emoji › editor de workflow: «Quitar grupo» con el icono (13px) y quita el grupo (443ms)
+  ✓   52 [w1440] › tests/listfoot-iconos-catalogo.spec.js:20:3 › pie de la lista de contacts: cuatro botones con iconos del catálogo (514ms)
+  ✓   53 [w1440] › tests/listfoot-iconos-catalogo.spec.js:20:3 › pie de la lista de companies: cuatro botones con iconos del catálogo (530ms)
+  ✓   54 [w1440] › tests/listfoot-iconos-catalogo.spec.js:20:3 › pie de la lista de deals: cuatro botones con iconos del catálogo (513ms)
+  ✓   55 [w1440] › tests/listfoot-iconos-catalogo.spec.js:20:3 › pie de la lista de tickets: cuatro botones con iconos del catálogo (514ms)
+  ✓   56 [w1440] › tests/listfoot-iconos-catalogo.spec.js:20:3 › pie de la lista de tasks: cuatro botones con iconos del catálogo (531ms)
+  ✓   57 [w1440] › tests/mover-negocio-pipeline.spec.js:11:1 › ficha del negocio: Pipeline editable con un solo select; la etapa pasa a la inicial del destino (613ms)
+  ✓   58 [w1440] › tests/mover-negocio-pipeline.spec.js:50:1 › lista de negocios: el editor de la celda Pipeline no pide etapa y la celda Etapa pasa a la inicial del destino (581ms)
+  ✓   59 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: inicio-sesion › visual (768ms)
+  ✓   60 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: inicio-sesion › funcional: botones y enlaces responden, sin errores en consola (9.3s)
+  ✓   61 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: informes › visual (834ms)
+  ✓   62 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: informes › funcional: botones y enlaces responden, sin errores en consola (9.7s)
+  ✓   63 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: contactos-ficha › visual (921ms)
+  ✓   64 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: contactos-ficha › funcional: botones y enlaces responden, sin errores en consola (24.0s)
+  ✓   65 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: empresas-lista › visual (1.1s)
+  ✓   66 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: empresas-lista › funcional: botones y enlaces responden, sin errores en consola (23.9s)
+  ✓   67 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: empresas-ficha › visual (929ms)
+  ✓   68 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: empresas-ficha › funcional: botones y enlaces responden, sin errores en consola (24.1s)
+  ✓   69 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: negocios-lista › visual (1.0s)
+  ✓   70 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: negocios-lista › funcional: botones y enlaces responden, sin errores en consola (24.3s)
+  ✓   71 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: negocios-ficha › visual (930ms)
+  ✓   72 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: negocios-ficha › funcional: botones y enlaces responden, sin errores en consola (25.8s)
+  ✓   73 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: tickets-lista › visual (995ms)
+  ✓   74 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: tickets-lista › funcional: botones y enlaces responden, sin errores en consola (24.4s)
+  ✓   75 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: tickets-ficha › visual (914ms)
+  ✓   76 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: tickets-ficha › funcional: botones y enlaces responden, sin errores en consola (24.1s)
+  ✘   77 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: tareas-lista › visual (1.4s)
+(node:18357) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   78 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: tareas-lista › funcional: botones y enlaces responden, sin errores en consola (26.0s)
+  ✘   79 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: tareas-ficha › visual (1.3s)
+(node:18375) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   80 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: tareas-ficha › funcional: botones y enlaces responden, sin errores en consola (24.8s)
+  ✓   81 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: diseno-de-registro › visual (843ms)
+  ✓   82 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: diseno-de-registro › funcional: botones y enlaces responden, sin errores en consola (22.9s)
+  ✓   83 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: administrar-vistas › visual (829ms)
+  ✓   84 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: administrar-vistas › funcional: botones y enlaces responden, sin errores en consola (5.3s)
+  ✓   85 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: configuracion › visual (950ms)
+  ✓   86 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: configuracion › funcional: botones y enlaces responden, sin errores en consola (16.0s)
+  ✓   87 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: datos › visual (903ms)
+  ✓   88 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: datos › funcional: botones y enlaces responden, sin errores en consola (11.1s)
+  ✓   89 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: datos-importar › visual (843ms)
+  ✓   90 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: datos-importar › funcional: botones y enlaces responden, sin errores en consola (4.3s)
+  ✓   91 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: segmentos › visual (886ms)
+  ✓   92 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: segmentos › funcional: botones y enlaces responden, sin errores en consola (27.9s)
+  ✓   93 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: segmento-crear › visual (862ms)
+  ✓   94 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: segmento-crear › funcional: botones y enlaces responden, sin errores en consola (7.1s)
+  ✓   95 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: bandeja › visual (948ms)
+  ✓   96 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: bandeja › funcional: botones y enlaces responden, sin errores en consola (15.9s)
+  ✓   97 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: llamadas › visual (890ms)
+  ✓   98 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: llamadas › funcional: botones y enlaces responden, sin errores en consola (8.5s)
+  ✓   99 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: marketing-preferencias › visual (635ms)
+  ✓  100 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: marketing-preferencias › funcional: botones y enlaces responden, sin errores en consola (559ms)
+  ✓  101 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: marketing-correo › visual (848ms)
+  ✓  102 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: marketing-correo › funcional: botones y enlaces responden, sin errores en consola (21.8s)
+  ✓  103 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: plantillas › visual (929ms)
+  ✓  104 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: plantillas › funcional: botones y enlaces responden, sin errores en consola (12.8s)
+  ✓  105 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: fragmentos › visual (887ms)
+  ✓  106 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: fragmentos › funcional: botones y enlaces responden, sin errores en consola (10.7s)
+  ✓  107 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: secuencias › visual (1.1s)
+  ✓  108 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: secuencias › funcional: botones y enlaces responden, sin errores en consola (9.7s)
+  ✓  109 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: secuencia-crear › visual (820ms)
+  ✓  110 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: secuencia-crear › funcional: botones y enlaces responden, sin errores en consola (11.7s)
+  ✓  111 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: workflows › visual (923ms)
+  ✓  112 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: workflows › funcional: botones y enlaces responden, sin errores en consola (15.6s)
+  ✓  113 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: workflow-editor › visual (828ms)
+  ✓  114 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: workflow-editor › funcional: botones y enlaces responden, sin errores en consola (10.1s)
+  ✓  115 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: workflow-crear › visual (870ms)
+  ✓  116 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: workflow-crear › funcional: botones y enlaces responden, sin errores en consola (3.4s)
+  ✓  117 [w1440] › tests/papelera.spec.js:33:3 › Papelera con buscador interno › Contactos: borrar, buscar en la papelera, restaurar y verlo de vuelta en la lista (856ms)
+  ✓  118 [w1440] › tests/papelera.spec.js:80:3 › Papelera con buscador interno › Contactos: Escape limpia el buscador y el panel se cierra con ✕ y con Cerrar (893ms)
+  ✓  119 [w1440] › tests/papelera.spec.js:100:5 › Papelera con buscador interno › Empresas: el mismo buscador en la papelera, con filtro y sin resultados (762ms)
+  ✓  120 [w1440] › tests/papelera.spec.js:100:5 › Papelera con buscador interno › Negocios: el mismo buscador en la papelera, con filtro y sin resultados (764ms)
+  ✓  121 [w1440] › tests/papelera.spec.js:100:5 › Papelera con buscador interno › Tickets: el mismo buscador en la papelera, con filtro y sin resultados (766ms)
+  ✓  122 [w1440] › tests/propietario-celda-inline.spec.js:13:1 › Contactos: la celda Propietario edita sobre sí misma, guarda al elegir y Esc cancela (965ms)
+  ✓  123 [w1440] › tests/propietario-celda-inline.spec.js:72:1 › Contactos: las demás propiedades conservan el editor de celda flotante (487ms)
+  ✓  124 [w1440] › tests/radio-crear-vista.spec.js:11:3 › «Crear vista» de contacts: radios de 16px con el color de enlace, se eligen y la vista se crea (545ms)
+  ✓  125 [w1440] › tests/radio-crear-vista.spec.js:11:3 › «Crear vista» de companies: radios de 16px con el color de enlace, se eligen y la vista se crea (549ms)
+  ✓  126 [w1440] › tests/radio-crear-vista.spec.js:11:3 › «Crear vista» de deals: radios de 16px con el color de enlace, se eligen y la vista se crea (558ms)
+  ✓  127 [w1440] › tests/radio-crear-vista.spec.js:38:1 › panel «Todos los filtros» de Contactos: las casillas de «es cualquiera de» no se deforman (529ms)
+  ✓  128 [w1440] › tests/rueda-config-centrada.spec.js:44:5 › Botones de icono redondos: glifo centrado › lista y panel de vista previa de contacts (1.1s)
+  ✓  129 [w1440] › tests/rueda-config-centrada.spec.js:44:5 › Botones de icono redondos: glifo centrado › lista y panel de vista previa de companies (1.1s)
+  ✓  130 [w1440] › tests/rueda-config-centrada.spec.js:44:5 › Botones de icono redondos: glifo centrado › lista y panel de vista previa de deals (1.1s)
+  ✓  131 [w1440] › tests/rueda-config-centrada.spec.js:44:5 › Botones de icono redondos: glifo centrado › lista y panel de vista previa de tickets (1.1s)
+  ✓  132 [w1440] › tests/rueda-config-centrada.spec.js:61:3 › Botones de icono redondos: glifo centrado › ficha de contacto: engranajes de «Acerca de» y de las tarjetas de asociación (677ms)
+  ✓  133 [w1440] › tests/rueda-config-centrada.spec.js:72:3 › Botones de icono redondos: glifo centrado › editor de diseño: «Agregar tarjeta» (616ms)
+  ✓  134 [w1440] › tests/selector-propiedad-filtros.spec.js:45:1 › Negocios › Todos los filtros: la fila de condición abre el selector con buscador e iconos y elige con Enter (666ms)
+  ✓  135 [w1440] › tests/selector-propiedad-filtros.spec.js:87:1 › Negocios › propiedad de un registro asociado y «+ Agregar filtro» usan el mismo selector (771ms)
+  ✓  136 [w1440] › tests/selector-propiedad-filtros.spec.js:114:1 › Editor de segmentos de negocios: la misma fila de condición con el selector (484ms)
+  ✓  137 [w1440] › tests/selector-propiedad-filtros.spec.js:126:1 › Editor de columnas de negocios: icono de tipo de 16px en --c-link delante de cada propiedad (574ms)
+  ✓  138 [w1440] › tests/selector-propietario.spec.js:55:3 › Selector de propietario ligero › ficha de contacto: trigger ligero, menú anclado, elegir cambia el valor y persiste (788ms)
+  ✓  139 [w1440] › tests/selector-propietario.spec.js:84:3 › Selector de propietario ligero › ficha de empresa: todas las opciones con avatar; Escape y clic fuera cierran (721ms)
+  ✓  140 [w1440] › tests/selector-propietario.spec.js:100:3 › Selector de propietario ligero › lista de contactos: «Asignar» (campo con borde) y editor de celda abren el mismo menú (800ms)
+  ✓  141 [w1440] › tests/selector-propietario.spec.js:129:3 › Selector de propietario ligero › el buscador solo aparece con más de 8 personas (459ms)
+  ✓  142 [w1440] › tests/timeline-actividades.spec.js:77:3 › Línea de tiempo de actividades › tarjeta «Actividades recientes»: una sola tarjeta con la línea de tiempo, grupos por fecha, estados y enlaces (906ms)
+  ✓  143 [w1440] › tests/timeline-actividades.spec.js:116:3 › Línea de tiempo de actividades › cronología completa: el mismo componente, agrupado por fecha, y la entrada se despliega (947ms)
+  ✓  144 [w1440] › tests/timeline-actividades.spec.js:139:3 › Línea de tiempo de actividades › panel de vista previa: la sección «Actividades recientes» usa la línea de tiempo y enlaza a la ficha (1.2s)
+  ✓  145 [w1440] › tests/tipos-de-campo.spec.js:46:3 › Tipos de campo (Ajustes › Propiedades) › el selector muestra los 18 tipos, cada uno con su icono (559ms)
+  ✓  146 [w1440] › tests/tipos-de-campo.spec.js:66:3 › Tipos de campo (Ajustes › Propiedades) › una propiedad de cada tipo nuevo se crea, se guarda y se ve en la ficha con su control (2.8s)
+  ✓  147 [w1440] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Contactos: aparece al pasar el ratón, dice «Vista previa» y abre el panel (833ms)
+  ✓  148 [w1440] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Empresas: aparece al pasar el ratón, dice «Vista previa» y abre el panel (846ms)
+  ✓  149 [w1440] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Negocios: aparece al pasar el ratón, dice «Vista previa» y abre el panel (835ms)
+  ✓  150 [w1440] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Tickets: aparece al pasar el ratón, dice «Vista previa» y abre el panel (818ms)
+  ✓  151 [w1440] › tests/tira-metricas-borde.spec.js:12:3 › companies: la tira de métricas es una sola caja con divisores (492ms)
+  ✓  152 [w1440] › tests/tira-metricas-borde.spec.js:12:3 › contacts: la tira de métricas es una sola caja con divisores (493ms)
+  ✓  153 [w1440] › tests/tira-metricas-borde.spec.js:12:3 › deals: la tira de métricas es una sola caja con divisores (489ms)
+  ✓  154 [w1440] › tests/tira-metricas-borde.spec.js:45:3 › informes: las tarjetas sueltas conservan su borde completo y su radio (329ms)
+  ✓  155 [w1440] › tests/tira-metricas-borde.spec.js:45:3 › marketing: las tarjetas sueltas conservan su borde completo y su radio (344ms)
+  ✓  156 [w1440] › tests/vista-previa-lateral.spec.js:22:3 › Vista previa lateral de Contactos › el icono de la fila alterna el panel y el de otra fila cambia el registro (725ms)
+  ✓  157 [w1440] › tests/vista-previa-lateral.spec.js:66:3 › Vista previa lateral de Contactos › el panel sigue a DESIGN.md: tokens, filas, tarjetas de asociación, iconos y pie (579ms)
+  ✓  158 [w1440] › tests/vista-previa-lateral.spec.js:156:3 › Vista previa lateral de Contactos › «Ver todos los elementos asociados» del panel abre la lista filtrada (602ms)
+  ✓  159 [w1440] › tests/vistas-registro-por-equipo.spec.js:20:3 › Vistas de registro por equipo › «Personalizar» abre la lista de vistas; la lista sigue DESIGN.md y la predeterminada no se elimina (613ms)
+  ✓  160 [w1440] › tests/vistas-registro-por-equipo.spec.js:60:3 › Vistas de registro por equipo › crear vista de equipo → editor → guardar → la ficha usa la vista del equipo (1.2s)
+  ✓  161 [w1440] › tests/vistas-registro-por-equipo.spec.js:118:3 › Vistas de registro por equipo › cambiar el nombre y eliminar desde el menú de acciones; el estado persiste al recargar (755ms)
+(node:18603) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  162 [w1280] › tests/actividades-sin-renombrar.spec.js:25:1 › las pestañas fijas solo muestran la nota «Pestaña fija»; las demás conservan sus acciones (1.0s)
+  ✓  163 [w1280] › tests/asociado-a-pildoras.spec.js:23:5 › «Asociado a» del cuadro de actividad › contacto: fila de píldoras según DESIGN.md, menú «+ Asociar», tope de 4 y «+N más» (1.0s)
+  ✓  164 [w1280] › tests/asociado-a-pildoras.spec.js:23:5 › «Asociado a» del cuadro de actividad › negocio: fila de píldoras según DESIGN.md, menú «+ Asociar», tope de 4 y «+N más» (977ms)
+  ✓  165 [w1280] › tests/asociado-a-pildoras.spec.js:23:5 › «Asociado a» del cuadro de actividad › ticket: fila de píldoras según DESIGN.md, menú «+ Asociar», tope de 4 y «+N más» (935ms)
+  ✓  166 [w1280] › tests/asociado-a-pildoras.spec.js:106:3 › «Asociado a» del cuadro de actividad › modal de reunión del contacto: la misma fila; Escape cierra el menú sin cerrar el modal (547ms)
+  ✓  167 [w1280] › tests/contactos.spec.js:12:3 › Contactos — lista › visual (535ms)
+  ✓  168 [w1280] › tests/contactos.spec.js:22:3 › Contactos — lista › funcional: buscar y abrir un contacto (837ms)
+  ✓  169 [w1280] › tests/desasociar-principal.spec.js:8:1 › ficha de contacto: Desasociar empresa principal → tarjeta, cronología y toast coinciden y persiste (677ms)
+  ✓  170 [w1280] › tests/editor-actividades-fija.spec.js:25:3 › Editor de diseño del registro — «Actividades» como pestaña fija › siempre presente, con chevron, sin «Eliminar», contenido fijo y reordenable (981ms)
+  ✓  171 [w1280] › tests/editor-actividades-fija.spec.js:71:3 › Editor de diseño del registro — «Actividades» como pestaña fija › una vista guardada sin la pestaña la recupera como fija, sin marcar la vista como cambiada (819ms)
+  ✓  172 [w1280] › tests/editor-columnas-espejo.spec.js:26:3 › Editor de diseño del registro — la cuadrícula de la ficha › columnas 340 / mín. 560 / 340 con separación 16px, como la ficha, y descripciones enteras (539ms)
+  ✓  173 [w1280] › tests/editor-columnas-espejo.spec.js:46:3 › Editor de diseño del registro — la cuadrícula de la ficha › por debajo del mínimo del centro (1200px) la columna derecha se apila bajo el centro, como en la ficha (322ms)
+  ✓  174 [w1280] › tests/editor-propiedades.spec.js:28:3 › Editor de propiedad (Ajustes › Propiedades) › propiedad de selección de Omni: detalles, gestor de opciones, persistencia y ficha (1.7s)
+  ✓  175 [w1280] › tests/editor-propiedades.spec.js:119:3 › Editor de propiedad (Ajustes › Propiedades) › propiedad personalizada: etiqueta, reglas, opciones con valor predeterminado y formulario de creación (1.1s)
+  ✓  176 [w1280] › tests/editor-propiedades.spec.js:156:3 › Editor de propiedad (Ajustes › Propiedades) › las propiedades gestionadas en otra pantalla lo dicen y no muestran el gestor (566ms)
+  ✓  177 [w1280] › tests/editor-registro-diseno.spec.js:22:3 › Editor de diseño del registro — DESIGN.md › textos de las tarjetas en español, con el nombre real y sin cortes (323ms)
+  ✓  178 [w1280] › tests/editor-registro-diseno.spec.js:33:3 › Editor de diseño del registro — DESIGN.md › tarjetas, cabecera, pestañas y estado de guardado con los componentes del sistema (876ms)
+  ✓  179 [w1280] › tests/editor-tabs-barra-completa.spec.js:26:3 › Editor de diseño del registro — barra de pestañas completa › las pestañas estiran a llenar la barra, cada una con su chevron; «+» y reordenar fijos al final (591ms)
+  ✓  180 [w1280] › tests/editor-tabs-barra-completa.spec.js:52:3 › Editor de diseño del registro — barra de pestañas completa › el chevron abre el menú de ESA pestaña; la pestaña cambia de pestaña; «Eliminar» solo en las no fijas (930ms)
+  ✓  181 [w1280] › tests/editor-tres-mejoras.spec.js:19:3 › Editor de diseño del registro — tres mejoras › deshacer / rehacer con iconos del catálogo; ningún botón fuera de la tabla (435ms)
+  ✓  182 [w1280] › tests/editor-tres-mejoras.spec.js:52:3 › Editor de diseño del registro — tres mejoras › la subcabecera «Editar diseño / Configuración» es exactamente la barra de pestañas de ficha (380ms)
+  ✓  183 [w1280] › tests/empresa-principal.spec.js:34:3 › Empresa principal — ficha › contacto con dos empresas (Alicia Prieto, id 55): la principal primero y con «Principal» (1.0s)
+  ✓  184 [w1280] › tests/empresa-principal.spec.js:50:3 › Empresa principal — ficha › empresa con varios contactos (id 1): el contacto principal primero y con «Principal» (1.0s)
+  ✓  185 [w1280] › tests/empresa-principal.spec.js:60:3 › Empresa principal — ficha › negocio (id 1): tarjetas de contactos y empresas con la etiqueta «Principal» en la primera fila (1.1s)
+  ✓  186 [w1280] › tests/empresa-principal.spec.js:73:3 › Empresa principal — lista de Contactos › la celda de Empresa va en una línea y la fila de Alicia Prieto mide como las demás (800ms)
+  ✓  187 [w1280] › tests/filtro-pais-decoracion.spec.js:7:1 › Contactos: la columna «País» no trae valores inventados y el filtro País = MEXICO deja el estado vacío (766ms)
+  ✓  188 [w1280] › tests/filtro-pipeline-real.spec.js:11:3 › deals: Pipeline «es cualquiera de» ofrece los pipelines reales y filtra como el desplegable (930ms)
+  ✓  189 [w1280] › tests/filtro-pipeline-real.spec.js:11:3 › tickets: Pipeline «es cualquiera de» ofrece los pipelines reales y filtra como el desplegable (971ms)
+  ✓  190 [w1280] › tests/frontend-contactos.spec.js:13:3 › Contactos — homogeneización (lista) › botones, iconos y lápices de la lista (912ms)
+  ✓  191 [w1280] › tests/frontend-contactos.spec.js:89:3 › Contactos — homogeneización (lista) › «Editar filtros rápidos» lleva a Ajustes (495ms)
+  ✓  192 [w1280] › tests/frontend-contactos.spec.js:98:3 › Contactos — homogeneización (ficha) › botones, iconos, lápices y teléfonos de la ficha (622ms)
+  ✓  193 [w1280] › tests/frontend-empresas.spec.js:19:3 › Empresas — homogeneización (lista) › lápices, iconos y pie de la lista (995ms)
+  ✓  194 [w1280] › tests/frontend-empresas.spec.js:79:3 › Empresas — homogeneización (lista) › «Editar filtros rápidos» lleva a Ajustes (493ms)
+  ✓  195 [w1280] › tests/frontend-empresas.spec.js:88:3 › Empresas — homogeneización (ficha) › cuadrícula, iconos del catálogo y botones de la ficha (723ms)
+  ✓  196 [w1280] › tests/frontend-negocios.spec.js:21:3 › Negocios — homogeneización (lista) › lápices, iconos y pie de la lista (892ms)
+  ✓  197 [w1280] › tests/frontend-negocios.spec.js:85:3 › Negocios — homogeneización (lista) › «Editar filtros rápidos» lleva a Ajustes (493ms)
+  ✓  198 [w1280] › tests/frontend-negocios.spec.js:92:3 › Negocios — homogeneización (lista) › vista de panel: sin ✎ ⧉ ↻ ⚙ y con las acciones de la tarjeta del catálogo (936ms)
+  ✓  199 [w1280] › tests/frontend-negocios.spec.js:111:3 › Negocios — homogeneización (ficha) › cuadrícula, iconos del catálogo y botones de la ficha (791ms)
+  ✓  200 [w1280] › tests/frontend-tareas.spec.js:24:3 › Tareas — homogeneización (lista) › lápices, iconos, colas, filtros y pie de la lista (886ms)
+  ✓  201 [w1280] › tests/frontend-tareas.spec.js:97:3 › Tareas — homogeneización (lista) › «Editar filtros rápidos» lleva a Ajustes (477ms)
+  ✓  202 [w1280] › tests/frontend-tareas.spec.js:104:3 › Tareas — homogeneización (lista) › vista de panel: sin ✎ ⧉ ↻ ⚙ y con las acciones de la tarjeta del catálogo (560ms)
+  ✓  203 [w1280] › tests/frontend-tareas.spec.js:124:3 › Tareas — homogeneización (ficha) › cuadrícula, iconos del catálogo y botones de la ficha (847ms)
+  ✓  204 [w1280] › tests/frontend-tickets.spec.js:22:3 › Tickets — homogeneización (lista) › lápices, iconos, selector de pipeline y pie de la lista (1.1s)
+  ✓  205 [w1280] › tests/frontend-tickets.spec.js:98:3 › Tickets — homogeneización (lista) › «Editar filtros rápidos» lleva a Ajustes (499ms)
+  ✓  206 [w1280] › tests/frontend-tickets.spec.js:105:3 › Tickets — homogeneización (lista) › vista de panel: sin ✎ ⧉ ↻ ⚙ y con las acciones de la tarjeta del catálogo (952ms)
+  ✓  207 [w1280] › tests/frontend-tickets.spec.js:124:3 › Tickets — homogeneización (ficha) › cuadrícula, iconos del catálogo y botones de la ficha (874ms)
+  ✓  208 [w1280] › tests/icono-papelera.spec.js:14:3 › Icono de papelera (trash) en lugar del emoji › lista de contactos: «Eliminar» de la barra masiva y la entrada «Restaurar registros eliminados» (726ms)
+  ✓  209 [w1280] › tests/icono-papelera.spec.js:46:3 › Icono de papelera (trash) en lugar del emoji › lista de negocios (menú ⋮): la entrada de papelera también lleva el icono (541ms)
+  ✓  210 [w1280] › tests/icono-papelera.spec.js:57:3 › Icono de papelera (trash) en lugar del emoji › Ajustes › etapas del ciclo de vida: «Eliminar etapa» con el icono y su confirmación (450ms)
+  ✓  211 [w1280] › tests/icono-papelera.spec.js:80:3 › Icono de papelera (trash) en lugar del emoji › Ajustes › editor de lógica: «Eliminar grupo» con el icono y quita el grupo (497ms)
+  ✓  212 [w1280] › tests/icono-papelera.spec.js:99:3 › Icono de papelera (trash) en lugar del emoji › editor de workflow: «Quitar grupo» con el icono (13px) y quita el grupo (444ms)
+  ✓  213 [w1280] › tests/listfoot-iconos-catalogo.spec.js:20:3 › pie de la lista de contacts: cuatro botones con iconos del catálogo (512ms)
+  ✓  214 [w1280] › tests/listfoot-iconos-catalogo.spec.js:20:3 › pie de la lista de companies: cuatro botones con iconos del catálogo (513ms)
+  ✓  215 [w1280] › tests/listfoot-iconos-catalogo.spec.js:20:3 › pie de la lista de deals: cuatro botones con iconos del catálogo (530ms)
+  ✓  216 [w1280] › tests/listfoot-iconos-catalogo.spec.js:20:3 › pie de la lista de tickets: cuatro botones con iconos del catálogo (514ms)
+  ✓  217 [w1280] › tests/listfoot-iconos-catalogo.spec.js:20:3 › pie de la lista de tasks: cuatro botones con iconos del catálogo (514ms)
+  ✓  218 [w1280] › tests/mover-negocio-pipeline.spec.js:11:1 › ficha del negocio: Pipeline editable con un solo select; la etapa pasa a la inicial del destino (616ms)
+  ✓  219 [w1280] › tests/mover-negocio-pipeline.spec.js:50:1 › lista de negocios: el editor de la celda Pipeline no pide etapa y la celda Etapa pasa a la inicial del destino (580ms)
+  ✓  220 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: inicio-sesion › visual (751ms)
+  ✓  221 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: inicio-sesion › funcional: botones y enlaces responden, sin errores en consola (9.3s)
+  ✓  222 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: informes › visual (819ms)
+  ✓  223 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: informes › funcional: botones y enlaces responden, sin errores en consola (9.9s)
+  ✓  224 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: contactos-ficha › visual (888ms)
+  ✓  225 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: contactos-ficha › funcional: botones y enlaces responden, sin errores en consola (24.1s)
+  ✓  226 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: empresas-lista › visual (978ms)
+  ✓  227 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: empresas-lista › funcional: botones y enlaces responden, sin errores en consola (23.5s)
+  ✓  228 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: empresas-ficha › visual (894ms)
+  ✓  229 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: empresas-ficha › funcional: botones y enlaces responden, sin errores en consola (24.1s)
+  ✓  230 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: negocios-lista › visual (995ms)
+  ✓  231 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: negocios-lista › funcional: botones y enlaces responden, sin errores en consola (24.4s)
+  ✓  232 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: negocios-ficha › visual (891ms)
+  ✓  233 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: negocios-ficha › funcional: botones y enlaces responden, sin errores en consola (26.0s)
+  ✓  234 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: tickets-lista › visual (958ms)
+  ✓  235 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: tickets-lista › funcional: botones y enlaces responden, sin errores en consola (24.3s)
+  ✓  236 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: tickets-ficha › visual (895ms)
+  ✓  237 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: tickets-ficha › funcional: botones y enlaces responden, sin errores en consola (24.0s)
+  ✘  238 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: tareas-lista › visual (1.3s)
+(node:18822) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  239 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: tareas-lista › funcional: botones y enlaces responden, sin errores en consola (26.0s)
+  ✘  240 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: tareas-ficha › visual (1.2s)
+(node:18836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  241 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: tareas-ficha › funcional: botones y enlaces responden, sin errores en consola (24.0s)
+  ✓  242 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: diseno-de-registro › visual (942ms)
+  ✓  243 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: diseno-de-registro › funcional: botones y enlaces responden, sin errores en consola (22.9s)
+  ✓  244 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: administrar-vistas › visual (819ms)
+  ✓  245 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: administrar-vistas › funcional: botones y enlaces responden, sin errores en consola (5.3s)
+  ✓  246 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: configuracion › visual (938ms)
+  ✓  247 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: configuracion › funcional: botones y enlaces responden, sin errores en consola (16.0s)
+  ✓  248 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: datos › visual (888ms)
+  ✓  249 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: datos › funcional: botones y enlaces responden, sin errores en consola (11.2s)
+  ✘  250 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: datos-importar › visual (1.2s)
+(node:18887) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  251 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: datos-importar › funcional: botones y enlaces responden, sin errores en consola (4.5s)
+  ✓  252 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: segmentos › visual (896ms)
+  ✓  253 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: segmentos › funcional: botones y enlaces responden, sin errores en consola (28.0s)
+  ✓  254 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: segmento-crear › visual (830ms)
+  ✓  255 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: segmento-crear › funcional: botones y enlaces responden, sin errores en consola (7.0s)
+  ✓  256 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: bandeja › visual (909ms)
+  ✓  257 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: bandeja › funcional: botones y enlaces responden, sin errores en consola (15.9s)
+  ✓  258 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: llamadas › visual (865ms)
+  ✓  259 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: llamadas › funcional: botones y enlaces responden, sin errores en consola (8.5s)
+  ✓  260 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: marketing-preferencias › visual (633ms)
+  ✓  261 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: marketing-preferencias › funcional: botones y enlaces responden, sin errores en consola (564ms)
+  ✓  262 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: marketing-correo › visual (844ms)
+  ✓  263 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: marketing-correo › funcional: botones y enlaces responden, sin errores en consola (21.8s)
+  ✓  264 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: plantillas › visual (901ms)
+  ✓  265 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: plantillas › funcional: botones y enlaces responden, sin errores en consola (12.8s)
+  ✓  266 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: fragmentos › visual (881ms)
+  ✓  267 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: fragmentos › funcional: botones y enlaces responden, sin errores en consola (10.7s)
+  ✓  268 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: secuencias › visual (885ms)
+  ✓  269 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: secuencias › funcional: botones y enlaces responden, sin errores en consola (9.6s)
+  ✓  270 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: secuencia-crear › visual (783ms)
+  ✓  271 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: secuencia-crear › funcional: botones y enlaces responden, sin errores en consola (11.8s)
+  ✓  272 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: workflows › visual (903ms)
+  ✓  273 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: workflows › funcional: botones y enlaces responden, sin errores en consola (15.6s)
+  ✓  274 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: workflow-editor › visual (838ms)
+  ✓  275 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: workflow-editor › funcional: botones y enlaces responden, sin errores en consola (10.1s)
+  ✓  276 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: workflow-crear › visual (883ms)
+  ✓  277 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: workflow-crear › funcional: botones y enlaces responden, sin errores en consola (3.4s)
+  ✓  278 [w1280] › tests/papelera.spec.js:33:3 › Papelera con buscador interno › Contactos: borrar, buscar en la papelera, restaurar y verlo de vuelta en la lista (854ms)
+  ✓  279 [w1280] › tests/papelera.spec.js:80:3 › Papelera con buscador interno › Contactos: Escape limpia el buscador y el panel se cierra con ✕ y con Cerrar (862ms)
+  ✓  280 [w1280] › tests/papelera.spec.js:100:5 › Papelera con buscador interno › Empresas: el mismo buscador en la papelera, con filtro y sin resultados (790ms)
+  ✓  281 [w1280] › tests/papelera.spec.js:100:5 › Papelera con buscador interno › Negocios: el mismo buscador en la papelera, con filtro y sin resultados (747ms)
+  ✓  282 [w1280] › tests/papelera.spec.js:100:5 › Papelera con buscador interno › Tickets: el mismo buscador en la papelera, con filtro y sin resultados (760ms)
+  ✓  283 [w1280] › tests/propietario-celda-inline.spec.js:13:1 › Contactos: la celda Propietario edita sobre sí misma, guarda al elegir y Esc cancela (931ms)
+  ✓  284 [w1280] › tests/propietario-celda-inline.spec.js:72:1 › Contactos: las demás propiedades conservan el editor de celda flotante (486ms)
+  ✓  285 [w1280] › tests/radio-crear-vista.spec.js:11:3 › «Crear vista» de contacts: radios de 16px con el color de enlace, se eligen y la vista se crea (564ms)
+  ✓  286 [w1280] › tests/radio-crear-vista.spec.js:11:3 › «Crear vista» de companies: radios de 16px con el color de enlace, se eligen y la vista se crea (567ms)
+  ✓  287 [w1280] › tests/radio-crear-vista.spec.js:11:3 › «Crear vista» de deals: radios de 16px con el color de enlace, se eligen y la vista se crea (556ms)
+  ✓  288 [w1280] › tests/radio-crear-vista.spec.js:38:1 › panel «Todos los filtros» de Contactos: las casillas de «es cualquiera de» no se deforman (529ms)
+  ✓  289 [w1280] › tests/rueda-config-centrada.spec.js:44:5 › Botones de icono redondos: glifo centrado › lista y panel de vista previa de contacts (1.0s)
+  ✓  290 [w1280] › tests/rueda-config-centrada.spec.js:44:5 › Botones de icono redondos: glifo centrado › lista y panel de vista previa de companies (1.1s)
+  ✓  291 [w1280] › tests/rueda-config-centrada.spec.js:44:5 › Botones de icono redondos: glifo centrado › lista y panel de vista previa de deals (1.1s)
+  ✓  292 [w1280] › tests/rueda-config-centrada.spec.js:44:5 › Botones de icono redondos: glifo centrado › lista y panel de vista previa de tickets (1.1s)
+  ✓  293 [w1280] › tests/rueda-config-centrada.spec.js:61:3 › Botones de icono redondos: glifo centrado › ficha de contacto: engranajes de «Acerca de» y de las tarjetas de asociación (644ms)
+  ✓  294 [w1280] › tests/rueda-config-centrada.spec.js:72:3 › Botones de icono redondos: glifo centrado › editor de diseño: «Agregar tarjeta» (616ms)
+  ✓  295 [w1280] › tests/selector-propiedad-filtros.spec.js:45:1 › Negocios › Todos los filtros: la fila de condición abre el selector con buscador e iconos y elige con Enter (667ms)
+  ✓  296 [w1280] › tests/selector-propiedad-filtros.spec.js:87:1 › Negocios › propiedad de un registro asociado y «+ Agregar filtro» usan el mismo selector (803ms)
+  ✓  297 [w1280] › tests/selector-propiedad-filtros.spec.js:114:1 › Editor de segmentos de negocios: la misma fila de condición con el selector (498ms)
+  ✓  298 [w1280] › tests/selector-propiedad-filtros.spec.js:126:1 › Editor de columnas de negocios: icono de tipo de 16px en --c-link delante de cada propiedad (555ms)
+  ✓  299 [w1280] › tests/selector-propietario.spec.js:55:3 › Selector de propietario ligero › ficha de contacto: trigger ligero, menú anclado, elegir cambia el valor y persiste (761ms)
+  ✓  300 [w1280] › tests/selector-propietario.spec.js:84:3 › Selector de propietario ligero › ficha de empresa: todas las opciones con avatar; Escape y clic fuera cierran (703ms)
+  ✓  301 [w1280] › tests/selector-propietario.spec.js:100:3 › Selector de propietario ligero › lista de contactos: «Asignar» (campo con borde) y editor de celda abren el mismo menú (784ms)
+  ✓  302 [w1280] › tests/selector-propietario.spec.js:129:3 › Selector de propietario ligero › el buscador solo aparece con más de 8 personas (464ms)
+  ✓  303 [w1280] › tests/timeline-actividades.spec.js:77:3 › Línea de tiempo de actividades › tarjeta «Actividades recientes»: una sola tarjeta con la línea de tiempo, grupos por fecha, estados y enlaces (901ms)
+  ✓  304 [w1280] › tests/timeline-actividades.spec.js:116:3 › Línea de tiempo de actividades › cronología completa: el mismo componente, agrupado por fecha, y la entrada se despliega (927ms)
+  ✓  305 [w1280] › tests/timeline-actividades.spec.js:139:3 › Línea de tiempo de actividades › panel de vista previa: la sección «Actividades recientes» usa la línea de tiempo y enlaza a la ficha (1.2s)
+  ✓  306 [w1280] › tests/tipos-de-campo.spec.js:46:3 › Tipos de campo (Ajustes › Propiedades) › el selector muestra los 18 tipos, cada uno con su icono (576ms)
+  ✓  307 [w1280] › tests/tipos-de-campo.spec.js:66:3 › Tipos de campo (Ajustes › Propiedades) › una propiedad de cada tipo nuevo se crea, se guarda y se ve en la ficha con su control (2.8s)
+  ✓  308 [w1280] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Contactos: aparece al pasar el ratón, dice «Vista previa» y abre el panel (799ms)
+  ✓  309 [w1280] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Empresas: aparece al pasar el ratón, dice «Vista previa» y abre el panel (829ms)
+  ✓  310 [w1280] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Negocios: aparece al pasar el ratón, dice «Vista previa» y abre el panel (817ms)
+  ✓  311 [w1280] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Tickets: aparece al pasar el ratón, dice «Vista previa» y abre el panel (796ms)
+  ✓  312 [w1280] › tests/tira-metricas-borde.spec.js:12:3 › companies: la tira de métricas es una sola caja con divisores (492ms)
+  ✓  313 [w1280] › tests/tira-metricas-borde.spec.js:12:3 › contacts: la tira de métricas es una sola caja con divisores (509ms)
+  ✓  314 [w1280] › tests/tira-metricas-borde.spec.js:12:3 › deals: la tira de métricas es una sola caja con divisores (526ms)
+  ✓  315 [w1280] › tests/tira-metricas-borde.spec.js:45:3 › informes: las tarjetas sueltas conservan su borde completo y su radio (326ms)
+  ✓  316 [w1280] › tests/tira-metricas-borde.spec.js:45:3 › marketing: las tarjetas sueltas conservan su borde completo y su radio (341ms)
+  ✓  317 [w1280] › tests/vista-previa-lateral.spec.js:22:3 › Vista previa lateral de Contactos › el icono de la fila alterna el panel y el de otra fila cambia el registro (706ms)
+  ✓  318 [w1280] › tests/vista-previa-lateral.spec.js:66:3 › Vista previa lateral de Contactos › el panel sigue a DESIGN.md: tokens, filas, tarjetas de asociación, iconos y pie (575ms)
+  ✓  319 [w1280] › tests/vista-previa-lateral.spec.js:156:3 › Vista previa lateral de Contactos › «Ver todos los elementos asociados» del panel abre la lista filtrada (599ms)
+  ✓  320 [w1280] › tests/vistas-registro-por-equipo.spec.js:20:3 › Vistas de registro por equipo › «Personalizar» abre la lista de vistas; la lista sigue DESIGN.md y la predeterminada no se elimina (599ms)
+  ✓  321 [w1280] › tests/vistas-registro-por-equipo.spec.js:60:3 › Vistas de registro por equipo › crear vista de equipo → editor → guardar → la ficha usa la vista del equipo (1.2s)
+  ✓  322 [w1280] › tests/vistas-registro-por-equipo.spec.js:118:3 › Vistas de registro por equipo › cambiar el nombre y eliminar desde el menú de acciones; el estado persiste al recargar (737ms)
+
+
+  1) [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: tareas-lista › visual ─────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      44 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: tareas-lista.png
+
+    Call log:
+      - Expect "toHaveScreenshot(tareas-lista.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 44 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 44 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      141 |     test('visual', async ({ page }) => {
+      142 |       await open(page, route);
+    > 143 |       await expect(page).toHaveScreenshot(`${route.id}.png`, { fullPage: false, animations: 'disabled', caret: 'hide' });
+          |                          ^
+      144 |     });
+      145 |
+      146 |     test('funcional: botones y enlaces responden, sin errores en consola', async ({ page, context }) => {
+        at /Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/pantallas.spec.js:143:26
+
+    attachment #1: tareas-lista (image/png) ────────────────────────────────────────────────────────
+    Expected: tests/pantallas.spec.js-snapshots/tareas-lista-w1440-darwin.png
+    Received: test-results/pantallas-Pantalla-tareas-lista-visual-w1440/tareas-lista-actual.png
+    Diff:     test-results/pantallas-Pantalla-tareas-lista-visual-w1440/tareas-lista-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/pantallas-Pantalla-tareas-lista-visual-w1440/error-context.md
+
+  2) [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: tareas-ficha › visual ─────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      8039 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: tareas-ficha.png
+
+    Call log:
+      - Expect "toHaveScreenshot(tareas-ficha.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 8039 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 8039 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      141 |     test('visual', async ({ page }) => {
+      142 |       await open(page, route);
+    > 143 |       await expect(page).toHaveScreenshot(`${route.id}.png`, { fullPage: false, animations: 'disabled', caret: 'hide' });
+          |                          ^
+      144 |     });
+      145 |
+      146 |     test('funcional: botones y enlaces responden, sin errores en consola', async ({ page, context }) => {
+        at /Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/pantallas.spec.js:143:26
+
+    attachment #1: tareas-ficha (image/png) ────────────────────────────────────────────────────────
+    Expected: tests/pantallas.spec.js-snapshots/tareas-ficha-w1440-darwin.png
+    Received: test-results/pantallas-Pantalla-tareas-ficha-visual-w1440/tareas-ficha-actual.png
+    Diff:     test-results/pantallas-Pantalla-tareas-ficha-visual-w1440/tareas-ficha-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/pantallas-Pantalla-tareas-ficha-visual-w1440/error-context.md
+
+  3) [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: tareas-lista › visual ─────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      44 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: tareas-lista.png
+
+    Call log:
+      - Expect "toHaveScreenshot(tareas-lista.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 44 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 44 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      141 |     test('visual', async ({ page }) => {
+      142 |       await open(page, route);
+    > 143 |       await expect(page).toHaveScreenshot(`${route.id}.png`, { fullPage: false, animations: 'disabled', caret: 'hide' });
+          |                          ^
+      144 |     });
+      145 |
+      146 |     test('funcional: botones y enlaces responden, sin errores en consola', async ({ page, context }) => {
+        at /Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/pantallas.spec.js:143:26
+
+    attachment #1: tareas-lista (image/png) ────────────────────────────────────────────────────────
+    Expected: tests/pantallas.spec.js-snapshots/tareas-lista-w1280-darwin.png
+    Received: test-results/pantallas-Pantalla-tareas-lista-visual-w1280/tareas-lista-actual.png
+    Diff:     test-results/pantallas-Pantalla-tareas-lista-visual-w1280/tareas-lista-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/pantallas-Pantalla-tareas-lista-visual-w1280/error-context.md
+
+  4) [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: tareas-ficha › visual ─────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      1849 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: tareas-ficha.png
+
+    Call log:
+      - Expect "toHaveScreenshot(tareas-ficha.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 1849 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 1849 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      141 |     test('visual', async ({ page }) => {
+      142 |       await open(page, route);
+    > 143 |       await expect(page).toHaveScreenshot(`${route.id}.png`, { fullPage: false, animations: 'disabled', caret: 'hide' });
+          |                          ^
+      144 |     });
+      145 |
+      146 |     test('funcional: botones y enlaces responden, sin errores en consola', async ({ page, context }) => {
+        at /Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/pantallas.spec.js:143:26
+
+    attachment #1: tareas-ficha (image/png) ────────────────────────────────────────────────────────
+    Expected: tests/pantallas.spec.js-snapshots/tareas-ficha-w1280-darwin.png
+    Received: test-results/pantallas-Pantalla-tareas-ficha-visual-w1280/tareas-ficha-actual.png
+    Diff:     test-results/pantallas-Pantalla-tareas-ficha-visual-w1280/tareas-ficha-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/pantallas-Pantalla-tareas-ficha-visual-w1280/error-context.md
+
+  5) [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: datos-importar › visual ───────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      388 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: datos-importar.png
+
+    Call log:
+      - Expect "toHaveScreenshot(datos-importar.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 388 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 388 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      141 |     test('visual', async ({ page }) => {
+      142 |       await open(page, route);
+    > 143 |       await expect(page).toHaveScreenshot(`${route.id}.png`, { fullPage: false, animations: 'disabled', caret: 'hide' });
+          |                          ^
+      144 |     });
+      145 |
+      146 |     test('funcional: botones y enlaces responden, sin errores en consola', async ({ page, context }) => {
+        at /Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/pantallas.spec.js:143:26
+
+    attachment #1: datos-importar (image/png) ──────────────────────────────────────────────────────
+    Expected: tests/pantallas.spec.js-snapshots/datos-importar-w1280-darwin.png
+    Received: test-results/pantallas-Pantalla-datos-importar-visual-w1280/datos-importar-actual.png
+    Diff:     test-results/pantallas-Pantalla-datos-importar-visual-w1280/datos-importar-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/pantallas-Pantalla-datos-importar-visual-w1280/error-context.md
+
+  5 failed
+    [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: tareas-lista › visual ──────────────────────
+    [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: tareas-ficha › visual ──────────────────────
+    [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: tareas-lista › visual ──────────────────────
+    [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: tareas-ficha › visual ──────────────────────
+    [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: datos-importar › visual ────────────────────
+  317 passed (18.7m)
+suite exit=1

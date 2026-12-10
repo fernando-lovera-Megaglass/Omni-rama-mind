@@ -1,0 +1,9 @@
+[preview-editor] title: Negocio barra lateral de vista previa | Nueva vista previa de registro Negocio - (09/12/2026 20:04)
+[preview-editor] tabs hidden: true | warning: true | teams btn: Asignar equipos | exit: ../settings/#obj-deals:preview
+[preview-editor] identity: Nombre de Negocio | dots: 6 | single column: true
+[preview-editor] cards: Datos Generales — Acerca de este objeto negocio (valor predeterminado) | Actividades recientes — Actividades recientes - Negocio (valor predeterminado) | Próximas actividades — Próximas actividades - Negocio (valor predeterminado) | Contactos — Contactos Tarjeta de asociación (valor predeterminado) | Empresas — Empresas Tarjeta de asociación (valor predeterminado) | Tickets — Tickets Tarjeta de asociación (valor predeterminado)
+[preview-editor] add menu: Nueva tarjeta de propiedades… | Resumen de registros | Archivos adjuntos | Tareas | Tareas
+[preview-editor] saved team view: Vista previa SACA [Acristala] | order: activity,about,upcoming,assoc-contacts,assoc-companies,assoc-tickets | props: 9 | warning gone: true
+[preview-editor] default saved: about,activity,upcoming,assoc-contacts,assoc-companies,pcard-mxgwzl2z | custom: Datos de cierre:0
+[preview-editor] list preview cards: Actividades recientes | Próximas actividades (0) | Contactos (1) | Empresas (1) | Tickets (2) | about props: 9 | custom rows: 0
+[preview-editor] OK

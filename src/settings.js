@@ -16,6 +16,7 @@ import { openAvatarCropper } from './avatar-crop.js';
 import { enhanceKindSelects } from './kind-select.js';
 import { ticketPipelines, allTicketStatuses, saveTicketPipelines, CURRENCY_DEFS, CURRENCY_CODES, currencyRates, saveCurrencyRates, homeCurrency, OWNERS, DEAL_STAGES, isClosedStage, TICKET_STATUSES, PIPELINE_KEY, ASSOC_LABELS_KEY, assocLabels, ALL, formatDate, formatMoney, dealPipelines, saveDealPipelines, dealPipelineDefs, saveDealPipelineDefs, newPipelineDef, setField, LIFECYCLES, download, lifecycleDef, saveLifecycleDef, defaultLifecycleDef, applyCompanyAutomation, EXCLUDED_DOMAINS_KEY, EXCLUDED_DOMAINS_MAX, DEFAULT_EXCLUDED_DOMAINS, FREE_EMAIL_DOMAINS, siteDomain, ticketPipelineDefs, saveTicketPipelineDefs, newTicketPipelineDef, ticketPipelineCounts, DEFAULT_TICKET_STATUSES } from './data.js';
 import { propertyGroups, customProperties, saveCustomProperties, propertyList } from './properties.js';
+import { propertyOverride, savePropertyOverride, optionUsage } from './property-options.js';
 import { listInvitations, invite, revoke, invitationsEnabled } from './invitations.js';
 import { currentUser, signInWithOtp, authMessage, authEnabled } from './auth.js';
 import { TEAMS, loadLayout, cardCatalog, loadViewsList, saveViewsList, resetLayout, resetPreview, layoutUpdatedAt, deleteViewLayout, savePreview, renameRecordView } from './layout-defaults.js';
@@ -111,7 +112,7 @@ const NAV = [
 const flatItems = () => NAV.flatMap((g) => g.items.flatMap((it) => (Array.isArray(it) ? [it] : it.children)));
 const parentOf = (id) => NAV.flatMap((g) => g.items).find((it) => !Array.isArray(it) && it.children.some((c) => c[0] === id));
 
-const state = { section: 'prefs-general', generalTab: 'perfil', propsObject: 'contacts', propsQuery: '', propsGroup: '', objectsTab: 'config', objectsObject: 'deals', open: new Set() };
+const state = { section: 'prefs-general', generalTab: 'perfil', propsObject: 'contacts', propsQuery: '', propsGroup: '', objectsTab: 'config', objectsObject: 'deals', open: new Set(), propEdit: null, propDraft: null };
 const OBJECT_PAGES = [...OBJECTS, ['products', 'Productos'], ['custom', 'Objetos personalizados']];
 function setSection(id) {
   // "#obj-deals" and "#obj-deals:pipelines" open the Objetos page on that object (and tab).
@@ -591,6 +592,7 @@ function propertyRows(type) {
 }
 function paneProperties() {
   const type = state.propsObject;
+  if (state.propEdit) return propertyEditorHtml(type);
   const sing = PROP_SINGULAR[type];
   const plural = OBJECTS.find((o) => o[0] === type)[1];
   const all = propertyRows(type);
@@ -617,7 +619,7 @@ function paneProperties() {
       </div>
       ${selCount ? `<div class="pbulk"><strong>${selCount} seleccionada${selCount > 1 ? 's' : ''}</strong><button class="link-btn" type="button" data-act="props-export-sel">Exportar selección</button><button class="link-btn" type="button" data-act="props-archive-sel">Archivar personalizadas</button><button class="link-btn" type="button" data-act="props-clear-sel">Limpiar</button></div>` : ''}
       <table class="mini-table stable proptable"><thead><tr><th class="pcheck"><input type="checkbox" data-props-check-all ${page.length && page.every((p) => state.propsSel.has(p.key)) ? 'checked' : ''} aria-label="Seleccionar todo" /></th>${sortTh('label', 'Nombre')}${sortTh('group', 'Grupo')}${sortTh('creator', 'Creado por')}${sortTh('used', 'Se usa en', 'num')}<th class="num">Tasa de completación</th><th></th></tr></thead><tbody>
-        ${page.length ? page.map((p) => `<tr><td class="pcheck"><input type="checkbox" data-props-check="${esc(p.key)}" ${state.propsSel.has(p.key) ? 'checked' : ''} aria-label="Seleccionar ${esc(p.label)}" /></td><td><button class="olink" type="button" data-prop-${p.custom ? 'edit' : 'view'}="${esc(p.key)}">${esc(p.label)}</button><br /><span class="muted">${esc(KINDS[p.kind] || p.kind)}${p.system ? ' · Solo lectura (la rellena el sistema)' : ''}</span></td><td>${esc(p.group)}</td><td>${esc(p.creator)}</td><td class="num">${p.used ? `<a class="plink" href="../${type}/">${p.used}</a>` : '0'}</td><td class="num">${p.rate.toLocaleString('es-ES', { minimumFractionDigits: p.rate % 1 ? 2 : 0, maximumFractionDigits: 2 })}%</td><td class="num"><div class="menu"><button class="icon-btn icon-btn--sm rowact" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Acciones">⋮</button><div class="menu__panel menu__panel--right"><button class="menu__item" type="button" data-prop-view="${esc(p.key)}">Ver detalles</button>${p.custom ? `<button class="menu__item" type="button" data-prop-edit="${esc(p.key)}">Editar</button><button class="menu__item" type="button" data-prop-archive="${esc(p.key)}">Archivar</button><button class="menu__item menu__item--danger" type="button" data-prop-rm="${esc(p.key)}">Eliminar</button>` : `<button class="menu__item" type="button" data-copy="${esc(p.key)}">Copiar nombre interno</button>`}</div></div></td></tr>`).join('') : '<tr><td colspan="7" class="muted">No hay propiedades que coincidan.</td></tr>'}
+        ${page.length ? page.map((p) => `<tr><td class="pcheck"><input type="checkbox" data-props-check="${esc(p.key)}" ${state.propsSel.has(p.key) ? 'checked' : ''} aria-label="Seleccionar ${esc(p.label)}" /></td><td><button class="olink" type="button" data-prop-open="${esc(p.key)}">${esc(p.label)}</button><br /><span class="muted">${esc(KINDS[p.kind] || p.kind)}${p.system ? ' · Solo lectura (la rellena el sistema)' : ''}</span></td><td>${esc(p.group)}</td><td>${esc(p.creator)}</td><td class="num">${p.used ? `<a class="plink" href="../${type}/">${p.used}</a>` : '0'}</td><td class="num">${p.rate.toLocaleString('es-ES', { minimumFractionDigits: p.rate % 1 ? 2 : 0, maximumFractionDigits: 2 })}%</td><td class="num"><div class="menu"><button class="icon-btn icon-btn--sm rowact" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Acciones">⋮</button><div class="menu__panel menu__panel--right"><button class="menu__item" type="button" data-prop-open="${esc(p.key)}">Editar</button>${p.custom ? `<button class="menu__item" type="button" data-prop-archive="${esc(p.key)}">Archivar</button><button class="menu__item menu__item--danger" type="button" data-prop-rm="${esc(p.key)}">Eliminar</button>` : `<button class="menu__item" type="button" data-copy="${esc(p.key)}">Copiar nombre interno</button>`}</div></div></td></tr>`).join('') : '<tr><td colspan="7" class="muted">No hay propiedades que coincidan.</td></tr>'}
       </tbody></table>
       <div class="spager" data-pager="props">${pagination({ page: state.propsPage, pages, size: state.propsSize, sizes: [10, 25, 50, 100] })}</div>`;
   } else if (state.propsTab === 'logic') {
@@ -637,6 +639,136 @@ function paneProperties() {
     <div class="objsel objsel--props"><strong>Selecciona un objeto:</strong><span class="objsel__pick"><select class="ginput" data-props-object aria-label="Objeto">${OBJECTS.map(([k, l]) => `<option value="${k}" ${type === k ? 'selected' : ''}>Propiedades de ${PROP_SINGULAR[k]}</option>`).join('')}</select></span><a class="objsel__link" href="#obj-${type}">Ir a la configuración de ${plural}</a></div>
     <div class="otabs"><div class="otabs__tabs">${tabs.map(([k, l]) => `<button type="button" class="${state.propsTab === k ? 'is-active' : ''}" data-props-tab="${k}">${l}</button>`).join('')}</div></div>
     <div class="obody">${body}</div>`;
+}
+// ---------- Editor de propiedad (Configuración › Propiedades; pedido del usuario 9-dic-2026) ----------
+// Cualquier propiedad (de Omni o personalizada) se abre en su editor completo en la misma página: Detalles, Tipo de
+// campo con el gestor de opciones de las de selección (orden por arrastre o flechas, etiqueta en línea, nombre interno,
+// «Se usa en», archivar / activar, Activas / Archivadas, buscador, «+ Agregar opción», valor predeterminado) y Reglas y
+// acceso. Las opciones editadas se guardan en src/property-options.js (el catálogo queda como base y los cambios de la
+// persona ganan en fichas, listas, filtros y formularios); las personalizadas guardan además su definición en su store.
+const MANAGED_OPTIONS = {
+  contacts: { lifecycle: ['Las etapas del ciclo de vida se gestionan en Objetos › Contactos › Etapa del ciclo de vida.', '#obj-contacts:lifecycle'], status: ['Los estados del lead son fijos en Omni (llevan color de etiqueta en las listas).', ''] },
+  companies: { lifecycle: ['Las etapas del ciclo de vida se gestionan en Objetos › Contactos › Etapa del ciclo de vida.', '#obj-contacts:lifecycle'] },
+  deals: { pipeline: ['Los pipelines y sus etapas se gestionan en Objetos › Negocios › Pipelines.', '#obj-deals:pipelines'], stage: ['Las etapas se gestionan en Objetos › Negocios › Pipelines.', '#obj-deals:pipelines'] },
+  tickets: { pipeline: ['Los pipelines y sus estados se gestionan en Objetos › Tickets › Pipelines.', '#obj-tickets:pipelines'], status: ['Los estados se gestionan en Objetos › Tickets › Pipelines.', '#obj-tickets:pipelines'] },
+  tasks: {},
+};
+const managedNote = (type, key) => (MANAGED_OPTIONS[type] || {})[key] || null;
+const optionsEditable = (type, p) => p.kind === 'enum' && !p.system && !managedNote(type, p.key);
+function openPropertyEditor(type, key) {
+  const p = propertyRows(type).find((x) => x.key === key);
+  if (!p) return false;
+  state.propEdit = key;
+  state.propDraft = { label: p.label, desc: p.desc || '', group: p.group, kind: p.kind, default: p.defaultValue || '', options: (p.optionDefs || []).map((o) => ({ ...o })), required: Boolean(p.required), unique: Boolean(p.unique), maxLength: p.maxLength || '', sensitive: Boolean(p.sensitive), readOnly: Boolean(p.readOnly), visible: Boolean(p.visible), view: 'active', query: '', focusNew: false };
+  return true;
+}
+function propertyEditorHtml(type) {
+  const key = state.propEdit;
+  const p = propertyRows(type).find((x) => x.key === key);
+  const d = state.propDraft;
+  if (!p || !d) { state.propEdit = null; state.propDraft = null; return paneProperties(); }
+  const sing = PROP_SINGULAR[type];
+  const plural = OBJECTS.find((o) => o[0] === type)[1].toLowerCase();
+  const records = ALL[type] ? ALL[type]() : [];
+  const managed = managedNote(type, key);
+  const editable = optionsEditable(type, p);
+  const kindLabel = KINDS[d.kind] || (PROP_KINDS.find(([k]) => k === d.kind) || [d.kind, d.kind])[1];
+  const groups = [...new Set([d.group, 'Propiedades personalizadas', ...propGroupsStore(type), ...propertyGroups(type).map((g) => g.title)].filter(Boolean))];
+  const field = (label, inner, full = false) => `<label class="field gfield${full ? ' pgrid__full' : ''}"><span>${label}</span>${inner}</label>`;
+  const q = d.query.trim().toLowerCase();
+  const rows = d.options.map((o, i) => ({ ...o, i })).filter((o) => (d.view === 'archived' ? o.hidden : !o.hidden) && (!q || o.label.toLowerCase().includes(q) || o.value.toLowerCase().includes(q)));
+  const nActive = d.options.filter((o) => !o.hidden).length;
+  const nArchived = d.options.length - nActive;
+  // Subir / Bajar se mueven entre las opciones de la misma pestaña (activas o archivadas): la primera y la última
+  // de la pestaña tienen su flecha deshabilitada aunque en el orden completo haya archivadas antes o después.
+  const sameTab = d.options.map((o, i) => ({ o, i })).filter(({ o }) => Boolean(o.hidden) === (d.view === 'archived'));
+  const firstIdx = sameTab.length ? sameTab[0].i : -1;
+  const lastIdx = sameTab.length ? sameTab[sameTab.length - 1].i : -1;
+  const optionsHtml = editable
+    ? `<div class="popts" id="popts">
+        <div class="popts__bar">
+          <div class="ptabs ptabs--sub popts__tabs">${[['active', `Activas (${nActive})`], ['archived', `Archivadas (${nArchived})`]].map(([k, l]) => `<button type="button" class="${d.view === k ? 'is-active' : ''}" data-opt-view="${k}">${l}</button>`).join('')}</div>
+          <div class="popts__tools"><div class="search search--sm popts__search"><input type="search" id="opt-q" value="${esc(d.query)}" placeholder="Buscar opciones" aria-label="Buscar opciones" /><span class="ico ico--search" aria-hidden="true"></span></div><button class="link-btn" type="button" data-act="opt-add">+ Agregar opción</button></div>
+        </div>
+        <table class="mini-table stable ptable ptable--options" data-dnd="propopts"><thead><tr><th class="phandle" aria-label="Orden"></th><th>Etiqueta</th><th>Nombre interno</th><th class="num">Se usa en</th><th></th></tr></thead><tbody>
+          ${rows.length ? rows.map((o) => `<tr data-row="${o.i}" data-opt="${esc(o.isNew ? `__nueva_${o.i}` : o.value)}"${o.isNew ? ' data-new="1"' : ''}${o.hidden ? ' class="is-archived"' : ''}>
+            <td class="phandle"><span class="card__grip popts__grip" title="Arrastrar para reordenar" aria-hidden="true">⋮⋮</span><span class="pmoves"><button type="button" class="icon-btn icon-btn--sm" data-opt-move="-1" data-i="${o.i}" ${o.i === firstIdx ? 'disabled' : ''} aria-label="Subir">↑</button><button type="button" class="icon-btn icon-btn--sm" data-opt-move="1" data-i="${o.i}" ${o.i === lastIdx ? 'disabled' : ''} aria-label="Bajar">↓</button></span></td>
+            <td><input class="popts__label" data-opt-label="${o.i}" value="${esc(o.label)}" aria-label="Etiqueta de la opción ${esc(o.value || 'nueva')}" maxlength="100" placeholder="${o.isNew ? 'Etiqueta de la opción nueva' : ''}" /></td>
+            <td class="muted popts__value">${o.isNew ? '<span class="tag tag--new">Nueva · se crea al guardar</span>' : esc(o.value)}</td>
+            <td class="num">${o.isNew ? '0' : optionUsage(records, key, o.value)}</td>
+            <td>${o.isNew ? `<button class="link-btn" type="button" data-opt-remove="${o.i}">Quitar</button>` : o.hidden ? `<button class="link-btn" type="button" data-opt-restore="${o.i}">Activar</button>` : `<button class="link-btn" type="button" data-opt-archive="${o.i}">Archivar</button>`}</td>
+          </tr>`).join('') : `<tr><td colspan="5" class="pempty pempty--row">${q ? 'Ninguna opción coincide con la búsqueda.' : d.view === 'archived' ? 'No hay opciones archivadas.' : 'Esta propiedad todavía no tiene opciones: agrega la primera.'}</td></tr>`}
+        </tbody></table>
+        <p class="muted popts__hint">Las opciones archivadas no se ofrecen al elegir; los ${esc(plural)} que ya las tienen las siguen mostrando. «Se usa en» cuenta los ${esc(plural)} con esa opción.</p>
+      </div>
+      ${field('Valor predeterminado al crear registros', `<select name="default">${[['', 'Sin valor predeterminado'], ...d.options.filter((o) => !o.hidden && !o.isNew).map((o) => [o.value, o.label])].map(([v, l]) => `<option value="${esc(v)}" ${d.default === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`)}`
+    : managed
+      ? `<p class="muted popts__managed">${esc(managed[0])}${managed[1] ? ` <a class="plink" href="${managed[1]}">Ir ahí</a>` : ''}</p>`
+      : d.kind === 'bool'
+        ? '<p class="muted popts__managed">Casilla de verificación: Sí / No.</p>'
+        : p.system ? '<p class="muted popts__managed">Solo lectura: la rellena el sistema y no tiene opciones que editar.</p>' : '';
+  const rulesHtml = p.custom
+    ? `<fieldset><legend>Reglas de validación</legend>
+        ${[['required', 'Obligatoria al crear'], ['unique', 'Valor único']].map(([k, l]) => `<label class="ocheck"><input type="checkbox" name="${k}" ${d[k] ? 'checked' : ''} /><span>${l}</span></label>`).join('')}
+        <label class="field" ${['text', 'textarea'].includes(d.kind) ? '' : 'hidden'}><span>Longitud máxima</span><input name="maxLength" type="number" min="1" step="1" value="${esc(d.maxLength)}" /></label></fieldset>
+      <fieldset><legend>Datos sensibles y control de acceso</legend>
+        ${[['sensitive', 'Dato sensible (oculto en CSV)'], ['readOnly', 'Solo lectura en fichas y listas']].map(([k, l]) => `<label class="ocheck"><input type="checkbox" name="${k}" ${d[k] ? 'checked' : ''} /><span>${l}</span></label>`).join('')}</fieldset>
+      <label class="ocheck ocheck--sm"><input type="checkbox" name="visible" ${d.visible ? 'checked' : ''} /><span><strong>Mostrar en el formulario de creación</strong><small>La propiedad se pide también al crear un registro desde el panel «Crear».</small></span></label>`
+    : `<p class="muted">Las reglas de las propiedades de Omni las fija el sistema${p.system ? ': solo lectura, la rellena el sistema' : ''}${p.required ? '; obligatoria al crear' : ''}. Las propiedades personalizadas sí las editan aquí.</p>`;
+  return `<div class="pedit">
+    <p class="pedit__back"><button class="link-btn" type="button" data-act="prop-back">‹ Propiedades de ${esc(sing)}</button></p>
+    <div class="shead pedit__head"><div><h2>${esc(d.label || p.label)}</h2><p class="muted">${esc(kindLabel)} · Nombre interno <span class="pedit__key" data-internal>${esc(key)}</span> · ${p.custom ? 'Propiedad personalizada' : 'Propiedad de Omni'}${p.system ? ' · Solo lectura (la rellena el sistema)' : ''}</p></div><span class="muted pedit__usage">Se usa en ${p.used} ${p.used === 1 ? 'registro' : 'registros'} (${p.rate.toLocaleString('es-ES', { maximumFractionDigits: 2 })}%)</span></div>
+    <form class="peditor pmanage" id="prop-editor" data-prop-key="${esc(key)}" novalidate>
+      <section class="pedit__section"><h3>Detalles</h3>
+        <div class="pgrid">
+          ${field('Etiqueta', `<input name="label" required maxlength="120" value="${esc(d.label)}" ${p.custom ? '' : 'disabled title="El nombre de las propiedades de Omni es fijo"'} />`)}
+          ${field('Nombre interno', `<input value="${esc(key)}" disabled />`)}
+          ${field('Objeto', `<input value="${esc(sing)}" disabled />`)}
+          ${field('Grupo', p.custom ? `<select name="group">${groups.map((g) => `<option ${d.group === g ? 'selected' : ''}>${esc(g)}</option>`).join('')}</select>` : `<input value="${esc(d.group)}" disabled />`)}
+          ${field('Descripción', `<input name="desc" maxlength="300" value="${esc(d.desc)}" placeholder="Para qué sirve esta propiedad" />`, true)}
+        </div>
+      </section>
+      <section class="pedit__section"><h3>Tipo de campo</h3>
+        ${p.custom ? field('Tipo de campo', `<select name="kind" id="prop-kind">${PROP_KINDS.map(([k, l]) => `<option value="${k}" ${d.kind === k ? 'selected' : ''}>${l}</option>`).join('')}</select>`) : field('Tipo de campo', `<input value="${esc(kindLabel)}" data-kind-label disabled />`)}
+        ${optionsHtml}
+      </section>
+      <section class="pedit__section"><h3>Reglas y acceso</h3>${rulesHtml}</section>
+      <div class="sform__btns gsave"><button class="btn btn--primary" type="submit">Guardar</button><button class="btn btn--ghost" type="button" data-act="prop-back">Cancelar</button></div>
+    </form>
+  </div>`;
+}
+async function savePropertyEditor(type) {
+  const key = state.propEdit;
+  const d = state.propDraft;
+  const p = propertyRows(type).find((x) => x.key === key);
+  if (!p || !d) return;
+  if (p.custom && !d.label.trim()) { toast('Escribe la etiqueta de la propiedad'); return; }
+  if (optionsEditable(type, p)) {
+    // New options take their internal name from the label (unique within the property); empty new rows are dropped.
+    const used = new Set(d.options.filter((o) => !o.isNew).map((o) => o.value));
+    d.options = d.options.map((o) => ({ ...o, label: String(o.label || '').trim() })).filter((o) => !(o.isNew && !o.label));
+    d.options.forEach((o) => {
+      if (o.isNew) { let v = o.label; let n = 2; while (used.has(v)) { v = `${o.label} ${n}`; n += 1; } o.value = v; used.add(v); delete o.isNew; }
+      if (!o.label) o.label = o.value;
+    });
+    if (d.default && !d.options.some((o) => o.value === d.default && !o.hidden)) d.default = '';
+    savePropertyOverride(type, key, { ...(propertyOverride(type, key) || {}), options: d.options.map(({ value, label, hidden }) => ({ value, label, hidden: Boolean(hidden) })), default: d.default });
+  }
+  if (!p.custom) {
+    const prev = propertyOverride(type, key) || {};
+    if ((d.desc || '') !== (p.desc || '') || prev.desc !== undefined) savePropertyOverride(type, key, { ...prev, ...(propertyOverride(type, key) || {}), desc: d.desc || '' });
+  } else {
+    const list = customProperties(type);
+    const i = list.findIndex((x) => x.key === key);
+    const previous = i >= 0 ? list[i] : {};
+    const computed = COMPUTED_KINDS.has(d.kind);
+    const prop = { ...previous, key, label: d.label.trim(), group: d.group, kind: d.kind, desc: d.desc, required: d.required && !computed && d.kind !== 'file', unique: d.unique, sensitive: d.sensitive, readOnly: d.readOnly || computed, maxLength: ['text', 'textarea'].includes(d.kind) && d.maxLength ? Number(d.maxLength) : null, visible: d.visible, options: d.kind === 'enum' ? d.options.filter((o) => !o.hidden).map((o) => o.value) : previous.options };
+    if (i >= 0) list[i] = prop; else list.push(prop);
+    try { await saveCustomProperties(type, list); } catch (e) { toast(`No se pudo guardar: ${e.message}`); return; }
+  }
+  toast('Propiedad guardada');
+  openPropertyEditor(type, key);
+  render();
 }
 function objectPipelineHtml(type) {
   if (type === 'deals') return dealPipelinesHtml();
@@ -1464,6 +1596,13 @@ function render() {
   if (state.section === 'data-properties') {
     const q = document.getElementById('props-q');
     if (q && state.propsQuery) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
+    const ed = document.getElementById('prop-editor');
+    if (ed) {
+      enhanceKindSelects(ed);
+      const oq = document.getElementById('opt-q');
+      if (oq && state.propDraft && state.propDraft.query) { oq.focus(); oq.setSelectionRange(oq.value.length, oq.value.length); }
+      if (state.propDraft && state.propDraft.focusNew) { state.propDraft.focusNew = false; ed.querySelector('tr[data-new] [data-opt-label]')?.focus(); }
+    }
   }
 }
 function openModal(title, body, foot) {
@@ -1877,6 +2016,21 @@ root.addEventListener('click', (e) => {
     render();
     return;
   }
+  const po = e.target.closest('[data-prop-open]');
+  if (po) { closeMenus(); if (openPropertyEditor(state.propsObject, po.dataset.propOpen)) render(); return; }
+  const ov = e.target.closest('[data-opt-view]');
+  if (ov && state.propDraft) { state.propDraft.view = ov.dataset.optView; render(); return; }
+  const om = e.target.closest('[data-opt-move]');
+  if (om && state.propDraft) {
+    // Subir / Bajar: swap with the neighbour of the same tab (active or archived), skipping the other tab's options.
+    const o = state.propDraft.options; const i = Number(om.dataset.i); const dir = Number(om.dataset.optMove);
+    const tab = o.map((x, idx) => ({ x, idx })).filter(({ x }) => Boolean(x.hidden) === Boolean(o[i] && o[i].hidden));
+    const pos = tab.findIndex((t) => t.idx === i); const target = tab[pos + dir];
+    if (pos >= 0 && target) { const [x] = o.splice(i, 1); o.splice(target.idx, 0, x); render(); }
+    return;
+  }
+  const oa = e.target.closest('[data-opt-archive], [data-opt-restore], [data-opt-remove]');
+  if (oa && state.propDraft) { const o = state.propDraft.options; const ds = oa.dataset; if (ds.optRemove !== undefined) o.splice(Number(ds.optRemove), 1); else { const x = o[Number(ds.optArchive ?? ds.optRestore)]; if (x) x.hidden = ds.optArchive !== undefined; } render(); return; }
   const pe = e.target.closest('[data-prop-edit]');
   if (pe) { const p = customProperties(state.propsObject).find((x) => x.key === pe.dataset.propEdit); openModal('Editar propiedad', propertyForm(state.propsObject, p), `<button class="btn btn--primary" type="button" id="prop-save">Guardar</button><button class="btn btn--ghost" type="button" data-close>Cancelar</button>`); enhanceKindSelects(document.getElementById('prop-form')); document.getElementById('prop-save').onclick = () => saveProperty(state.propsObject, p.key); return; }
   const pr = e.target.closest('[data-prop-rm]');
@@ -1887,6 +2041,8 @@ root.addEventListener('click', (e) => {
   if (!act) return;
   const a = act.dataset.act;
   closeMenus();
+  if (a === 'prop-back') { state.propEdit = null; state.propDraft = null; render(); return; }
+  if (a === 'opt-add') { if (state.propDraft) { state.propDraft.options.push({ value: '', label: '', hidden: false, isNew: true }); state.propDraft.view = 'active'; state.propDraft.query = ''; state.propDraft.focusNew = true; render(); } return; }
   if (a === 'tpipe-back') { state.tpipeEdit = null; render(); }
   else if (a === 'tstage-add') {
     const defs = ticketPipelineDefs(); const p = collectTicketPipeline(defs[state.tpipeEdit]);
@@ -2037,6 +2193,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal
 // ---------- drag-and-drop ordering of pipelines and stages (⋮⋮ handle) ----------
 let dnd = null;
 function moveRow(kind, from, to) {
+  if (kind === 'propopts') { const d = state.propDraft; if (!d) return; const [o] = d.options.splice(from, 1); d.options.splice(to, 0, o); render(); return; }
   const defs = dealPipelineDefs();
   if (kind === 'lcstages') {
     const def = collectLifecycle(lifecycleDef());
@@ -2099,6 +2256,31 @@ root.addEventListener('dragend', () => {
   dnd = null;
   clearOver();
   root.querySelectorAll('tr[draggable]').forEach((tr) => { tr.draggable = false; tr.classList.remove('is-dragging'); });
+});
+// Editor de propiedad: the draft (state.propDraft) follows every field, so re-rendering never loses what was typed.
+root.addEventListener('input', (e) => {
+  const d = state.propDraft;
+  const t = e.target;
+  if (!d || !t.closest || !t.closest('#prop-editor')) return;
+  if (t.hasAttribute('data-opt-label')) { const o = d.options[Number(t.dataset.optLabel)]; if (o) o.label = t.value; return; }
+  if (t.id === 'opt-q') { d.query = t.value; render(); return; }
+  if (t.name === 'label') d.label = t.value;
+  else if (t.name === 'desc') d.desc = t.value;
+  else if (t.name === 'maxLength') d.maxLength = t.value;
+});
+root.addEventListener('change', (e) => {
+  const d = state.propDraft;
+  const t = e.target;
+  if (!d || !t.closest || !t.closest('#prop-editor')) return;
+  if (t.name === 'kind') { d.kind = t.value; render(); return; }
+  if (t.name === 'group') d.group = t.value;
+  else if (t.name === 'default') d.default = t.value;
+  else if (['required', 'unique', 'sensitive', 'readOnly', 'visible'].includes(t.name)) d[t.name] = t.checked;
+});
+root.addEventListener('submit', (e) => {
+  if (e.target.id !== 'prop-editor') return;
+  e.preventDefault();
+  savePropertyEditor(state.propsObject);
 });
 
 render();

@@ -39,7 +39,7 @@ import {
 import { supabase } from './supabaseClient.js';
 import { currentUserName } from './auth.js';
 import { ensureAttachments, attachmentsFor, attachmentsEnabled, attachmentsStatus, uploadAttachment, removeAttachment, attachmentUrl, formatSize, MIGRATION as ATTACHMENTS_MIGRATION } from './attachments.js';
-import { propertyGroups, propertyMap } from './properties.js';
+import { propertyGroups, propertyMap, optionLabel } from './properties.js';
 const PROPERTIES = new Proxy({}, { get: (_, t) => propertyGroups(t) });
 wireLinkTooltips();
 import { openCompose, editSignature } from './compose.js';
@@ -529,6 +529,7 @@ function propValue(p, v) {
   // A file property stores the id of an attachment of this record: shown by name, opens the file.
   if (p.kind === 'file') { const att = attachmentsFor(type, id).find((a) => String(a.id) === String(v)); return att ? `<button class="link-btn" type="button" data-file-open="${esc(att.id)}">${esc(att.name)}</button>` : esc(v); }
   if (p.kind === 'datetime') return esc(formatDateTime(v));
+  if (p.kind === 'enum' && Array.isArray(p.optionDefs) && p.optionDefs.length) return esc(optionLabel(p, Array.isArray(v) ? v.join(';') : v));
   if (p.hubspot?.options.length) return esc((Array.isArray(v) ? v : String(v).split(';')).map(value => p.hubspot.options.find(o => o.value === String(value))?.label ?? value).join('; '));
   if (p.kind === 'currency') return formatMoney(v, type === 'deals' && p.key === 'amount' ? rec.deal_currency_code : undefined);
   if (p.kind === 'percent') return `${v} %`;
@@ -546,8 +547,12 @@ const CARD_KEY = `crm:${type}:cardprops`;
 const loadCard = () => (settingsLive() ? getSetting(CARD_KEY) : null) || loadJson(CARD_KEY, null);
 // System-filled properties (counters, dates, analytics, scores…) are shown but never editable on the card.
 const systemProp = (key) => Boolean(props[key] && props[key].system);
+// The record's current value stays selectable even if its option was archived (Configuración › Propiedades).
+const withCurrentOption = (choices, p, v) => (v === undefined || v === null || v === '' || choices.some((o) => String(o[0]) === String(v)) ? choices : [...choices, [v, optionLabel(p, v)]]);
 function fieldFor(key) {
   const own = cfg.fields.find((f) => f[0] === key);
+  // Opciones editadas en Configuración › Propiedades (src/property-options.js) ganan a la lista fija del campo propio.
+  if (own && own[2] === 'select' && !systemProp(key) && props[key] && props[key].overridden && props[key].choices) return [key, own[1], 'select', withCurrentOption([['', '--'], ...props[key].choices], props[key], rec[key])];
   if (own) return systemProp(key) && own[2] !== 'ro' && own[2] !== 'date-ro' ? [key, own[1], own[2] === 'date' ? 'date-ro' : 'ro'] : own;
   const p = props[key];
   if (!p) return null;
@@ -560,7 +565,7 @@ function fieldFor(key) {
   if (COMPUTED_KINDS.has(p.kind)) return [key, p.label, 'ro']; // cálculo, acumulación, sincronización: solo lectura
   if (p.kind === 'file') return [key, p.label, 'file']; // adjunto: input de archivo, se sube con attachments.js
   if (p.kind === 'user') return [key, p.label, 'select', [['', '--'], ...ownerOpts]]; // usuario: selector de propietario
-  if (['enum', 'user', 'bool'].includes(p.kind)) return [key, p.label, 'select', (p.options || []).map((o) => [o, o])];
+  if (['enum', 'user', 'bool'].includes(p.kind)) return [key, p.label, 'select', withCurrentOption(p.choices || (p.options || []).map((o) => [o, o]), p, rec[key])];
   if (p.kind === 'date' || p.kind === 'datetime') return [key, p.label, key === 'created' ? 'date-ro' : p.kind === 'datetime' ? 'datetime' : 'date'];
   if (['number', 'currency', 'percent', 'score'].includes(p.kind)) return [key, p.label, 'number'];
   if (p.kind === 'phone') return [key, p.label, 'tel'];

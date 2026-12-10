@@ -1,0 +1,1 @@
+PASS: formulario RFC duplicado contra cliente Supabase simulado; fallo de consulta bloquea alta; alta válida, obligatorio, longitud, edición propia, solo lectura, ojo y CSV. Sin escrituras remotas.

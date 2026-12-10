@@ -1,0 +1,149 @@
+[WebServer] (node:16905) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 18 tests using 1 worker
+
+(node:16907) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   1 [w1440] › tests/editor-propiedades.spec.js:26:3 › Editor de propiedad (Ajustes › Propiedades) › propiedad de selección de Omni: detalles, gestor de opciones, persistencia y ficha (5.7s)
+(node:16913) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘   2 [w1440] › tests/editor-propiedades.spec.js:117:3 › Editor de propiedad (Ajustes › Propiedades) › propiedad personalizada: etiqueta, reglas, opciones con valor predeterminado y formulario de creación (5.7s)
+(node:16918) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   3 [w1440] › tests/editor-propiedades.spec.js:154:3 › Editor de propiedad (Ajustes › Propiedades) › las propiedades gestionadas en otra pantalla lo dicen y no muestran el gestor (529ms)
+  ✓   4 [w1440] › tests/tipos-de-campo.spec.js:46:3 › Tipos de campo (Ajustes › Propiedades) › el selector muestra los 18 tipos, cada uno con su icono (594ms)
+  ✓   5 [w1440] › tests/tipos-de-campo.spec.js:66:3 › Tipos de campo (Ajustes › Propiedades) › una propiedad de cada tipo nuevo se crea, se guarda y se ve en la ficha con su control (2.8s)
+  ✓   6 [w1440] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Contactos: aparece al pasar el ratón, dice «Vista previa» y abre el panel (814ms)
+  ✓   7 [w1440] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Empresas: aparece al pasar el ratón, dice «Vista previa» y abre el panel (829ms)
+  ✓   8 [w1440] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Negocios: aparece al pasar el ratón, dice «Vista previa» y abre el panel (830ms)
+  ✓   9 [w1440] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Tickets: aparece al pasar el ratón, dice «Vista previa» y abre el panel (800ms)
+(node:16933) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  10 [w1280] › tests/editor-propiedades.spec.js:26:3 › Editor de propiedad (Ajustes › Propiedades) › propiedad de selección de Omni: detalles, gestor de opciones, persistencia y ficha (5.6s)
+(node:16939) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  11 [w1280] › tests/editor-propiedades.spec.js:117:3 › Editor de propiedad (Ajustes › Propiedades) › propiedad personalizada: etiqueta, reglas, opciones con valor predeterminado y formulario de creación (5.7s)
+(node:16944) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  12 [w1280] › tests/editor-propiedades.spec.js:154:3 › Editor de propiedad (Ajustes › Propiedades) › las propiedades gestionadas en otra pantalla lo dicen y no muestran el gestor (605ms)
+  ✓  13 [w1280] › tests/tipos-de-campo.spec.js:46:3 › Tipos de campo (Ajustes › Propiedades) › el selector muestra los 18 tipos, cada uno con su icono (592ms)
+  ✓  14 [w1280] › tests/tipos-de-campo.spec.js:66:3 › Tipos de campo (Ajustes › Propiedades) › una propiedad de cada tipo nuevo se crea, se guarda y se ve en la ficha con su control (2.8s)
+  ✓  15 [w1280] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Contactos: aparece al pasar el ratón, dice «Vista previa» y abre el panel (809ms)
+  ✓  16 [w1280] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Empresas: aparece al pasar el ratón, dice «Vista previa» y abre el panel (812ms)
+  ✓  17 [w1280] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Negocios: aparece al pasar el ratón, dice «Vista previa» y abre el panel (783ms)
+  ✓  18 [w1280] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Tickets: aparece al pasar el ratón, dice «Vista previa» y abre el panel (801ms)
+
+
+  1) [w1440] › tests/editor-propiedades.spec.js:26:3 › Editor de propiedad (Ajustes › Propiedades) › propiedad de selección de Omni: detalles, gestor de opciones, persistencia y ficha 
+
+    Error: expect(locator).toBeDisabled() failed
+
+    Locator:  locator('#prop-editor tr[data-opt="Instalador"]').locator('[data-opt-move="-1"]')
+    Expected: disabled
+    Received: enabled
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeDisabled" locator('#prop-editor tr[data-opt="Instalador"]').locator('[data-opt-move="-1"]') with timeout 5000ms
+      - waiting for locator('#prop-editor tr[data-opt="Instalador"]').locator('[data-opt-move="-1"]')
+        14 × locator resolved to <button data-i="1" type="button" data-opt-move="-1" aria-label="Subir" class="icon-btn icon-btn--sm">↑</button>
+           - unexpected value "enabled"
+
+
+      47 |     await expect(rowOf(page, 'Instalador').locator('.popts__value')).toHaveText('Instalador');
+      48 |     await expect(rowOf(page, 'Instalador').locator('td.num')).toHaveText(/^\d+$/);
+    > 49 |     await expect(rowOf(page, 'Instalador').locator('[data-opt-move="-1"]')).toBeDisabled();
+         |                                                                             ^
+      50 |     // Medidas (DESIGN.md): filas de 48px, etiqueta en línea de 40px, Guardar de 40px.
+      51 |     expect((await box(rowOf(page, 'Instalador'))).h).toBeGreaterThanOrEqual(48);
+      52 |     expect((await box(rowOf(page, 'Instalador'))).h).toBeLessThanOrEqual(50);
+        at /Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/editor-propiedades.spec.js:49:77
+
+    Error Context: test-results/editor-propiedades-Editor--5f655-ciones-persistencia-y-ficha-w1440/error-context.md
+
+  2) [w1440] › tests/editor-propiedades.spec.js:117:3 › Editor de propiedad (Ajustes › Propiedades) › propiedad personalizada: etiqueta, reglas, opciones con valor predeterminado y formulario de creación 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-act="new-prop"]').first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-act="new-prop"]').first() with timeout 5000ms
+      - waiting for locator('[data-act="new-prop"]').first()
+
+
+      10 | const openProperties = async (page, type) => {
+      11 |   await page.goto('/settings/#data-properties');
+    > 12 |   await expect(page.locator('[data-act="new-prop"]').first()).toBeVisible();
+         |                                                               ^
+      13 |   if (type) await page.locator('[data-props-object]').selectOption(type);
+      14 | };
+      15 | const openEditor = async (page, label) => {
+        at openProperties (/Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/editor-propiedades.spec.js:12:63)
+        at /Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/editor-propiedades.spec.js:136:5
+
+    Error Context: test-results/editor-propiedades-Editor--39d58-do-y-formulario-de-creación-w1440/error-context.md
+
+  3) [w1280] › tests/editor-propiedades.spec.js:26:3 › Editor de propiedad (Ajustes › Propiedades) › propiedad de selección de Omni: detalles, gestor de opciones, persistencia y ficha 
+
+    Error: expect(locator).toBeDisabled() failed
+
+    Locator:  locator('#prop-editor tr[data-opt="Instalador"]').locator('[data-opt-move="-1"]')
+    Expected: disabled
+    Received: enabled
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeDisabled" locator('#prop-editor tr[data-opt="Instalador"]').locator('[data-opt-move="-1"]') with timeout 5000ms
+      - waiting for locator('#prop-editor tr[data-opt="Instalador"]').locator('[data-opt-move="-1"]')
+        14 × locator resolved to <button data-i="1" type="button" data-opt-move="-1" aria-label="Subir" class="icon-btn icon-btn--sm">↑</button>
+           - unexpected value "enabled"
+
+
+      47 |     await expect(rowOf(page, 'Instalador').locator('.popts__value')).toHaveText('Instalador');
+      48 |     await expect(rowOf(page, 'Instalador').locator('td.num')).toHaveText(/^\d+$/);
+    > 49 |     await expect(rowOf(page, 'Instalador').locator('[data-opt-move="-1"]')).toBeDisabled();
+         |                                                                             ^
+      50 |     // Medidas (DESIGN.md): filas de 48px, etiqueta en línea de 40px, Guardar de 40px.
+      51 |     expect((await box(rowOf(page, 'Instalador'))).h).toBeGreaterThanOrEqual(48);
+      52 |     expect((await box(rowOf(page, 'Instalador'))).h).toBeLessThanOrEqual(50);
+        at /Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/editor-propiedades.spec.js:49:77
+
+    Error Context: test-results/editor-propiedades-Editor--5f655-ciones-persistencia-y-ficha-w1280/error-context.md
+
+  4) [w1280] › tests/editor-propiedades.spec.js:117:3 › Editor de propiedad (Ajustes › Propiedades) › propiedad personalizada: etiqueta, reglas, opciones con valor predeterminado y formulario de creación 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-act="new-prop"]').first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-act="new-prop"]').first() with timeout 5000ms
+      - waiting for locator('[data-act="new-prop"]').first()
+
+
+      10 | const openProperties = async (page, type) => {
+      11 |   await page.goto('/settings/#data-properties');
+    > 12 |   await expect(page.locator('[data-act="new-prop"]').first()).toBeVisible();
+         |                                                               ^
+      13 |   if (type) await page.locator('[data-props-object]').selectOption(type);
+      14 | };
+      15 | const openEditor = async (page, label) => {
+        at openProperties (/Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/editor-propiedades.spec.js:12:63)
+        at /Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/editor-propiedades.spec.js:136:5
+
+    Error Context: test-results/editor-propiedades-Editor--39d58-do-y-formulario-de-creación-w1280/error-context.md
+
+  4 failed
+    [w1440] › tests/editor-propiedades.spec.js:26:3 › Editor de propiedad (Ajustes › Propiedades) › propiedad de selección de Omni: detalles, gestor de opciones, persistencia y ficha 
+    [w1440] › tests/editor-propiedades.spec.js:117:3 › Editor de propiedad (Ajustes › Propiedades) › propiedad personalizada: etiqueta, reglas, opciones con valor predeterminado y formulario de creación 
+    [w1280] › tests/editor-propiedades.spec.js:26:3 › Editor de propiedad (Ajustes › Propiedades) › propiedad de selección de Omni: detalles, gestor de opciones, persistencia y ficha 
+    [w1280] › tests/editor-propiedades.spec.js:117:3 › Editor de propiedad (Ajustes › Propiedades) › propiedad personalizada: etiqueta, reglas, opciones con valor predeterminado y formulario de creación 
+  14 passed (39.7s)

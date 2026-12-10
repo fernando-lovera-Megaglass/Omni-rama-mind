@@ -33,7 +33,8 @@ export function ownKindOf(type, key, fallbackKind) {
 export function ownValueOptionsOf(type, key) {
   const p = cachedMap(type)[key];
   // «pipeline» never takes a static list from the catalog: assocValueOptions resolves the account's real pipelines.
-  if (key !== 'pipeline' && p && Array.isArray(p.options) && p.options.length && ['enum', 'user', 'bool'].includes(p.kind)) return p.options.map((o) => (Array.isArray(o) ? [o[1], o[1]] : [o, o]));
+  // The active options as edited in Configuración › Propiedades (`choices`), else the catalog's list.
+  if (key !== 'pipeline' && p && Array.isArray(p.options) && p.options.length && ['enum', 'user', 'bool'].includes(p.kind)) return p.choices || p.options.map((o) => (Array.isArray(o) ? [o[1], o[1]] : [o, o]));
   return assocValueOptions(type, key);
 }
 export const groupConditions = (conditions) => {

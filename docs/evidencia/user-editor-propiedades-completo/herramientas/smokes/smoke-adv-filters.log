@@ -1,0 +1,32 @@
+[adv-filters] contacts: 420 | shown: 420
+[adv-filters] drawer open: true | groups: 1 | summary: Sin condiciones todavía. Elige una propiedad del registro o de un registro asociado.
+[adv-filters] objects offered: Contacto (este registro) | Empresa asociada | Negocio asociado | Ticket asociado
+[adv-filters] operator box disabled before a property is chosen: true
+[adv-filters] phone ops: es igual a cualquiera de | no es igual a ninguno de | contiene exactamente | no contiene exactamente | comienza con | termina con | es conocido | es desconocido
+[adv-filters] phone value field: Uno o varios valores separados por ; (Boston; Chicago)
+[adv-filters] number ops: es igual a | no es igual a | es mayor que | es mayor o igual que | es menor que | es menor o igual que | está entre | no está entre | es conocido | es desconocido
+[adv-filters] between -> two inputs: 2 | type: number
+[adv-filters] date ops: es igual a | es anterior a | es posterior a | está entre | es de hace menos de (días) | es de hace más de (días) | es en menos de (días) a partir de ahora | es hoy | es ayer | es esta semana | es la semana pasada | es este mes | es el mes pasado | es este trimestre | es este año | es el año pasado | es conocido | es desconocido
+[adv-filters] date value type: date
+[adv-filters] days input: true
+[adv-filters] no value for "es este mes": true
+[adv-filters] list ops: es cualquiera de | no es ninguno de | es conocido | es desconocido | checkbox values: 8
+[adv-filters] checkbox ops: es igual a | es conocido | es desconocido | values: Sí/No
+[adv-filters] owner ops: es cualquiera de | no es ninguno de | es conocido | es desconocido | default: anyof
+[adv-filters] owner = Fernando L. -> 84 | expected: 84 | pill: 1
+[adv-filters] Y separators in group 1: 1
+[adv-filters] assoc row has label select: true | property groups: 7 | highlighted: true
+[adv-filters] state ops: es cualquiera de | no es ninguno de | es conocido | es desconocido | has Florida box: true
+[adv-filters] summary: 2 condiciones en 1 grupo · 1 por asociación
+[adv-filters] owner AND company in Florida -> 7 | expected: 7 | pill: 2
+[adv-filters] groups now: 2 | O separators: 1
+[adv-filters] no value field for "es conocido": true
+[adv-filters] (group 1) OR phone filled -> 361 | expected: 361 | pill: 3
+[adv-filters] with label Principal -> 361 | expected: 361
+[adv-filters] with label Facturación -> 360 | expected (only group 2): 360
+[adv-filters] saved conditions: own:owner:anyof:Fernando L.@g0 | companies:state:anyof:Florida@g0[Facturación] | own:phone:filled:@g1
+[adv-filters] dirty after save: false
+[adv-filters] after removing group 2: 1 group(s) | 2 condiciones en 1 grupo · 1 por asociación · 2/250 filtros (1/60 asociados)
+[adv-filters] after clear -> 420 | pill hidden: true
+[adv-filters] deals objects offered: Negocio (este registro) | Empresa asociada | Contacto asociado
+[adv-filters] OK

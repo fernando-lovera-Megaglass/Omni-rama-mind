@@ -8,7 +8,7 @@ import { addRecord, allCompanies, OWNERS, TODAY, strip, siteDomain, companyDomai
 import { supabase } from './supabaseClient.js';
 import { toast, recordToastAction } from './shell.js';
 import { authEnabled, currentUser } from './auth.js';
-import { customFieldsHtml, COUNTRIES, ownerForUser } from './create-contact.js';
+import { customFieldsHtml, COUNTRIES, ownerForUser, catalogChoices, choiceOptions } from './create-contact.js';
 import { enhanceOwnerSelects, refreshOwnerSelects } from './owner-select.js';
 import { enhancePhoneInputs, refreshPhoneInputs } from './phone.js';
 
@@ -75,8 +75,8 @@ function fieldHtml([name, label, kind, required]) {
   const req = required ? ' <span class="cc-req" aria-hidden="true">*</span>' : '';
   const lab = `<span>${label}${req}</span>`;
   if (kind === 'owner') return `<label class="field">${lab}<select name="${name}">${OWNERS.map((o) => `<option value="${esc(o)}">${esc(o)}</option>`).join('')}</select></label>`;
-  if (kind === 'country') return `<label class="field">${lab}<select name="${name}"><option value="">--</option>${COUNTRIES.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select></label>`;
-  if (kind === 'industry') return `<label class="field">${lab}<select name="${name}"><option value="">--</option>${INDUSTRIES.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select></label>`;
+  if (kind === 'country') return `<label class="field">${lab}<select name="${name}">${choiceOptions(catalogChoices('companies', name, COUNTRIES))}</select></label>`;
+  if (kind === 'industry') return `<label class="field">${lab}<select name="${name}">${choiceOptions(catalogChoices('companies', name, INDUSTRIES))}</select></label>`;
   const placeholder = name === 'domain' ? 'placeholder="ejemplo.com"' : name === 'hs_additional_domains' ? 'placeholder="filial.com; marca.com"' : '';
   return `<label class="field">${lab}<input name="${name}" type="${kind}" ${required ? 'required aria-required="true"' : ''} ${placeholder} autocomplete="off" /></label>`;
 }

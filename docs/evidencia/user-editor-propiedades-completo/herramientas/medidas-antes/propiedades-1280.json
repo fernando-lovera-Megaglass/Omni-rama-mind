@@ -1,0 +1,39 @@
+{
+  "fase": "antes",
+  "w": 1280,
+  "detalles": {
+    "title": "Tipo de Cliente",
+    "rows": [
+      "Nombre internotipo_de_cliente",
+      "TipoSelección desplegable",
+      "GrupoPropiedades personalizadas de HubSpot",
+      "OpcionesInstalador AAA, Instalador, Arquitecto, Desarrollador, Cliente Final, Fabricante de Ventanas, Proveedor, Gerenci",
+      "Usada en0 registros"
+    ],
+    "buttons": [
+      "×",
+      "Cerrar"
+    ],
+    "w": 720
+  },
+  "editar": {
+    "fields": [
+      "Etiqueta",
+      "Objeto",
+      "Grupo",
+      "Tipo de campo",
+      "Opciones (una por línea)",
+      "Descripción",
+      "Reglas de validación",
+      "Longitud máxima",
+      "Datos sensibles y control de acceso"
+    ],
+    "options": [
+      "Instalador",
+      "50 Top Glazier",
+      "Desarrollador",
+      "Arquitecto"
+    ],
+    "optionsControl": "TEXTAREA"
+  }
+}

@@ -3537,7 +3537,7 @@
   },
   {
    "id": "user-editor-propiedades-completo",
-   "status": "queued",
+   "status": "review",
    "createdAt": "2026-12-09T19:10:00",
    "requestedBy": "user",
    "title": "Editor de propiedad completo en Configuración: detalles + gestión de opciones de los select (agregar, editar, reordenar, archivar)",

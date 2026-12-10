@@ -1,0 +1,122 @@
+{
+  "fase": "despues",
+  "w": 1440,
+  "sections": [
+    "Detalles",
+    "Tipo de campo",
+    "Reglas y acceso"
+  ],
+  "kind": "Selección desplegable",
+  "table": {
+    "w": 938,
+    "h": 385
+  },
+  "th": {
+    "w": 96,
+    "h": 41
+  },
+  "td": {
+    "w": 96,
+    "h": 49
+  },
+  "rows": 7,
+  "first": [
+    {
+      "value": "Instalador",
+      "label": "Instalador",
+      "used": "0"
+    },
+    {
+      "value": "Arquitecto",
+      "label": "Arquitecto",
+      "used": "0"
+    },
+    {
+      "value": "Desarrollador",
+      "label": "Desarrollador",
+      "used": "0"
+    }
+  ],
+  "labelInput": {
+    "w": 309,
+    "h": 40
+  },
+  "moveBtn": {
+    "w": 18,
+    "h": 16
+  },
+  "grip": "",
+  "tabs": [
+    "Activas (7)",
+    "Archivadas (8)"
+  ],
+  "search": {
+    "w": 214,
+    "h": 20
+  },
+  "add": "+ Agregar opción",
+  "defaultSel": true,
+  "save": {
+    "w": 93,
+    "h": 40
+  },
+  "cancel": "Cancelar",
+  "afterMove": [
+    "Arquitecto",
+    "Instalador",
+    "Desarrollador"
+  ],
+  "archived": "Instalador",
+  "archivedTab": [
+    "Instalador AAA",
+    "Instalador",
+    "Fabricante de Ventanas",
+    "Ingeniero",
+    "Vendedor",
+    "Maquilador",
+    "Mobiliario",
+    "Herrero",
+    "Transporte"
+  ],
+  "defaultChosen": "Arquitecto",
+  "usoPais": [
+    [
+      "España",
+      "140"
+    ],
+    [
+      "México",
+      "70"
+    ],
+    [
+      "Argentina",
+      "0"
+    ],
+    [
+      "Colombia",
+      "70"
+    ],
+    [
+      "Chile",
+      "0"
+    ],
+    [
+      "Perú",
+      "0"
+    ],
+    [
+      "Portugal",
+      "70"
+    ]
+  ],
+  "recordOptions": [
+    "--",
+    "Arquitecto",
+    "Desarrollador",
+    "Cliente Final",
+    "Proveedor",
+    "Gerencia de Proyecto",
+    "Contratista",
+    "Opción de prueba"
+  ]
+}
