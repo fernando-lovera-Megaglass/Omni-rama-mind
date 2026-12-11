@@ -1,0 +1,114 @@
+
+Running 104 tests using 1 worker
+
+(node:2903) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/104] [w1440] › tests/listfoot-iconos-catalogo.spec.js:20:3 › pie de la lista de contacts: cuatro botones con iconos del catálogo
+[2/104] [w1440] › tests/listfoot-iconos-catalogo.spec.js:20:3 › pie de la lista de companies: cuatro botones con iconos del catálogo
+[3/104] [w1440] › tests/listfoot-iconos-catalogo.spec.js:20:3 › pie de la lista de deals: cuatro botones con iconos del catálogo
+[4/104] [w1440] › tests/listfoot-iconos-catalogo.spec.js:20:3 › pie de la lista de tickets: cuatro botones con iconos del catálogo
+[5/104] [w1440] › tests/listfoot-iconos-catalogo.spec.js:20:3 › pie de la lista de tasks: cuatro botones con iconos del catálogo
+[6/104] [w1440] › tests/mover-negocio-pipeline.spec.js:11:1 › ficha del negocio: Pipeline editable con un solo select; la etapa pasa a la inicial del destino
+[7/104] [w1440] › tests/mover-negocio-pipeline.spec.js:50:1 › lista de negocios: el editor de la celda Pipeline no pide etapa y la celda Etapa pasa a la inicial del destino
+[8/104] [w1440] › tests/papelera.spec.js:33:3 › Papelera con buscador interno › Contactos: borrar, buscar en la papelera, restaurar y verlo de vuelta en la lista
+[9/104] [w1440] › tests/papelera.spec.js:80:3 › Papelera con buscador interno › Contactos: Escape limpia el buscador y el panel se cierra con ✕ y con Cerrar
+[10/104] [w1440] › tests/papelera.spec.js:100:5 › Papelera con buscador interno › Empresas: el mismo buscador en la papelera, con filtro y sin resultados
+[11/104] [w1440] › tests/papelera.spec.js:100:5 › Papelera con buscador interno › Negocios: el mismo buscador en la papelera, con filtro y sin resultados
+[12/104] [w1440] › tests/papelera.spec.js:100:5 › Papelera con buscador interno › Tickets: el mismo buscador en la papelera, con filtro y sin resultados
+[13/104] [w1440] › tests/propietario-celda-inline.spec.js:13:1 › Contactos: la celda Propietario edita sobre sí misma, guarda al elegir y Esc cancela
+[14/104] [w1440] › tests/propietario-celda-inline.spec.js:72:1 › Contactos: las demás propiedades conservan el editor de celda flotante
+[15/104] [w1440] › tests/radio-crear-vista.spec.js:11:3 › «Crear vista» de contacts: radios de 16px con el color de enlace, se eligen y la vista se crea
+[16/104] [w1440] › tests/radio-crear-vista.spec.js:11:3 › «Crear vista» de companies: radios de 16px con el color de enlace, se eligen y la vista se crea
+[17/104] [w1440] › tests/radio-crear-vista.spec.js:11:3 › «Crear vista» de deals: radios de 16px con el color de enlace, se eligen y la vista se crea
+[18/104] [w1440] › tests/radio-crear-vista.spec.js:38:1 › panel «Todos los filtros» de Contactos: las casillas de «es cualquiera de» no se deforman
+[19/104] [w1440] › tests/rueda-config-centrada.spec.js:44:5 › Botones de icono redondos: glifo centrado › lista y panel de vista previa de contacts
+[20/104] [w1440] › tests/rueda-config-centrada.spec.js:44:5 › Botones de icono redondos: glifo centrado › lista y panel de vista previa de companies
+[21/104] [w1440] › tests/rueda-config-centrada.spec.js:44:5 › Botones de icono redondos: glifo centrado › lista y panel de vista previa de deals
+[22/104] [w1440] › tests/rueda-config-centrada.spec.js:44:5 › Botones de icono redondos: glifo centrado › lista y panel de vista previa de tickets
+[23/104] [w1440] › tests/rueda-config-centrada.spec.js:61:3 › Botones de icono redondos: glifo centrado › ficha de contacto: engranajes de «Acerca de» y de las tarjetas de asociación
+[24/104] [w1440] › tests/rueda-config-centrada.spec.js:72:3 › Botones de icono redondos: glifo centrado › editor de diseño: «Agregar tarjeta»
+[25/104] [w1440] › tests/selector-propiedad-filtros.spec.js:45:1 › Negocios › Todos los filtros: la fila de condición abre el selector con buscador e iconos y elige con Enter
+[26/104] [w1440] › tests/selector-propiedad-filtros.spec.js:87:1 › Negocios › propiedad de un registro asociado y «+ Agregar filtro» usan el mismo selector
+[27/104] [w1440] › tests/selector-propiedad-filtros.spec.js:114:1 › Editor de segmentos de negocios: la misma fila de condición con el selector
+[28/104] [w1440] › tests/selector-propiedad-filtros.spec.js:126:1 › Editor de columnas de negocios: icono de tipo de 16px en --c-link delante de cada propiedad
+[29/104] [w1440] › tests/selector-propietario.spec.js:55:3 › Selector de propietario ligero › ficha de contacto: trigger ligero, menú anclado, elegir cambia el valor y persiste
+[30/104] [w1440] › tests/selector-propietario.spec.js:84:3 › Selector de propietario ligero › ficha de empresa: todas las opciones con avatar; Escape y clic fuera cierran
+[31/104] [w1440] › tests/selector-propietario.spec.js:100:3 › Selector de propietario ligero › lista de contactos: «Asignar» (campo con borde) y editor de celda abren el mismo menú
+[32/104] [w1440] › tests/selector-propietario.spec.js:129:3 › Selector de propietario ligero › el buscador solo aparece con más de 8 personas
+[33/104] [w1440] › tests/timeline-actividades.spec.js:77:3 › Línea de tiempo de actividades › tarjeta «Actividades recientes»: una sola tarjeta con la línea de tiempo, grupos por fecha, estados y enlaces
+[34/104] [w1440] › tests/timeline-actividades.spec.js:116:3 › Línea de tiempo de actividades › cronología completa: el mismo componente, agrupado por fecha, y la entrada se despliega
+[35/104] [w1440] › tests/timeline-actividades.spec.js:139:3 › Línea de tiempo de actividades › panel de vista previa: la sección «Actividades recientes» usa la línea de tiempo y enlaza a la ficha
+[36/104] [w1440] › tests/tipos-de-campo.spec.js:46:3 › Tipos de campo (Ajustes › Propiedades) › el selector muestra los 18 tipos, cada uno con su icono
+[37/104] [w1440] › tests/tipos-de-campo.spec.js:66:3 › Tipos de campo (Ajustes › Propiedades) › una propiedad de cada tipo nuevo se crea, se guarda y se ve en la ficha con su control
+[38/104] [w1440] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Contactos: aparece al pasar el ratón, dice «Vista previa» y abre el panel
+[39/104] [w1440] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Empresas: aparece al pasar el ratón, dice «Vista previa» y abre el panel
+[40/104] [w1440] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Negocios: aparece al pasar el ratón, dice «Vista previa» y abre el panel
+[41/104] [w1440] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Tickets: aparece al pasar el ratón, dice «Vista previa» y abre el panel
+[42/104] [w1440] › tests/tira-metricas-borde.spec.js:12:3 › companies: la tira de métricas es una sola caja con divisores
+[43/104] [w1440] › tests/tira-metricas-borde.spec.js:12:3 › contacts: la tira de métricas es una sola caja con divisores
+[44/104] [w1440] › tests/tira-metricas-borde.spec.js:12:3 › deals: la tira de métricas es una sola caja con divisores
+[45/104] [w1440] › tests/tira-metricas-borde.spec.js:45:3 › informes: las tarjetas sueltas conservan su borde completo y su radio
+[46/104] [w1440] › tests/tira-metricas-borde.spec.js:45:3 › marketing: las tarjetas sueltas conservan su borde completo y su radio
+[47/104] [w1440] › tests/vista-previa-lateral.spec.js:22:3 › Vista previa lateral de Contactos › el icono de la fila alterna el panel y el de otra fila cambia el registro
+[48/104] [w1440] › tests/vista-previa-lateral.spec.js:66:3 › Vista previa lateral de Contactos › el panel sigue a DESIGN.md: tokens, filas, tarjetas de asociación, iconos y pie
+[49/104] [w1440] › tests/vista-previa-lateral.spec.js:156:3 › Vista previa lateral de Contactos › «Ver todos los elementos asociados» del panel abre la lista filtrada
+[50/104] [w1440] › tests/vistas-registro-por-equipo.spec.js:20:3 › Vistas de registro por equipo › «Personalizar» abre la lista de vistas; la lista sigue DESIGN.md y la predeterminada no se elimina
+[51/104] [w1440] › tests/vistas-registro-por-equipo.spec.js:60:3 › Vistas de registro por equipo › crear vista de equipo → editor → guardar → la ficha usa la vista del equipo
+[52/104] [w1440] › tests/vistas-registro-por-equipo.spec.js:118:3 › Vistas de registro por equipo › cambiar el nombre y eliminar desde el menú de acciones; el estado persiste al recargar
+(node:2972) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[53/104] [w1280] › tests/listfoot-iconos-catalogo.spec.js:20:3 › pie de la lista de contacts: cuatro botones con iconos del catálogo
+[54/104] [w1280] › tests/listfoot-iconos-catalogo.spec.js:20:3 › pie de la lista de companies: cuatro botones con iconos del catálogo
+[55/104] [w1280] › tests/listfoot-iconos-catalogo.spec.js:20:3 › pie de la lista de deals: cuatro botones con iconos del catálogo
+[56/104] [w1280] › tests/listfoot-iconos-catalogo.spec.js:20:3 › pie de la lista de tickets: cuatro botones con iconos del catálogo
+[57/104] [w1280] › tests/listfoot-iconos-catalogo.spec.js:20:3 › pie de la lista de tasks: cuatro botones con iconos del catálogo
+[58/104] [w1280] › tests/mover-negocio-pipeline.spec.js:11:1 › ficha del negocio: Pipeline editable con un solo select; la etapa pasa a la inicial del destino
+[59/104] [w1280] › tests/mover-negocio-pipeline.spec.js:50:1 › lista de negocios: el editor de la celda Pipeline no pide etapa y la celda Etapa pasa a la inicial del destino
+[60/104] [w1280] › tests/papelera.spec.js:33:3 › Papelera con buscador interno › Contactos: borrar, buscar en la papelera, restaurar y verlo de vuelta en la lista
+[61/104] [w1280] › tests/papelera.spec.js:80:3 › Papelera con buscador interno › Contactos: Escape limpia el buscador y el panel se cierra con ✕ y con Cerrar
+[62/104] [w1280] › tests/papelera.spec.js:100:5 › Papelera con buscador interno › Empresas: el mismo buscador en la papelera, con filtro y sin resultados
+[63/104] [w1280] › tests/papelera.spec.js:100:5 › Papelera con buscador interno › Negocios: el mismo buscador en la papelera, con filtro y sin resultados
+[64/104] [w1280] › tests/papelera.spec.js:100:5 › Papelera con buscador interno › Tickets: el mismo buscador en la papelera, con filtro y sin resultados
+[65/104] [w1280] › tests/propietario-celda-inline.spec.js:13:1 › Contactos: la celda Propietario edita sobre sí misma, guarda al elegir y Esc cancela
+[66/104] [w1280] › tests/propietario-celda-inline.spec.js:72:1 › Contactos: las demás propiedades conservan el editor de celda flotante
+[67/104] [w1280] › tests/radio-crear-vista.spec.js:11:3 › «Crear vista» de contacts: radios de 16px con el color de enlace, se eligen y la vista se crea
+[68/104] [w1280] › tests/radio-crear-vista.spec.js:11:3 › «Crear vista» de companies: radios de 16px con el color de enlace, se eligen y la vista se crea
+[69/104] [w1280] › tests/radio-crear-vista.spec.js:11:3 › «Crear vista» de deals: radios de 16px con el color de enlace, se eligen y la vista se crea
+[70/104] [w1280] › tests/radio-crear-vista.spec.js:38:1 › panel «Todos los filtros» de Contactos: las casillas de «es cualquiera de» no se deforman
+[71/104] [w1280] › tests/rueda-config-centrada.spec.js:44:5 › Botones de icono redondos: glifo centrado › lista y panel de vista previa de contacts
+[72/104] [w1280] › tests/rueda-config-centrada.spec.js:44:5 › Botones de icono redondos: glifo centrado › lista y panel de vista previa de companies
+[73/104] [w1280] › tests/rueda-config-centrada.spec.js:44:5 › Botones de icono redondos: glifo centrado › lista y panel de vista previa de deals
+[74/104] [w1280] › tests/rueda-config-centrada.spec.js:44:5 › Botones de icono redondos: glifo centrado › lista y panel de vista previa de tickets
+[75/104] [w1280] › tests/rueda-config-centrada.spec.js:61:3 › Botones de icono redondos: glifo centrado › ficha de contacto: engranajes de «Acerca de» y de las tarjetas de asociación
+[76/104] [w1280] › tests/rueda-config-centrada.spec.js:72:3 › Botones de icono redondos: glifo centrado › editor de diseño: «Agregar tarjeta»
+[77/104] [w1280] › tests/selector-propiedad-filtros.spec.js:45:1 › Negocios › Todos los filtros: la fila de condición abre el selector con buscador e iconos y elige con Enter
+[78/104] [w1280] › tests/selector-propiedad-filtros.spec.js:87:1 › Negocios › propiedad de un registro asociado y «+ Agregar filtro» usan el mismo selector
+[79/104] [w1280] › tests/selector-propiedad-filtros.spec.js:114:1 › Editor de segmentos de negocios: la misma fila de condición con el selector
+[80/104] [w1280] › tests/selector-propiedad-filtros.spec.js:126:1 › Editor de columnas de negocios: icono de tipo de 16px en --c-link delante de cada propiedad
+[81/104] [w1280] › tests/selector-propietario.spec.js:55:3 › Selector de propietario ligero › ficha de contacto: trigger ligero, menú anclado, elegir cambia el valor y persiste
+[82/104] [w1280] › tests/selector-propietario.spec.js:84:3 › Selector de propietario ligero › ficha de empresa: todas las opciones con avatar; Escape y clic fuera cierran
+[83/104] [w1280] › tests/selector-propietario.spec.js:100:3 › Selector de propietario ligero › lista de contactos: «Asignar» (campo con borde) y editor de celda abren el mismo menú
+[84/104] [w1280] › tests/selector-propietario.spec.js:129:3 › Selector de propietario ligero › el buscador solo aparece con más de 8 personas
+[85/104] [w1280] › tests/timeline-actividades.spec.js:77:3 › Línea de tiempo de actividades › tarjeta «Actividades recientes»: una sola tarjeta con la línea de tiempo, grupos por fecha, estados y enlaces
+[86/104] [w1280] › tests/timeline-actividades.spec.js:116:3 › Línea de tiempo de actividades › cronología completa: el mismo componente, agrupado por fecha, y la entrada se despliega
+[87/104] [w1280] › tests/timeline-actividades.spec.js:139:3 › Línea de tiempo de actividades › panel de vista previa: la sección «Actividades recientes» usa la línea de tiempo y enlaza a la ficha
+[88/104] [w1280] › tests/tipos-de-campo.spec.js:46:3 › Tipos de campo (Ajustes › Propiedades) › el selector muestra los 18 tipos, cada uno con su icono
+[89/104] [w1280] › tests/tipos-de-campo.spec.js:66:3 › Tipos de campo (Ajustes › Propiedades) › una propiedad de cada tipo nuevo se crea, se guarda y se ve en la ficha con su control
+[90/104] [w1280] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Contactos: aparece al pasar el ratón, dice «Vista previa» y abre el panel
+[91/104] [w1280] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Empresas: aparece al pasar el ratón, dice «Vista previa» y abre el panel
+[92/104] [w1280] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Negocios: aparece al pasar el ratón, dice «Vista previa» y abre el panel
+[93/104] [w1280] › tests/tipos-de-campo.spec.js:127:5 › Icono «Vista previa» en las filas de lista › Tickets: aparece al pasar el ratón, dice «Vista previa» y abre el panel
+[94/104] [w1280] › tests/tira-metricas-borde.spec.js:12:3 › companies: la tira de métricas es una sola caja con divisores
+[95/104] [w1280] › tests/tira-metricas-borde.spec.js:12:3 › contacts: la tira de métricas es una sola caja con divisores
+[96/104] [w1280] › tests/tira-metricas-borde.spec.js:12:3 › deals: la tira de métricas es una sola caja con divisores
+[97/104] [w1280] › tests/tira-metricas-borde.spec.js:45:3 › informes: las tarjetas sueltas conservan su borde completo y su radio
+[98/104] [w1280] › tests/tira-metricas-borde.spec.js:45:3 › marketing: las tarjetas sueltas conservan su borde completo y su radio
+[99/104] [w1280] › tests/vista-previa-lateral.spec.js:22:3 › Vista previa lateral de Contactos › el icono de la fila alterna el panel y el de otra fila cambia el registro
+[100/104] [w1280] › tests/vista-previa-lateral.spec.js:66:3 › Vista previa lateral de Contactos › el panel sigue a DESIGN.md: tokens, filas, tarjetas de asociación, iconos y pie
+[101/104] [w1280] › tests/vista-previa-lateral.spec.js:156:3 › Vista previa lateral de Contactos › «Ver todos los elementos asociados» del panel abre la lista filtrada
+[102/104] [w1280] › tests/vistas-registro-por-equipo.spec.js:20:3 › Vistas de registro por equipo › «Personalizar» abre la lista de vistas; la lista sigue DESIGN.md y la predeterminada no se elimina
+[103/104] [w1280] › tests/vistas-registro-por-equipo.spec.js:60:3 › Vistas de registro por equipo › crear vista de equipo → editor → guardar → la ficha usa la vista del equipo
+[104/104] [w1280] › tests/vistas-registro-por-equipo.spec.js:118:3 › Vistas de registro por equipo › cambiar el nombre y eliminar desde el menú de acciones; el estado persiste al recargar
+  104 passed (1.2m)

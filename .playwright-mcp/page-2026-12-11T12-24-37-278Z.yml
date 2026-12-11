@@ -1,0 +1,153 @@
+- generic [active] [ref=f2e1]:
+  - complementary [ref=f2e2]:
+    - link "Omni · Inicio" [ref=f2e3] [cursor=pointer]:
+      - /url: ../
+    - navigation "Principal" [ref=f2e5]:
+      - link "Marcadores" [ref=f2e6] [cursor=pointer]:
+        - /url: "#"
+      - link "Espacios" [ref=f2e11] [cursor=pointer]:
+        - /url: ../reports/
+      - link "CRM 2 sin leer" [ref=f2e15] [cursor=pointer]:
+        - /url: ../contacts/
+        - generic [ref=f2e17]: CRM
+        - generic "2 sin leer" [ref=f2e18]: "2"
+      - link "Marketing" [ref=f2e20] [cursor=pointer]:
+        - /url: ../marketing/email/
+      - link "Contenido" [ref=f2e24] [cursor=pointer]:
+        - /url: "#"
+      - link "Comercio" [ref=f2e28] [cursor=pointer]:
+        - /url: "#"
+      - link "Ventas" [ref=f2e32] [cursor=pointer]:
+        - /url: ../deals/
+      - link "Servicio" [ref=f2e36] [cursor=pointer]:
+        - /url: ../tickets/
+      - link "Automatizaciones" [ref=f2e40] [cursor=pointer]:
+        - /url: ../automation/
+      - link "Informes" [ref=f2e44] [cursor=pointer]:
+        - /url: ../reports/
+      - link "Gestión de datos" [ref=f2e48] [cursor=pointer]:
+        - /url: ../data/
+      - link "Biblioteca" [ref=f2e52] [cursor=pointer]:
+        - /url: ../templates/
+    - navigation "Más" [ref=f2e55]:
+      - link "Copilot" [ref=f2e57] [cursor=pointer]:
+        - /url: "#"
+      - link "Marketplace" [ref=f2e61] [cursor=pointer]:
+        - /url: "#"
+      - button "Expandir navegación" [ref=f2e64] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f2e65]: ›
+  - generic [ref=f2e66]:
+    - banner [ref=f2e67]:
+      - combobox "Buscar en Omni" [ref=f2e69]
+      - button "✦ Asistente de Omni" [ref=f2e71] [cursor=pointer]:
+        - generic [ref=f2e72]: ✦
+        - text: Asistente de Omni
+      - generic [ref=f2e73]:
+        - button "Mejorar" [ref=f2e74] [cursor=pointer]
+        - button "Crear" [ref=f2e77] [cursor=pointer]
+        - button "Llamadas" [ref=f2e79] [cursor=pointer]
+        - button "Marketplace" [ref=f2e81] [cursor=pointer]
+        - button "Notificaciones" [ref=f2e84] [cursor=pointer]:
+          - generic [ref=f2e86]: "2"
+        - button "Ayuda" [ref=f2e88] [cursor=pointer]
+        - button "Cambiar tema" [ref=f2e90] [cursor=pointer]
+        - link "Configuración" [ref=f2e92] [cursor=pointer]:
+          - /url: ../settings/
+        - button "M Megaglass" [ref=f2e96] [cursor=pointer]:
+          - generic [ref=f2e97]: M
+          - generic [ref=f2e98]: Megaglass
+    - main [ref=f2e100]:
+      - generic [ref=f2e102]:
+        - generic [ref=f2e103]:
+          - heading "Fragmentos 3 creados" [level=1] [ref=f2e104]:
+            - text: Fragmentos
+            - generic [ref=f2e105]: 3 creados
+          - generic [ref=f2e106]:
+            - button "Nueva carpeta" [ref=f2e107] [cursor=pointer]
+            - button "Crear fragmento" [ref=f2e108] [cursor=pointer]
+        - generic [ref=f2e109]:
+          - complementary "Carpetas" [ref=f2e110]:
+            - heading "Carpetas" [level=2] [ref=f2e111]
+            - button "Todos los fragmentos 3" [ref=f2e112] [cursor=pointer]:
+              - generic [ref=f2e113]: Todos los fragmentos
+              - generic [ref=f2e114]: "3"
+            - button "Soporte 1" [ref=f2e115] [cursor=pointer]:
+              - generic [ref=f2e116]: Soporte
+              - generic [ref=f2e117]: "1"
+            - button "Ventas 2" [ref=f2e118] [cursor=pointer]:
+              - generic [ref=f2e119]: Ventas
+              - generic [ref=f2e120]: "2"
+            - button "Sin carpeta 0" [ref=f2e121] [cursor=pointer]:
+              - generic [ref=f2e122]: Sin carpeta
+              - generic [ref=f2e123]: "0"
+          - generic [ref=f2e124]:
+            - generic [ref=f2e125]:
+              - searchbox "Buscar fragmentos" [ref=f2e128]
+              - generic "Propietario" [ref=f2e129]:
+                - button "Propietario" [ref=f2e130] [cursor=pointer]
+            - table [ref=f2e133]:
+              - rowgroup [ref=f2e134]:
+                - row [ref=f2e135]:
+                  - columnheader "Seleccionar todo" [ref=f2e136]:
+                    - checkbox "Seleccionar todo" [ref=f2e137] [cursor=pointer]
+                  - columnheader "Nombre" [ref=f2e138]:
+                    - button "Nombre" [ref=f2e139] [cursor=pointer]
+                  - columnheader "Creado por" [ref=f2e140]:
+                    - button "Creado por" [ref=f2e141] [cursor=pointer]
+                  - columnheader "Fecha de creación" [ref=f2e142]:
+                    - button "Fecha de creación" [ref=f2e143] [cursor=pointer]
+                  - columnheader "Fecha de modificación" [ref=f2e144]:
+                    - button "Fecha de modificación" [ref=f2e145] [cursor=pointer]:
+                      - text: Fecha de modificación
+                      - generic [aria-hidden] [ref=f2e146]: ↓
+              - rowgroup [ref=f2e147]:
+                - row [ref=f2e148]:
+                  - cell [ref=f2e149]:
+                    - checkbox "Seleccionar [Prueba] Plazo de instalación" [ref=f2e150] [cursor=pointer]
+                  - 'cell "[Prueba] Plazo de instalación #plazo Ventas" [ref=f2e151]':
+                    - generic [ref=f2e152]:
+                      - link "[Prueba] Plazo de instalación" [ref=f2e153] [cursor=pointer]:
+                        - /url: "?id=d3000000-0000-4000-8000-000000000003"
+                      - generic [ref=f2e154]: "#plazo"
+                      - generic [ref=f2e155]: Ventas
+                  - cell "Fernando L." [ref=f2e156]:
+                    - generic [ref=f2e157]:
+                      - generic [aria-hidden] [ref=f2e158]: FL
+                      - generic [ref=f2e159]: Fernando L.
+                  - cell "hace 13 días" [ref=f2e160]
+                  - cell "hace 9 días" [ref=f2e161]
+                - row [ref=f2e162]:
+                  - cell [ref=f2e163]:
+                    - checkbox "Seleccionar [Prueba] Horario de atención" [ref=f2e164] [cursor=pointer]
+                  - 'cell "[Prueba] Horario de atención #horario Soporte" [ref=f2e165]':
+                    - generic [ref=f2e166]:
+                      - link "[Prueba] Horario de atención" [ref=f2e167] [cursor=pointer]:
+                        - /url: "?id=d3000000-0000-4000-8000-000000000001"
+                      - generic [ref=f2e168]: "#horario"
+                      - generic [ref=f2e169]: Soporte
+                  - cell "Fernando L." [ref=f2e170]:
+                    - generic [ref=f2e171]:
+                      - generic [aria-hidden] [ref=f2e172]: FL
+                      - generic [ref=f2e173]: Fernando L.
+                  - cell "hace 20 días" [ref=f2e174]
+                  - cell "hace 10 días" [ref=f2e175]
+                - row [ref=f2e176]:
+                  - cell [ref=f2e177]:
+                    - checkbox "Seleccionar [Prueba] Garantía" [ref=f2e178] [cursor=pointer]
+                  - 'cell "[Prueba] Garantía #garantia Ventas" [ref=f2e179]':
+                    - generic [ref=f2e180]:
+                      - link "[Prueba] Garantía" [ref=f2e181] [cursor=pointer]:
+                        - /url: "?id=d3000000-0000-4000-8000-000000000002"
+                      - generic [ref=f2e182]: "#garantia"
+                      - generic [ref=f2e183]: Ventas
+                  - cell "Sofía R." [ref=f2e184]:
+                    - generic [ref=f2e185]:
+                      - generic [aria-hidden] [ref=f2e186]: SR
+                      - generic [ref=f2e187]: Sofía R.
+                  - cell "hace 17 días" [ref=f2e188]
+                  - cell "hace 12 días" [ref=f2e189]
+            - navigation "Paginación" [ref=f2e191]:
+              - button "‹ Anterior" [disabled] [ref=f2e192]
+              - button "1" [ref=f2e194] [cursor=pointer]
+              - button "Siguiente ›" [disabled] [ref=f2e195]
+              - button "25 por página" [ref=f2e197] [cursor=pointer]

@@ -1,0 +1,74 @@
+
+Running 16 tests using 1 worker
+
+(node:130) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/16] [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: informes › visual
+  1) [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: informes › visual ─────────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      182 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: informes.png
+
+    Call log:
+      - Expect "toHaveScreenshot(informes.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 182 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 182 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      141 |     test('visual', async ({ page }) => {
+      142 |       await open(page, route);
+    > 143 |       await expect(page).toHaveScreenshot(`${route.id}.png`, { fullPage: false, animations: 'disabled', caret: 'hide' });
+          |                          ^
+      144 |     });
+      145 |
+      146 |     test('funcional: botones y enlaces responden, sin errores en consola', async ({ page, context }) => {
+        at /Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/pantallas.spec.js:143:26
+
+    attachment #1: informes (image/png) ────────────────────────────────────────────────────────────
+    Expected: tests/pantallas.spec.js-snapshots/informes-w1440-darwin.png
+    Received: test-results/pantallas-Pantalla-informes-visual-w1440/informes-actual.png
+    Diff:     test-results/pantallas-Pantalla-informes-visual-w1440/informes-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/pantallas-Pantalla-informes-visual-w1440/error-context.md
+
+
+(node:135) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[2/16] [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: informes › funcional: botones y enlaces responden, sin errores en consola
+[3/16] [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: contactos-ficha › visual
+[4/16] [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: contactos-ficha › funcional: botones y enlaces responden, sin errores en consola
+[5/16] [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: empresas-lista › visual
+[6/16] [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: empresas-lista › funcional: botones y enlaces responden, sin errores en consola
+[7/16] [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: empresas-ficha › visual
+[8/16] [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: empresas-ficha › funcional: botones y enlaces responden, sin errores en consola
+(node:271) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[9/16] [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: informes › visual
+[10/16] [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: informes › funcional: botones y enlaces responden, sin errores en consola
+[11/16] [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: contactos-ficha › visual
+[12/16] [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: contactos-ficha › funcional: botones y enlaces responden, sin errores en consola
+[13/16] [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: empresas-lista › visual
+[14/16] [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: empresas-lista › funcional: botones y enlaces responden, sin errores en consola
+[15/16] [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: empresas-ficha › visual
+[16/16] [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: empresas-ficha › funcional: botones y enlaces responden, sin errores en consola
+  1 failed
+    [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: informes › visual ──────────────────────────
+  15 passed (2.9m)

@@ -1,0 +1,258 @@
+- generic [active] [ref=f1e1]:
+  - complementary [ref=f1e2]:
+    - link "Omni · Inicio" [ref=f1e3] [cursor=pointer]:
+      - /url: ../../
+    - navigation "Principal" [ref=f1e5]:
+      - link "Marcadores" [ref=f1e6] [cursor=pointer]:
+        - /url: "#"
+      - link "Espacios" [ref=f1e11] [cursor=pointer]:
+        - /url: ../../reports/
+      - link "CRM 3 sin leer" [ref=f1e15] [cursor=pointer]:
+        - /url: ../../contacts/
+        - generic [ref=f1e17]: CRM
+        - generic "3 sin leer" [ref=f1e18]: "3"
+      - link "Marketing" [ref=f1e20] [cursor=pointer]:
+        - /url: ../../marketing/email/
+      - link "Contenido" [ref=f1e24] [cursor=pointer]:
+        - /url: "#"
+      - link "Comercio" [ref=f1e28] [cursor=pointer]:
+        - /url: "#"
+      - link "Ventas" [ref=f1e32] [cursor=pointer]:
+        - /url: ../../deals/
+      - link "Servicio" [ref=f1e36] [cursor=pointer]:
+        - /url: ../../tickets/
+      - link "Automatizaciones" [ref=f1e40] [cursor=pointer]:
+        - /url: ../../automation/
+      - link "Informes" [ref=f1e44] [cursor=pointer]:
+        - /url: ../../reports/
+      - link "Gestión de datos" [ref=f1e48] [cursor=pointer]:
+        - /url: ../../data/
+      - link "Biblioteca" [ref=f1e52] [cursor=pointer]:
+        - /url: ../../templates/
+    - navigation "Más" [ref=f1e55]:
+      - link "Copilot" [ref=f1e57] [cursor=pointer]:
+        - /url: "#"
+      - link "Marketplace" [ref=f1e61] [cursor=pointer]:
+        - /url: "#"
+      - button "Expandir navegación" [ref=f1e64] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f1e65]: ›
+  - generic [ref=f1e66]:
+    - banner [ref=f1e67]:
+      - combobox "Buscar en Omni" [ref=f1e69]
+      - button "✦ Asistente de Omni" [ref=f1e71] [cursor=pointer]:
+        - generic [ref=f1e72]: ✦
+        - text: Asistente de Omni
+      - generic [ref=f1e73]:
+        - button "Mejorar" [ref=f1e74] [cursor=pointer]
+        - button "Crear" [ref=f1e77] [cursor=pointer]
+        - button "Llamadas" [ref=f1e79] [cursor=pointer]
+        - button "Marketplace" [ref=f1e81] [cursor=pointer]
+        - button "Notificaciones" [ref=f1e84] [cursor=pointer]:
+          - generic [ref=f1e86]: "2"
+        - button "Ayuda" [ref=f1e88] [cursor=pointer]
+        - button "Cambiar tema" [ref=f1e90] [cursor=pointer]
+        - link "Configuración" [ref=f1e92] [cursor=pointer]:
+          - /url: ../../settings/
+        - button "M Megaglass" [ref=f1e96] [cursor=pointer]:
+          - generic [ref=f1e97]: M
+          - generic [ref=f1e98]: Megaglass
+    - main [ref=f1e100]:
+      - generic [ref=f1e101]:
+        - generic [ref=f1e102]:
+          - generic [ref=f1e103]:
+            - generic [aria-hidden] [ref=f1e104]: Información
+            - button "Contraer columna izquierda" [expanded] [ref=f1e105] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f1e106]: ‹
+          - generic [ref=f1e107]:
+            - generic [ref=f1e108]:
+              - generic [ref=f1e109]:
+                - link "‹ Tickets" [ref=f1e110] [cursor=pointer]:
+                  - /url: ../../tickets/
+                - button "Acciones" [ref=f1e112] [cursor=pointer]
+              - generic [ref=f1e114]:
+                - generic [ref=f1e115]: CR
+                - generic [ref=f1e116]:
+                  - heading [level=1] [ref=f1e117]:
+                    - text: Cristal roto en entrega
+                    - button "Editar nombre" [ref=f1e118] [cursor=pointer]: ✎
+                  - paragraph [ref=f1e119]: Sin Contactar · Prioridad baja
+                  - paragraph
+                  - paragraph
+              - generic [ref=f1e120]:
+                - button "Nota" [ref=f1e121] [cursor=pointer]
+                - button "Correo" [ref=f1e126] [cursor=pointer]
+                - button "Llamar" [ref=f1e131] [cursor=pointer]
+                - button "Tarea" [ref=f1e135] [cursor=pointer]
+                - button "Reunión" [ref=f1e140] [cursor=pointer]
+                - button "Más" [ref=f1e146] [cursor=pointer]
+            - generic [ref=f1e153]:
+              - generic "Arrastrar para mover la tarjeta" [ref=f1e154]: ⋮⋮
+              - generic [ref=f1e155]:
+                - button "⌄ Acerca de este objeto" [ref=f1e156] [cursor=pointer]:
+                  - generic [ref=f1e157]: ⌄
+                  - generic [ref=f1e158]: Acerca de este objeto
+                - generic [ref=f1e159]:
+                  - button "Acciones" [ref=f1e161] [cursor=pointer]
+                  - button "Personalizar la tarjeta" [ref=f1e163] [cursor=pointer]
+              - generic [ref=f1e165]:
+                - generic [ref=f1e166]:
+                  - term [ref=f1e167]: Estado del ticket
+                  - definition [ref=f1e168]:
+                    - text: Sin Contactar
+                    - button "Editar Estado del ticket" [ref=f1e169] [cursor=pointer]: ✎
+                - generic [ref=f1e170]:
+                  - term [ref=f1e171]: Prioridad
+                  - definition [ref=f1e172]:
+                    - text: Baja
+                    - button "Editar Prioridad" [ref=f1e173] [cursor=pointer]: ✎
+                - generic [ref=f1e174]:
+                  - term [ref=f1e175]: Propietario del ticket
+                  - definition [ref=f1e176]:
+                    - generic [ref=f1e177]:
+                      - generic [aria-hidden] [ref=f1e178]: FL
+                      - generic [ref=f1e179]: Fernando L.
+                    - button "Editar Propietario del ticket" [ref=f1e180] [cursor=pointer]: ✎
+                - generic [ref=f1e181]:
+                  - term [ref=f1e182]: Fuente
+                  - definition [ref=f1e183]:
+                    - text: Correo
+                    - button "Editar Fuente" [ref=f1e184] [cursor=pointer]: ✎
+                - generic [ref=f1e185]:
+                  - term [ref=f1e186]: Descripción
+                  - definition [ref=f1e187]:
+                    - text: El cliente indica el problema y solicita una respuesta en las próximas 48 horas.
+                    - button "Editar Descripción" [ref=f1e188] [cursor=pointer]: ✎
+                - generic [ref=f1e189]:
+                  - term [ref=f1e190]: Pipeline
+                  - definition [ref=f1e191]:
+                    - text: Cotizaciones Proyectos
+                    - button "Editar Pipeline" [ref=f1e192] [cursor=pointer]: ✎
+                - generic [ref=f1e193]:
+                  - term [ref=f1e194]: Fecha de creación
+                  - definition [ref=f1e195]: 7 nov 2026
+                - generic [ref=f1e196]:
+                  - term [ref=f1e197]: Municipio
+                  - definition [ref=f1e198]:
+                    - generic [ref=f1e199]: "--"
+                    - button "Editar Municipio" [ref=f1e200] [cursor=pointer]: ✎
+                - generic [ref=f1e201]:
+                  - term [ref=f1e202]: Vendedor solicitante
+                  - definition [ref=f1e203]:
+                    - generic [ref=f1e204]: "--"
+                    - button "Editar Vendedor solicitante" [ref=f1e205] [cursor=pointer]: ✎
+              - paragraph [ref=f1e206]:
+                - button "Ver todas las propiedades" [ref=f1e207] [cursor=pointer]
+                - button "Personalizar" [ref=f1e208] [cursor=pointer]
+        - generic [ref=f1e209]:
+          - tablist [ref=f1e210]:
+            - tab "Información destacada" [ref=f1e211] [cursor=pointer]
+            - tab "Descripción" [ref=f1e212] [cursor=pointer]
+            - tab "Actividades" [ref=f1e213] [cursor=pointer]
+            - tab "Información avanzada" [ref=f1e214] [cursor=pointer]
+            - button "⚙ Personalizar" [ref=f1e215] [cursor=pointer]
+          - generic [ref=f1e216]:
+            - generic [ref=f1e217]:
+              - generic [ref=f1e218]:
+                - button "Sin Contactar" [ref=f1e219] [cursor=pointer]
+                - button "Primer contacto" [ref=f1e220] [cursor=pointer]
+                - button "Asignado a un Vendedor" [ref=f1e221] [cursor=pointer]
+                - button "Generación de cotizacion" [ref=f1e222] [cursor=pointer]
+                - button "Instalación (S.A.C.A.)" [ref=f1e223] [cursor=pointer]
+                - button "Generación de Negocio" [ref=f1e224] [cursor=pointer]
+                - button "Cerrado" [ref=f1e225] [cursor=pointer]
+              - paragraph [ref=f1e226]: Pipeline «Cotizaciones Proyectos» · 6 estados abiertos y 1 cerrado
+            - generic [ref=f1e227]:
+              - heading "Vista general" [level=2] [ref=f1e228]
+              - generic [ref=f1e229]:
+                - generic "Arrastrar para mover la tarjeta" [ref=f1e230]: ⋮⋮
+                - generic [ref=f1e231]:
+                  - heading "Resumen de tickets" [level=3] [ref=f1e232]
+                  - generic [ref=f1e233]:
+                    - generic [ref=f1e234]: Datos del registro
+                    - button "Configurar" [ref=f1e235] [cursor=pointer]: ⚙
+                - generic [ref=f1e236]:
+                  - generic [ref=f1e237]:
+                    - text: Generado 9 de diciembre de 2026 04:29
+                    - button "Regenerar" [ref=f1e238] [cursor=pointer]: ↻
+                  - paragraph [ref=f1e239]: "Registro: Cristal roto en entrega."
+                  - paragraph [ref=f1e240]: "Fecha de creación: 7 nov 2026."
+                  - paragraph [ref=f1e241]: "Propietario: Fernando L.."
+                  - paragraph [ref=f1e242]: Sin datos suficientes todavía
+                  - generic [ref=f1e243]:
+                    - generic [ref=f1e244]: Propiedades y cronología del registro
+                    - button "Útil" [ref=f1e247] [cursor=pointer]
+                    - button "No útil" [ref=f1e251] [cursor=pointer]
+                    - button "Copiar" [ref=f1e256] [cursor=pointer]
+                  - button "✦ Hacer una pregunta" [ref=f1e260] [cursor=pointer]
+              - generic [ref=f1e261]:
+                - generic "Arrastrar para mover la tarjeta" [ref=f1e262]: ⋮⋮
+                - generic [ref=f1e263]:
+                  - heading "Actividades recientes" [level=3] [ref=f1e264]
+                  - generic [ref=f1e265]: Datos del registro
+                - list [ref=f1e268]:
+                  - listitem [ref=f1e269]: Noviembre 2026
+                  - listitem [ref=f1e270]:
+                    - generic [ref=f1e275]:
+                      - link "Registro creado" [ref=f1e277] [cursor=pointer]:
+                        - /url: "#activity=%3A1794031200000%3Acreated"
+                      - generic [ref=f1e278]:
+                        - generic [ref=f1e279]: 7 nov 2026
+                        - generic [ref=f1e280]: · Sistema
+              - heading "Salud" [level=2] [ref=f1e281]
+              - generic [ref=f1e282]:
+                - generic "Arrastrar para mover la tarjeta" [ref=f1e283]: ⋮⋮
+                - heading "Sentimiento" [level=3] [ref=f1e285]
+                - paragraph [ref=f1e286]: Sin datos suficientes todavía
+              - generic [ref=f1e287]:
+                - generic "Arrastrar para mover la tarjeta" [ref=f1e288]: ⋮⋮
+                - heading "Desafíos" [level=3] [ref=f1e290]
+                - paragraph [ref=f1e291]: Sin datos suficientes todavía
+              - generic [ref=f1e292]:
+                - generic "Arrastrar para mover la tarjeta" [ref=f1e293]: ⋮⋮
+                - heading "Comentarios positivos" [level=3] [ref=f1e295]
+                - paragraph [ref=f1e296]: Sin datos suficientes todavía
+              - heading "Calidad de los datos" [level=2] [ref=f1e297]
+              - generic [ref=f1e298]:
+                - generic "Arrastrar para mover la tarjeta" [ref=f1e299]: ⋮⋮
+                - heading "Datos faltantes" [level=3] [ref=f1e300]
+                - paragraph [ref=f1e301]:
+                  - text: Faltan
+                  - strong [ref=f1e302]: "2"
+                  - text: "datos en este registro:"
+                - list [ref=f1e303]:
+                  - listitem [ref=f1e304]:
+                    - button "Municipio +" [ref=f1e305] [cursor=pointer]
+                  - listitem [ref=f1e306]:
+                    - button "Vendedor solicitante +" [ref=f1e307] [cursor=pointer]
+              - generic [ref=f1e308]:
+                - generic "Arrastrar para mover la tarjeta" [ref=f1e309]: ⋮⋮
+                - heading "Registros duplicados" [level=3] [ref=f1e310]
+                - paragraph [ref=f1e311]:
+                  - text: Se han encontrado
+                  - strong [ref=f1e312]: "5"
+                  - text: "posibles duplicados:"
+                - list [ref=f1e313]:
+                  - listitem [ref=f1e314]:
+                    - link "Cristal roto en entrega" [ref=f1e315] [cursor=pointer]:
+                      - /url: ./?id=13
+                    - button "Fusionar" [ref=f1e316] [cursor=pointer]
+                  - listitem [ref=f1e317]:
+                    - link "Cristal roto en entrega" [ref=f1e318] [cursor=pointer]:
+                      - /url: ./?id=25
+                    - button "Fusionar" [ref=f1e319] [cursor=pointer]
+                  - listitem [ref=f1e320]:
+                    - link "Cristal roto en entrega" [ref=f1e321] [cursor=pointer]:
+                      - /url: ./?id=37
+                    - button "Fusionar" [ref=f1e322] [cursor=pointer]
+                  - listitem [ref=f1e323]:
+                    - link "Cristal roto en entrega" [ref=f1e324] [cursor=pointer]:
+                      - /url: ./?id=49
+                    - button "Fusionar" [ref=f1e325] [cursor=pointer]
+                  - listitem [ref=f1e326]:
+                    - link "Cristal roto en entrega" [ref=f1e327] [cursor=pointer]:
+                      - /url: ./?id=61
+                    - button "Fusionar" [ref=f1e328] [cursor=pointer]
+        - generic [ref=f1e330]:
+          - button "Expandir columna derecha" [ref=f1e331] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f1e332]: ‹
+          - generic [aria-hidden] [ref=f1e333]: Asociaciones

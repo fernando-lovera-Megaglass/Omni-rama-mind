@@ -1,0 +1,25 @@
+
+Running 16 tests using 1 worker
+
+(node:94588) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: secuencia-crear › visual (797ms)
+  ✓   2 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: secuencia-crear › funcional: botones y enlaces responden, sin errores en consola (11.6s)
+  ✓   3 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: workflows › visual (867ms)
+  ✓   4 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: workflows › funcional: botones y enlaces responden, sin errores en consola (15.5s)
+  ✓   5 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: workflow-editor › visual (791ms)
+  ✓   6 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: workflow-editor › funcional: botones y enlaces responden, sin errores en consola (10.1s)
+  ✓   7 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: workflow-crear › visual (829ms)
+  ✓   8 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: workflow-crear › funcional: botones y enlaces responden, sin errores en consola (3.4s)
+(node:94601) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   9 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: secuencia-crear › visual (793ms)
+  ✓  10 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: secuencia-crear › funcional: botones y enlaces responden, sin errores en consola (11.7s)
+  ✓  11 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: workflows › visual (854ms)
+  ✓  12 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: workflows › funcional: botones y enlaces responden, sin errores en consola (15.5s)
+  ✓  13 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: workflow-editor › visual (783ms)
+  ✓  14 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: workflow-editor › funcional: botones y enlaces responden, sin errores en consola (10.0s)
+  ✓  15 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: workflow-crear › visual (804ms)
+  ✓  16 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: workflow-crear › funcional: botones y enlaces responden, sin errores en consola (3.4s)
+
+  16 passed (1.5m)

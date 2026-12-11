@@ -1,0 +1,14 @@
+
+Running 4 tests using 1 worker
+
+(node:2020) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/4] [w1440] › tests/contactos.spec.js:12:3 › Contactos — lista › visual
+[2/4] [w1440] › tests/contactos.spec.js:22:3 › Contactos — lista › funcional: buscar y abrir un contacto
+(node:2027) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[3/4] [w1280] › tests/contactos.spec.js:12:3 › Contactos — lista › visual
+[4/4] [w1280] › tests/contactos.spec.js:22:3 › Contactos — lista › funcional: buscar y abrir un contacto
+  4 passed (3.3s)

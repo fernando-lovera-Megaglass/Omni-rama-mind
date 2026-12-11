@@ -1,0 +1,163 @@
+- generic [active] [ref=f4e1]:
+  - complementary [ref=f4e2]:
+    - link "Omni · Inicio" [ref=f4e3] [cursor=pointer]:
+      - /url: ../
+    - navigation "Principal" [ref=f4e5]:
+      - link "Marcadores" [ref=f4e6] [cursor=pointer]:
+        - /url: "#"
+      - link "Espacios" [ref=f4e11] [cursor=pointer]:
+        - /url: ../reports/
+      - link "CRM 2 sin leer" [ref=f4e15] [cursor=pointer]:
+        - /url: ../contacts/
+        - generic [ref=f4e17]: CRM
+        - generic "2 sin leer" [ref=f4e18]: "2"
+      - link "Marketing" [ref=f4e20] [cursor=pointer]:
+        - /url: ../marketing/email/
+      - link "Contenido" [ref=f4e24] [cursor=pointer]:
+        - /url: "#"
+      - link "Comercio" [ref=f4e28] [cursor=pointer]:
+        - /url: "#"
+      - link "Ventas" [ref=f4e32] [cursor=pointer]:
+        - /url: ../deals/
+      - link "Servicio" [ref=f4e36] [cursor=pointer]:
+        - /url: ../tickets/
+      - link "Automatizaciones" [ref=f4e40] [cursor=pointer]:
+        - /url: ../automation/
+      - link "Informes" [ref=f4e44] [cursor=pointer]:
+        - /url: ../reports/
+      - link "Gestión de datos" [ref=f4e48] [cursor=pointer]:
+        - /url: ../data/
+      - link "Biblioteca" [ref=f4e52] [cursor=pointer]:
+        - /url: ../templates/
+    - navigation "Más" [ref=f4e55]:
+      - link "Copilot" [ref=f4e57] [cursor=pointer]:
+        - /url: "#"
+      - link "Marketplace" [ref=f4e61] [cursor=pointer]:
+        - /url: "#"
+      - button "Expandir navegación" [ref=f4e64] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f4e65]: ›
+  - generic [ref=f4e66]:
+    - banner [ref=f4e67]:
+      - combobox "Buscar en Omni" [ref=f4e69]
+      - button "✦ Asistente de Omni" [ref=f4e71] [cursor=pointer]:
+        - generic [ref=f4e72]: ✦
+        - text: Asistente de Omni
+      - generic [ref=f4e73]:
+        - button "Mejorar" [ref=f4e74] [cursor=pointer]
+        - button "Crear" [ref=f4e77] [cursor=pointer]
+        - button "Llamadas" [ref=f4e79] [cursor=pointer]
+        - button "Marketplace" [ref=f4e81] [cursor=pointer]
+        - button "Notificaciones" [ref=f4e84] [cursor=pointer]:
+          - generic [ref=f4e86]: "2"
+        - button "Ayuda" [ref=f4e88] [cursor=pointer]
+        - button "Cambiar tema" [ref=f4e90] [cursor=pointer]
+        - link "Configuración" [ref=f4e92] [cursor=pointer]:
+          - /url: ../settings/
+        - button "M Megaglass" [ref=f4e96] [cursor=pointer]:
+          - generic [ref=f4e97]: M
+          - generic [ref=f4e98]: Megaglass
+    - main [ref=f4e100]:
+      - generic [ref=f4e102]:
+        - generic [ref=f4e103]:
+          - heading "Plantillas de mensaje 3 creados" [level=1] [ref=f4e104]:
+            - text: Plantillas de mensaje
+            - generic [ref=f4e105]: 3 creados
+          - generic [ref=f4e106]:
+            - button "Nueva carpeta" [ref=f4e107] [cursor=pointer]
+            - button "Analizar" [ref=f4e108] [cursor=pointer]
+            - button "Exportar" [ref=f4e109] [cursor=pointer]
+            - button "Nueva plantilla" [ref=f4e111] [cursor=pointer]
+        - generic [ref=f4e113]:
+          - complementary "Carpetas" [ref=f4e114]:
+            - heading "Carpetas" [level=2] [ref=f4e115]
+            - button "Todas las plantillas 3" [ref=f4e116] [cursor=pointer]:
+              - generic [ref=f4e117]: Todas las plantillas
+              - generic [ref=f4e118]: "3"
+            - button "Soporte 1" [ref=f4e119] [cursor=pointer]:
+              - generic [ref=f4e120]: Soporte
+              - generic [ref=f4e121]: "1"
+            - button "Ventas 2" [ref=f4e122] [cursor=pointer]:
+              - generic [ref=f4e123]: Ventas
+              - generic [ref=f4e124]: "2"
+            - button "Sin carpeta 0" [ref=f4e125] [cursor=pointer]:
+              - generic [ref=f4e126]: Sin carpeta
+              - generic [ref=f4e127]: "0"
+          - generic [ref=f4e128]:
+            - generic [ref=f4e129]:
+              - searchbox "Buscar en plantillas" [ref=f4e132]
+              - generic "Propietario" [ref=f4e133]:
+                - button "Propietario" [ref=f4e134] [cursor=pointer]
+            - table [ref=f4e137]:
+              - rowgroup [ref=f4e138]:
+                - row [ref=f4e139]:
+                  - columnheader "Seleccionar todo" [ref=f4e140]:
+                    - checkbox "Seleccionar todo" [ref=f4e141] [cursor=pointer]
+                  - columnheader "Nombre" [ref=f4e142]:
+                    - button "Nombre" [ref=f4e143] [cursor=pointer]
+                  - columnheader "Veces utilizada" [ref=f4e144]:
+                    - button "Veces utilizada" [ref=f4e145] [cursor=pointer]
+                  - columnheader "Último uso" [ref=f4e146]:
+                    - button "Último uso" [ref=f4e147] [cursor=pointer]
+                  - columnheader "Propietario" [ref=f4e148]:
+                    - button "Propietario" [ref=f4e149] [cursor=pointer]
+                  - columnheader "Fecha de creación" [ref=f4e150]:
+                    - button "Fecha de creación" [ref=f4e151] [cursor=pointer]
+                  - columnheader "Fecha de modificación" [ref=f4e152]:
+                    - button "Fecha de modificación" [ref=f4e153] [cursor=pointer]:
+                      - text: Fecha de modificación
+                      - generic [aria-hidden] [ref=f4e154]: ↓
+              - rowgroup [ref=f4e155]:
+                - row [ref=f4e156]:
+                  - cell [ref=f4e157]:
+                    - checkbox "Seleccionar [Prueba] Confirmación de visita técnica" [ref=f4e158] [cursor=pointer]
+                  - cell "[Prueba] Confirmación de visita técnica Privado Soporte" [ref=f4e159]:
+                    - generic [ref=f4e160]:
+                      - link "[Prueba] Confirmación de visita técnica" [ref=f4e161] [cursor=pointer]:
+                        - /url: "?id=d1000000-0000-4000-8000-000000000003"
+                      - generic [ref=f4e162]: Privado
+                      - generic [ref=f4e163]: Soporte
+                  - cell "0" [ref=f4e164]
+                  - cell "Nunca" [ref=f4e165]
+                  - cell "Fernando L." [ref=f4e166]:
+                    - generic [ref=f4e167]:
+                      - generic [aria-hidden] [ref=f4e168]: FL
+                      - generic [ref=f4e169]: Fernando L.
+                  - cell "27 nov 2026" [ref=f4e170]
+                  - cell "2 dic 2026" [ref=f4e171]
+                - row [ref=f4e172]:
+                  - cell [ref=f4e173]:
+                    - checkbox "Seleccionar [Prueba] Seguimiento de propuesta" [ref=f4e174] [cursor=pointer]
+                  - cell "[Prueba] Seguimiento de propuesta Ventas" [ref=f4e175]:
+                    - generic [ref=f4e176]:
+                      - link "[Prueba] Seguimiento de propuesta" [ref=f4e177] [cursor=pointer]:
+                        - /url: "?id=d1000000-0000-4000-8000-000000000001"
+                      - generic [ref=f4e178]: Ventas
+                  - cell "0" [ref=f4e179]
+                  - cell "Nunca" [ref=f4e180]
+                  - cell "Fernando L." [ref=f4e181]:
+                    - generic [ref=f4e182]:
+                      - generic [aria-hidden] [ref=f4e183]: FL
+                      - generic [ref=f4e184]: Fernando L.
+                  - cell "13 nov 2026" [ref=f4e185]
+                  - cell "30 nov 2026" [ref=f4e186]
+                - row [ref=f4e187]:
+                  - cell [ref=f4e188]:
+                    - checkbox "Seleccionar [Prueba] Presentación de Megaglass" [ref=f4e189] [cursor=pointer]
+                  - cell "[Prueba] Presentación de Megaglass Ventas" [ref=f4e190]:
+                    - generic [ref=f4e191]:
+                      - link "[Prueba] Presentación de Megaglass" [ref=f4e192] [cursor=pointer]:
+                        - /url: "?id=d1000000-0000-4000-8000-000000000002"
+                      - generic [ref=f4e193]: Ventas
+                  - cell "0" [ref=f4e194]
+                  - cell "Nunca" [ref=f4e195]
+                  - cell "Sofía R." [ref=f4e196]:
+                    - generic [ref=f4e197]:
+                      - generic [aria-hidden] [ref=f4e198]: SR
+                      - generic [ref=f4e199]: Sofía R.
+                  - cell "18 nov 2026" [ref=f4e200]
+                  - cell "25 nov 2026" [ref=f4e201]
+            - navigation "Paginación" [ref=f4e203]:
+              - button "‹ Anterior" [disabled] [ref=f4e204]
+              - button "1" [ref=f4e206] [cursor=pointer]
+              - button "Siguiente ›" [disabled] [ref=f4e207]
+              - button "25 por página" [ref=f4e209] [cursor=pointer]

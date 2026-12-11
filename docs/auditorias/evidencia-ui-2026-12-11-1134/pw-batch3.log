@@ -1,0 +1,90 @@
+
+Running 32 tests using 1 worker
+
+(node:1540) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/32] [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: datos › visual
+[2/32] [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: datos › funcional: botones y enlaces responden, sin errores en consola
+[3/32] [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: datos-importar › visual
+[4/32] [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: datos-importar › funcional: botones y enlaces responden, sin errores en consola
+[5/32] [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: segmentos › visual
+[6/32] [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: segmentos › funcional: botones y enlaces responden, sin errores en consola
+[7/32] [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: segmento-crear › visual
+[8/32] [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: segmento-crear › funcional: botones y enlaces responden, sin errores en consola
+[9/32] [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: bandeja › visual
+[10/32] [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: bandeja › funcional: botones y enlaces responden, sin errores en consola
+[11/32] [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: llamadas › visual
+[12/32] [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: llamadas › funcional: botones y enlaces responden, sin errores en consola
+[13/32] [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: marketing-preferencias › visual
+[14/32] [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: marketing-preferencias › funcional: botones y enlaces responden, sin errores en consola
+[15/32] [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: marketing-correo › visual
+[16/32] [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: marketing-correo › funcional: botones y enlaces responden, sin errores en consola
+(node:1580) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[17/32] [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: datos › visual
+[18/32] [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: datos › funcional: botones y enlaces responden, sin errores en consola
+[19/32] [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: datos-importar › visual
+  1) [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: datos-importar › visual ───────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      388 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: datos-importar.png
+
+    Call log:
+      - Expect "toHaveScreenshot(datos-importar.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 388 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 388 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      141 |     test('visual', async ({ page }) => {
+      142 |       await open(page, route);
+    > 143 |       await expect(page).toHaveScreenshot(`${route.id}.png`, { fullPage: false, animations: 'disabled', caret: 'hide' });
+          |                          ^
+      144 |     });
+      145 |
+      146 |     test('funcional: botones y enlaces responden, sin errores en consola', async ({ page, context }) => {
+        at /Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/pantallas.spec.js:143:26
+
+    attachment #1: datos-importar (image/png) ──────────────────────────────────────────────────────
+    Expected: tests/pantallas.spec.js-snapshots/datos-importar-w1280-darwin.png
+    Received: test-results/pantallas-Pantalla-datos-importar-visual-w1280/datos-importar-actual.png
+    Diff:     test-results/pantallas-Pantalla-datos-importar-visual-w1280/datos-importar-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/pantallas-Pantalla-datos-importar-visual-w1280/error-context.md
+
+
+(node:1587) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[20/32] [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: datos-importar › funcional: botones y enlaces responden, sin errores en consola
+[21/32] [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: segmentos › visual
+[22/32] [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: segmentos › funcional: botones y enlaces responden, sin errores en consola
+[23/32] [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: segmento-crear › visual
+[24/32] [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: segmento-crear › funcional: botones y enlaces responden, sin errores en consola
+[25/32] [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: bandeja › visual
+[26/32] [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: bandeja › funcional: botones y enlaces responden, sin errores en consola
+[27/32] [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: llamadas › visual
+[28/32] [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: llamadas › funcional: botones y enlaces responden, sin errores en consola
+[29/32] [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: marketing-preferencias › visual
+[30/32] [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: marketing-preferencias › funcional: botones y enlaces responden, sin errores en consola
+[31/32] [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: marketing-correo › visual
+[32/32] [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: marketing-correo › funcional: botones y enlaces responden, sin errores en consola
+  1 failed
+    [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: datos-importar › visual ────────────────────
+  31 passed (3.5m)

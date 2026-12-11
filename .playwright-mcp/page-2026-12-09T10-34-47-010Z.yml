@@ -1,0 +1,282 @@
+- generic [active] [ref=f4e1]:
+  - complementary [ref=f4e2]:
+    - link "Omni · Inicio" [ref=f4e3] [cursor=pointer]:
+      - /url: ../../
+    - navigation "Principal" [ref=f4e5]:
+      - link "Marcadores" [ref=f4e6] [cursor=pointer]:
+        - /url: "#"
+      - link "Espacios" [ref=f4e11] [cursor=pointer]:
+        - /url: ../../reports/
+      - link "CRM 3 sin leer" [ref=f4e15] [cursor=pointer]:
+        - /url: ../../contacts/
+        - generic [ref=f4e17]: CRM
+        - generic "3 sin leer" [ref=f4e18]: "3"
+      - link "Marketing" [ref=f4e20] [cursor=pointer]:
+        - /url: ../../marketing/email/
+      - link "Contenido" [ref=f4e24] [cursor=pointer]:
+        - /url: "#"
+      - link "Comercio" [ref=f4e28] [cursor=pointer]:
+        - /url: "#"
+      - link "Ventas" [ref=f4e32] [cursor=pointer]:
+        - /url: ../../deals/
+      - link "Servicio" [ref=f4e36] [cursor=pointer]:
+        - /url: ../../tickets/
+      - link "Automatizaciones" [ref=f4e40] [cursor=pointer]:
+        - /url: ../../automation/
+      - link "Informes" [ref=f4e44] [cursor=pointer]:
+        - /url: ../../reports/
+      - link "Gestión de datos" [ref=f4e48] [cursor=pointer]:
+        - /url: ../../data/
+      - link "Biblioteca" [ref=f4e52] [cursor=pointer]:
+        - /url: ../../templates/
+    - navigation "Más" [ref=f4e55]:
+      - link "Copilot" [ref=f4e57] [cursor=pointer]:
+        - /url: "#"
+      - link "Marketplace" [ref=f4e61] [cursor=pointer]:
+        - /url: "#"
+      - button "Expandir navegación" [ref=f4e64] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f4e65]: ›
+  - generic [ref=f4e66]:
+    - banner [ref=f4e67]:
+      - combobox "Buscar en Omni" [ref=f4e69]
+      - button "✦ Asistente de Omni" [ref=f4e71] [cursor=pointer]:
+        - generic [ref=f4e72]: ✦
+        - text: Asistente de Omni
+      - generic [ref=f4e73]:
+        - button "Mejorar" [ref=f4e74] [cursor=pointer]
+        - button "Crear" [ref=f4e77] [cursor=pointer]
+        - button "Llamadas" [ref=f4e79] [cursor=pointer]
+        - button "Marketplace" [ref=f4e81] [cursor=pointer]
+        - button "Notificaciones" [ref=f4e84] [cursor=pointer]:
+          - generic [ref=f4e86]: "2"
+        - button "Ayuda" [ref=f4e88] [cursor=pointer]
+        - button "Cambiar tema" [ref=f4e90] [cursor=pointer]
+        - link "Configuración" [ref=f4e92] [cursor=pointer]:
+          - /url: ../../settings/
+        - button "M Megaglass" [ref=f4e96] [cursor=pointer]:
+          - generic [ref=f4e97]: M
+          - generic [ref=f4e98]: Megaglass
+    - main [ref=f4e100]:
+      - generic [ref=f4e101]:
+        - generic [ref=f4e102]:
+          - generic [ref=f4e103]:
+            - generic [aria-hidden] [ref=f4e104]: Información
+            - button "Contraer columna izquierda" [expanded] [ref=f4e105] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f4e106]: ‹
+          - generic [ref=f4e107]:
+            - generic [ref=f4e108]:
+              - generic [ref=f4e109]:
+                - link "‹ Empresas" [ref=f4e110] [cursor=pointer]:
+                  - /url: ../../companies/
+                - button "Acciones" [ref=f4e112] [cursor=pointer]
+              - generic [ref=f4e114]:
+                - generic [aria-hidden] [ref=f4e115]: CN
+                - generic [ref=f4e116]:
+                  - heading [level=1] [ref=f4e117]:
+                    - text: Cristales Norte
+                    - button "Editar nombre" [ref=f4e118] [cursor=pointer]
+                  - paragraph [ref=f4e121]: Construcción · Madrid
+                  - paragraph [ref=f4e122]:
+                    - link "cristalesnorte.com" [ref=f4e123] [cursor=pointer]:
+                      - /url: https://cristalesnorte.com
+                    - button "Copiar cristalesnorte.com" [ref=f4e124] [cursor=pointer]
+                    - text: ↗
+                  - paragraph [ref=f4e128]:
+                    - link "+34 974 542 329" [ref=f4e129] [cursor=pointer]:
+                      - /url: tel:+34974542329
+                    - button "Copiar +34 974 542 329" [ref=f4e130] [cursor=pointer]
+              - generic [ref=f4e134]:
+                - button "Nota" [ref=f4e135] [cursor=pointer]
+                - button "Correo" [ref=f4e140] [cursor=pointer]
+                - button "Llamar" [ref=f4e145] [cursor=pointer]
+                - button "Tarea" [ref=f4e149] [cursor=pointer]
+                - button "Reunión" [ref=f4e154] [cursor=pointer]
+                - button "Más" [ref=f4e160] [cursor=pointer]
+            - generic [ref=f4e167]:
+              - generic "Arrastrar para mover la tarjeta" [ref=f4e168]: ⋮⋮
+              - generic [ref=f4e169]:
+                - button "⌄ Información clave" [ref=f4e170] [cursor=pointer]:
+                  - generic [ref=f4e171]: ⌄
+                  - generic [ref=f4e172]: Información clave
+                - generic [ref=f4e173]:
+                  - button "Acciones" [ref=f4e175] [cursor=pointer]
+                  - button "Personalizar la tarjeta" [ref=f4e177] [cursor=pointer]
+              - generic [ref=f4e179]:
+                - generic [ref=f4e180]:
+                  - term [ref=f4e181]: Nombre
+                  - definition [ref=f4e182]:
+                    - text: Cristales Norte
+                    - button "Editar Nombre" [ref=f4e183] [cursor=pointer]
+                - generic [ref=f4e186]:
+                  - term [ref=f4e187]: Dirección
+                  - definition [ref=f4e188]:
+                    - text: Calle de la Paz 64
+                    - button "Editar Dirección" [ref=f4e189] [cursor=pointer]
+                - generic [ref=f4e192]:
+                  - term [ref=f4e193]: Ciudad
+                  - definition [ref=f4e194]:
+                    - text: Madrid
+                    - button "Editar Ciudad" [ref=f4e195] [cursor=pointer]
+                - generic [ref=f4e198]:
+                  - term [ref=f4e199]: Propietario
+                  - definition [ref=f4e200]:
+                    - generic [ref=f4e201]:
+                      - generic [aria-hidden] [ref=f4e202]: FL
+                      - generic [ref=f4e203]: Fernando L.
+                    - button "Editar Propietario" [ref=f4e204] [cursor=pointer]
+                - generic [ref=f4e207]:
+                  - term [ref=f4e208]: Etapa del ciclo de vida
+                  - definition [ref=f4e209]:
+                    - text: Lead
+                    - button "Editar Etapa del ciclo de vida" [ref=f4e210] [cursor=pointer]
+                - generic [ref=f4e213]:
+                  - term [ref=f4e214]: Estado del lead
+                  - definition [ref=f4e215]:
+                    - text: Nuevo
+                    - button "Editar Estado del lead" [ref=f4e216] [cursor=pointer]
+                - generic [ref=f4e219]:
+                  - term [ref=f4e220]: Sector
+                  - definition [ref=f4e221]:
+                    - text: Construcción
+                    - button "Editar Sector" [ref=f4e222] [cursor=pointer]
+                - generic [ref=f4e225]:
+                  - term [ref=f4e226]: Tipo de Cliente
+                  - definition [ref=f4e227]:
+                    - generic [ref=f4e228]: "--"
+                    - button "Editar Tipo de Cliente" [ref=f4e229] [cursor=pointer]
+                - generic [ref=f4e232]:
+                  - term [ref=f4e233]: Último contacto
+                  - definition [ref=f4e234]:
+                    - generic [ref=f4e235]: "--"
+                - generic [ref=f4e236]:
+                  - term [ref=f4e237]: Cuenta objetivo
+                  - definition [ref=f4e238]:
+                    - generic [ref=f4e239]: "--"
+                    - button "Editar Cuenta objetivo" [ref=f4e240] [cursor=pointer]
+                - generic [ref=f4e243]:
+                  - term [ref=f4e244]: Productos de interés
+                  - definition [ref=f4e245]:
+                    - generic [ref=f4e246]: "--"
+                    - button "Editar Productos de interés" [ref=f4e247] [cursor=pointer]
+                - generic [ref=f4e250]:
+                  - term [ref=f4e251]: Negocios asociados
+                  - definition [ref=f4e252]: "5"
+                - generic [ref=f4e253]:
+                  - term [ref=f4e254]: Dominio
+                  - definition [ref=f4e255]:
+                    - link "cristalesnorte.com" [ref=f4e256] [cursor=pointer]:
+                      - /url: https://cristalesnorte.com
+                    - button "Editar Dominio" [ref=f4e259] [cursor=pointer]
+                - generic [ref=f4e262]:
+                  - term [ref=f4e263]: Dominios adicionales
+                  - definition [ref=f4e264]:
+                    - generic [ref=f4e265]: "--"
+                    - button "Editar Dominios adicionales" [ref=f4e266] [cursor=pointer]
+                - generic [ref=f4e269]:
+                  - term [ref=f4e270]: Número de teléfono
+                  - definition [ref=f4e271]:
+                    - link "+34 974 542 329" [ref=f4e272] [cursor=pointer]:
+                      - /url: tel:+34974542329
+                    - button "Editar Número de teléfono" [ref=f4e274] [cursor=pointer]
+                - generic [ref=f4e277]:
+                  - term [ref=f4e278]: Empleados
+                  - definition [ref=f4e279]:
+                    - text: "5"
+                    - button "Editar Empleados" [ref=f4e280] [cursor=pointer]
+                - generic [ref=f4e283]:
+                  - term [ref=f4e284]: Ingresos anuales
+                  - definition [ref=f4e285]:
+                    - text: $250,000
+                    - button "Editar Ingresos anuales" [ref=f4e286] [cursor=pointer]
+                - generic [ref=f4e289]:
+                  - term [ref=f4e290]: Fecha de creación
+                  - definition [ref=f4e291]: 10 jul 2026
+                - generic [ref=f4e292]:
+                  - term [ref=f4e293]: Fecha de la próxima actividad
+                  - definition [ref=f4e294]:
+                    - generic [ref=f4e295]: "--"
+              - paragraph [ref=f4e296]:
+                - button "Ver todas las propiedades" [ref=f4e297] [cursor=pointer]
+                - button "Personalizar" [ref=f4e298] [cursor=pointer]
+        - generic [ref=f4e299]:
+          - tablist [ref=f4e300]:
+            - tab "Información" [ref=f4e301] [cursor=pointer]
+            - tab "Descripción" [ref=f4e302] [cursor=pointer]
+            - tab "Actividades" [ref=f4e303] [cursor=pointer]
+            - tab "Información avanzada" [ref=f4e304] [cursor=pointer]
+            - button "Personalizar" [ref=f4e305] [cursor=pointer]
+          - generic [ref=f4e308]:
+            - heading "Vista general" [level=2] [ref=f4e309]
+            - generic [ref=f4e310]:
+              - generic "Arrastrar para mover la tarjeta" [ref=f4e311]: ⋮⋮
+              - generic [ref=f4e312]:
+                - heading "Resumen de empresas" [level=3] [ref=f4e313]
+                - generic [ref=f4e314]:
+                  - generic [ref=f4e315]: Datos del registro
+                  - button "Configurar" [ref=f4e316] [cursor=pointer]
+              - generic [ref=f4e318]:
+                - generic [ref=f4e319]:
+                  - text: Generado 9 de diciembre de 2026 04:34
+                  - button "Regenerar" [ref=f4e320] [cursor=pointer]
+                - paragraph [ref=f4e324]: "Registro: Cristales Norte."
+                - paragraph [ref=f4e325]: "Fecha de creación: 10 jul 2026."
+                - paragraph [ref=f4e326]: "Propietario: Fernando L.."
+                - paragraph [ref=f4e327]: Sin datos suficientes todavía
+                - generic [ref=f4e328]:
+                  - generic [ref=f4e329]: Propiedades y cronología del registro
+                  - button "Útil" [ref=f4e332] [cursor=pointer]
+                  - button "No útil" [ref=f4e336] [cursor=pointer]
+                  - button "Copiar" [ref=f4e341] [cursor=pointer]
+                - button "✦ Hacer una pregunta" [ref=f4e345] [cursor=pointer]
+            - generic [ref=f4e346]:
+              - generic "Arrastrar para mover la tarjeta" [ref=f4e347]: ⋮⋮
+              - generic [ref=f4e348]:
+                - heading "Actividades recientes" [level=3] [ref=f4e349]
+                - generic [ref=f4e350]: Datos del registro
+              - list [ref=f4e353]:
+                - listitem [ref=f4e354]: Julio 2026
+                - listitem [ref=f4e355]:
+                  - generic [ref=f4e360]:
+                    - link "Registro creado" [ref=f4e362] [cursor=pointer]:
+                      - /url: "#activity=%3A1783663200000%3Acreated"
+                    - generic [ref=f4e363]:
+                      - generic [ref=f4e364]: 10 jul 2026
+                      - generic [ref=f4e365]: · Sistema
+            - heading "Salud" [level=2] [ref=f4e366]
+            - generic [ref=f4e367]:
+              - generic "Arrastrar para mover la tarjeta" [ref=f4e368]: ⋮⋮
+              - heading "Sentimiento" [level=3] [ref=f4e370]
+              - paragraph [ref=f4e371]: Sin datos suficientes todavía
+            - generic [ref=f4e372]:
+              - generic "Arrastrar para mover la tarjeta" [ref=f4e373]: ⋮⋮
+              - heading "Desafíos" [level=3] [ref=f4e375]
+              - paragraph [ref=f4e376]: Sin datos suficientes todavía
+            - generic [ref=f4e377]:
+              - generic "Arrastrar para mover la tarjeta" [ref=f4e378]: ⋮⋮
+              - heading "Comentarios positivos" [level=3] [ref=f4e380]
+              - paragraph [ref=f4e381]: Sin datos suficientes todavía
+            - heading "Calidad de los datos" [level=2] [ref=f4e382]
+            - generic [ref=f4e383]:
+              - generic "Arrastrar para mover la tarjeta" [ref=f4e384]: ⋮⋮
+              - heading "Datos faltantes" [level=3] [ref=f4e385]
+              - paragraph [ref=f4e386]:
+                - text: Faltan
+                - strong [ref=f4e387]: "4"
+                - text: "datos en este registro:"
+              - list [ref=f4e388]:
+                - listitem [ref=f4e389]:
+                  - button "Tipo de Cliente +" [ref=f4e390] [cursor=pointer]
+                - listitem [ref=f4e391]:
+                  - button "Cuenta objetivo +" [ref=f4e392] [cursor=pointer]
+                - listitem [ref=f4e393]:
+                  - button "Productos de interés +" [ref=f4e394] [cursor=pointer]
+                - listitem [ref=f4e395]:
+                  - button "Dominios adicionales +" [ref=f4e396] [cursor=pointer]
+            - generic [ref=f4e397]:
+              - generic "Arrastrar para mover la tarjeta" [ref=f4e398]: ⋮⋮
+              - heading "Registros duplicados" [level=3] [ref=f4e399]
+              - paragraph [ref=f4e400]: No se han detectado registros duplicados. ✓
+        - generic [ref=f4e402]:
+          - button "Expandir columna derecha" [ref=f4e403] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f4e404]: ‹
+          - generic [aria-hidden] [ref=f4e405]: Asociaciones

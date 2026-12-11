@@ -1,0 +1,192 @@
+- generic [active] [ref=f5e1]:
+  - complementary [ref=f5e2]:
+    - link "Omni · Inicio" [ref=f5e3] [cursor=pointer]:
+      - /url: ../
+    - navigation "Principal" [ref=f5e5]:
+      - link "Marcadores" [ref=f5e6] [cursor=pointer]:
+        - /url: "#"
+      - link "Espacios" [ref=f5e11] [cursor=pointer]:
+        - /url: ../reports/
+      - link "CRM 2 sin leer" [ref=f5e15] [cursor=pointer]:
+        - /url: ../contacts/
+        - generic [ref=f5e17]: CRM
+        - generic "2 sin leer" [ref=f5e18]: "2"
+      - link "Marketing" [ref=f5e20] [cursor=pointer]:
+        - /url: ../marketing/email/
+      - link "Contenido" [ref=f5e24] [cursor=pointer]:
+        - /url: "#"
+      - link "Comercio" [ref=f5e28] [cursor=pointer]:
+        - /url: "#"
+      - link "Ventas" [ref=f5e32] [cursor=pointer]:
+        - /url: ../deals/
+      - link "Servicio" [ref=f5e36] [cursor=pointer]:
+        - /url: ../tickets/
+      - link "Automatizaciones" [ref=f5e40] [cursor=pointer]:
+        - /url: ../automation/
+      - link "Informes" [ref=f5e44] [cursor=pointer]:
+        - /url: ../reports/
+      - link "Gestión de datos" [ref=f5e48] [cursor=pointer]:
+        - /url: ../data/
+      - link "Biblioteca" [ref=f5e52] [cursor=pointer]:
+        - /url: ../templates/
+    - navigation "Más" [ref=f5e55]:
+      - link "Copilot" [ref=f5e57] [cursor=pointer]:
+        - /url: "#"
+      - link "Marketplace" [ref=f5e61] [cursor=pointer]:
+        - /url: "#"
+      - button "Expandir navegación" [ref=f5e64] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f5e65]: ›
+  - generic [ref=f5e66]:
+    - banner [ref=f5e67]:
+      - combobox "Buscar en Omni" [ref=f5e69]
+      - button "✦ Asistente de Omni" [ref=f5e71] [cursor=pointer]:
+        - generic [ref=f5e72]: ✦
+        - text: Asistente de Omni
+      - generic [ref=f5e73]:
+        - button "Mejorar" [ref=f5e74] [cursor=pointer]
+        - button "Crear" [ref=f5e77] [cursor=pointer]
+        - button "Llamadas" [ref=f5e79] [cursor=pointer]
+        - button "Marketplace" [ref=f5e81] [cursor=pointer]
+        - button "Notificaciones" [ref=f5e84] [cursor=pointer]:
+          - generic [ref=f5e86]: "2"
+        - button "Ayuda" [ref=f5e88] [cursor=pointer]
+        - button "Cambiar tema" [ref=f5e90] [cursor=pointer]
+        - link "Configuración" [ref=f5e92] [cursor=pointer]:
+          - /url: ../settings/
+        - button "M Megaglass" [ref=f5e96] [cursor=pointer]:
+          - generic [ref=f5e97]: M
+          - generic [ref=f5e98]: Megaglass
+    - main [ref=f5e100]:
+      - generic [ref=f5e101]:
+        - complementary "Conversaciones" [ref=f5e102]:
+          - generic [ref=f5e103]:
+            - heading "Bandeja de entrada" [level=1] [ref=f5e104]
+            - button "Nueva conversación" [ref=f5e106] [cursor=pointer]: +
+          - tablist "Asignación" [ref=f5e107]:
+            - tab "Todos" [selected] [ref=f5e108] [cursor=pointer]
+            - tab "Sin asignar" [ref=f5e109] [cursor=pointer]
+            - tab "Asignados a mí" [ref=f5e110] [cursor=pointer]
+          - generic [ref=f5e111]:
+            - generic "Estado" [ref=f5e112]:
+              - 'button "Estado: Abiertos" [ref=f5e113] [cursor=pointer]'
+              - button "Quitar filtro Estado" [ref=f5e115] [cursor=pointer]: ×
+            - generic "Canal" [ref=f5e116]:
+              - button "Canal" [ref=f5e117] [cursor=pointer]
+          - searchbox "Buscar conversaciones" [ref=f5e121]
+          - generic [ref=f5e122]:
+            - checkbox "Seleccionar todo lo visible" [ref=f5e123]
+            - text: Seleccionar todo lo visible
+          - list [ref=f5e124]:
+            - listitem [ref=f5e125]:
+              - checkbox "Seleccionar [Prueba] Cotización de ventanas para oficina" [ref=f5e126] [cursor=pointer]
+              - button "Correo Ana Ruiz hace 7 días [Prueba] Cotización de ventanas para oficina Son 8 corredizas de 1.5 x 1.2 m y 4 abatibles de 0.9 x 1.2 m. Adjunto…" [ref=f5e127] [cursor=pointer]:
+                - generic "Correo" [ref=f5e128]
+                - generic [aria-hidden] [ref=f5e129]: AR
+                - generic [ref=f5e130]:
+                  - generic [ref=f5e131]:
+                    - strong [ref=f5e132]: Ana Ruiz
+                    - generic [ref=f5e133]: hace 7 días
+                  - generic [ref=f5e134]: "[Prueba] Cotización de ventanas para oficina"
+                  - generic [ref=f5e135]: Son 8 corredizas de 1.5 x 1.2 m y 4 abatibles de 0.9 x 1.2 m. Adjunto…
+            - listitem [ref=f5e136]:
+              - checkbox "Seleccionar [Prueba] Medidas para la mampara" [ref=f5e137] [cursor=pointer]
+              - button "WhatsApp Diego Serrano hace 7 días [Prueba] Medidas para la mampara Estamos disponibles jueves o viernes por la mañana." [ref=f5e138] [cursor=pointer]:
+                - generic "WhatsApp" [ref=f5e139]
+                - generic [aria-hidden] [ref=f5e140]: DS
+                - generic [ref=f5e141]:
+                  - generic [ref=f5e142]:
+                    - strong [ref=f5e143]: Diego Serrano
+                    - generic [ref=f5e144]: hace 7 días
+                  - generic [ref=f5e145]: "[Prueba] Medidas para la mampara"
+                  - generic [ref=f5e146]: Estamos disponibles jueves o viernes por la mañana.
+            - listitem [ref=f5e147]:
+              - 'checkbox "Seleccionar [Prueba] Formulario: presupuesto de fachada" [ref=f5e148] [cursor=pointer]'
+              - 'button "Formulario Andrés Garduño hace 8 días [Prueba] Formulario: presupuesto de fachada Nombre: Andrés Garduño · Empresa: Fachadas del Sur · Mensaje: Quiero …" [ref=f5e149] [cursor=pointer]':
+                - generic "Formulario" [ref=f5e150]
+                - generic [aria-hidden] [ref=f5e151]: AG
+                - generic [ref=f5e152]:
+                  - generic [ref=f5e153]:
+                    - strong [ref=f5e154]: Andrés Garduño
+                    - generic [ref=f5e155]: hace 8 días
+                  - generic [ref=f5e156]: "[Prueba] Formulario: presupuesto de fachada"
+                  - generic [ref=f5e157]: "Nombre: Andrés Garduño · Empresa: Fachadas del Sur · Mensaje: Quiero …"
+        - generic [ref=f5e158]:
+          - generic [ref=f5e160]:
+            - heading "[Prueba] Cotización de ventanas para oficina" [level=2] [ref=f5e161]
+            - generic [ref=f5e162]:
+              - link "Ana Ruiz" [ref=f5e163] [cursor=pointer]:
+                - /url: ../contacts/record/?id=1
+              - text: ·
+              - generic [ref=f5e164]: Correo
+              - generic [ref=f5e165]: Abierto
+              - text: · asignada a
+              - generic [ref=f5e166]:
+                - generic [aria-hidden] [ref=f5e167]: FL
+                - generic [ref=f5e168]: Fernando L.
+          - generic [ref=f5e169]:
+            - generic [ref=f5e170]:
+              - generic [ref=f5e171]: Hola, necesito una cotización para 12 ventanas de aluminio con doble vidrio para nuestra oficina de Monterrey. ¿Me pueden ayudar?
+              - generic [ref=f5e172]: Ana Ruiz · hace 9 días
+            - generic [ref=f5e173]:
+              - generic [ref=f5e174]: Claro, Ana. ¿Nos compartes las medidas aproximadas y si prefieren corredizas o abatibles?
+              - generic [ref=f5e175]: Fernando L. · hace 9 días
+            - generic [ref=f5e176]:
+              - generic [ref=f5e177]: Son 8 corredizas de 1.5 x 1.2 m y 4 abatibles de 0.9 x 1.2 m. Adjunto el plano en el siguiente correo.
+              - generic [ref=f5e178]: Ana Ruiz · hace 7 días
+          - generic [ref=f5e179]:
+            - tablist "Responder o comentar" [ref=f5e180]:
+              - tab "Responder" [selected] [ref=f5e181] [cursor=pointer]
+              - tab "Comentario" [ref=f5e182] [cursor=pointer]
+            - toolbar "Formato" [ref=f5e183]:
+              - button "Negrita" [ref=f5e184] [cursor=pointer]:
+                - generic [ref=f5e185]: B
+              - button "Cursiva" [ref=f5e186] [cursor=pointer]:
+                - generic [ref=f5e187]: I
+              - button "Lista con viñetas" [ref=f5e188] [cursor=pointer]
+              - button "Insertar enlace" [ref=f5e194] [cursor=pointer]
+              - button "Insertar" [ref=f5e199] [cursor=pointer]
+            - textbox "Respuesta" [ref=f5e201]: Escribe una respuesta…
+            - generic [ref=f5e202]:
+              - generic [ref=f5e203]: Ctrl + Enter envía
+              - button "Enviar" [ref=f5e204] [cursor=pointer]
+        - complementary [ref=f5e205]:
+          - generic [ref=f5e206]:
+            - heading "Contacto" [level=3] [ref=f5e207]
+            - generic [ref=f5e208]:
+              - generic [aria-hidden] [ref=f5e209]: AR
+              - generic [ref=f5e210]:
+                - link "Ana Ruiz" [ref=f5e211] [cursor=pointer]:
+                  - /url: ../contacts/record/?id=1
+                - generic [ref=f5e212]: Gerente
+            - generic [ref=f5e213]:
+              - generic [ref=f5e214]:
+                - term [ref=f5e215]: Correo
+                - definition [ref=f5e216]:
+                  - link "ana.ruiz@cristalesnorte.com" [ref=f5e217] [cursor=pointer]:
+                    - /url: mailto:ana.ruiz@cristalesnorte.com
+              - generic [ref=f5e218]:
+                - term [ref=f5e219]: Empresa
+                - definition [ref=f5e220]:
+                  - link "Cristales Norte" [ref=f5e221] [cursor=pointer]:
+                    - /url: ../companies/record/?id=1
+              - generic [ref=f5e222]:
+                - term [ref=f5e223]: Teléfono
+                - definition [ref=f5e224]:
+                  - link "+57 1 321 4008" [ref=f5e225] [cursor=pointer]:
+                    - /url: tel:+5713214008
+            - link "Ver ficha del contacto ↗" [ref=f5e227] [cursor=pointer]:
+              - /url: ../contacts/record/?id=1
+          - generic [ref=f5e228]:
+            - heading "Acciones" [level=3] [ref=f5e229]
+            - generic [ref=f5e230]:
+              - generic [ref=f5e231]: Asignar a
+              - generic [ref=f5e232]:
+                - combobox [aria-hidden]
+                - button "Asignar aSin asignarFernando L.Sofía R.Diego G.Laura M." [ref=f5e233] [cursor=pointer]:
+                  - generic [ref=f5e234]:
+                    - generic [aria-hidden] [ref=f5e235]: FL
+                    - generic [ref=f5e236]: Fernando L.
+            - generic [ref=f5e238]:
+              - button "Crear ticket" [ref=f5e239] [cursor=pointer]
+              - button "Marcar como cerrado" [ref=f5e240] [cursor=pointer]
+              - button "Posponer" [ref=f5e242] [cursor=pointer]

@@ -1,0 +1,21 @@
+
+Running 12 tests using 1 worker
+
+(node:95353) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [w1440] › tests/vista-previa-lateral.spec.js:22:3 › Vista previa lateral de Contactos › el icono de la fila alterna el panel y el de otra fila cambia el registro (721ms)
+  ✓   2 [w1440] › tests/vista-previa-lateral.spec.js:66:3 › Vista previa lateral de Contactos › el panel sigue a DESIGN.md: tokens, filas, tarjetas de asociación, iconos y pie (578ms)
+  ✓   3 [w1440] › tests/vista-previa-lateral.spec.js:156:3 › Vista previa lateral de Contactos › «Ver todos los elementos asociados» del panel abre la lista filtrada (579ms)
+  ✓   4 [w1440] › tests/vistas-registro-por-equipo.spec.js:20:3 › Vistas de registro por equipo › «Personalizar» abre la lista de vistas; la lista sigue DESIGN.md y la predeterminada no se elimina (614ms)
+  ✓   5 [w1440] › tests/vistas-registro-por-equipo.spec.js:60:3 › Vistas de registro por equipo › crear vista de equipo → editor → guardar → la ficha usa la vista del equipo (1.2s)
+  ✓   6 [w1440] › tests/vistas-registro-por-equipo.spec.js:118:3 › Vistas de registro por equipo › cambiar el nombre y eliminar desde el menú de acciones; el estado persiste al recargar (728ms)
+(node:95363) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [w1280] › tests/vista-previa-lateral.spec.js:22:3 › Vista previa lateral de Contactos › el icono de la fila alterna el panel y el de otra fila cambia el registro (724ms)
+  ✓   8 [w1280] › tests/vista-previa-lateral.spec.js:66:3 › Vista previa lateral de Contactos › el panel sigue a DESIGN.md: tokens, filas, tarjetas de asociación, iconos y pie (568ms)
+  ✓   9 [w1280] › tests/vista-previa-lateral.spec.js:156:3 › Vista previa lateral de Contactos › «Ver todos los elementos asociados» del panel abre la lista filtrada (569ms)
+  ✓  10 [w1280] › tests/vistas-registro-por-equipo.spec.js:20:3 › Vistas de registro por equipo › «Personalizar» abre la lista de vistas; la lista sigue DESIGN.md y la predeterminada no se elimina (575ms)
+  ✓  11 [w1280] › tests/vistas-registro-por-equipo.spec.js:60:3 › Vistas de registro por equipo › crear vista de equipo → editor → guardar → la ficha usa la vista del equipo (1.2s)
+  ✓  12 [w1280] › tests/vistas-registro-por-equipo.spec.js:118:3 › Vistas de registro por equipo › cambiar el nombre y eliminar desde el menú de acciones; el estado persiste al recargar (735ms)
+
+  12 passed (9.4s)

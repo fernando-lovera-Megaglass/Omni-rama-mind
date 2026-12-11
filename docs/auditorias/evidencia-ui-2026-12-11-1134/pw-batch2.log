@@ -1,0 +1,235 @@
+
+Running 36 tests using 1 worker
+
+(node:1001) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/36] [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: negocios-lista › visual
+[2/36] [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: negocios-lista › funcional: botones y enlaces responden, sin errores en consola
+[3/36] [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: negocios-ficha › visual
+[4/36] [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: negocios-ficha › funcional: botones y enlaces responden, sin errores en consola
+[5/36] [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: tickets-lista › visual
+[6/36] [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: tickets-lista › funcional: botones y enlaces responden, sin errores en consola
+[7/36] [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: tickets-ficha › visual
+[8/36] [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: tickets-ficha › funcional: botones y enlaces responden, sin errores en consola
+[9/36] [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: tareas-lista › visual
+  1) [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: tareas-lista › visual ─────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      44 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: tareas-lista.png
+
+    Call log:
+      - Expect "toHaveScreenshot(tareas-lista.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 44 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 44 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      141 |     test('visual', async ({ page }) => {
+      142 |       await open(page, route);
+    > 143 |       await expect(page).toHaveScreenshot(`${route.id}.png`, { fullPage: false, animations: 'disabled', caret: 'hide' });
+          |                          ^
+      144 |     });
+      145 |
+      146 |     test('funcional: botones y enlaces responden, sin errores en consola', async ({ page, context }) => {
+        at /Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/pantallas.spec.js:143:26
+
+    attachment #1: tareas-lista (image/png) ────────────────────────────────────────────────────────
+    Expected: tests/pantallas.spec.js-snapshots/tareas-lista-w1440-darwin.png
+    Received: test-results/pantallas-Pantalla-tareas-lista-visual-w1440/tareas-lista-actual.png
+    Diff:     test-results/pantallas-Pantalla-tareas-lista-visual-w1440/tareas-lista-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/pantallas-Pantalla-tareas-lista-visual-w1440/error-context.md
+
+
+(node:1107) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[10/36] [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: tareas-lista › funcional: botones y enlaces responden, sin errores en consola
+[11/36] [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: tareas-ficha › visual
+  2) [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: tareas-ficha › visual ─────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      8039 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: tareas-ficha.png
+
+    Call log:
+      - Expect "toHaveScreenshot(tareas-ficha.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 8039 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 8039 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      141 |     test('visual', async ({ page }) => {
+      142 |       await open(page, route);
+    > 143 |       await expect(page).toHaveScreenshot(`${route.id}.png`, { fullPage: false, animations: 'disabled', caret: 'hide' });
+          |                          ^
+      144 |     });
+      145 |
+      146 |     test('funcional: botones y enlaces responden, sin errores en consola', async ({ page, context }) => {
+        at /Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/pantallas.spec.js:143:26
+
+    attachment #1: tareas-ficha (image/png) ────────────────────────────────────────────────────────
+    Expected: tests/pantallas.spec.js-snapshots/tareas-ficha-w1440-darwin.png
+    Received: test-results/pantallas-Pantalla-tareas-ficha-visual-w1440/tareas-ficha-actual.png
+    Diff:     test-results/pantallas-Pantalla-tareas-ficha-visual-w1440/tareas-ficha-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/pantallas-Pantalla-tareas-ficha-visual-w1440/error-context.md
+
+
+(node:1122) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[12/36] [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: tareas-ficha › funcional: botones y enlaces responden, sin errores en consola
+[13/36] [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: diseno-de-registro › visual
+[14/36] [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: diseno-de-registro › funcional: botones y enlaces responden, sin errores en consola
+[15/36] [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: administrar-vistas › visual
+[16/36] [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: administrar-vistas › funcional: botones y enlaces responden, sin errores en consola
+[17/36] [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: configuracion › visual
+[18/36] [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: configuracion › funcional: botones y enlaces responden, sin errores en consola
+(node:1261) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[19/36] [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: negocios-lista › visual
+[20/36] [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: negocios-lista › funcional: botones y enlaces responden, sin errores en consola
+[21/36] [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: negocios-ficha › visual
+[22/36] [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: negocios-ficha › funcional: botones y enlaces responden, sin errores en consola
+[23/36] [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: tickets-lista › visual
+[24/36] [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: tickets-lista › funcional: botones y enlaces responden, sin errores en consola
+[25/36] [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: tickets-ficha › visual
+[26/36] [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: tickets-ficha › funcional: botones y enlaces responden, sin errores en consola
+[27/36] [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: tareas-lista › visual
+  3) [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: tareas-lista › visual ─────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      44 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: tareas-lista.png
+
+    Call log:
+      - Expect "toHaveScreenshot(tareas-lista.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 44 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 44 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      141 |     test('visual', async ({ page }) => {
+      142 |       await open(page, route);
+    > 143 |       await expect(page).toHaveScreenshot(`${route.id}.png`, { fullPage: false, animations: 'disabled', caret: 'hide' });
+          |                          ^
+      144 |     });
+      145 |
+      146 |     test('funcional: botones y enlaces responden, sin errores en consola', async ({ page, context }) => {
+        at /Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/pantallas.spec.js:143:26
+
+    attachment #1: tareas-lista (image/png) ────────────────────────────────────────────────────────
+    Expected: tests/pantallas.spec.js-snapshots/tareas-lista-w1280-darwin.png
+    Received: test-results/pantallas-Pantalla-tareas-lista-visual-w1280/tareas-lista-actual.png
+    Diff:     test-results/pantallas-Pantalla-tareas-lista-visual-w1280/tareas-lista-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/pantallas-Pantalla-tareas-lista-visual-w1280/error-context.md
+
+
+(node:1312) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[28/36] [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: tareas-lista › funcional: botones y enlaces responden, sin errores en consola
+[29/36] [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: tareas-ficha › visual
+  4) [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: tareas-ficha › visual ─────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      1849 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: tareas-ficha.png
+
+    Call log:
+      - Expect "toHaveScreenshot(tareas-ficha.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 1849 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 1849 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      141 |     test('visual', async ({ page }) => {
+      142 |       await open(page, route);
+    > 143 |       await expect(page).toHaveScreenshot(`${route.id}.png`, { fullPage: false, animations: 'disabled', caret: 'hide' });
+          |                          ^
+      144 |     });
+      145 |
+      146 |     test('funcional: botones y enlaces responden, sin errores en consola', async ({ page, context }) => {
+        at /Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/pantallas.spec.js:143:26
+
+    attachment #1: tareas-ficha (image/png) ────────────────────────────────────────────────────────
+    Expected: tests/pantallas.spec.js-snapshots/tareas-ficha-w1280-darwin.png
+    Received: test-results/pantallas-Pantalla-tareas-ficha-visual-w1280/tareas-ficha-actual.png
+    Diff:     test-results/pantallas-Pantalla-tareas-ficha-visual-w1280/tareas-ficha-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/pantallas-Pantalla-tareas-ficha-visual-w1280/error-context.md
+
+
+(node:1335) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[30/36] [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: tareas-ficha › funcional: botones y enlaces responden, sin errores en consola
+[31/36] [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: diseno-de-registro › visual
+[32/36] [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: diseno-de-registro › funcional: botones y enlaces responden, sin errores en consola
+[33/36] [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: administrar-vistas › visual
+[34/36] [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: administrar-vistas › funcional: botones y enlaces responden, sin errores en consola
+[35/36] [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: configuracion › visual
+[36/36] [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: configuracion › funcional: botones y enlaces responden, sin errores en consola
+  4 failed
+    [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: tareas-lista › visual ──────────────────────
+    [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: tareas-ficha › visual ──────────────────────
+    [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: tareas-lista › visual ──────────────────────
+    [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: tareas-ficha › visual ──────────────────────
+  32 passed (6.7m)

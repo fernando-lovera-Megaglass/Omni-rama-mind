@@ -1,0 +1,10 @@
+[1211/014906.527670:ERROR:electron/shell/common/mac/codesign_util.cc:79] task_name_for_pid: (os/kern) failure (5)
+
+> login-page-rebuild@1.0.0 dev
+> vite --port 4173 --strictPort
+
+
+  VITE v5.4.21  ready in 92 ms
+
+  ➜  Local:   http://localhost:4173/
+  ➜  Network: use --host to expose

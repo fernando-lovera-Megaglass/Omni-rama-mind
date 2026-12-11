@@ -1,0 +1,72 @@
+
+Running 62 tests using 1 worker
+
+(node:2617) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/62] [w1440] › tests/actividades-sin-renombrar.spec.js:25:1 › las pestañas fijas solo muestran la nota «Pestaña fija»; las demás conservan sus acciones
+[2/62] [w1440] › tests/asociado-a-pildoras.spec.js:23:5 › «Asociado a» del cuadro de actividad › contacto: fila de píldoras según DESIGN.md, menú «+ Asociar», tope de 4 y «+N más»
+[3/62] [w1440] › tests/asociado-a-pildoras.spec.js:23:5 › «Asociado a» del cuadro de actividad › negocio: fila de píldoras según DESIGN.md, menú «+ Asociar», tope de 4 y «+N más»
+[4/62] [w1440] › tests/asociado-a-pildoras.spec.js:23:5 › «Asociado a» del cuadro de actividad › ticket: fila de píldoras según DESIGN.md, menú «+ Asociar», tope de 4 y «+N más»
+[5/62] [w1440] › tests/asociado-a-pildoras.spec.js:106:3 › «Asociado a» del cuadro de actividad › modal de reunión del contacto: la misma fila; Escape cierra el menú sin cerrar el modal
+[6/62] [w1440] › tests/desasociar-principal.spec.js:8:1 › ficha de contacto: Desasociar empresa principal → tarjeta, cronología y toast coinciden y persiste
+[7/62] [w1440] › tests/editor-actividades-fija.spec.js:25:3 › Editor de diseño del registro — «Actividades» como pestaña fija › siempre presente, con chevron, sin «Eliminar», contenido fijo y reordenable
+[8/62] [w1440] › tests/editor-actividades-fija.spec.js:71:3 › Editor de diseño del registro — «Actividades» como pestaña fija › una vista guardada sin la pestaña la recupera como fija, sin marcar la vista como cambiada
+[9/62] [w1440] › tests/editor-columnas-espejo.spec.js:26:3 › Editor de diseño del registro — la cuadrícula de la ficha › columnas 340 / mín. 560 / 340 con separación 16px, como la ficha, y descripciones enteras
+[10/62] [w1440] › tests/editor-columnas-espejo.spec.js:46:3 › Editor de diseño del registro — la cuadrícula de la ficha › por debajo del mínimo del centro (1200px) la columna derecha se apila bajo el centro, como en la ficha
+[11/62] [w1440] › tests/editor-propiedades.spec.js:28:3 › Editor de propiedad (Ajustes › Propiedades) › propiedad de selección de Omni: detalles, gestor de opciones, persistencia y ficha
+[12/62] [w1440] › tests/editor-propiedades.spec.js:119:3 › Editor de propiedad (Ajustes › Propiedades) › propiedad personalizada: etiqueta, reglas, opciones con valor predeterminado y formulario de creación
+[13/62] [w1440] › tests/editor-propiedades.spec.js:156:3 › Editor de propiedad (Ajustes › Propiedades) › las propiedades gestionadas en otra pantalla lo dicen y no muestran el gestor
+[14/62] [w1440] › tests/editor-registro-diseno.spec.js:22:3 › Editor de diseño del registro — DESIGN.md › textos de las tarjetas en español, con el nombre real y sin cortes
+[15/62] [w1440] › tests/editor-registro-diseno.spec.js:33:3 › Editor de diseño del registro — DESIGN.md › tarjetas, cabecera, pestañas y estado de guardado con los componentes del sistema
+[16/62] [w1440] › tests/editor-tabs-barra-completa.spec.js:26:3 › Editor de diseño del registro — barra de pestañas completa › las pestañas estiran a llenar la barra, cada una con su chevron; «+» y reordenar fijos al final
+[17/62] [w1440] › tests/editor-tabs-barra-completa.spec.js:52:3 › Editor de diseño del registro — barra de pestañas completa › el chevron abre el menú de ESA pestaña; la pestaña cambia de pestaña; «Eliminar» solo en las no fijas
+[18/62] [w1440] › tests/editor-tres-mejoras.spec.js:19:3 › Editor de diseño del registro — tres mejoras › deshacer / rehacer con iconos del catálogo; ningún botón fuera de la tabla
+[19/62] [w1440] › tests/editor-tres-mejoras.spec.js:52:3 › Editor de diseño del registro — tres mejoras › la subcabecera «Editar diseño / Configuración» es exactamente la barra de pestañas de ficha
+[20/62] [w1440] › tests/empresa-principal.spec.js:34:3 › Empresa principal — ficha › contacto con dos empresas (Alicia Prieto, id 55): la principal primero y con «Principal»
+[21/62] [w1440] › tests/empresa-principal.spec.js:50:3 › Empresa principal — ficha › empresa con varios contactos (id 1): el contacto principal primero y con «Principal»
+[22/62] [w1440] › tests/empresa-principal.spec.js:60:3 › Empresa principal — ficha › negocio (id 1): tarjetas de contactos y empresas con la etiqueta «Principal» en la primera fila
+[23/62] [w1440] › tests/empresa-principal.spec.js:73:3 › Empresa principal — lista de Contactos › la celda de Empresa va en una línea y la fila de Alicia Prieto mide como las demás
+[24/62] [w1440] › tests/filtro-pais-decoracion.spec.js:7:1 › Contactos: la columna «País» no trae valores inventados y el filtro País = MEXICO deja el estado vacío
+[25/62] [w1440] › tests/filtro-pipeline-real.spec.js:11:3 › deals: Pipeline «es cualquiera de» ofrece los pipelines reales y filtra como el desplegable
+[26/62] [w1440] › tests/filtro-pipeline-real.spec.js:11:3 › tickets: Pipeline «es cualquiera de» ofrece los pipelines reales y filtra como el desplegable
+[27/62] [w1440] › tests/icono-papelera.spec.js:14:3 › Icono de papelera (trash) en lugar del emoji › lista de contactos: «Eliminar» de la barra masiva y la entrada «Restaurar registros eliminados»
+[28/62] [w1440] › tests/icono-papelera.spec.js:46:3 › Icono de papelera (trash) en lugar del emoji › lista de negocios (menú ⋮): la entrada de papelera también lleva el icono
+[29/62] [w1440] › tests/icono-papelera.spec.js:57:3 › Icono de papelera (trash) en lugar del emoji › Ajustes › etapas del ciclo de vida: «Eliminar etapa» con el icono y su confirmación
+[30/62] [w1440] › tests/icono-papelera.spec.js:80:3 › Icono de papelera (trash) en lugar del emoji › Ajustes › editor de lógica: «Eliminar grupo» con el icono y quita el grupo
+[31/62] [w1440] › tests/icono-papelera.spec.js:99:3 › Icono de papelera (trash) en lugar del emoji › editor de workflow: «Quitar grupo» con el icono (13px) y quita el grupo
+(node:2674) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[32/62] [w1280] › tests/actividades-sin-renombrar.spec.js:25:1 › las pestañas fijas solo muestran la nota «Pestaña fija»; las demás conservan sus acciones
+[33/62] [w1280] › tests/asociado-a-pildoras.spec.js:23:5 › «Asociado a» del cuadro de actividad › contacto: fila de píldoras según DESIGN.md, menú «+ Asociar», tope de 4 y «+N más»
+[34/62] [w1280] › tests/asociado-a-pildoras.spec.js:23:5 › «Asociado a» del cuadro de actividad › negocio: fila de píldoras según DESIGN.md, menú «+ Asociar», tope de 4 y «+N más»
+[35/62] [w1280] › tests/asociado-a-pildoras.spec.js:23:5 › «Asociado a» del cuadro de actividad › ticket: fila de píldoras según DESIGN.md, menú «+ Asociar», tope de 4 y «+N más»
+[36/62] [w1280] › tests/asociado-a-pildoras.spec.js:106:3 › «Asociado a» del cuadro de actividad › modal de reunión del contacto: la misma fila; Escape cierra el menú sin cerrar el modal
+[37/62] [w1280] › tests/desasociar-principal.spec.js:8:1 › ficha de contacto: Desasociar empresa principal → tarjeta, cronología y toast coinciden y persiste
+[38/62] [w1280] › tests/editor-actividades-fija.spec.js:25:3 › Editor de diseño del registro — «Actividades» como pestaña fija › siempre presente, con chevron, sin «Eliminar», contenido fijo y reordenable
+[39/62] [w1280] › tests/editor-actividades-fija.spec.js:71:3 › Editor de diseño del registro — «Actividades» como pestaña fija › una vista guardada sin la pestaña la recupera como fija, sin marcar la vista como cambiada
+[40/62] [w1280] › tests/editor-columnas-espejo.spec.js:26:3 › Editor de diseño del registro — la cuadrícula de la ficha › columnas 340 / mín. 560 / 340 con separación 16px, como la ficha, y descripciones enteras
+[41/62] [w1280] › tests/editor-columnas-espejo.spec.js:46:3 › Editor de diseño del registro — la cuadrícula de la ficha › por debajo del mínimo del centro (1200px) la columna derecha se apila bajo el centro, como en la ficha
+[42/62] [w1280] › tests/editor-propiedades.spec.js:28:3 › Editor de propiedad (Ajustes › Propiedades) › propiedad de selección de Omni: detalles, gestor de opciones, persistencia y ficha
+[43/62] [w1280] › tests/editor-propiedades.spec.js:119:3 › Editor de propiedad (Ajustes › Propiedades) › propiedad personalizada: etiqueta, reglas, opciones con valor predeterminado y formulario de creación
+[44/62] [w1280] › tests/editor-propiedades.spec.js:156:3 › Editor de propiedad (Ajustes › Propiedades) › las propiedades gestionadas en otra pantalla lo dicen y no muestran el gestor
+[45/62] [w1280] › tests/editor-registro-diseno.spec.js:22:3 › Editor de diseño del registro — DESIGN.md › textos de las tarjetas en español, con el nombre real y sin cortes
+[46/62] [w1280] › tests/editor-registro-diseno.spec.js:33:3 › Editor de diseño del registro — DESIGN.md › tarjetas, cabecera, pestañas y estado de guardado con los componentes del sistema
+[47/62] [w1280] › tests/editor-tabs-barra-completa.spec.js:26:3 › Editor de diseño del registro — barra de pestañas completa › las pestañas estiran a llenar la barra, cada una con su chevron; «+» y reordenar fijos al final
+[48/62] [w1280] › tests/editor-tabs-barra-completa.spec.js:52:3 › Editor de diseño del registro — barra de pestañas completa › el chevron abre el menú de ESA pestaña; la pestaña cambia de pestaña; «Eliminar» solo en las no fijas
+[49/62] [w1280] › tests/editor-tres-mejoras.spec.js:19:3 › Editor de diseño del registro — tres mejoras › deshacer / rehacer con iconos del catálogo; ningún botón fuera de la tabla
+[50/62] [w1280] › tests/editor-tres-mejoras.spec.js:52:3 › Editor de diseño del registro — tres mejoras › la subcabecera «Editar diseño / Configuración» es exactamente la barra de pestañas de ficha
+[51/62] [w1280] › tests/empresa-principal.spec.js:34:3 › Empresa principal — ficha › contacto con dos empresas (Alicia Prieto, id 55): la principal primero y con «Principal»
+[52/62] [w1280] › tests/empresa-principal.spec.js:50:3 › Empresa principal — ficha › empresa con varios contactos (id 1): el contacto principal primero y con «Principal»
+[53/62] [w1280] › tests/empresa-principal.spec.js:60:3 › Empresa principal — ficha › negocio (id 1): tarjetas de contactos y empresas con la etiqueta «Principal» en la primera fila
+[54/62] [w1280] › tests/empresa-principal.spec.js:73:3 › Empresa principal — lista de Contactos › la celda de Empresa va en una línea y la fila de Alicia Prieto mide como las demás
+[55/62] [w1280] › tests/filtro-pais-decoracion.spec.js:7:1 › Contactos: la columna «País» no trae valores inventados y el filtro País = MEXICO deja el estado vacío
+[56/62] [w1280] › tests/filtro-pipeline-real.spec.js:11:3 › deals: Pipeline «es cualquiera de» ofrece los pipelines reales y filtra como el desplegable
+[57/62] [w1280] › tests/filtro-pipeline-real.spec.js:11:3 › tickets: Pipeline «es cualquiera de» ofrece los pipelines reales y filtra como el desplegable
+[58/62] [w1280] › tests/icono-papelera.spec.js:14:3 › Icono de papelera (trash) en lugar del emoji › lista de contactos: «Eliminar» de la barra masiva y la entrada «Restaurar registros eliminados»
+[59/62] [w1280] › tests/icono-papelera.spec.js:46:3 › Icono de papelera (trash) en lugar del emoji › lista de negocios (menú ⋮): la entrada de papelera también lleva el icono
+[60/62] [w1280] › tests/icono-papelera.spec.js:57:3 › Icono de papelera (trash) en lugar del emoji › Ajustes › etapas del ciclo de vida: «Eliminar etapa» con el icono y su confirmación
+[61/62] [w1280] › tests/icono-papelera.spec.js:80:3 › Icono de papelera (trash) en lugar del emoji › Ajustes › editor de lógica: «Eliminar grupo» con el icono y quita el grupo
+[62/62] [w1280] › tests/icono-papelera.spec.js:99:3 › Icono de papelera (trash) en lugar del emoji › editor de workflow: «Quitar grupo» con el icono (13px) y quita el grupo
+  62 passed (45.6s)

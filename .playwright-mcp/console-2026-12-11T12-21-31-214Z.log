@@ -1,0 +1,2 @@
+[   70204ms] TypeError: Cannot read properties of null (reading 'scrollIntoView')
+    at HTMLElement.<anonymous> (http://localhost:4173/src/record.js:2696:57)

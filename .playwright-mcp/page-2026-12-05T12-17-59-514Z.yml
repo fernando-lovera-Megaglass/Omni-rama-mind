@@ -1,0 +1,41 @@
+- generic [active] [ref=f3e1]:
+  - main [ref=f3e2]:
+    - link "Página principal" [ref=f3e3] [cursor=pointer]:
+      - /url: "#"
+      - img "Omni" [ref=f3e4]
+    - generic [ref=f3e5]:
+      - paragraph [ref=f3e6]: Iniciar sesión
+      - paragraph [ref=f3e7]:
+        - text: o
+        - link "crear una cuenta" [ref=f3e8] [cursor=pointer]:
+          - /url: "#"
+      - alert [ref=f3e9]:
+        - paragraph [ref=f3e10]: La autenticación caducó
+        - paragraph [ref=f3e11]: Inicia sesión de nuevo para continuar.
+      - generic [ref=f3e12]:
+        - generic [ref=f3e13]: Correo
+        - textbox "Correo" [ref=f3e14]:
+          - /placeholder: Introduce tu correo
+        - button "Continuar" [ref=f3e15] [cursor=pointer]
+    - generic [ref=f3e16]:
+      - paragraph [ref=f3e17]: Descubre cómo esta app puede ayudarte a alcanzar tus metas de crecimiento.
+      - link "Solicitar demostración" [ref=f3e18] [cursor=pointer]:
+        - /url: "#"
+  - contentinfo [ref=f3e19]:
+    - text: ©2026 Empresa, Inc. Todos los derechos reservados.
+    - generic [ref=f3e20]:
+      - link "Política de privacidad" [ref=f3e21] [cursor=pointer]:
+        - /url: "#"
+      - button "Administrar las cookies" [ref=f3e22] [cursor=pointer]
+  - dialog "Aviso de cookies" [ref=f3e23]:
+    - button "Cerrar" [ref=f3e24] [cursor=pointer]: ×
+    - generic [ref=f3e26]:
+      - paragraph [ref=f3e27]:
+        - text: Usamos cookies para mejorar este sitio web. Algunas son esenciales para mantener el buen funcionamiento del sitio y de nuestros servicios. Otras son opcionales y permiten personalizar tu experiencia y los anuncios, además de generar estadísticas. Puedes aceptar todas las cookies, rechazar todas las opcionales o permitir solo las que prefieras en cada categoría. Si no escoges nada, aplicaremos nuestra configuración de cookies predeterminada. Podrás cambiar tus preferencias en cualquier momento. Si quieres saber más, consulta nuestra
+        - link "Política de cookies" [ref=f3e28] [cursor=pointer]:
+          - /url: "#"
+        - text: .
+      - generic [ref=f3e29]:
+        - button "Aceptar Todas" [ref=f3e30] [cursor=pointer]
+        - button "Rechazar Todas" [ref=f3e31] [cursor=pointer]
+        - button "Administrar Las Cookies" [ref=f3e32] [cursor=pointer]

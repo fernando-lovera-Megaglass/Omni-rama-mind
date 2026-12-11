@@ -1,0 +1,62 @@
+- main [ref=f6e2]:
+  - generic [ref=f6e3]:
+    - generic [ref=f6e4]:
+      - link "Volver a workflows" [ref=f6e5] [cursor=pointer]:
+        - /url: ../
+        - generic [aria-hidden] [ref=f6e6]: ‹
+        - text: Volver a workflows
+      - navigation "Menú del editor" [ref=f6e7]:
+        - button "Archivo" [ref=f6e9] [cursor=pointer]
+        - button "Editar" [ref=f6e11] [cursor=pointer]
+        - button "Configuración" [ref=f6e13] [cursor=pointer]
+        - button "Visualización" [ref=f6e15] [cursor=pointer]
+        - button "Ayuda" [ref=f6e17] [cursor=pointer]
+      - generic [ref=f6e18]:
+        - heading "[Prueba] Tickets de prioridad alta" [level=1] [ref=f6e19]
+        - button "Cambiar nombre" [ref=f6e20] [cursor=pointer]: ✎
+        - generic [ref=f6e21]: BORRADOR
+      - generic [ref=f6e22]:
+        - status [ref=f6e23]: Sin cambios
+        - button "Prueba" [ref=f6e24] [cursor=pointer]
+        - button "Historial del rendimiento" [ref=f6e25] [cursor=pointer]
+        - generic [ref=f6e26] [cursor=pointer]:
+          - generic [ref=f6e27]: Publicar
+          - checkbox "Publicar" [ref=f6e28]
+    - generic [ref=f6e29]:
+      - generic [ref=f6e30]:
+        - button "Deshacer" [disabled] [ref=f6e31]
+        - button "Rehacer" [disabled] [ref=f6e35]
+        - button "Alejar" [ref=f6e40] [cursor=pointer]: −
+        - generic [ref=f6e41]: 100 %
+        - button "Acercar" [ref=f6e42] [cursor=pointer]: +
+        - button "Ajustar a la ventana" [ref=f6e43] [cursor=pointer]
+        - button "Minimapa" [ref=f6e47] [cursor=pointer]
+      - generic [ref=f6e53]:
+        - article [ref=f6e54]:
+          - generic [ref=f6e59]:
+            - strong [ref=f6e60]: Activar la inscripción para tickets
+            - text: Solo inscribir tickets que cumplan estas condiciones
+          - generic [ref=f6e62]:
+            - generic [ref=f6e63]: Grupo 1
+            - generic [ref=f6e64]: Prioridad es cualquiera de Alta
+            - generic [ref=f6e65]: "y"
+            - generic [ref=f6e66]: Estado del ticket es cualquiera de Nuevo
+          - generic [ref=f6e67]:
+            - button "Vaciar condiciones" [ref=f6e68] [cursor=pointer]
+            - button "Reinscripción desactivada" [ref=f6e71] [cursor=pointer]
+            - button "Detalles" [ref=f6e72] [cursor=pointer]
+        - button "Agregar acción" [ref=f6e75] [cursor=pointer]: +
+        - article [ref=f6e77]:
+          - generic [ref=f6e83]:
+            - strong [ref=f6e84]: 1. Editar registro
+            - generic [ref=f6e85]: Estado del ticket = En espera de nosotros
+        - button "Agregar acción" [ref=f6e88] [cursor=pointer]: +
+        - article [ref=f6e90]:
+          - generic [ref=f6e96]:
+            - strong [ref=f6e97]: 2. Enviar notificación interna por correo
+            - generic [ref=f6e98]:
+              - text: "Asunto: «Ticket urgente:"
+              - 'generic "{{ticket.asunto}}" [ref=f6e99]': "{ }Ticket: Nombre del ticket"
+              - text: » Laura M.
+        - button "Agregar acción" [ref=f6e102] [cursor=pointer]: +
+        - generic [ref=f6e104]: 3. Fin

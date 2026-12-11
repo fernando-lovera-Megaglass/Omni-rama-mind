@@ -1,0 +1,29 @@
+
+Running 20 tests using 1 worker
+
+(node:93589) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: inicio-sesion › visual (1.0s)
+  ✓   2 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: inicio-sesion › funcional: botones y enlaces responden, sin errores en consola (9.1s)
+  ✓   3 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: informes › visual (768ms)
+  ✓   4 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: informes › funcional: botones y enlaces responden, sin errores en consola (9.8s)
+  ✓   5 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: contactos-ficha › visual (864ms)
+  ✓   6 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: contactos-ficha › funcional: botones y enlaces responden, sin errores en consola (24.0s)
+  ✓   7 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: empresas-lista › visual (922ms)
+  ✓   8 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: empresas-lista › funcional: botones y enlaces responden, sin errores en consola (23.8s)
+  ✓   9 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: empresas-ficha › visual (876ms)
+  ✓  10 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: empresas-ficha › funcional: botones y enlaces responden, sin errores en consola (24.0s)
+(node:93610) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  11 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: inicio-sesion › visual (733ms)
+  ✓  12 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: inicio-sesion › funcional: botones y enlaces responden, sin errores en consola (9.2s)
+  ✓  13 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: informes › visual (770ms)
+  ✓  14 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: informes › funcional: botones y enlaces responden, sin errores en consola (9.8s)
+  ✓  15 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: contactos-ficha › visual (866ms)
+  ✓  16 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: contactos-ficha › funcional: botones y enlaces responden, sin errores en consola (24.0s)
+  ✓  17 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: empresas-lista › visual (905ms)
+  ✓  18 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: empresas-lista › funcional: botones y enlaces responden, sin errores en consola (23.7s)
+  ✓  19 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: empresas-ficha › visual (845ms)
+  ✓  20 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: empresas-ficha › funcional: botones y enlaces responden, sin errores en consola (24.1s)
+
+  20 passed (3.2m)

@@ -1,0 +1,278 @@
+- generic [active] [ref=f2e1]:
+  - complementary [ref=f2e2]:
+    - link "Omni · Inicio" [ref=f2e3] [cursor=pointer]:
+      - /url: ../../
+    - navigation "Principal" [ref=f2e5]:
+      - link "Marcadores" [ref=f2e6] [cursor=pointer]:
+        - /url: "#"
+      - link "Espacios" [ref=f2e11] [cursor=pointer]:
+        - /url: ../../reports/
+      - link "CRM 3 sin leer" [ref=f2e15] [cursor=pointer]:
+        - /url: ../../contacts/
+        - generic [ref=f2e17]: CRM
+        - generic "3 sin leer" [ref=f2e18]: "3"
+      - link "Marketing" [ref=f2e20] [cursor=pointer]:
+        - /url: ../../marketing/email/
+      - link "Contenido" [ref=f2e24] [cursor=pointer]:
+        - /url: "#"
+      - link "Comercio" [ref=f2e28] [cursor=pointer]:
+        - /url: "#"
+      - link "Ventas" [ref=f2e32] [cursor=pointer]:
+        - /url: ../../deals/
+      - link "Servicio" [ref=f2e36] [cursor=pointer]:
+        - /url: ../../tickets/
+      - link "Automatizaciones" [ref=f2e40] [cursor=pointer]:
+        - /url: ../../automation/
+      - link "Informes" [ref=f2e44] [cursor=pointer]:
+        - /url: ../../reports/
+      - link "Gestión de datos" [ref=f2e48] [cursor=pointer]:
+        - /url: ../../data/
+      - link "Biblioteca" [ref=f2e52] [cursor=pointer]:
+        - /url: ../../templates/
+    - navigation "Más" [ref=f2e55]:
+      - link "Copilot" [ref=f2e57] [cursor=pointer]:
+        - /url: "#"
+      - link "Marketplace" [ref=f2e61] [cursor=pointer]:
+        - /url: "#"
+      - button "Expandir navegación" [ref=f2e64] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f2e65]: ›
+  - generic [ref=f2e66]:
+    - banner [ref=f2e67]:
+      - combobox "Buscar en Omni" [ref=f2e69]
+      - button "✦ Asistente de Omni" [ref=f2e71] [cursor=pointer]:
+        - generic [ref=f2e72]: ✦
+        - text: Asistente de Omni
+      - generic [ref=f2e73]:
+        - button "Mejorar" [ref=f2e74] [cursor=pointer]
+        - button "Crear" [ref=f2e77] [cursor=pointer]
+        - button "Llamadas" [ref=f2e79] [cursor=pointer]
+        - button "Marketplace" [ref=f2e81] [cursor=pointer]
+        - button "Notificaciones" [ref=f2e84] [cursor=pointer]:
+          - generic [ref=f2e86]: "2"
+        - button "Ayuda" [ref=f2e88] [cursor=pointer]
+        - button "Cambiar tema" [ref=f2e90] [cursor=pointer]
+        - link "Configuración" [ref=f2e92] [cursor=pointer]:
+          - /url: ../../settings/
+        - button "M Megaglass" [ref=f2e96] [cursor=pointer]:
+          - generic [ref=f2e97]: M
+          - generic [ref=f2e98]: Megaglass
+    - main [ref=f2e100]:
+      - generic [ref=f2e101]:
+        - generic [ref=f2e102]:
+          - generic [ref=f2e103]:
+            - generic [aria-hidden] [ref=f2e104]: Información
+            - button "Contraer columna izquierda" [expanded] [ref=f2e105] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f2e106]: ‹
+          - generic [ref=f2e107]:
+            - generic [ref=f2e108]:
+              - generic [ref=f2e109]:
+                - link "‹ Negocios" [ref=f2e110] [cursor=pointer]:
+                  - /url: ../../deals/
+                - button "Acciones" [ref=f2e112] [cursor=pointer]
+              - generic [ref=f2e114]:
+                - generic [ref=f2e115]: IV
+                - generic [ref=f2e116]:
+                  - heading [level=1] [ref=f2e117]:
+                    - text: Instalación ventanas Cristales Norte
+                    - button "Editar nombre" [ref=f2e118] [cursor=pointer]
+                  - paragraph [ref=f2e121]: EUR 900 · Evalua
+                  - paragraph
+                  - paragraph
+              - generic [ref=f2e122]:
+                - button "Nota" [ref=f2e123] [cursor=pointer]
+                - button "Correo" [ref=f2e128] [cursor=pointer]
+                - button "Llamar" [ref=f2e133] [cursor=pointer]
+                - button "Tarea" [ref=f2e137] [cursor=pointer]
+                - button "Reunión" [ref=f2e142] [cursor=pointer]
+                - button "Más" [ref=f2e148] [cursor=pointer]
+            - generic [ref=f2e155]:
+              - generic "Arrastrar para mover la tarjeta" [ref=f2e156]: ⋮⋮
+              - generic [ref=f2e157]:
+                - button "⌄ Acerca de este objeto" [ref=f2e158] [cursor=pointer]:
+                  - generic [ref=f2e159]: ⌄
+                  - generic [ref=f2e160]: Acerca de este objeto
+                - generic [ref=f2e161]:
+                  - button "Acciones" [ref=f2e163] [cursor=pointer]
+                  - button "Personalizar la tarjeta" [ref=f2e165] [cursor=pointer]
+              - generic [ref=f2e167]:
+                - generic [ref=f2e168]:
+                  - term [ref=f2e169]: Motivo del cierre perdido
+                  - definition [ref=f2e170]:
+                    - generic [ref=f2e171]: "--"
+                    - button "Editar Motivo del cierre perdido" [ref=f2e172] [cursor=pointer]
+                - generic [ref=f2e175]:
+                  - term [ref=f2e176]: Motivo del cierre ganado
+                  - definition [ref=f2e177]:
+                    - generic [ref=f2e178]: "--"
+                    - button "Editar Motivo del cierre ganado" [ref=f2e179] [cursor=pointer]
+                - generic [ref=f2e182]:
+                  - term [ref=f2e183]: Importe
+                  - definition [ref=f2e184]:
+                    - text: EUR 900
+                    - button "Editar Importe" [ref=f2e185] [cursor=pointer]
+                - generic [ref=f2e188]:
+                  - term [ref=f2e189]: Moneda
+                  - definition [ref=f2e190]:
+                    - text: EUR · Euro
+                    - button "Editar Moneda" [ref=f2e191] [cursor=pointer]
+                - generic [ref=f2e194]:
+                  - term [ref=f2e195]: Etapa del negocio
+                  - definition [ref=f2e196]:
+                    - text: Evalua
+                    - button "Editar Etapa del negocio" [ref=f2e197] [cursor=pointer]
+                - generic [ref=f2e200]:
+                  - term [ref=f2e201]: Fecha de cierre
+                  - definition [ref=f2e202]:
+                    - text: 28 sep 2026
+                    - button "Editar Fecha de cierre" [ref=f2e203] [cursor=pointer]
+                - generic [ref=f2e206]:
+                  - term [ref=f2e207]: Propietario del negocio
+                  - definition [ref=f2e208]:
+                    - generic [ref=f2e209]:
+                      - generic [aria-hidden] [ref=f2e210]: FL
+                      - generic [ref=f2e211]: Fernando L.
+                    - button "Editar Propietario del negocio" [ref=f2e212] [cursor=pointer]
+                - generic [ref=f2e215]:
+                  - term [ref=f2e216]: Empresa asociada
+                  - definition [ref=f2e217]:
+                    - text: Cristales Norte
+                    - button "Editar Empresa asociada" [ref=f2e218] [cursor=pointer]
+                - generic [ref=f2e221]:
+                  - term [ref=f2e222]: Prioridad
+                  - definition [ref=f2e223]:
+                    - text: Baja
+                    - button "Editar Prioridad" [ref=f2e224] [cursor=pointer]
+                - generic [ref=f2e227]:
+                  - term [ref=f2e228]: Tipo de negocio
+                  - definition [ref=f2e229]:
+                    - text: Nuevo negocio
+                    - button "Editar Tipo de negocio" [ref=f2e230] [cursor=pointer]
+                - generic [ref=f2e233]:
+                  - term [ref=f2e234]: Importante
+                  - definition [ref=f2e235]:
+                    - text: "false"
+                    - button "Editar Importante" [ref=f2e236] [cursor=pointer]
+                - generic [ref=f2e239]:
+                  - term [ref=f2e240]: Pipeline
+                  - definition [ref=f2e241]:
+                    - text: FUERZA DE VENTAS
+                    - button "Editar Pipeline" [ref=f2e242] [cursor=pointer]
+                - generic [ref=f2e245]:
+                  - term [ref=f2e246]: Fecha de creación
+                  - definition [ref=f2e247]: 7 nov 2026
+                - generic [ref=f2e248]:
+                  - term [ref=f2e249]: Fecha de la próxima actividad
+                  - definition [ref=f2e250]:
+                    - generic [ref=f2e251]: "--"
+              - paragraph [ref=f2e252]:
+                - button "Ver todas las propiedades" [ref=f2e253] [cursor=pointer]
+                - button "Personalizar" [ref=f2e254] [cursor=pointer]
+        - generic [ref=f2e255]:
+          - tablist [ref=f2e256]:
+            - tab "Información destacada" [ref=f2e257] [cursor=pointer]
+            - tab "Descripción" [ref=f2e258] [cursor=pointer]
+            - tab "Actividades" [ref=f2e259] [cursor=pointer]
+            - tab "Información avanzada" [ref=f2e260] [cursor=pointer]
+            - button "Personalizar" [ref=f2e261] [cursor=pointer]
+          - generic [ref=f2e263]:
+            - generic [ref=f2e264]:
+              - generic [ref=f2e265]:
+                - button "OFERTA A+W" [ref=f2e266] [cursor=pointer]
+                - button "Proyecto en Cotización por parte del cliente" [ref=f2e267] [cursor=pointer]
+                - button "Proyecto Ganado por el cliente" [ref=f2e268] [cursor=pointer]
+                - button "Evalua" [ref=f2e269] [cursor=pointer]
+                - button "Ganado" [ref=f2e270] [cursor=pointer]
+              - generic [ref=f2e271]:
+                - button "Marcar como ganado" [ref=f2e272] [cursor=pointer]
+                - button "Marcar como perdido" [ref=f2e273] [cursor=pointer]
+            - generic [ref=f2e274]:
+              - heading "Vista general" [level=2] [ref=f2e275]
+              - generic [ref=f2e276]:
+                - generic "Arrastrar para mover la tarjeta" [ref=f2e277]: ⋮⋮
+                - generic [ref=f2e278]:
+                  - heading "Resumen de negocios" [level=3] [ref=f2e279]
+                  - generic [ref=f2e280]:
+                    - generic [ref=f2e281]: Datos del registro
+                    - button "Configurar" [ref=f2e282] [cursor=pointer]
+                - generic [ref=f2e284]:
+                  - generic [ref=f2e285]:
+                    - text: Generado 9 de diciembre de 2026 04:31
+                    - button "Regenerar" [ref=f2e286] [cursor=pointer]
+                  - paragraph [ref=f2e290]: "Registro: Instalación ventanas Cristales Norte."
+                  - paragraph [ref=f2e291]: "Fecha de creación: 7 nov 2026."
+                  - paragraph [ref=f2e292]: "Propietario: Fernando L.."
+                  - paragraph [ref=f2e293]: Sin datos suficientes todavía
+                  - generic [ref=f2e294]:
+                    - generic [ref=f2e295]: Propiedades y cronología del registro
+                    - button "Útil" [ref=f2e298] [cursor=pointer]
+                    - button "No útil" [ref=f2e302] [cursor=pointer]
+                    - button "Copiar" [ref=f2e307] [cursor=pointer]
+                  - button "✦ Hacer una pregunta" [ref=f2e311] [cursor=pointer]
+              - generic [ref=f2e312]:
+                - generic "Arrastrar para mover la tarjeta" [ref=f2e313]: ⋮⋮
+                - generic [ref=f2e314]:
+                  - heading "Actividades recientes" [level=3] [ref=f2e315]
+                  - generic [ref=f2e316]: Datos del registro
+                - list [ref=f2e319]:
+                  - listitem [ref=f2e320]: Noviembre 2026
+                  - listitem [ref=f2e321]:
+                    - generic [ref=f2e326]:
+                      - link "Registro creado" [ref=f2e328] [cursor=pointer]:
+                        - /url: "#activity=%3A1794031200000%3Acreated"
+                      - generic [ref=f2e329]:
+                        - generic [ref=f2e330]: 7 nov 2026
+                        - generic [ref=f2e331]: · Sistema
+              - heading "Salud" [level=2] [ref=f2e332]
+              - generic [ref=f2e333]:
+                - generic "Arrastrar para mover la tarjeta" [ref=f2e334]: ⋮⋮
+                - heading "Sentimiento" [level=3] [ref=f2e336]
+                - paragraph [ref=f2e337]: Sin datos suficientes todavía
+              - generic [ref=f2e338]:
+                - generic "Arrastrar para mover la tarjeta" [ref=f2e339]: ⋮⋮
+                - heading "Desafíos" [level=3] [ref=f2e341]
+                - paragraph [ref=f2e342]: Sin datos suficientes todavía
+              - generic [ref=f2e343]:
+                - generic "Arrastrar para mover la tarjeta" [ref=f2e344]: ⋮⋮
+                - heading "Comentarios positivos" [level=3] [ref=f2e346]
+                - paragraph [ref=f2e347]: Sin datos suficientes todavía
+              - heading "Calidad de los datos" [level=2] [ref=f2e348]
+              - generic [ref=f2e349]:
+                - generic "Arrastrar para mover la tarjeta" [ref=f2e350]: ⋮⋮
+                - heading "Datos faltantes" [level=3] [ref=f2e351]
+                - paragraph [ref=f2e352]:
+                  - text: Faltan
+                  - strong [ref=f2e353]: "2"
+                  - text: "datos en este registro:"
+                - list [ref=f2e354]:
+                  - listitem [ref=f2e355]:
+                    - button "Motivo del cierre perdido +" [ref=f2e356] [cursor=pointer]
+                  - listitem [ref=f2e357]:
+                    - button "Motivo del cierre ganado +" [ref=f2e358] [cursor=pointer]
+              - generic [ref=f2e359]:
+                - generic "Arrastrar para mover la tarjeta" [ref=f2e360]: ⋮⋮
+                - heading "Registros duplicados" [level=3] [ref=f2e361]
+                - paragraph [ref=f2e362]:
+                  - text: Se han encontrado
+                  - strong [ref=f2e363]: "4"
+                  - text: "posibles duplicados:"
+                - list [ref=f2e364]:
+                  - listitem [ref=f2e365]:
+                    - link "Instalación ventanas Cristales Norte" [ref=f2e366] [cursor=pointer]:
+                      - /url: ./?id=37
+                    - button "Fusionar" [ref=f2e367] [cursor=pointer]
+                  - listitem [ref=f2e368]:
+                    - link "Instalación ventanas Cristales Norte" [ref=f2e369] [cursor=pointer]:
+                      - /url: ./?id=73
+                    - button "Fusionar" [ref=f2e370] [cursor=pointer]
+                  - listitem [ref=f2e371]:
+                    - link "Instalación ventanas Cristales Norte" [ref=f2e372] [cursor=pointer]:
+                      - /url: ./?id=109
+                    - button "Fusionar" [ref=f2e373] [cursor=pointer]
+                  - listitem [ref=f2e374]:
+                    - link "Instalación ventanas Cristales Norte" [ref=f2e375] [cursor=pointer]:
+                      - /url: ./?id=145
+                    - button "Fusionar" [ref=f2e376] [cursor=pointer]
+        - generic [ref=f2e378]:
+          - button "Expandir columna derecha" [ref=f2e379] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f2e380]: ‹
+          - generic [aria-hidden] [ref=f2e381]: Asociaciones

@@ -1,0 +1,46 @@
+
+Running 36 tests using 1 worker
+
+(node:2284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/36] [w1440] › tests/frontend-contactos.spec.js:13:3 › Contactos — homogeneización (lista) › botones, iconos y lápices de la lista
+[2/36] [w1440] › tests/frontend-contactos.spec.js:89:3 › Contactos — homogeneización (lista) › «Editar filtros rápidos» lleva a Ajustes
+[3/36] [w1440] › tests/frontend-contactos.spec.js:98:3 › Contactos — homogeneización (ficha) › botones, iconos, lápices y teléfonos de la ficha
+[4/36] [w1440] › tests/frontend-empresas.spec.js:19:3 › Empresas — homogeneización (lista) › lápices, iconos y pie de la lista
+[5/36] [w1440] › tests/frontend-empresas.spec.js:79:3 › Empresas — homogeneización (lista) › «Editar filtros rápidos» lleva a Ajustes
+[6/36] [w1440] › tests/frontend-empresas.spec.js:88:3 › Empresas — homogeneización (ficha) › cuadrícula, iconos del catálogo y botones de la ficha
+[7/36] [w1440] › tests/frontend-negocios.spec.js:21:3 › Negocios — homogeneización (lista) › lápices, iconos y pie de la lista
+[8/36] [w1440] › tests/frontend-negocios.spec.js:85:3 › Negocios — homogeneización (lista) › «Editar filtros rápidos» lleva a Ajustes
+[9/36] [w1440] › tests/frontend-negocios.spec.js:92:3 › Negocios — homogeneización (lista) › vista de panel: sin ✎ ⧉ ↻ ⚙ y con las acciones de la tarjeta del catálogo
+[10/36] [w1440] › tests/frontend-negocios.spec.js:111:3 › Negocios — homogeneización (ficha) › cuadrícula, iconos del catálogo y botones de la ficha
+[11/36] [w1440] › tests/frontend-tareas.spec.js:24:3 › Tareas — homogeneización (lista) › lápices, iconos, colas, filtros y pie de la lista
+[12/36] [w1440] › tests/frontend-tareas.spec.js:97:3 › Tareas — homogeneización (lista) › «Editar filtros rápidos» lleva a Ajustes
+[13/36] [w1440] › tests/frontend-tareas.spec.js:104:3 › Tareas — homogeneización (lista) › vista de panel: sin ✎ ⧉ ↻ ⚙ y con las acciones de la tarjeta del catálogo
+[14/36] [w1440] › tests/frontend-tareas.spec.js:124:3 › Tareas — homogeneización (ficha) › cuadrícula, iconos del catálogo y botones de la ficha
+[15/36] [w1440] › tests/frontend-tickets.spec.js:22:3 › Tickets — homogeneización (lista) › lápices, iconos, selector de pipeline y pie de la lista
+[16/36] [w1440] › tests/frontend-tickets.spec.js:98:3 › Tickets — homogeneización (lista) › «Editar filtros rápidos» lleva a Ajustes
+[17/36] [w1440] › tests/frontend-tickets.spec.js:105:3 › Tickets — homogeneización (lista) › vista de panel: sin ✎ ⧉ ↻ ⚙ y con las acciones de la tarjeta del catálogo
+[18/36] [w1440] › tests/frontend-tickets.spec.js:124:3 › Tickets — homogeneización (ficha) › cuadrícula, iconos del catálogo y botones de la ficha
+(node:2307) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[19/36] [w1280] › tests/frontend-contactos.spec.js:13:3 › Contactos — homogeneización (lista) › botones, iconos y lápices de la lista
+[20/36] [w1280] › tests/frontend-contactos.spec.js:89:3 › Contactos — homogeneización (lista) › «Editar filtros rápidos» lleva a Ajustes
+[21/36] [w1280] › tests/frontend-contactos.spec.js:98:3 › Contactos — homogeneización (ficha) › botones, iconos, lápices y teléfonos de la ficha
+[22/36] [w1280] › tests/frontend-empresas.spec.js:19:3 › Empresas — homogeneización (lista) › lápices, iconos y pie de la lista
+[23/36] [w1280] › tests/frontend-empresas.spec.js:79:3 › Empresas — homogeneización (lista) › «Editar filtros rápidos» lleva a Ajustes
+[24/36] [w1280] › tests/frontend-empresas.spec.js:88:3 › Empresas — homogeneización (ficha) › cuadrícula, iconos del catálogo y botones de la ficha
+[25/36] [w1280] › tests/frontend-negocios.spec.js:21:3 › Negocios — homogeneización (lista) › lápices, iconos y pie de la lista
+[26/36] [w1280] › tests/frontend-negocios.spec.js:85:3 › Negocios — homogeneización (lista) › «Editar filtros rápidos» lleva a Ajustes
+[27/36] [w1280] › tests/frontend-negocios.spec.js:92:3 › Negocios — homogeneización (lista) › vista de panel: sin ✎ ⧉ ↻ ⚙ y con las acciones de la tarjeta del catálogo
+[28/36] [w1280] › tests/frontend-negocios.spec.js:111:3 › Negocios — homogeneización (ficha) › cuadrícula, iconos del catálogo y botones de la ficha
+[29/36] [w1280] › tests/frontend-tareas.spec.js:24:3 › Tareas — homogeneización (lista) › lápices, iconos, colas, filtros y pie de la lista
+[30/36] [w1280] › tests/frontend-tareas.spec.js:97:3 › Tareas — homogeneización (lista) › «Editar filtros rápidos» lleva a Ajustes
+[31/36] [w1280] › tests/frontend-tareas.spec.js:104:3 › Tareas — homogeneización (lista) › vista de panel: sin ✎ ⧉ ↻ ⚙ y con las acciones de la tarjeta del catálogo
+[32/36] [w1280] › tests/frontend-tareas.spec.js:124:3 › Tareas — homogeneización (ficha) › cuadrícula, iconos del catálogo y botones de la ficha
+[33/36] [w1280] › tests/frontend-tickets.spec.js:22:3 › Tickets — homogeneización (lista) › lápices, iconos, selector de pipeline y pie de la lista
+[34/36] [w1280] › tests/frontend-tickets.spec.js:98:3 › Tickets — homogeneización (lista) › «Editar filtros rápidos» lleva a Ajustes
+[35/36] [w1280] › tests/frontend-tickets.spec.js:105:3 › Tickets — homogeneización (lista) › vista de panel: sin ✎ ⧉ ↻ ⚙ y con las acciones de la tarjeta del catálogo
+[36/36] [w1280] › tests/frontend-tickets.spec.js:124:3 › Tickets — homogeneización (ficha) › cuadrícula, iconos del catálogo y botones de la ficha
+  36 passed (26.4s)

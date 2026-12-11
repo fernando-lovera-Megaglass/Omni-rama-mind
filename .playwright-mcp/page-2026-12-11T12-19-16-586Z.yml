@@ -1,0 +1,311 @@
+- generic [active] [ref=e1]:
+  - complementary [ref=e2]:
+    - link "Omni · Inicio" [ref=e3] [cursor=pointer]:
+      - /url: ../../
+    - navigation "Principal" [ref=e5]:
+      - link "Marcadores" [ref=e6] [cursor=pointer]:
+        - /url: "#"
+      - link "Espacios" [ref=e11] [cursor=pointer]:
+        - /url: ../../reports/
+      - link "CRM 2 sin leer" [ref=e15] [cursor=pointer]:
+        - /url: ../../contacts/
+        - generic [ref=e17]: CRM
+        - generic "2 sin leer" [ref=e18]: "2"
+      - link "Marketing" [ref=e20] [cursor=pointer]:
+        - /url: ../../marketing/email/
+      - link "Contenido" [ref=e24] [cursor=pointer]:
+        - /url: "#"
+      - link "Comercio" [ref=e28] [cursor=pointer]:
+        - /url: "#"
+      - link "Ventas" [ref=e32] [cursor=pointer]:
+        - /url: ../../deals/
+      - link "Servicio" [ref=e36] [cursor=pointer]:
+        - /url: ../../tickets/
+      - link "Automatizaciones" [ref=e40] [cursor=pointer]:
+        - /url: ../../automation/
+      - link "Informes" [ref=e44] [cursor=pointer]:
+        - /url: ../../reports/
+      - link "Gestión de datos" [ref=e48] [cursor=pointer]:
+        - /url: ../../data/
+      - link "Biblioteca" [ref=e52] [cursor=pointer]:
+        - /url: ../../templates/
+    - navigation "Más" [ref=e55]:
+      - link "Copilot" [ref=e57] [cursor=pointer]:
+        - /url: "#"
+      - link "Marketplace" [ref=e61] [cursor=pointer]:
+        - /url: "#"
+      - button "Expandir navegación" [ref=e64] [cursor=pointer]:
+        - generic [aria-hidden] [ref=e65]: ›
+  - generic [ref=e66]:
+    - banner [ref=e67]:
+      - combobox "Buscar en Omni" [ref=e69]
+      - button "✦ Asistente de Omni" [ref=e71] [cursor=pointer]:
+        - generic [ref=e72]: ✦
+        - text: Asistente de Omni
+      - generic [ref=e73]:
+        - button "Mejorar" [ref=e74] [cursor=pointer]
+        - button "Crear" [ref=e77] [cursor=pointer]
+        - button "Llamadas" [ref=e79] [cursor=pointer]
+        - button "Marketplace" [ref=e81] [cursor=pointer]
+        - button "Notificaciones" [ref=e84] [cursor=pointer]:
+          - generic [ref=e86]: "2"
+        - button "Ayuda" [ref=e88] [cursor=pointer]
+        - button "Cambiar tema" [ref=e90] [cursor=pointer]
+        - link "Configuración" [ref=e92] [cursor=pointer]:
+          - /url: ../../settings/
+        - button "M Megaglass" [ref=e96] [cursor=pointer]:
+          - generic [ref=e97]: M
+          - generic [ref=e98]: Megaglass
+    - main [ref=e100]:
+      - generic [ref=e101]:
+        - generic [ref=e102]:
+          - generic [ref=e103]:
+            - generic [aria-hidden] [ref=e104]: Información
+            - button "Contraer columna izquierda" [expanded] [ref=e105] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e106]: ‹
+          - generic [ref=e107]:
+            - generic [ref=e108]:
+              - generic [ref=e109]:
+                - link "‹ Contactos" [ref=e110] [cursor=pointer]:
+                  - /url: ../../contacts/
+                - button "Acciones" [ref=e112] [cursor=pointer]
+              - generic [ref=e114]:
+                - generic [ref=e115]: AR
+                - generic [ref=e116]:
+                  - heading [level=1] [ref=e117]:
+                    - text: Ana Ruiz
+                    - button "Editar nombre" [ref=e118] [cursor=pointer]
+                  - paragraph [ref=e121]: Cristales Norte
+                  - paragraph [ref=e122]:
+                    - link "ana.ruiz@cristalesnorte.com" [ref=e123] [cursor=pointer]:
+                      - /url: mailto:ana.ruiz@cristalesnorte.com
+                    - button "Copiar ana.ruiz@cristalesnorte.com" [ref=e124] [cursor=pointer]: ⧉
+                    - text: ↗
+                  - paragraph [ref=e125]:
+                    - link "+57 1 321 4008" [ref=e126] [cursor=pointer]:
+                      - /url: tel:+5713214008
+                    - button "Copiar +57 1 321 4008" [ref=e127] [cursor=pointer]: ⧉
+              - generic [ref=e128]:
+                - button "Nota" [ref=e129] [cursor=pointer]
+                - button "Correo" [ref=e134] [cursor=pointer]
+                - button "Llamar" [ref=e139] [cursor=pointer]
+                - button "Tarea" [ref=e143] [cursor=pointer]
+                - button "Reunión" [ref=e148] [cursor=pointer]
+                - button "Más" [ref=e154] [cursor=pointer]
+            - generic [ref=e161]:
+              - generic "Arrastrar para mover la tarjeta" [ref=e162]: ⋮⋮
+              - generic [ref=e163]:
+                - button "⌄ Acerca de este objeto" [ref=e164] [cursor=pointer]:
+                  - generic [ref=e165]: ⌄
+                  - generic [ref=e166]: Acerca de este objeto
+                - generic [ref=e167]:
+                  - button "Acciones" [ref=e169] [cursor=pointer]
+                  - button "Personalizar la tarjeta" [ref=e171] [cursor=pointer]
+              - generic [ref=e173]:
+                - generic [ref=e174]:
+                  - term [ref=e175]: Dado de baja de correos de marketing
+                  - definition [ref=e176]:
+                    - text: "No"
+                    - button "Editar Dado de baja de correos de marketing" [ref=e177] [cursor=pointer]
+                - generic [ref=e180]:
+                  - term [ref=e181]: Fecha de la baja
+                  - definition [ref=e182]:
+                    - generic [ref=e183]: "--"
+                - generic [ref=e184]:
+                  - term [ref=e185]: Motivo del cambio de suscripción
+                  - definition [ref=e186]:
+                    - generic [ref=e187]: "--"
+                - generic [ref=e188]:
+                  - term [ref=e189]: Número de móvil
+                  - definition [ref=e190]:
+                    - generic [ref=e191]: "--"
+                    - button "Editar Número de móvil" [ref=e192] [cursor=pointer]
+                - generic [ref=e195]:
+                  - term [ref=e196]: Número de teléfono
+                  - definition [ref=e197]:
+                    - link "+57 1 321 4008" [ref=e198] [cursor=pointer]:
+                      - /url: tel:+5713214008
+                    - button "Editar Número de teléfono" [ref=e200] [cursor=pointer]
+                - generic [ref=e203]:
+                  - term [ref=e204]: Numero de Telefono alternativo
+                  - definition [ref=e205]:
+                    - link "+34 624 826 088" [ref=e206] [cursor=pointer]:
+                      - /url: tel:+34624826088
+                    - button "Editar Numero de Telefono alternativo" [ref=e208] [cursor=pointer]
+                - generic [ref=e211]:
+                  - term [ref=e212]: Correo
+                  - definition [ref=e213]:
+                    - link "ana.ruiz@cristalesnorte.com" [ref=e214] [cursor=pointer]:
+                      - /url: mailto:ana.ruiz@cristalesnorte.com
+                    - button "Editar Correo" [ref=e217] [cursor=pointer]
+                - generic [ref=e220]:
+                  - term [ref=e221]: Correo Alternativo
+                  - definition [ref=e222]:
+                    - link "ana.ruiz@cristalesnorte.com" [ref=e223] [cursor=pointer]:
+                      - /url: mailto:ana.ruiz@cristalesnorte.com
+                    - button "Editar Correo Alternativo" [ref=e226] [cursor=pointer]
+                - generic [ref=e229]:
+                  - term [ref=e230]: Estado del lead
+                  - definition [ref=e231]:
+                    - text: Nuevo
+                    - button "Editar Estado del lead" [ref=e232] [cursor=pointer]
+                - generic [ref=e235]:
+                  - term [ref=e236]: Cargo
+                  - definition [ref=e237]:
+                    - text: Gerente
+                    - button "Editar Cargo" [ref=e238] [cursor=pointer]
+                - generic [ref=e241]:
+                  - term [ref=e242]: País/región
+                  - definition [ref=e243]:
+                    - text: España
+                    - button "Editar País/región" [ref=e244] [cursor=pointer]
+                - generic [ref=e247]:
+                  - term [ref=e248]: Tipo de Cliente
+                  - definition [ref=e249]:
+                    - text: Instalador
+                    - button "Editar Tipo de Cliente" [ref=e250] [cursor=pointer]
+                - generic [ref=e253]:
+                  - term [ref=e254]: Estado o región
+                  - definition [ref=e255]:
+                    - text: Madrid
+                    - button "Editar Estado o región" [ref=e256] [cursor=pointer]
+                - generic [ref=e259]:
+                  - term [ref=e260]: Independent Sales Rep
+                  - definition [ref=e261]:
+                    - text: Agente externo 2
+                    - button "Editar Independent Sales Rep" [ref=e262] [cursor=pointer]
+                - generic [ref=e265]:
+                  - term [ref=e266]: Rol de compra
+                  - definition [ref=e267]:
+                    - text: Responsable de la decisión
+                    - button "Editar Rol de compra" [ref=e268] [cursor=pointer]
+                - generic [ref=e271]:
+                  - term [ref=e272]: Propietario del contacto
+                  - definition [ref=e273]:
+                    - generic [ref=e274]:
+                      - generic [aria-hidden] [ref=e275]: FL
+                      - generic [ref=e276]: Fernando L.
+                    - button "Editar Propietario del contacto" [ref=e277] [cursor=pointer]
+                - generic [ref=e280]:
+                  - term [ref=e281]: Etapa del ciclo de vida
+                  - definition [ref=e282]:
+                    - text: Lead
+                    - button "Editar Etapa del ciclo de vida" [ref=e283] [cursor=pointer]
+                - generic [ref=e286]:
+                  - term [ref=e287]: Fuente original
+                  - definition [ref=e288]: Búsqueda orgánica
+                - generic [ref=e289]:
+                  - term [ref=e290]: Ciudad
+                  - definition [ref=e291]:
+                    - text: Madrid
+                    - button "Editar Ciudad" [ref=e292] [cursor=pointer]
+                - generic [ref=e295]:
+                  - term [ref=e296]: Fecha de creación
+                  - definition [ref=e297]: 7 nov 2026
+                - generic [ref=e298]:
+                  - term [ref=e299]: Fecha de la próxima actividad
+                  - definition [ref=e300]:
+                    - generic [ref=e301]: "--"
+              - paragraph [ref=e302]:
+                - button "Ver todas las propiedades" [ref=e303] [cursor=pointer]
+                - button "Personalizar" [ref=e304] [cursor=pointer]
+        - generic [ref=e305]:
+          - tablist [ref=e306]:
+            - tab "Información destacada" [ref=e307] [cursor=pointer]
+            - tab "Descripción" [ref=e308] [cursor=pointer]
+            - tab "Actividades" [ref=e309] [cursor=pointer]
+            - tab "Información avanzada" [ref=e310] [cursor=pointer]
+            - button "⚙ Personalizar" [ref=e311] [cursor=pointer]
+          - generic [ref=e313]:
+            - heading "Vista general" [level=2] [ref=e314]
+            - generic [ref=e315]:
+              - generic "Arrastrar para mover la tarjeta" [ref=e316]: ⋮⋮
+              - generic [ref=e317]:
+                - heading "Resumen de contactos" [level=3] [ref=e318]
+                - generic [ref=e319]:
+                  - generic [ref=e320]: Datos del registro
+                  - button "Configurar" [ref=e321] [cursor=pointer]: ⚙
+              - generic [ref=e322]:
+                - generic [ref=e323]:
+                  - text: Generado 11 de diciembre de 2026 06:19
+                  - button "Regenerar" [ref=e324] [cursor=pointer]: ↻
+                - paragraph [ref=e325]: "Registro: Ana Ruiz."
+                - paragraph [ref=e326]: "Fecha de creación: 7 nov 2026."
+                - paragraph [ref=e327]: "Propietario: Fernando L.."
+                - paragraph [ref=e328]: Sin datos suficientes todavía
+                - generic [ref=e329]:
+                  - generic [ref=e330]: Propiedades y cronología del registro
+                  - button "Útil" [ref=e333] [cursor=pointer]
+                  - button "No útil" [ref=e337] [cursor=pointer]
+                  - button "Copiar" [ref=e342] [cursor=pointer]
+                - button "✦ Hacer una pregunta" [ref=e346] [cursor=pointer]
+            - generic [ref=e347]:
+              - generic "Arrastrar para mover la tarjeta" [ref=e348]: ⋮⋮
+              - generic [ref=e349]:
+                - heading "Actividades recientes" [level=3] [ref=e350]
+                - generic [ref=e351]: Datos del registro
+              - list [ref=e354]:
+                - listitem [ref=e355]: Noviembre 2026
+                - listitem [ref=e356]:
+                  - generic [ref=e361]:
+                    - link "Registro creado" [ref=e363] [cursor=pointer]:
+                      - /url: "#activity=%3A1794031200000%3Acreated"
+                    - generic [ref=e364]:
+                      - generic [ref=e365]: 7 nov 2026
+                      - generic [ref=e366]: · Sistema
+            - heading "Salud" [level=2] [ref=e367]
+            - generic [ref=e368]:
+              - generic "Arrastrar para mover la tarjeta" [ref=e369]: ⋮⋮
+              - heading "Sentimiento" [level=3] [ref=e371]
+              - paragraph [ref=e372]: Sin datos suficientes todavía
+            - generic [ref=e373]:
+              - generic "Arrastrar para mover la tarjeta" [ref=e374]: ⋮⋮
+              - heading "Desafíos" [level=3] [ref=e376]
+              - paragraph [ref=e377]: Sin datos suficientes todavía
+            - generic [ref=e378]:
+              - generic "Arrastrar para mover la tarjeta" [ref=e379]: ⋮⋮
+              - heading "Comentarios positivos" [level=3] [ref=e381]
+              - paragraph [ref=e382]: Sin datos suficientes todavía
+            - heading "Calidad de los datos" [level=2] [ref=e383]
+            - generic [ref=e384]:
+              - generic "Arrastrar para mover la tarjeta" [ref=e385]: ⋮⋮
+              - heading "Datos faltantes" [level=3] [ref=e386]
+              - paragraph [ref=e387]:
+                - text: Faltan
+                - strong [ref=e388]: "1"
+                - text: "datos en este registro:"
+              - list [ref=e389]:
+                - listitem [ref=e390]:
+                  - button "Número de móvil +" [ref=e391] [cursor=pointer]
+            - generic [ref=e392]:
+              - generic "Arrastrar para mover la tarjeta" [ref=e393]: ⋮⋮
+              - heading "Registros duplicados" [level=3] [ref=e394]
+              - paragraph [ref=e395]:
+                - text: Se han encontrado
+                - strong [ref=e396]: "4"
+                - text: "posibles duplicados:"
+              - list [ref=e397]:
+                - listitem [ref=e398]:
+                  - link "Ana Ruiz" [ref=e399] [cursor=pointer]:
+                    - /url: ./?id=101
+                  - generic [ref=e400]: ana.ruiz@cerramientosbajio.com
+                  - button "Fusionar" [ref=e401] [cursor=pointer]
+                - listitem [ref=e402]:
+                  - link "Ana Ruiz" [ref=e403] [cursor=pointer]:
+                    - /url: ./?id=201
+                  - generic [ref=e404]: ana.ruiz@hogariberica.com
+                  - button "Fusionar" [ref=e405] [cursor=pointer]
+                - listitem [ref=e406]:
+                  - link "Ana Ruiz" [ref=e407] [cursor=pointer]:
+                    - /url: ./?id=301
+                  - generic [ref=e408]: ana.ruiz+seed301@cristalesnorte.com
+                  - button "Fusionar" [ref=e409] [cursor=pointer]
+                - listitem [ref=e410]:
+                  - link "Ana Ruiz" [ref=e411] [cursor=pointer]:
+                    - /url: ./?id=401
+                  - generic [ref=e412]: ana.ruiz+seed401@cerramientosbajio.com
+                  - button "Fusionar" [ref=e413] [cursor=pointer]
+        - generic [ref=e415]:
+          - button "Expandir columna derecha" [ref=e416] [cursor=pointer]:
+            - generic [aria-hidden] [ref=e417]: ‹
+          - generic [aria-hidden] [ref=e418]: Asociaciones

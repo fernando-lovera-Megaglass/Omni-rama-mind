@@ -1,0 +1,234 @@
+- generic [active] [ref=f1e1]:
+  - complementary [ref=f1e2]:
+    - link "Omni · Inicio" [ref=f1e3] [cursor=pointer]:
+      - /url: ../
+    - navigation "Principal" [ref=f1e5]:
+      - link "Marcadores" [ref=f1e6] [cursor=pointer]:
+        - /url: "#"
+      - link "Espacios" [ref=f1e11] [cursor=pointer]:
+        - /url: ../reports/
+      - link "CRM" [ref=f1e15] [cursor=pointer]:
+        - /url: ../contacts/
+      - link "Marketing" [ref=f1e20] [cursor=pointer]:
+        - /url: ../marketing/email/
+      - link "Contenido" [ref=f1e24] [cursor=pointer]:
+        - /url: "#"
+      - link "Comercio" [ref=f1e28] [cursor=pointer]:
+        - /url: "#"
+      - link "Ventas" [ref=f1e32] [cursor=pointer]:
+        - /url: ../deals/
+      - link "Servicio" [ref=f1e36] [cursor=pointer]:
+        - /url: ../tickets/
+      - link "Automatizaciones" [ref=f1e40] [cursor=pointer]:
+        - /url: ../automation/
+      - link "Informes" [ref=f1e44] [cursor=pointer]:
+        - /url: ../reports/
+      - link "Gestión de datos" [ref=f1e48] [cursor=pointer]:
+        - /url: ../data/
+      - link "Biblioteca" [ref=f1e52] [cursor=pointer]:
+        - /url: ../templates/
+    - navigation "Más" [ref=f1e55]:
+      - link "Copilot" [ref=f1e57] [cursor=pointer]:
+        - /url: "#"
+      - link "Marketplace" [ref=f1e61] [cursor=pointer]:
+        - /url: "#"
+      - button "Expandir navegación" [ref=f1e64] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f1e65]: ›
+  - generic [ref=f1e66]:
+    - banner [ref=f1e67]:
+      - combobox "Buscar en Omni" [ref=f1e69]
+      - button "✦ Asistente de Omni" [ref=f1e71] [cursor=pointer]:
+        - generic [ref=f1e72]: ✦
+        - text: Asistente de Omni
+      - generic [ref=f1e73]:
+        - button "Mejorar" [ref=f1e74] [cursor=pointer]
+        - button "Crear" [ref=f1e77] [cursor=pointer]
+        - button "Llamadas" [ref=f1e79] [cursor=pointer]
+        - button "Marketplace" [ref=f1e81] [cursor=pointer]
+        - button "Notificaciones" [ref=f1e84] [cursor=pointer]:
+          - generic [ref=f1e86]: "2"
+        - button "Ayuda" [ref=f1e88] [cursor=pointer]
+        - button "Cambiar tema" [ref=f1e90] [cursor=pointer]
+        - link "Configuración" [ref=f1e92] [cursor=pointer]:
+          - /url: ../settings/
+        - button "M Megaglass" [ref=f1e96] [cursor=pointer]:
+          - generic [ref=f1e97]: M
+          - generic [ref=f1e98]: Megaglass
+    - main [ref=f1e100]:
+      - generic [ref=f1e101]:
+        - generic [ref=f1e102]:
+          - button [ref=f1e104] [cursor=pointer]:
+            - heading "Panel de ventas" [level=1] [ref=f1e105]
+          - paragraph [ref=f1e107]: Compartido · Guardado en este navegador · Últimos 30 días
+        - generic [ref=f1e108]:
+          - button "Últimos 30 días" [ref=f1e110] [cursor=pointer]
+          - button "Acciones" [ref=f1e113] [cursor=pointer]
+          - button "Biblioteca de informes" [ref=f1e115] [cursor=pointer]
+          - button "Añadir informe" [ref=f1e116] [cursor=pointer]
+      - generic [ref=f1e117]:
+        - generic [ref=f1e118]:
+          - generic [ref=f1e119]: Negocios creados
+          - generic [ref=f1e120]: "13"
+          - generic [ref=f1e121]: ▲ 8 % frente al periodo anterior
+        - generic [ref=f1e122]:
+          - generic [ref=f1e123]: Ingresos cerrados
+          - generic [ref=f1e124]: $1.32 M
+          - generic [ref=f1e125]: ▲ 52 % frente al periodo anterior
+        - generic [ref=f1e126]:
+          - generic [ref=f1e127]: Contactos nuevos
+          - generic [ref=f1e128]: "19"
+          - generic [ref=f1e129]: ▲ 6 % frente al periodo anterior
+        - generic [ref=f1e130]:
+          - generic [ref=f1e131]: Tasa de cierre
+          - generic [ref=f1e132]: 25 %
+          - generic [ref=f1e133]: ▼ 25 % frente al periodo anterior
+      - generic [ref=f1e134]:
+        - generic [ref=f1e135]:
+          - generic [ref=f1e136]:
+            - heading "Ingresos cerrados por semana 1 negocio ganado · MXN" [level=2] [ref=f1e137]
+            - button "Opciones del informe" [ref=f1e139] [cursor=pointer]: ⋯
+          - generic [ref=f1e148]:
+            - 'generic "Semana del 9 oct 2026 al 15 oct 2026: $1,316,265" [ref=f1e149]': 9 oct
+            - 'generic "Semana del 16 oct 2026 al 22 oct 2026: $0" [ref=f1e150]': 16 oct
+            - 'generic "Semana del 23 oct 2026 al 29 oct 2026: $0" [ref=f1e151]': 23 oct
+            - 'generic "Semana del 30 oct 2026 al 5 nov 2026: $0" [ref=f1e152]': 30 oct
+            - 'generic "Semana del 6 nov 2026 al 7 nov 2026: $0" [ref=f1e153]': 6 nov
+          - paragraph [ref=f1e154]:
+            - text: "Total del periodo:"
+            - strong [ref=f1e155]: $1,316,265
+        - generic [ref=f1e156]:
+          - generic [ref=f1e157]:
+            - heading "Negocios creados por semana" [level=2] [ref=f1e158]
+            - button "Opciones del informe" [ref=f1e160] [cursor=pointer]: ⋯
+          - generic [ref=f1e161]:
+            - 'generic "Semana del 9 oct 2026 al 15 oct 2026: 3" [ref=f1e162]': 9 oct
+            - 'generic "Semana del 16 oct 2026 al 22 oct 2026: 3" [ref=f1e165]': 16 oct
+            - 'generic "Semana del 23 oct 2026 al 29 oct 2026: 3" [ref=f1e168]': 23 oct
+            - 'generic "Semana del 30 oct 2026 al 5 nov 2026: 3" [ref=f1e171]': 30 oct
+            - 'generic "Semana del 6 nov 2026 al 7 nov 2026: 1" [ref=f1e174]': 6 nov
+        - generic [ref=f1e177]:
+          - generic [ref=f1e178]:
+            - heading "Contactos por estado del lead contactos creados en el periodo" [level=2] [ref=f1e179]
+            - button "Opciones del informe" [ref=f1e181] [cursor=pointer]: ⋯
+          - generic [ref=f1e182]:
+            - generic [ref=f1e183]: "19"
+            - list [ref=f1e185]:
+              - listitem [ref=f1e186]:
+                - text: Nuevo
+                - strong [ref=f1e188]: "4"
+                - generic [ref=f1e189]: 21 %
+              - listitem [ref=f1e190]:
+                - text: Abierto
+                - strong [ref=f1e192]: "3"
+                - generic [ref=f1e193]: 16 %
+              - listitem [ref=f1e194]:
+                - text: En progreso
+                - strong [ref=f1e196]: "4"
+                - generic [ref=f1e197]: 21 %
+              - listitem [ref=f1e198]:
+                - text: Conectado
+                - strong [ref=f1e200]: "4"
+                - generic [ref=f1e201]: 21 %
+              - listitem [ref=f1e202]:
+                - text: Sin estado
+                - strong [ref=f1e204]: "4"
+                - generic [ref=f1e205]: 21 %
+        - generic [ref=f1e206]:
+          - generic [ref=f1e207]:
+            - heading "Rendimiento por propietario" [level=2] [ref=f1e208]
+            - button "Opciones del informe" [ref=f1e210] [cursor=pointer]: ⋯
+          - table [ref=f1e211]:
+            - rowgroup [ref=f1e212]:
+              - row [ref=f1e213]:
+                - columnheader "Propietario" [ref=f1e214]
+                - columnheader "Contactos nuevos" [ref=f1e215]
+                - columnheader "Negocios creados" [ref=f1e216]
+                - columnheader "Ingresos cerrados" [ref=f1e217]
+                - columnheader "Tasa de cierre" [ref=f1e218]
+            - rowgroup [ref=f1e219]:
+              - row [ref=f1e220]:
+                - cell "Fernando L." [ref=f1e221]:
+                  - generic [ref=f1e222]:
+                    - generic [aria-hidden] [ref=f1e223]: FL
+                    - generic [ref=f1e224]: Fernando L.
+                - cell "4" [ref=f1e225]
+                - cell "3" [ref=f1e226]
+                - cell "$0" [ref=f1e227]
+                - cell "0 %" [ref=f1e228]
+              - row [ref=f1e229]:
+                - cell "Sofía R." [ref=f1e230]:
+                  - generic [ref=f1e231]:
+                    - generic [aria-hidden] [ref=f1e232]: SR
+                    - generic [ref=f1e233]: Sofía R.
+                - cell "4" [ref=f1e234]
+                - cell "3" [ref=f1e235]
+                - cell "$0" [ref=f1e236]
+                - cell "—" [ref=f1e237]
+              - row [ref=f1e238]:
+                - cell "Diego G." [ref=f1e239]:
+                  - generic [ref=f1e240]:
+                    - generic [aria-hidden] [ref=f1e241]: DG
+                    - generic [ref=f1e242]: Diego G.
+                - cell "4" [ref=f1e243]
+                - cell "3" [ref=f1e244]
+                - cell "$0" [ref=f1e245]
+                - cell "0 %" [ref=f1e246]
+              - row [ref=f1e247]:
+                - cell "Laura M." [ref=f1e248]:
+                  - generic [ref=f1e249]:
+                    - generic [aria-hidden] [ref=f1e250]: LM
+                    - generic [ref=f1e251]: Laura M.
+                - cell "4" [ref=f1e252]
+                - cell "2" [ref=f1e253]
+                - cell "$0" [ref=f1e254]
+                - cell "—" [ref=f1e255]
+        - generic [ref=f1e256]:
+          - generic [ref=f1e257]:
+            - heading "Llamadas registradas por semana 0 en el periodo" [level=2] [ref=f1e258]
+            - button "Opciones del informe" [ref=f1e260] [cursor=pointer]: ⋯
+          - generic [ref=f1e261]:
+            - 'generic "Semana del 9 oct 2026 al 15 oct 2026: 0" [ref=f1e262]': 9 oct
+            - 'generic "Semana del 16 oct 2026 al 22 oct 2026: 0" [ref=f1e265]': 16 oct
+            - 'generic "Semana del 23 oct 2026 al 29 oct 2026: 0" [ref=f1e268]': 23 oct
+            - 'generic "Semana del 30 oct 2026 al 5 nov 2026: 0" [ref=f1e271]': 30 oct
+            - 'generic "Semana del 6 nov 2026 al 7 nov 2026: 0" [ref=f1e274]': 6 nov
+          - paragraph [ref=f1e277]: Sin registros en el periodo seleccionado.
+        - generic [ref=f1e278]:
+          - generic [ref=f1e279]:
+            - heading "Embudo de ventas foto actual del pipeline" [level=2] [ref=f1e280]
+            - combobox "Pipeline del embudo" [ref=f1e282]:
+              - option "FUERZA DE VENTAS" [selected]
+              - option "SACA SUMINISTRO"
+              - option "SACA Instalaciones"
+              - option "Proyectos Nacionales Desarrolladores"
+              - option "Ventas Extranjero"
+              - option "JFC Cargo Destino"
+              - option "Acristala obras"
+              - option "Acristala Proyectos"
+            - button "Opciones del informe" [ref=f1e284] [cursor=pointer]: ⋯
+          - generic [ref=f1e285]:
+            - paragraph [ref=f1e286]:
+              - text: "Conversión global (OFERTA A+W → Evalua):"
+              - strong [ref=f1e287]: 55 %
+              - text: · 19 negocios abiertos y 14 cerrados · importes en MXN
+            - list [ref=f1e288]:
+              - 'listitem "OFERTA A+W: 4 negocios abiertos · $1.37 M" [ref=f1e289]':
+                - generic [ref=f1e290]: OFERTA A+W
+                - generic [ref=f1e293]: 4 negocios
+                - generic [ref=f1e294]: $1.37 M
+              - listitem [ref=f1e295]: ▼ 88 % pasan a «Proyecto en Cotización por parte del cliente»
+              - 'listitem "Proyecto en Cotización por parte del cliente: 6 negocios abiertos · $3.10 M" [ref=f1e296]':
+                - generic [ref=f1e297]: Proyecto en Cotización por parte del cliente
+                - generic [ref=f1e300]: 6 negocios
+                - generic [ref=f1e301]: $3.10 M
+              - listitem [ref=f1e302]: ▼ 79 % pasan a «Proyecto Ganado por el cliente»
+              - 'listitem "Proyecto Ganado por el cliente: 5 negocios abiertos · $4.75 M" [ref=f1e303]':
+                - generic [ref=f1e304]: Proyecto Ganado por el cliente
+                - generic [ref=f1e307]: 5 negocios
+                - generic [ref=f1e308]: $4.75 M
+              - listitem [ref=f1e309]: ▼ 78 % pasan a «Evalua»
+              - 'listitem "Evalua: 4 negocios abiertos · $142.97 mil" [ref=f1e310]':
+                - generic [ref=f1e311]: Evalua
+                - generic [ref=f1e314]: 4 negocios
+                - generic [ref=f1e315]: $142.97 mil
+            - paragraph [ref=f1e316]: "Foto actual del pipeline: no depende del rango de fechas del panel. Los negocios cerrados cuentan como pasados por todas las etapas."

@@ -1,0 +1,12 @@
+H-SCROLL informes @1280: scrollWidth=1345 > clientWidth=1280 :: 
+H-SCROLL plantillas @1280: scrollWidth=1309 > clientWidth=1280 :: 
+PROBE informes-kpis @1280: #kpis w=1112 scrollW=1224 clientW=1110 tienePista=false docOverflow=true :: Negocios creados: x=121 w=300 | Ingresos cerrados: x=429 w=300 | Contactos nuevos: x=737 w=300 | Tasa de cierre: x=1045 w=300
+PROBE plantillas @1280: wrap w=838 overflowX=visible tabla w=924 doc 1309>1280
+PROBE etapas-negocio @1280: {"scrollW":837,"clientW":726,"x":441,"w":726,"cur":{"x":1115,"w":76,"text":"Evalua"},"cardRight":1188,"doc":false}
+PROBE etapas-negocio @1440: {"scrollW":837,"clientW":550,"x":481,"w":550,"cur":{"x":1155,"w":76,"text":"Evalua"},"cardRight":1052,"doc":false}
+DATAFILL contactos: boton="Número de móvil +" editorAbierto=true errores=["Cannot read properties of null (reading 'scrollIntoView')"]
+DATAFILL empresas: boton="Tipo de Cliente +" editorAbierto=true errores=["Cannot read properties of null (reading 'scrollIntoView')"]
+DATAFILL negocios: boton="Motivo del cierre perdido +" editorAbierto=true errores=["Cannot read properties of null (reading 'scrollIntoView')"]
+DATAFILL tickets: boton="Municipio +" editorAbierto=true errores=["Cannot read properties of null (reading 'scrollIntoView')"]
+DATAFILL tareas: boton="Notas +" editorAbierto=false errores=["Cannot read properties of null (reading 'scrollIntoView')"]
+--- fin barrido (54s) ---

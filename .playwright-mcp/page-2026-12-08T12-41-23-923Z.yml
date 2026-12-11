@@ -1,0 +1,80 @@
+- generic [active] [ref=e1]:
+  - complementary [ref=e2]:
+    - link "Omni · Inicio" [ref=e3] [cursor=pointer]:
+      - /url: ../
+    - navigation "Principal" [ref=e5]:
+      - link "Marcadores" [ref=e6] [cursor=pointer]:
+        - /url: "#"
+      - link "Espacios" [ref=e11] [cursor=pointer]:
+        - /url: ../reports/
+      - link "CRM 3 sin leer" [ref=e15] [cursor=pointer]:
+        - /url: ../contacts/
+        - generic [ref=e17]: CRM
+        - generic "3 sin leer" [ref=e18]: "3"
+      - link "Marketing" [ref=e20] [cursor=pointer]:
+        - /url: ../marketing/email/
+      - link "Contenido" [ref=e24] [cursor=pointer]:
+        - /url: "#"
+      - link "Comercio" [ref=e28] [cursor=pointer]:
+        - /url: "#"
+      - link "Ventas" [ref=e32] [cursor=pointer]:
+        - /url: ../deals/
+      - link "Servicio" [ref=e36] [cursor=pointer]:
+        - /url: ../tickets/
+      - link "Automatizaciones" [ref=e40] [cursor=pointer]:
+        - /url: ../automation/
+      - link "Informes" [ref=e44] [cursor=pointer]:
+        - /url: ../reports/
+      - link "Gestión de datos" [ref=e48] [cursor=pointer]:
+        - /url: ../data/
+      - link "Biblioteca" [ref=e52] [cursor=pointer]:
+        - /url: ../templates/
+    - navigation "Más" [ref=e55]:
+      - link "Copilot" [ref=e57] [cursor=pointer]:
+        - /url: "#"
+      - link "Marketplace" [ref=e61] [cursor=pointer]:
+        - /url: "#"
+      - button "Expandir navegación" [ref=e64] [cursor=pointer]:
+        - generic [aria-hidden] [ref=e65]: ›
+  - generic [ref=e66]:
+    - banner [ref=e67]:
+      - combobox "Buscar en Omni" [ref=e69]
+      - button "✦ Asistente de Omni" [ref=e71] [cursor=pointer]:
+        - generic [ref=e72]: ✦
+        - text: Asistente de Omni
+      - generic [ref=e73]:
+        - button "Mejorar" [ref=e74] [cursor=pointer]
+        - button "Crear" [ref=e77] [cursor=pointer]
+        - button "Llamadas" [ref=e79] [cursor=pointer]
+        - button "Marketplace" [ref=e81] [cursor=pointer]
+        - button "Notificaciones" [ref=e84] [cursor=pointer]:
+          - generic [ref=e86]: "2"
+        - button "Ayuda" [ref=e88] [cursor=pointer]
+        - button "Cambiar tema" [ref=e90] [cursor=pointer]
+        - link "Configuración" [ref=e92] [cursor=pointer]:
+          - /url: ../settings/
+        - button "M Megaglass" [ref=e96] [cursor=pointer]:
+          - generic [ref=e97]: M
+          - generic [ref=e98]: Megaglass
+    - main [ref=e100]:
+      - generic [ref=e101]:
+        - generic [ref=e102]:
+          - heading "Llamadas" [level=1] [ref=e103]
+          - button "Exportar" [disabled] [ref=e105] [cursor=pointer]
+        - tablist [ref=e107]:
+          - generic [ref=e108]:
+            - tab "Todas las llamadas" [selected] [ref=e109] [cursor=pointer]
+            - button "Opciones de la vista" [ref=e111] [cursor=pointer]
+          - tab "Llamadas grabadas" [ref=e114] [cursor=pointer]
+          - button "Añadir vista" [ref=e115] [cursor=pointer]: +
+        - generic [ref=e116]:
+          - searchbox "Buscar llamadas" [ref=e119]
+          - button "Dirección" [ref=e121] [cursor=pointer]
+          - button "Resultado de la llamada" [ref=e124] [cursor=pointer]
+          - button "Actividad asignada a" [ref=e127] [cursor=pointer]
+          - button "Fecha de actividad" [ref=e130] [cursor=pointer]
+          - button "Duración de la llamada" [ref=e133] [cursor=pointer]
+        - status [ref=e136]:
+          - heading "Todavía no hay llamadas" [level=3] [ref=e145]
+          - paragraph [ref=e146]: Las llamadas que hagas con el marcador o registres en las fichas aparecen aquí.
+          - button "Abrir el marcador" [ref=e148] [cursor=pointer]

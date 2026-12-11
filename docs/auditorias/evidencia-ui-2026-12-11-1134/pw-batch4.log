@@ -1,0 +1,42 @@
+
+Running 32 tests using 1 worker
+
+(node:1745) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/32] [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: inicio-sesion › visual
+[2/32] [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: inicio-sesion › funcional: botones y enlaces responden, sin errores en consola
+[3/32] [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: plantillas › visual
+[4/32] [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: plantillas › funcional: botones y enlaces responden, sin errores en consola
+[5/32] [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: fragmentos › visual
+[6/32] [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: fragmentos › funcional: botones y enlaces responden, sin errores en consola
+[7/32] [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: secuencias › visual
+[8/32] [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: secuencias › funcional: botones y enlaces responden, sin errores en consola
+[9/32] [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: secuencia-crear › visual
+[10/32] [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: secuencia-crear › funcional: botones y enlaces responden, sin errores en consola
+[11/32] [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: workflows › visual
+[12/32] [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: workflows › funcional: botones y enlaces responden, sin errores en consola
+[13/32] [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: workflow-editor › visual
+[14/32] [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: workflow-editor › funcional: botones y enlaces responden, sin errores en consola
+[15/32] [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: workflow-crear › visual
+[16/32] [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: workflow-crear › funcional: botones y enlaces responden, sin errores en consola
+(node:1884) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[17/32] [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: inicio-sesion › visual
+[18/32] [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: inicio-sesion › funcional: botones y enlaces responden, sin errores en consola
+[19/32] [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: plantillas › visual
+[20/32] [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: plantillas › funcional: botones y enlaces responden, sin errores en consola
+[21/32] [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: fragmentos › visual
+[22/32] [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: fragmentos › funcional: botones y enlaces responden, sin errores en consola
+[23/32] [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: secuencias › visual
+[24/32] [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: secuencias › funcional: botones y enlaces responden, sin errores en consola
+[25/32] [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: secuencia-crear › visual
+[26/32] [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: secuencia-crear › funcional: botones y enlaces responden, sin errores en consola
+[27/32] [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: workflows › visual
+[28/32] [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: workflows › funcional: botones y enlaces responden, sin errores en consola
+[29/32] [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: workflow-editor › visual
+[30/32] [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: workflow-editor › funcional: botones y enlaces responden, sin errores en consola
+[31/32] [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: workflow-crear › visual
+[32/32] [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: workflow-crear › funcional: botones y enlaces responden, sin errores en consola
+  32 passed (3.0m)

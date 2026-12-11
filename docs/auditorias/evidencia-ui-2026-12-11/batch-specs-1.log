@@ -1,0 +1,35 @@
+
+Running 26 tests using 1 worker
+
+(node:94757) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [w1440] › tests/actividades-sin-renombrar.spec.js:25:1 › las pestañas fijas solo muestran la nota «Pestaña fija»; las demás conservan sus acciones (943ms)
+  ✓   2 [w1440] › tests/asociado-a-pildoras.spec.js:23:5 › «Asociado a» del cuadro de actividad › contacto: fila de píldoras según DESIGN.md, menú «+ Asociar», tope de 4 y «+N más» (968ms)
+  ✓   3 [w1440] › tests/asociado-a-pildoras.spec.js:23:5 › «Asociado a» del cuadro de actividad › negocio: fila de píldoras según DESIGN.md, menú «+ Asociar», tope de 4 y «+N más» (928ms)
+  ✓   4 [w1440] › tests/asociado-a-pildoras.spec.js:23:5 › «Asociado a» del cuadro de actividad › ticket: fila de píldoras según DESIGN.md, menú «+ Asociar», tope de 4 y «+N más» (932ms)
+  ✓   5 [w1440] › tests/asociado-a-pildoras.spec.js:106:3 › «Asociado a» del cuadro de actividad › modal de reunión del contacto: la misma fila; Escape cierra el menú sin cerrar el modal (493ms)
+  ✓   6 [w1440] › tests/desasociar-principal.spec.js:8:1 › ficha de contacto: Desasociar empresa principal → tarjeta, cronología y toast coinciden y persiste (625ms)
+  ✓   7 [w1440] › tests/editor-actividades-fija.spec.js:25:3 › Editor de diseño del registro — «Actividades» como pestaña fija › siempre presente, con chevron, sin «Eliminar», contenido fijo y reordenable (961ms)
+  ✓   8 [w1440] › tests/editor-actividades-fija.spec.js:71:3 › Editor de diseño del registro — «Actividades» como pestaña fija › una vista guardada sin la pestaña la recupera como fija, sin marcar la vista como cambiada (759ms)
+  ✓   9 [w1440] › tests/editor-columnas-espejo.spec.js:26:3 › Editor de diseño del registro — la cuadrícula de la ficha › columnas 340 / mín. 560 / 340 con separación 16px, como la ficha, y descripciones enteras (501ms)
+  ✓  10 [w1440] › tests/editor-columnas-espejo.spec.js:46:3 › Editor de diseño del registro — la cuadrícula de la ficha › por debajo del mínimo del centro (1200px) la columna derecha se apila bajo el centro, como en la ficha (314ms)
+  ✓  11 [w1440] › tests/editor-propiedades.spec.js:28:3 › Editor de propiedad (Ajustes › Propiedades) › propiedad de selección de Omni: detalles, gestor de opciones, persistencia y ficha (1.7s)
+  ✓  12 [w1440] › tests/editor-propiedades.spec.js:119:3 › Editor de propiedad (Ajustes › Propiedades) › propiedad personalizada: etiqueta, reglas, opciones con valor predeterminado y formulario de creación (1.1s)
+  ✓  13 [w1440] › tests/editor-propiedades.spec.js:156:3 › Editor de propiedad (Ajustes › Propiedades) › las propiedades gestionadas en otra pantalla lo dicen y no muestran el gestor (555ms)
+(node:94780) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  14 [w1280] › tests/actividades-sin-renombrar.spec.js:25:1 › las pestañas fijas solo muestran la nota «Pestaña fija»; las demás conservan sus acciones (974ms)
+  ✓  15 [w1280] › tests/asociado-a-pildoras.spec.js:23:5 › «Asociado a» del cuadro de actividad › contacto: fila de píldoras según DESIGN.md, menú «+ Asociar», tope de 4 y «+N más» (1.0s)
+  ✓  16 [w1280] › tests/asociado-a-pildoras.spec.js:23:5 › «Asociado a» del cuadro de actividad › negocio: fila de píldoras según DESIGN.md, menú «+ Asociar», tope de 4 y «+N más» (911ms)
+  ✓  17 [w1280] › tests/asociado-a-pildoras.spec.js:23:5 › «Asociado a» del cuadro de actividad › ticket: fila de píldoras según DESIGN.md, menú «+ Asociar», tope de 4 y «+N más» (892ms)
+  ✓  18 [w1280] › tests/asociado-a-pildoras.spec.js:106:3 › «Asociado a» del cuadro de actividad › modal de reunión del contacto: la misma fila; Escape cierra el menú sin cerrar el modal (492ms)
+  ✓  19 [w1280] › tests/desasociar-principal.spec.js:8:1 › ficha de contacto: Desasociar empresa principal → tarjeta, cronología y toast coinciden y persiste (656ms)
+  ✓  20 [w1280] › tests/editor-actividades-fija.spec.js:25:3 › Editor de diseño del registro — «Actividades» como pestaña fija › siempre presente, con chevron, sin «Eliminar», contenido fijo y reordenable (959ms)
+  ✓  21 [w1280] › tests/editor-actividades-fija.spec.js:71:3 › Editor de diseño del registro — «Actividades» como pestaña fija › una vista guardada sin la pestaña la recupera como fija, sin marcar la vista como cambiada (800ms)
+  ✓  22 [w1280] › tests/editor-columnas-espejo.spec.js:26:3 › Editor de diseño del registro — la cuadrícula de la ficha › columnas 340 / mín. 560 / 340 con separación 16px, como la ficha, y descripciones enteras (533ms)
+  ✓  23 [w1280] › tests/editor-columnas-espejo.spec.js:46:3 › Editor de diseño del registro — la cuadrícula de la ficha › por debajo del mínimo del centro (1200px) la columna derecha se apila bajo el centro, como en la ficha (306ms)
+  ✓  24 [w1280] › tests/editor-propiedades.spec.js:28:3 › Editor de propiedad (Ajustes › Propiedades) › propiedad de selección de Omni: detalles, gestor de opciones, persistencia y ficha (1.6s)
+  ✓  25 [w1280] › tests/editor-propiedades.spec.js:119:3 › Editor de propiedad (Ajustes › Propiedades) › propiedad personalizada: etiqueta, reglas, opciones con valor predeterminado y formulario de creación (1.1s)
+  ✓  26 [w1280] › tests/editor-propiedades.spec.js:156:3 › Editor de propiedad (Ajustes › Propiedades) › las propiedades gestionadas en otra pantalla lo dicen y no muestran el gestor (588ms)
+
+  26 passed (22.3s)
