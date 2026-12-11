@@ -5158,6 +5158,13 @@ td.cell--hl .cell__pen {
   background: var(--c-head);
 }
 
+.kpis__scroll {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
 .kpis__track {
   flex: 1;
   display: flex;
@@ -5168,6 +5175,81 @@ td.cell--hl .cell__pen {
 
 .kpis__track::-webkit-scrollbar {
   display: none;
+}
+
+.kpis__track.is-dragging {
+  scroll-snap-type: none;
+}
+
+/* Barra horizontal bajo las métricas (pedido del usuario, 11-dic-2026): antes la pista ocultaba su barra y solo se
+   navegaba con las flechas .kpis__nav; la nativa sigue oculta (en macOS es superpuesta y no se ve hasta desplazar) y la
+   tira dibuja la suya, fina y siempre visible mientras la pista desborde (src/list.js la sincroniza): banda de --sp-8
+   con pista transparente y pulgar .kpis__thumb de --sp-4 en --c-border (--c-muted al pasar el ratón o arrastrar),
+   radio --r-pill. La tira pasa de 76 a 84px (DESIGN.md «Tira de métricas»); las flechas siguen igual. */
+.kpis__bar {
+  position: relative;
+  height: var(--sp-8);
+  margin: 0 var(--sp-8);
+  border-radius: var(--r-pill);
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.kpis__bar:focus-visible {
+  outline: 2px solid var(--c-link);
+  outline-offset: 1px;
+}
+
+.kpis__bar.is-idle {
+  visibility: hidden; /* sin desbordamiento no hay nada que desplazar; conserva su alto para que la tira no salte */
+}
+
+.kpis__thumb {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: var(--sp-4);
+  margin: auto 0;
+  border-radius: var(--r-pill);
+  background: var(--c-border);
+}
+
+.kpis__bar:hover .kpis__thumb,
+.kpis__bar.is-dragging .kpis__thumb {
+  background: var(--c-muted);
+}
+
+/* Tira pegajosa en las listas (pedido del usuario, 11-dic-2026): al desplazar la tabla la tira queda fija bajo la barra
+   superior (--topbar-h), por encima de la tabla y por debajo de la barra superior (z 40) y de la barra de selección
+   masiva .bulk (z 25); fondo --c-white y, para que las filas no asomen por sus márgenes (--sp-8 arriba, --sp-16 abajo),
+   dos bandas blancas que a reposo se confunden con el panel. Solo en las listas (.panel--list); la tira estática de
+   marketing y las tarjetas sueltas no cambian. */
+.panel--list .kpis {
+  position: sticky;
+  top: var(--topbar-h);
+  z-index: 24;
+}
+
+.panel--list .kpis::before,
+.panel--list .kpis::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  height: var(--sp-8);
+  background: var(--c-white);
+}
+
+.panel--list .kpis::before {
+  bottom: 100%;
+}
+
+.panel--list .kpis::after {
+  top: 100%;
+  height: var(--sp-16);
 }
 
 .kpi {

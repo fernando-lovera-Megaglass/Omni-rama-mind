@@ -3560,11 +3560,12 @@
     },
     {
       "id": "user-kpis-sticky-scroll",
-      "status": "queued",
+      "status": "review",
       "title": "Tira de métricas: fija al hacer scroll vertical y con barra horizontal visible",
       "instruction": "Pedido del usuario (11-dic-2026, captura de la lista de Contactos): al hacer scroll hacia abajo en las listas la tira de métricas (.kpis) desaparece con la página. 1) La tira debe quedar FIJA (position: sticky) mientras se desplaza la tabla — visible en todo momento, por encima del encabezado pegajoso de la tabla, respetando el orden de apilado de los demás elementos fijos de la lista (barra de filtros, encabezado de tabla); fondo --c-white para que la tabla pase por debajo sin traslaparse; con su sombra/borde igual que hoy. Aplica a las listas de Contactos, Empresas, Negocios, Tickets y Tareas (las cinco usan #kpis). 2) La barra de desplazamiento horizontal de .kpis__track hoy está oculta (scrollbar-width:none y ::-webkit-scrollbar{display:none}) y solo se puede navegar con las flechas .kpis__nav: el usuario quiere poder arrastrar la barra — mostrar una barra horizontal fina y discreta bajo las métricas (estilo del sistema: pulgar --c-border/--c-muted sobre pista transparente, sin engordar la tira de 76px; si la altura debe crecer unos px para alojarla, que crezca lo mínimo y se anote en DESIGN.md), manteniendo las flechas .kpis__nav como están. 3) Actualizar DESIGN.md (línea «Tira de métricas (listas)»): la tira es pegajosa en las listas y su pista tiene barra horizontal visible y arrastrable. Verificar con la suite de Playwright (cuidado: cambia la geometría de las listas — revisar las capturas de pantallas lista de los cinco módulos) y dejar evidencia en docs/evidencia/user-kpis-sticky-scroll/.",
       "queuedAt": "2026-12-11T17:58:08.444Z",
-      "queuedBy": "kimi"
+      "queuedBy": "kimi",
+      "buildingAt": "2026-12-11T18:49:59.255Z"
     }
   ]
 }

@@ -1,0 +1,68 @@
+{
+  "fase": "antes",
+  "w": 1280,
+  "type": "deals",
+  "arriba": {
+    "hidden": false,
+    "kpis": {
+      "x": 121,
+      "y": 366,
+      "w": 1110,
+      "h": 76,
+      "bottom": 442
+    },
+    "position": "static",
+    "top": "auto",
+    "z": "auto",
+    "bg": "rgb(255, 255, 255)",
+    "track": {
+      "x": 162,
+      "y": 367,
+      "w": 1028,
+      "h": 74,
+      "bottom": 441
+    },
+    "scrollbarH": 0,
+    "scrollWidth": 2107,
+    "clientWidth": 1028,
+    "scrollbarWidthCss": "none",
+    "scrollLeft": 0,
+    "topbarBottom": 56,
+    "scrollY": 0,
+    "underCenter": "kpis",
+    "kpiH": 74
+  },
+  "trasScroll": {
+    "hidden": false,
+    "kpis": {
+      "x": 121,
+      "y": -134,
+      "w": 1110,
+      "h": 76,
+      "bottom": -58
+    },
+    "position": "static",
+    "top": "auto",
+    "z": "auto",
+    "bg": "rgb(255, 255, 255)",
+    "track": {
+      "x": 162,
+      "y": -133,
+      "w": 1028,
+      "h": 74,
+      "bottom": -59
+    },
+    "scrollbarH": 0,
+    "scrollWidth": 2107,
+    "clientWidth": 1028,
+    "scrollbarWidthCss": "none",
+    "scrollLeft": 0,
+    "topbarBottom": 56,
+    "scrollY": 500,
+    "underCenter": null,
+    "kpiH": 74
+  },
+  "trasFlecha": {
+    "scrollLeft": 300
+  }
+}

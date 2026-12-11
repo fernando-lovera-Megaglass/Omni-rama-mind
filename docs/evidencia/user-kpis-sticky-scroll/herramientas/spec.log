@@ -1,0 +1,43 @@
+[WebServer] (node:25500) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 32 tests using 1 worker
+
+(node:25502) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [w1440] › tests/frontend-negocios.spec.js:21:3 › Negocios — homogeneización (lista) › lápices, iconos y pie de la lista (895ms)
+  ✓   2 [w1440] › tests/frontend-negocios.spec.js:85:3 › Negocios — homogeneización (lista) › «Editar filtros rápidos» lleva a Ajustes (474ms)
+  ✓   3 [w1440] › tests/frontend-negocios.spec.js:92:3 › Negocios — homogeneización (lista) › vista de panel: sin ✎ ⧉ ↻ ⚙ y con las acciones de la tarjeta del catálogo (898ms)
+  ✓   4 [w1440] › tests/frontend-negocios.spec.js:111:3 › Negocios — homogeneización (ficha) › cuadrícula, iconos del catálogo y botones de la ficha (694ms)
+  ✓   5 [w1440] › tests/kpis-sticky-scroll.spec.js:14:3 › contacts: la tira queda fija bajo la barra superior al hacer scroll y la tabla pasa por debajo (685ms)
+  ✓   6 [w1440] › tests/kpis-sticky-scroll.spec.js:14:3 › companies: la tira queda fija bajo la barra superior al hacer scroll y la tabla pasa por debajo (693ms)
+  ✓   7 [w1440] › tests/kpis-sticky-scroll.spec.js:14:3 › deals: la tira queda fija bajo la barra superior al hacer scroll y la tabla pasa por debajo (703ms)
+  ✓   8 [w1440] › tests/kpis-sticky-scroll.spec.js:14:3 › tickets: la tira queda fija bajo la barra superior al hacer scroll y la tabla pasa por debajo (664ms)
+  ✓   9 [w1440] › tests/kpis-sticky-scroll.spec.js:14:3 › tasks: la tira queda fija bajo la barra superior al hacer scroll y la tabla pasa por debajo (667ms)
+  ✓  10 [w1440] › tests/kpis-sticky-scroll.spec.js:52:1 › la pista muestra una barra horizontal fina y arrastrable bajo las métricas (752ms)
+  ✓  11 [w1440] › tests/kpis-sticky-scroll.spec.js:93:1 › la tira estática de marketing no es pegajosa (325ms)
+  ✓  12 [w1440] › tests/tira-metricas-borde.spec.js:12:3 › companies: la tira de métricas es una sola caja con divisores (457ms)
+  ✓  13 [w1440] › tests/tira-metricas-borde.spec.js:12:3 › contacts: la tira de métricas es una sola caja con divisores (474ms)
+  ✓  14 [w1440] › tests/tira-metricas-borde.spec.js:12:3 › deals: la tira de métricas es una sola caja con divisores (489ms)
+  ✓  15 [w1440] › tests/tira-metricas-borde.spec.js:45:3 › informes: las tarjetas sueltas conservan su borde completo y su radio (329ms)
+  ✓  16 [w1440] › tests/tira-metricas-borde.spec.js:45:3 › marketing: las tarjetas sueltas conservan su borde completo y su radio (322ms)
+(node:25523) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  17 [w1280] › tests/frontend-negocios.spec.js:21:3 › Negocios — homogeneización (lista) › lápices, iconos y pie de la lista (853ms)
+  ✓  18 [w1280] › tests/frontend-negocios.spec.js:85:3 › Negocios — homogeneización (lista) › «Editar filtros rápidos» lleva a Ajustes (474ms)
+  ✓  19 [w1280] › tests/frontend-negocios.spec.js:92:3 › Negocios — homogeneización (lista) › vista de panel: sin ✎ ⧉ ↻ ⚙ y con las acciones de la tarjeta del catálogo (968ms)
+  ✓  20 [w1280] › tests/frontend-negocios.spec.js:111:3 › Negocios — homogeneización (ficha) › cuadrícula, iconos del catálogo y botones de la ficha (759ms)
+  ✓  21 [w1280] › tests/kpis-sticky-scroll.spec.js:14:3 › contacts: la tira queda fija bajo la barra superior al hacer scroll y la tabla pasa por debajo (686ms)
+  ✓  22 [w1280] › tests/kpis-sticky-scroll.spec.js:14:3 › companies: la tira queda fija bajo la barra superior al hacer scroll y la tabla pasa por debajo (670ms)
+  ✓  23 [w1280] › tests/kpis-sticky-scroll.spec.js:14:3 › deals: la tira queda fija bajo la barra superior al hacer scroll y la tabla pasa por debajo (723ms)
+  ✓  24 [w1280] › tests/kpis-sticky-scroll.spec.js:14:3 › tickets: la tira queda fija bajo la barra superior al hacer scroll y la tabla pasa por debajo (706ms)
+  ✓  25 [w1280] › tests/kpis-sticky-scroll.spec.js:14:3 › tasks: la tira queda fija bajo la barra superior al hacer scroll y la tabla pasa por debajo (670ms)
+  ✓  26 [w1280] › tests/kpis-sticky-scroll.spec.js:52:1 › la pista muestra una barra horizontal fina y arrastrable bajo las métricas (771ms)
+  ✓  27 [w1280] › tests/kpis-sticky-scroll.spec.js:93:1 › la tira estática de marketing no es pegajosa (329ms)
+  ✓  28 [w1280] › tests/tira-metricas-borde.spec.js:12:3 › companies: la tira de métricas es una sola caja con divisores (491ms)
+  ✓  29 [w1280] › tests/tira-metricas-borde.spec.js:12:3 › contacts: la tira de métricas es una sola caja con divisores (474ms)
+  ✓  30 [w1280] › tests/tira-metricas-borde.spec.js:12:3 › deals: la tira de métricas es una sola caja con divisores (474ms)
+  ✓  31 [w1280] › tests/tira-metricas-borde.spec.js:45:3 › informes: las tarjetas sueltas conservan su borde completo y su radio (328ms)
+  ✓  32 [w1280] › tests/tira-metricas-borde.spec.js:45:3 › marketing: las tarjetas sueltas conservan su borde completo y su radio (327ms)
+
+  32 passed (20.9s)

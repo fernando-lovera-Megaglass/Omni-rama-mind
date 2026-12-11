@@ -1,0 +1,68 @@
+{
+  "fase": "antes",
+  "w": 1440,
+  "type": "contacts",
+  "arriba": {
+    "hidden": false,
+    "kpis": {
+      "x": 121,
+      "y": 360,
+      "w": 1270,
+      "h": 76,
+      "bottom": 436
+    },
+    "position": "static",
+    "top": "auto",
+    "z": "auto",
+    "bg": "rgb(255, 255, 255)",
+    "track": {
+      "x": 162,
+      "y": 361,
+      "w": 1188,
+      "h": 74,
+      "bottom": 435
+    },
+    "scrollbarH": 0,
+    "scrollWidth": 1800,
+    "clientWidth": 1188,
+    "scrollbarWidthCss": "none",
+    "scrollLeft": 0,
+    "topbarBottom": 56,
+    "scrollY": 0,
+    "underCenter": "kpis",
+    "kpiH": 74
+  },
+  "trasScroll": {
+    "hidden": false,
+    "kpis": {
+      "x": 121,
+      "y": -140,
+      "w": 1270,
+      "h": 76,
+      "bottom": -64
+    },
+    "position": "static",
+    "top": "auto",
+    "z": "auto",
+    "bg": "rgb(255, 255, 255)",
+    "track": {
+      "x": 162,
+      "y": -139,
+      "w": 1188,
+      "h": 74,
+      "bottom": -65
+    },
+    "scrollbarH": 0,
+    "scrollWidth": 1800,
+    "clientWidth": 1188,
+    "scrollbarWidthCss": "none",
+    "scrollLeft": 0,
+    "topbarBottom": 56,
+    "scrollY": 500,
+    "underCenter": null,
+    "kpiH": 74
+  },
+  "trasFlecha": {
+    "scrollLeft": 300
+  }
+}

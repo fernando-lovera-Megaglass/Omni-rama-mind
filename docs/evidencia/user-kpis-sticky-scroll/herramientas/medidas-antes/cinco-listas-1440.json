@@ -1,0 +1,44 @@
+{
+  "fase": "antes",
+  "w": 1440,
+  "contacts": {
+    "kpisY": -140,
+    "kpisH": 76,
+    "position": "static",
+    "scrollbarH": 0,
+    "underCenter": null,
+    "scrollY": 500
+  },
+  "companies": {
+    "kpisY": -186,
+    "kpisH": 76,
+    "position": "static",
+    "scrollbarH": 0,
+    "underCenter": null,
+    "scrollY": 500
+  },
+  "deals": {
+    "kpisY": -134,
+    "kpisH": 76,
+    "position": "static",
+    "scrollbarH": 0,
+    "underCenter": null,
+    "scrollY": 500
+  },
+  "tickets": {
+    "kpisY": -186,
+    "kpisH": 76,
+    "position": "static",
+    "scrollbarH": 0,
+    "underCenter": null,
+    "scrollY": 500
+  },
+  "tasks": {
+    "kpisY": -186,
+    "kpisH": 76,
+    "position": "static",
+    "scrollbarH": 0,
+    "underCenter": null,
+    "scrollY": 500
+  }
+}

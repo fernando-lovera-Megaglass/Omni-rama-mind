@@ -1,0 +1,98 @@
+{
+  "fase": "despues",
+  "w": 1280,
+  "type": "deals",
+  "arriba": {
+    "hidden": false,
+    "kpis": {
+      "x": 121,
+      "y": 366,
+      "w": 1110,
+      "h": 84,
+      "bottom": 450
+    },
+    "position": "sticky",
+    "top": "56px",
+    "z": "24",
+    "bg": "rgb(255, 255, 255)",
+    "track": {
+      "x": 162,
+      "y": 367,
+      "w": 1028,
+      "h": 74,
+      "bottom": 441
+    },
+    "scrollbarH": 0,
+    "bar": {
+      "x": 170,
+      "y": 441,
+      "w": 1012,
+      "h": 8,
+      "bottom": 449
+    },
+    "thumb": {
+      "x": 170,
+      "y": 443,
+      "w": 495,
+      "h": 4,
+      "bottom": 447
+    },
+    "barValue": "0",
+    "scrollWidth": 2107,
+    "clientWidth": 1028,
+    "scrollbarWidthCss": "none",
+    "scrollLeft": 0,
+    "topbarBottom": 56,
+    "scrollY": 0,
+    "underCenter": "kpis",
+    "kpiH": 74
+  },
+  "trasScroll": {
+    "hidden": false,
+    "kpis": {
+      "x": 121,
+      "y": 56,
+      "w": 1110,
+      "h": 84,
+      "bottom": 140
+    },
+    "position": "sticky",
+    "top": "56px",
+    "z": "24",
+    "bg": "rgb(255, 255, 255)",
+    "track": {
+      "x": 162,
+      "y": 57,
+      "w": 1028,
+      "h": 74,
+      "bottom": 131
+    },
+    "scrollbarH": 0,
+    "bar": {
+      "x": 170,
+      "y": 131,
+      "w": 1012,
+      "h": 8,
+      "bottom": 139
+    },
+    "thumb": {
+      "x": 170,
+      "y": 133,
+      "w": 495,
+      "h": 4,
+      "bottom": 137
+    },
+    "barValue": "0",
+    "scrollWidth": 2107,
+    "clientWidth": 1028,
+    "scrollbarWidthCss": "none",
+    "scrollLeft": 0,
+    "topbarBottom": 56,
+    "scrollY": 500,
+    "underCenter": "kpis",
+    "kpiH": 74
+  },
+  "trasFlecha": {
+    "scrollLeft": 300
+  }
+}

@@ -520,7 +520,7 @@ export function mountList(cfg) {
         </div>
       </div>
 
-      ${cfg.summary ? `<div class="kpis" id="kpis"><button class="kpis__nav" type="button" data-action="kpis-prev" aria-label="Anterior">‹</button><div class="kpis__track" id="kpis-track"></div><button class="kpis__nav" type="button" data-action="kpis-next" aria-label="Siguiente">›</button></div>` : ''}
+      ${cfg.summary ? `<div class="kpis" id="kpis"><button class="kpis__nav" type="button" data-action="kpis-prev" aria-label="Anterior">‹</button><div class="kpis__scroll"><div class="kpis__track" id="kpis-track"></div><div class="kpis__bar" id="kpis-bar" role="scrollbar" aria-controls="kpis-track" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Desplazar las métricas" tabindex="0"><div class="kpis__thumb"></div></div></div><button class="kpis__nav" type="button" data-action="kpis-next" aria-label="Siguiente">›</button></div>` : ''}
 
       <div class="bulk" id="bulk" hidden>
         <span class="bulk__count" id="bulk-count">0 seleccionados</span>
@@ -1484,6 +1484,59 @@ export function mountList(cfg) {
       .summary(list)
       .map(([label, value, tip]) => `<div class="kpi tip"><div class="kpi__head"><span class="kpi__label">${esc(label)}</span><span class="kpi__info" aria-hidden="true">ⓘ</span><span class="kpi__more" aria-hidden="true">⋮</span></div><div class="kpi__value">${esc(value)}</div>${tip ? `<span class="tip__text">${esc(tip)}</span>` : ''}</div>`)
       .join('');
+    updateKpisBar();
+  }
+  // Barra horizontal propia bajo las métricas (user, 11-dic-2026; DESIGN.md «Tira de métricas»): la nativa sigue
+  // oculta (en macOS es superpuesta y no se ve hasta desplazar), así que la tira dibuja una barra fina siempre visible
+  // mientras la pista desborde: pulgar proporcional que se arrastra, clic en la pista para saltar, ← → con el foco; se
+  // sincroniza con el scroll de la pista (también el de las flechas ‹ ›). Sin desbordamiento se oculta sin perder su alto.
+  function updateKpisBar() {
+    const track = $('kpis-track');
+    const bar = $('kpis-bar');
+    if (!track || !bar) return;
+    const thumb = bar.firstElementChild;
+    const max = track.scrollWidth - track.clientWidth;
+    const overflow = max > 1;
+    bar.classList.toggle('is-idle', !overflow);
+    bar.setAttribute('aria-disabled', overflow ? 'false' : 'true');
+    if (!overflow) { thumb.style.width = '100%'; thumb.style.left = '0px'; bar.setAttribute('aria-valuenow', '0'); return; }
+    const w = bar.clientWidth;
+    const tw = Math.max(24, Math.round((track.clientWidth / track.scrollWidth) * w)); // nunca más fino de 24px para poder agarrarlo
+    const left = Math.round((track.scrollLeft / max) * (w - tw));
+    thumb.style.width = `${tw}px`;
+    thumb.style.left = `${left}px`;
+    bar.setAttribute('aria-valuenow', String(Math.round((track.scrollLeft / max) * 100)));
+  }
+  function wireKpisBar() {
+    const track = $('kpis-track');
+    const bar = $('kpis-bar');
+    if (!track || !bar) return;
+    const thumb = bar.firstElementChild;
+    let drag = null;
+    track.addEventListener('scroll', updateKpisBar, { passive: true });
+    window.addEventListener('resize', updateKpisBar);
+    bar.addEventListener('pointerdown', (e) => {
+      if (bar.classList.contains('is-idle') || e.button !== 0) return;
+      e.preventDefault();
+      const max = track.scrollWidth - track.clientWidth;
+      const w = bar.clientWidth;
+      const tw = thumb.offsetWidth;
+      track.classList.add('is-dragging'); // sin ajuste a las métricas mientras se arrastra
+      bar.classList.add('is-dragging');
+      if (e.target !== thumb) {
+        // clic en la pista: el pulgar se centra ahí y, si se sigue arrastrando, acompaña al ratón
+        const r = bar.getBoundingClientRect();
+        const left = Math.min(Math.max(0, e.clientX - r.left - tw / 2), w - tw);
+        track.scrollLeft = (left / (w - tw)) * max;
+      }
+      drag = { x: e.clientX, start: track.scrollLeft, max, w, tw };
+      bar.setPointerCapture(e.pointerId);
+    });
+    bar.addEventListener('pointermove', (e) => { if (drag) track.scrollLeft = drag.start + ((e.clientX - drag.x) / (drag.w - drag.tw)) * drag.max; });
+    const end = () => { if (!drag) return; drag = null; track.classList.remove('is-dragging'); bar.classList.remove('is-dragging'); updateKpisBar(); };
+    bar.addEventListener('pointerup', end);
+    bar.addEventListener('pointercancel', end);
+    bar.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); track.scrollBy({ left: e.key === 'ArrowRight' ? 320 : -320, behavior: 'smooth' }); } });
   }
 
   // ---------- Kanban board ("Vista de panel") ----------
@@ -2790,6 +2843,7 @@ export function mountList(cfg) {
     });
   }
   if (cfg.summary) {
+    wireKpisBar();
     $('kpis').addEventListener('click', (e) => {
       const nav = e.target.closest('[data-action^="kpis-"]');
       if (!nav) return;

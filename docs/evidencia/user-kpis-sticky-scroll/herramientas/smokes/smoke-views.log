@@ -1,0 +1,53 @@
+[contacts] tabs: Todos los contactos | Mis contactos | Contactos sin asignar | Creados este mes | Contactos trabajados | 50 TOP Glaziers | Glaziers Florida | Glaziers Arizona
+[contacts] rows: 25 total: 420 contactos
+[contacts] owner avatars in table: 25 | unassigned placeholders: 5
+[contacts] after filter rows: 25 | dirty shown: true | save hidden (standard): true
+[contacts] tabs now: Todos los contactos | Mis contactos | Contactos sin asignar | Creados este mes | Contactos trabajados | 50 TOP Glaziers | Glaziers Florida | Glaziers Arizona | Mis leads VIP
+[contacts] dirty after save: false | stored custom: 5
+[contacts] columns applied | dirty: true | header cells: 10
+[contacts] saved | dirty: false
+[contacts] renamed tabs: Todos los contactos | Mis contactos | Contactos sin asignar | Creados este mes | Contactos trabajados | 50 TOP Glaziers | Glaziers Florida | Glaziers Arizona | Leads VIP
+[contacts] all views rows: 9
+[contacts] after clone tabs: 10
+[contacts] after close+delete tabs: Mis contactos | Contactos sin asignar | Creados este mes | Contactos trabajados | 50 TOP Glaziers | Glaziers Florida | Glaziers Arizona | Leads VIP
+[contacts] active: Contactos sin asignar | rows: 25
+[contacts] one selected -> bulk shown: true | 1 contacto seleccionado | header indeterminate: true
+[contacts] select all -> 25 contactos seleccionados | checked rows: 25
+[contacts] deselect all -> bulk hidden: true | check cells text: ""
+[contacts] preview open: true | name: Carmen Ruiz | props: 11 | link: ./record/?id=109
+[contacts] no expand chevrons: true
+[contacts] preview closed: true
+[contacts] quickbar hidden after toggle: true | filter pill: Filtro
+[contacts] sort pill: ⇅ Ordenar por: Nombre ↑
+[contacts] page size btn: 50 por página | rows: 50
+[contacts] editable cells on page: 250
+[contacts] popover open: true | title: Editar Número de teléfono | save disabled: true
+[contacts] invalid phone -> error shown: true | save disabled: true
+[contacts] valid phone -> error hidden: true | save enabled: true
+[contacts] saved cell text: +1 611 222 333, ext. 4
+[contacts] owner cell editor options: 6 | popover hidden: true
+[contacts] owner saved: (row moved by view filter)
+[contacts] resize name 280 -> 340 | stored: 340
+[contacts] frozen up to 2nd column: 2 | stored: 2
+[contacts] released -> frozen: 1
+[contacts] ghost visible during drag: true | ghost text: Número de teléfono ⇅
+[contacts] dragged phone now at index 6 of 6
+[contacts] after hide columns: 6
+[contacts] after 2 undos columns: 7 | order: name,email,phone,owner,assoc_company,status,created
+[contacts] board columns: Suscriptor 10 | Lead 42 | Lead calificado por marketing 4 | Lead calificado por ventas 4 | Oportunidad 8 | Cliente 8 | Evangelista 4 | Otro 3
+[contacts] cards: 83 | table hidden: true | no «Guardar» on the board: true
+[contacts] card lines: Propietario del contacto: Sin asignarNúmero de negocios asociados: 0Último contacto: 24/08/2026 | pill: hace 3 meses |
+[contacts] dragged card now in: Lead | expected: Lead
+[contacts] collapsed strips: 1 | vlabel: Suscriptor | stored: Suscriptor
+[contacts] after expand collapsed: 0
+[contacts] moved right: Suscriptor,Lead → Lead,Suscriptor | persisted: Lead,Suscriptor
+[contacts] reset order: true
+[contacts] collapse others: 7 of 8
+[contacts] expand all: 0
+[contacts] created in stage: Lead calificado por marketing
+[contacts] back to table: true | board hidden: true
+[contacts] nav button: Expandir navegación | wide: false
+[contacts] after click: Contraer navegación | wide: true | stored: 1 | tip: Contraer navegación
+[contacts] after second click wide: false
+[contacts] picker opened: Mis contactos | Contactos sin asignar | Creados este mes | Contactos trabajados | 50 TOP Glaziers | Glaziers Florida | Glaziers Arizona | Leads VIP | Todos los contactos
+[contacts] OK
