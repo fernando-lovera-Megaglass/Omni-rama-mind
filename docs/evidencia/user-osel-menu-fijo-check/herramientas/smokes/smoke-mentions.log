@@ -1,0 +1,6 @@
+[mentions] usuarios: Fernando L., Sofía R., Diego G., Laura M.; «@Laura» y «@sofia r.» se resuelven; «@Laurita» no
+[mentions] nota con «@Laura M.» y «@Diego G.» → 2 notificaciones (no para el autor), campana 4, enlace a la ficha
+[mentions] interruptor «Menciones» apagado → sin notificación
+[mentions] asignaciones: negocio → Laura, sin repetir al guardar igual, nada para «Sin asignar»/autor, ticket y contacto, tarea creada para Sofía; interruptor apagado → nada
+[mentions] comentario de la bandeja con «@Laura» → notificación con enlace a la conversación
+[mentions] OK

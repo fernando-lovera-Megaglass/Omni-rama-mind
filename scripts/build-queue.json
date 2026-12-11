@@ -3548,6 +3548,23 @@
       "closedAt": "2026-12-11T17:19:43.632Z",
       "closedBy": "kimi",
       "closeNote": "Aprobada por el usuario 11-dic-2026. Verificada en vivo por Kimi: gestor de opciones completo (agregar/reordenar/archivar/valor predeterminado), Activas/Archivadas, persistencia y opciones visibles al editar el campo en la ficha. Sin errores JS."
+    },
+    {
+      "id": "user-osel-menu-fijo-check",
+      "status": "review",
+      "title": "Selector de propietario: menú anclado al hacer scroll + palomita SVG del catálogo",
+      "instruction": "Pedido del usuario (11-dic-2026, capturas de la lista de Tareas): 1) El menú del selector de propietario en celda (.osel--cell .osel__panel, position:fixed con coordenadas calculadas una sola vez en src/list.js) se despega de su celda al hacer scroll: mientras el menú esté abierto su posición fija debe recalcularse (oyentes de scroll/resize en captura, y cerrar si el trigger sale del viewport), de modo que quede siempre anclado bajo su campo; aplicar la misma corrección a cualquier otro panel fijo que use el mismo patrón de cálculo único. 2) Sustituir el glifo de texto «✓» de .osel__check (src/owner-select.js línea ~78) por un icono SVG de línea del catálogo: añadir «check» a src/action-icons.js (24×24, fill none, trazo 1.8, extremos redondos, como el resto) y usarlo a 16px en --c-link dentro de la opción elegida; hacer el mismo cambio en el «✓» de .psel__check del selector de propiedad para que el sistema tenga una sola palomita. Actualizar DESIGN.md: la línea del Selector de propietario y la del Selector de propiedad (la palomita es el icono «check» del catálogo, no un glifo de texto) y la nota de la línea 364 sobre los «✓» pendientes si aplica. Verificar con la suite de Playwright y dejar evidencia en docs/evidencia/user-osel-menu-fijo-check/.",
+      "queuedAt": "2026-12-11T17:52:54.091Z",
+      "queuedBy": "kimi",
+      "buildingAt": "2026-12-11T17:53:09.697Z"
+    },
+    {
+      "id": "user-kpis-sticky-scroll",
+      "status": "queued",
+      "title": "Tira de métricas: fija al hacer scroll vertical y con barra horizontal visible",
+      "instruction": "Pedido del usuario (11-dic-2026, captura de la lista de Contactos): al hacer scroll hacia abajo en las listas la tira de métricas (.kpis) desaparece con la página. 1) La tira debe quedar FIJA (position: sticky) mientras se desplaza la tabla — visible en todo momento, por encima del encabezado pegajoso de la tabla, respetando el orden de apilado de los demás elementos fijos de la lista (barra de filtros, encabezado de tabla); fondo --c-white para que la tabla pase por debajo sin traslaparse; con su sombra/borde igual que hoy. Aplica a las listas de Contactos, Empresas, Negocios, Tickets y Tareas (las cinco usan #kpis). 2) La barra de desplazamiento horizontal de .kpis__track hoy está oculta (scrollbar-width:none y ::-webkit-scrollbar{display:none}) y solo se puede navegar con las flechas .kpis__nav: el usuario quiere poder arrastrar la barra — mostrar una barra horizontal fina y discreta bajo las métricas (estilo del sistema: pulgar --c-border/--c-muted sobre pista transparente, sin engordar la tira de 76px; si la altura debe crecer unos px para alojarla, que crezca lo mínimo y se anote en DESIGN.md), manteniendo las flechas .kpis__nav como están. 3) Actualizar DESIGN.md (línea «Tira de métricas (listas)»): la tira es pegajosa en las listas y su pista tiene barra horizontal visible y arrastrable. Verificar con la suite de Playwright (cuidado: cambia la geometría de las listas — revisar las capturas de pantallas lista de los cinco módulos) y dejar evidencia en docs/evidencia/user-kpis-sticky-scroll/.",
+      "queuedAt": "2026-12-11T17:58:08.444Z",
+      "queuedBy": "kimi"
     }
   ]
 }

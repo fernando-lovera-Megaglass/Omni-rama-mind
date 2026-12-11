@@ -4,6 +4,7 @@
 // source of truth, so forms, FormData, `form.elements.owner`, `change` listeners and tests keep working:
 // picking an option sets its value and dispatches input + change on it.
 import { ownerHtml, ownerAvatarHtml } from './owner.js';
+import { ACT_ICONS } from './action-icons.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const OWNER_SELECT = 'select[data-owner-select], select[name="owner"]';
@@ -75,7 +76,7 @@ function enhance(sel) {
       .filter((o) => !isEmpty(o) || !emptyShown++);
     const current = sel.selectedOptions[0];
     const isOn = (o) => o.selected || (isEmpty(o) && Boolean(current) && isEmpty(current));
-    listEl.innerHTML = items.length ? items.map((o) => `<button type="button" class="osel__opt${isOn(o) ? ' is-selected' : ''}" role="option" aria-selected="${isOn(o)}" data-value="${esc(o.value)}">${ownerOptionHtml(o)}<span class="osel__check" aria-hidden="true">✓</span></button>`).join('') : '<div class="osel__empty muted">Ningún usuario coincide</div>';
+    listEl.innerHTML = items.length ? items.map((o) => `<button type="button" class="osel__opt${isOn(o) ? ' is-selected' : ''}" role="option" aria-selected="${isOn(o)}" data-value="${esc(o.value)}">${ownerOptionHtml(o)}<span class="osel__check" aria-hidden="true">${ACT_ICONS.check}</span></button>`).join('') : '<div class="osel__empty muted">Ningún usuario coincide</div>';
   };
   const open = () => {
     closeOwnerSelects(wrap); wrap.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); panel.hidden = false;

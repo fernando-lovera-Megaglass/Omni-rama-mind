@@ -1,0 +1,13 @@
+{
+  "fase": "antes",
+  "w": 1280,
+  "psel": {
+    "selected": "Tipo de Cliente✓",
+    "check": "✓",
+    "checkBox": {
+      "w": 11,
+      "h": 18
+    },
+    "color": "rgb(0, 97, 98)"
+  }
+}

@@ -5,6 +5,7 @@
 // that fills them with a record's real data (the default when the record has no value, '' otherwise).
 import { allContacts, allCompanies, allDeals, allTickets, formatDate, formatMoney, dealStageLabel, ticketStatusLabel, labelOf, PRIORITIES } from './data.js';
 import { propertyList } from './properties.js';
+import { anchorFixedPanel } from './fixed-anchor.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const slug = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
@@ -230,6 +231,7 @@ export function insertIntoField(el, text) {
 let pick = null;
 export function closeTokenPicker() {
   if (!pick) return;
+  if (pick.release) pick.release();
   pick.el.remove();
   document.removeEventListener('mousedown', pick.outside, true);
   document.removeEventListener('keydown', pick.key, true);
@@ -246,14 +248,16 @@ export function openTokenPicker({ anchor, mode = 'token', onPick, snippets = [],
   el.setAttribute('aria-label', mode === 'snippet' ? 'Fragmento' : title);
   const state = { step: mode === 'snippet' ? 'snippet' : 'object', object: null, props: [], q: '', selected: null, def: '' };
   document.body.appendChild(el);
-  if (anchor && typeof anchor.getBoundingClientRect === 'function') {
+  const anchored = anchor && typeof anchor.getBoundingClientRect === 'function';
+  const place = () => {
     const r = anchor.getBoundingClientRect();
     const width = 400; // keep in sync with .tokpick in app.css
     const vw = window.innerWidth || 1200;
     const vh = window.innerHeight || 800;
     el.style.left = `${Math.max(8, Math.min(r.left, vw - width - 8))}px`;
     el.style.top = `${r.bottom + 4 + 420 > vh && r.top - 424 > 0 ? r.top - 424 : r.bottom + 4}px`;
-  }
+  };
+  if (anchored) place();
   const listHtml = () => {
     const q = state.q.trim().toLowerCase();
     if (state.step === 'snippet') {
@@ -314,6 +318,8 @@ export function openTokenPicker({ anchor, mode = 'token', onPick, snippets = [],
   };
   document.addEventListener('mousedown', pick.outside, true);
   document.addEventListener('keydown', pick.key, true);
+  // The fixed picker follows its button on scroll / resize and closes if the button leaves the view (src/fixed-anchor.js).
+  if (anchored) pick.release = anchorFixedPanel({ anchor, place, close: closeTokenPicker, alive: () => Boolean(pick && pick.el === el) });
   render();
   return el;
 }

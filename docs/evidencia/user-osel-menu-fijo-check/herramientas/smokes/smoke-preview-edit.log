@@ -1,0 +1,6 @@
+[preview-edit] vista previa del contacto #1: lápiz en Estado del lead, Ciudad y Correo; sin lápiz en Fecha de creación, ID y la tarjeta propia
+[preview-edit] Estado del lead: new → done («Conectado») sin salir del panel; celda de la tabla, toast e historial actualizados
+[preview-edit] tras recargar: status = done
+[preview-edit] Escape cancela; salir del campo sin cambios no escribe; salir con cambio guarda (Ciudad = Guadalajara)
+[preview-edit] «Cancelar» cierra el editor; Escape sin edición cierra el panel
+[preview-edit] OK

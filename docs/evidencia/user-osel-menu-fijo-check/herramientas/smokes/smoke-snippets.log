@@ -1,0 +1,9 @@
+[fragmentos] list loads: 3 seeded snippets, counter, columns, actions, pager
+[fragmentos] tokens: catalogue with custom properties, chips ⇄ markers, resolved for Ana Ruiz
+[fragmentos] create: Personalizar chip with default, link, shortcut validation (spaces / duplicate), folder → saved
+[fragmentos] edit: name and shortcut changed
+[fragmentos] clone with "-copia" shortcut; delete with confirmation
+[fragmentos] folders, move, search, owner filter, sort, multi-select, pagination Anterior/Siguiente
+[fragmentos] composer: #atajo autocomplete (Enter), Insertar → Fragmento/Token, tokens resolved on send
+[fragmentos] note textarea: #plazo → plain text with the contact's company
+[fragmentos] OK

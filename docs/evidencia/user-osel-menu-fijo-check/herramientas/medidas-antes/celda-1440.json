@@ -1,0 +1,66 @@
+{
+  "fase": "antes",
+  "w": 1440,
+  "scrollable": 820,
+  "abierto": {
+    "btn": {
+      "x": 969,
+      "y": 451,
+      "w": 188,
+      "h": 40,
+      "bottom": 491
+    },
+    "panel": {
+      "x": 969,
+      "y": 495,
+      "w": 240,
+      "h": 190,
+      "bottom": 685
+    },
+    "open": true,
+    "gap": 4,
+    "scrollY": 0,
+    "check": "✓"
+  },
+  "trasScroll": {
+    "btn": {
+      "x": 969,
+      "y": 291,
+      "w": 188,
+      "h": 40,
+      "bottom": 331
+    },
+    "panel": {
+      "x": 969,
+      "y": 495,
+      "w": 240,
+      "h": 190,
+      "bottom": 685
+    },
+    "open": true,
+    "gap": 164,
+    "scrollY": 160,
+    "check": "✓"
+  },
+  "fueraDeVista": {
+    "btn": {
+      "x": 969,
+      "y": -369,
+      "w": 188,
+      "h": 40,
+      "bottom": -329
+    },
+    "panel": {
+      "x": 969,
+      "y": 495,
+      "w": 240,
+      "h": 190,
+      "bottom": 685
+    },
+    "open": true,
+    "gap": 824,
+    "scrollY": 820,
+    "check": "✓"
+  },
+  "celdaSigueAbierta": 1
+}

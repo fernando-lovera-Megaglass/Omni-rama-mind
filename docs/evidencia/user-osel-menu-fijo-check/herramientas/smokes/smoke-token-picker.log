@@ -1,0 +1,7 @@
+[token-picker] reference field (template name): height 40px | padding 8px | font 13px | radius 6px
+[token-picker] popover: width 400px | max-width 1008px | left 8px | top 4px
+[token-picker] search field: display block | width 100% | box-sizing border-box | height 40px | padding 8px | font 13px | radius 6px | margin 0px
+[token-picker] property step: search field 100% wide, 40 px high, same padding/font/radius as the template fields
+[token-picker] search filters: 227 → 24 properties for "correo"
+[token-picker] snippet mode: same full-width 40 px search field
+[token-picker] OK

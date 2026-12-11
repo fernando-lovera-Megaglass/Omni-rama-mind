@@ -7,6 +7,7 @@ import { ACT_ICONS } from './action-icons.js';
 // (call_logs) con las registradas a mano en las fichas (actividades de tipo "call").
 import { boot } from './page.js';
 import { toast, wireMenus, closeMenus } from './shell.js';
+import { anchorFixedPanel } from './fixed-anchor.js';
 import { allContacts, allActivities, activitiesFor, ensureAllActivities, toCsv, download, dbIsLive, dateCellHtml, getViewStore, setViewStore } from './data.js';
 import { supabase } from './supabaseClient.js';
 import { displayPhone } from './phone.js';
@@ -373,13 +374,18 @@ function render() {
   root.querySelectorAll('.table .menu > button').forEach((button) => button.addEventListener('click', () => {
     const panel = button.nextElementSibling;
     if (!button.parentElement.classList.contains('is-open')) return;
-    const rect = button.getBoundingClientRect();
-    panel.style.position = 'fixed';
-    panel.style.top = `${rect.bottom}px`;
-    panel.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - panel.offsetWidth - 8))}px`;
-    panel.style.right = 'auto';
-    panel.style.maxHeight = `${Math.max(120, window.innerHeight - rect.bottom - 8)}px`;
-    panel.style.overflowY = 'auto';
+    const place = () => {
+      const rect = button.getBoundingClientRect();
+      panel.style.position = 'fixed';
+      panel.style.top = `${rect.bottom}px`;
+      panel.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - panel.offsetWidth - 8))}px`;
+      panel.style.right = 'auto';
+      panel.style.maxHeight = `${Math.max(120, window.innerHeight - rect.bottom - 8)}px`;
+      panel.style.overflowY = 'auto';
+    };
+    // While open, the fixed menu follows its button on scroll / resize and closes if the button leaves the view
+    // (src/fixed-anchor.js, user 11-dic-2026).
+    anchorFixedPanel({ anchor: button, within: root.querySelector('.table-wrap'), place, close: closeMenus, alive: () => button.parentElement.classList.contains('is-open') });
   }));
   const wrap = root.querySelector('.table-wrap');
   render._resize?.disconnect();

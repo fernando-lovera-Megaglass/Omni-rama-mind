@@ -3,6 +3,7 @@
 // named in a saved note (full name or first name, accents ignored). Works on a textarea / input or a
 // contenteditable host.
 import { OWNERS, initials, colorFor } from './data.js';
+import { anchorFixedPanel } from './fixed-anchor.js';
 import { insertAtCaret } from './tokens.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -37,7 +38,7 @@ export function triggerAt(host) {
   const m = TRIGGER.exec(node.textContent.slice(0, offset));
   return m ? { word: m[2], len: m[2].length + 1, node, offset } : null;
 }
-export function closeMentionAutocomplete() { if (ac) { ac.el.remove(); ac = null; } }
+export function closeMentionAutocomplete() { if (ac) { if (ac.release) ac.release(); ac.el.remove(); ac = null; } }
 export const mentionAutocompleteOpen = () => Boolean(ac);
 function position(host) {
   const el = ac.el;
@@ -65,6 +66,8 @@ function update(host, opts) {
     el.addEventListener('click', (e) => { const b = e.target.closest('[data-mention]'); if (b) choose(ac.items.find((u) => u.name === b.dataset.mention)); });
     document.body.appendChild(el);
     ac = { host, opts, el, items, active: 0, trigger };
+    // The fixed list follows the field on scroll / resize and closes if the field leaves the view (src/fixed-anchor.js).
+    ac.release = anchorFixedPanel({ anchor: host, place: () => { if (ac && ac.host === host) position(host); }, close: closeMentionAutocomplete, alive: () => Boolean(ac && ac.host === host) });
   } else { ac.items = items; ac.trigger = trigger; ac.active = Math.min(ac.active, items.length - 1); }
   render();
   position(host);

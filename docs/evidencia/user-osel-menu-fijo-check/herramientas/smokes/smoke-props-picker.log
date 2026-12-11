@@ -1,0 +1,4 @@
+PASS contacts: reorder, search, apply/save/reload, selection order, remove, cancel
+PASS companies: reorder, search, apply/save/reload, selection order, remove, cancel
+PASS deals: reorder, search, apply/save/reload, selection order, remove, cancel
+PASS tickets: reorder, search, apply/save/reload, selection order, remove, cancel

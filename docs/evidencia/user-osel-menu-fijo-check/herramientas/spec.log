@@ -1,0 +1,39 @@
+[WebServer] (node:19138) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 28 tests using 1 worker
+
+(node:19147) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [w1440] › tests/osel-menu-fijo-check.spec.js:21:3 › Menú fijo del propietario en celda › sigue anclado bajo su campo al hacer scroll y se cierra si la celda sale de la vista (807ms)
+  ✓   2 [w1440] › tests/osel-menu-fijo-check.spec.js:49:3 › Menú fijo del propietario en celda › el editor de celda y el menú ⋮ de la cabecera siguen a su ancla al hacer scroll (1.1s)
+  ✓   3 [w1440] › tests/osel-menu-fijo-check.spec.js:80:3 › Palomita del catálogo en los selectores › selector de propietario: la opción elegida lleva el icono «check» a 16px en --c-link (645ms)
+  ✓   4 [w1440] › tests/osel-menu-fijo-check.spec.js:97:3 › Palomita del catálogo en los selectores › selector de propiedad: la misma palomita del catálogo (656ms)
+  ✓   5 [w1440] › tests/propietario-celda-inline.spec.js:13:1 › Contactos: la celda Propietario edita sobre sí misma, guarda al elegir y Esc cancela (1.1s)
+  ✓   6 [w1440] › tests/propietario-celda-inline.spec.js:72:1 › Contactos: las demás propiedades conservan el editor de celda flotante (508ms)
+  ✓   7 [w1440] › tests/selector-propiedad-filtros.spec.js:45:1 › Negocios › Todos los filtros: la fila de condición abre el selector con buscador e iconos y elige con Enter (741ms)
+  ✓   8 [w1440] › tests/selector-propiedad-filtros.spec.js:87:1 › Negocios › propiedad de un registro asociado y «+ Agregar filtro» usan el mismo selector (838ms)
+  ✓   9 [w1440] › tests/selector-propiedad-filtros.spec.js:114:1 › Editor de segmentos de negocios: la misma fila de condición con el selector (538ms)
+  ✓  10 [w1440] › tests/selector-propiedad-filtros.spec.js:126:1 › Editor de columnas de negocios: icono de tipo de 16px en --c-link delante de cada propiedad (1.1s)
+  ✓  11 [w1440] › tests/selector-propietario.spec.js:55:3 › Selector de propietario ligero › ficha de contacto: trigger ligero, menú anclado, elegir cambia el valor y persiste (846ms)
+  ✓  12 [w1440] › tests/selector-propietario.spec.js:84:3 › Selector de propietario ligero › ficha de empresa: todas las opciones con avatar; Escape y clic fuera cierran (803ms)
+  ✓  13 [w1440] › tests/selector-propietario.spec.js:100:3 › Selector de propietario ligero › lista de contactos: «Asignar» (campo con borde) y editor de celda abren el mismo menú (871ms)
+  ✓  14 [w1440] › tests/selector-propietario.spec.js:129:3 › Selector de propietario ligero › el buscador solo aparece con más de 8 personas (482ms)
+(node:19197) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  15 [w1280] › tests/osel-menu-fijo-check.spec.js:21:3 › Menú fijo del propietario en celda › sigue anclado bajo su campo al hacer scroll y se cierra si la celda sale de la vista (746ms)
+  ✓  16 [w1280] › tests/osel-menu-fijo-check.spec.js:49:3 › Menú fijo del propietario en celda › el editor de celda y el menú ⋮ de la cabecera siguen a su ancla al hacer scroll (1.8s)
+  ✓  17 [w1280] › tests/osel-menu-fijo-check.spec.js:80:3 › Palomita del catálogo en los selectores › selector de propietario: la opción elegida lleva el icono «check» a 16px en --c-link (623ms)
+  ✓  18 [w1280] › tests/osel-menu-fijo-check.spec.js:97:3 › Palomita del catálogo en los selectores › selector de propiedad: la misma palomita del catálogo (698ms)
+  ✓  19 [w1280] › tests/propietario-celda-inline.spec.js:13:1 › Contactos: la celda Propietario edita sobre sí misma, guarda al elegir y Esc cancela (1.1s)
+  ✓  20 [w1280] › tests/propietario-celda-inline.spec.js:72:1 › Contactos: las demás propiedades conservan el editor de celda flotante (504ms)
+  ✓  21 [w1280] › tests/selector-propiedad-filtros.spec.js:45:1 › Negocios › Todos los filtros: la fila de condición abre el selector con buscador e iconos y elige con Enter (697ms)
+  ✓  22 [w1280] › tests/selector-propiedad-filtros.spec.js:87:1 › Negocios › propiedad de un registro asociado y «+ Agregar filtro» usan el mismo selector (841ms)
+  ✓  23 [w1280] › tests/selector-propiedad-filtros.spec.js:114:1 › Editor de segmentos de negocios: la misma fila de condición con el selector (524ms)
+  ✓  24 [w1280] › tests/selector-propiedad-filtros.spec.js:126:1 › Editor de columnas de negocios: icono de tipo de 16px en --c-link delante de cada propiedad (621ms)
+  ✓  25 [w1280] › tests/selector-propietario.spec.js:55:3 › Selector de propietario ligero › ficha de contacto: trigger ligero, menú anclado, elegir cambia el valor y persiste (845ms)
+  ✓  26 [w1280] › tests/selector-propietario.spec.js:84:3 › Selector de propietario ligero › ficha de empresa: todas las opciones con avatar; Escape y clic fuera cierran (756ms)
+  ✓  27 [w1280] › tests/selector-propietario.spec.js:100:3 › Selector de propietario ligero › lista de contactos: «Asignar» (campo con borde) y editor de celda abren el mismo menú (894ms)
+  ✓  28 [w1280] › tests/selector-propietario.spec.js:129:3 › Selector de propietario ligero › el buscador solo aparece con más de 8 personas (488ms)
+
+  28 passed (23.9s)

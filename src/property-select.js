@@ -6,7 +6,7 @@
 // become the categories of the menu and each <option>'s data-kind chooses its icon (FIELD_ICONS).
 // Two shapes: the condition rows (.psel: trigger of 36px with the chosen property) and «+ Agregar filtro»
 // (.psel--pop: the existing button is the trigger and the menu hangs under it).
-import { FIELD_ICONS } from './action-icons.js';
+import { FIELD_ICONS, ACT_ICONS } from './action-icons.js';
 import { kindGroup } from './filter-ops.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -104,7 +104,7 @@ export function enhancePropertySelect(sel, opts = {}) {
     listEl.innerHTML = groups.length
       ? groups.map((g) => `${g.title ? `<div class="psel__cat">${esc(g.title)}</div>` : ''}${g.items.map((o) => {
         const on = o.value === current;
-        return `<button type="button" class="psel__opt${on ? ' is-selected' : ''}" role="option" aria-selected="${on}" data-value="${esc(o.value)}" data-kind="${esc(kindOf(o))}" data-group="${esc(kindGroup(kindOf(o)))}">${propertyIconHtml(kindOf(o))}<span class="psel__text">${esc(o.textContent.trim())}</span><span class="psel__check" aria-hidden="true">✓</span></button>`;
+        return `<button type="button" class="psel__opt${on ? ' is-selected' : ''}" role="option" aria-selected="${on}" data-value="${esc(o.value)}" data-kind="${esc(kindOf(o))}" data-group="${esc(kindGroup(kindOf(o)))}">${propertyIconHtml(kindOf(o))}<span class="psel__text">${esc(o.textContent.trim())}</span><span class="psel__check" aria-hidden="true">${ACT_ICONS.check}</span></button>`;
       }).join('')}`).join('')
       : '<div class="psel__empty muted">Ninguna propiedad coincide con la búsqueda.</div>';
   };

@@ -14,6 +14,7 @@ import { isFollowing, toggleFollow } from './follows.js';
 // Generic object list: views, filter menus, search, sort, paging, selection,
 // column editor (full property catalog), advanced filters, CSV export/import, create drawer.
 import { wireMenus, closeMenus, toast, linkHtml, wireLinkTooltips, recordToastAction } from './shell.js';
+import { anchorFixedPanel } from './fixed-anchor.js';
 import { ACT_ICONS } from './action-icons.js';
 import { enhancePropertySelect, propertyIconHtml } from './property-select.js';
 import { ownerHtml, companyAvatarHtml } from './owner.js';
@@ -1940,6 +1941,7 @@ export function mountList(cfg) {
     pop.style.top = `${r.bottom + 2}px`;
     pop.style.left = `${Math.max(8, Math.min(r.right - width, viewport - width - 8))}px`;
   }
+  let hlRelease = null; // the fixed popover follows its column button while open (src/fixed-anchor.js)
   function openHighlightPop(key, anchor) {
     hlKey = key;
     hlDraft = state.highlights[key] ? state.highlights[key].style : 'purple';
@@ -1948,12 +1950,14 @@ export function mountList(cfg) {
     pop.hidden = false;
     pop.setAttribute('aria-hidden', 'false');
     pop.dataset.key = key;
-    if (anchor) placeHighlightPop(anchor);
+    if (hlRelease) hlRelease();
+    hlRelease = anchor ? anchorFixedPanel({ anchor, within: $('table-wrap'), place: () => placeHighlightPop(anchor), close: closeHighlightPop, alive: () => !pop.hidden }) : null;
   }
   function closeHighlightPop() {
     const pop = $('hl-pop');
     pop.hidden = true;
     pop.setAttribute('aria-hidden', 'true');
+    if (hlRelease) { hlRelease(); hlRelease = null; }
   }
   $('hl-pop').addEventListener('click', (e) => {
     e.stopPropagation();
@@ -1991,7 +1995,6 @@ export function mountList(cfg) {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !$('hl-pop').hidden) closeHighlightPop();
   });
-  wrap.addEventListener('scroll', () => { if (!$('hl-pop').hidden) closeHighlightPop(); });
   function undoLayout() {
     const prev = layoutHistory.pop();
     if (!prev) return;
@@ -2085,7 +2088,8 @@ export function mountList(cfg) {
     enhancePhoneInputs(pop);
     $('cellpop-save').disabled = true;
     cell.initial = currentValue();
-    placePopover(td);
+    // The fixed popover follows its cell on scroll / resize and closes if the cell leaves the view (src/fixed-anchor.js).
+    cell.release = anchorFixedPanel({ anchor: td, within: $('table-wrap'), place: () => placePopover(td), close: closeCellEditor, alive: () => cell && cell.td === td && !pop.hidden });
     wireMenus(pop);
     const first = pop.querySelector('#cp-phone, .osel__btn, #cp-value');
     if (first) {
@@ -2119,6 +2123,7 @@ export function mountList(cfg) {
   function closeCellEditor() {
     pop.hidden = true;
     document.querySelectorAll('td.is-editing').forEach((x) => x.classList.remove('is-editing'));
+    if (cell && cell.release) cell.release();
     cell = null;
   }
   async function saveCell() {
@@ -2212,16 +2217,26 @@ export function mountList(cfg) {
       if (!more) return;
       const panel = more.parentElement.querySelector('.menu__panel');
       if (!panel) return;
-      const r = more.getBoundingClientRect();
-      const width = panel.offsetWidth || 250;
-      const viewport = window.innerWidth || document.documentElement.clientWidth || 1440;
-      panel.style.position = 'fixed';
-      panel.style.top = `${r.bottom + 4}px`;
-      panel.style.left = `${Math.max(8, Math.min(r.right - width, viewport - width - 8))}px`;
-      panel.style.right = 'auto';
+      const place = () => {
+        const r = more.getBoundingClientRect();
+        const width = panel.offsetWidth || 250;
+        const viewport = window.innerWidth || document.documentElement.clientWidth || 1440;
+        panel.style.position = 'fixed';
+        panel.style.top = `${r.bottom + 4}px`;
+        panel.style.left = `${Math.max(8, Math.min(r.right - width, viewport - width - 8))}px`;
+        panel.style.right = 'auto';
+      };
+      // While the menu is open it follows its button on scroll / resize and closes if the button leaves the view
+      // (src/fixed-anchor.js); `alive` stops following once the generic toggle has closed it.
+      if (thMenuRelease) thMenuRelease();
+      thMenuRelease = anchorFixedPanel({ anchor: more, within: $('table-wrap'), place, close: closeMenus, alive: () => more.parentElement.classList.contains('is-open') || !thMenuArmed });
+      thMenuArmed = false;
+      setTimeout(() => { thMenuArmed = true; }, 0);
     },
     true,
   );
+  let thMenuRelease = null;
+  let thMenuArmed = false;
 
   // ---------- preview panel ----------
   function recordById(rid) {
@@ -3169,6 +3184,7 @@ export function mountList(cfg) {
   }
   function cancelOwnerCell() {
     if (!ownerCell) return;
+    if (ownerCell.release) ownerCell.release();
     ownerCell = null;
     render();
   }
@@ -3180,6 +3196,7 @@ export function mountList(cfg) {
     if (!ownerCell || ownerCell.id !== id) return;
     try { setField(cfg.type, id, key, value); } catch (e) { toast(e.message || String(e)); cancelOwnerCell(); return; }
     addHistoryEntry(cfg.type, id, key, from, value, labelOf(key));
+    if (ownerCell.release) ownerCell.release();
     ownerCell = null;
     render();
     toast(`"${labelOf(key)}" actualizado`);
@@ -3206,11 +3223,15 @@ export function mountList(cfg) {
     td.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); cancelOwnerCell(); } });
     // The menu opens at once — after the click that opened the cell has finished bubbling (the selector's own
     // outside-click handler would close it otherwise).
-    setTimeout(() => { if (ownerCell && ownerCell.td === td && wrap.isConnected) { wrap.querySelector('.osel__btn').click(); placeOwnerMenu(); } }, 0);
+    // The fixed menu follows its field on every scroll (page or table) and resize, and closes if the cell leaves the
+    // view (src/fixed-anchor.js; user, 11-dic-2026).
+    setTimeout(() => {
+      if (!(ownerCell && ownerCell.td === td && wrap.isConnected)) return;
+      wrap.querySelector('.osel__btn').click();
+      ownerCell.release = anchorFixedPanel({ anchor: wrap.querySelector('.osel__btn'), within: $('table-wrap'), place: placeOwnerMenu, close: cancelOwnerCell });
+    }, 0);
   }
   document.addEventListener('click', (e) => { if (ownerCell && e.target.isConnected && !ownerCell.td.contains(e.target)) cancelOwnerCell(); });
-  window.addEventListener('resize', () => { if (ownerCell) placeOwnerMenu(); });
-  $('table-wrap')?.addEventListener('scroll', () => { if (ownerCell) placeOwnerMenu(); });
   document.addEventListener('keydown', (e) => {
     if (e.key === '/' && !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.altKey && !document.activeElement.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) {
       e.preventDefault();

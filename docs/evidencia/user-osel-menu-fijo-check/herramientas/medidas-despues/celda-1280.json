@@ -1,0 +1,53 @@
+{
+  "fase": "despues",
+  "w": 1280,
+  "scrollable": 972,
+  "abierto": {
+    "btn": {
+      "x": 809,
+      "y": 503,
+      "w": 188,
+      "h": 40,
+      "bottom": 543
+    },
+    "panel": {
+      "x": 809,
+      "y": 547,
+      "w": 240,
+      "h": 190,
+      "bottom": 737
+    },
+    "open": true,
+    "gap": 4,
+    "scrollY": 0,
+    "check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" str"
+  },
+  "trasScroll": {
+    "btn": {
+      "x": 809,
+      "y": 343,
+      "w": 188,
+      "h": 40,
+      "bottom": 383
+    },
+    "panel": {
+      "x": 809,
+      "y": 387,
+      "w": 240,
+      "h": 190,
+      "bottom": 577
+    },
+    "open": true,
+    "gap": 4,
+    "scrollY": 160,
+    "check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" str"
+  },
+  "fueraDeVista": {
+    "btn": null,
+    "panel": null,
+    "open": false,
+    "gap": null,
+    "scrollY": 972
+  },
+  "celdaSigueAbierta": 0
+}

@@ -1,0 +1,31 @@
+[WebServer] (node:20922) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 16 tests using 1 worker
+
+(node:20924) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [w1440] › tests/osel-menu-fijo-check.spec.js:21:3 › Menú fijo del propietario en celda › sigue anclado bajo su campo al hacer scroll y se cierra si la celda sale de la vista (895ms)
+  ✓   2 [w1440] › tests/osel-menu-fijo-check.spec.js:49:3 › Menú fijo del propietario en celda › el editor de celda y el menú ⋮ de la cabecera siguen a su ancla al hacer scroll (1.0s)
+  ✓   3 [w1440] › tests/osel-menu-fijo-check.spec.js:82:3 › Palomita del catálogo en los selectores › selector de propietario: la opción elegida lleva el icono «check» a 16px en --c-link (575ms)
+  ✓   4 [w1440] › tests/osel-menu-fijo-check.spec.js:99:3 › Palomita del catálogo en los selectores › selector de propiedad: la misma palomita del catálogo (638ms)
+(node:20932) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   5 [w1440] › tests/osel-menu-fijo-check.spec.js:21:3 › Menú fijo del propietario en celda › sigue anclado bajo su campo al hacer scroll y se cierra si la celda sale de la vista (747ms)
+  ✓   6 [w1440] › tests/osel-menu-fijo-check.spec.js:49:3 › Menú fijo del propietario en celda › el editor de celda y el menú ⋮ de la cabecera siguen a su ancla al hacer scroll (995ms)
+  ✓   7 [w1440] › tests/osel-menu-fijo-check.spec.js:82:3 › Palomita del catálogo en los selectores › selector de propietario: la opción elegida lleva el icono «check» a 16px en --c-link (569ms)
+  ✓   8 [w1440] › tests/osel-menu-fijo-check.spec.js:99:3 › Palomita del catálogo en los selectores › selector de propiedad: la misma palomita del catálogo (639ms)
+(node:20940) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   9 [w1280] › tests/osel-menu-fijo-check.spec.js:21:3 › Menú fijo del propietario en celda › sigue anclado bajo su campo al hacer scroll y se cierra si la celda sale de la vista (725ms)
+  ✓  10 [w1280] › tests/osel-menu-fijo-check.spec.js:49:3 › Menú fijo del propietario en celda › el editor de celda y el menú ⋮ de la cabecera siguen a su ancla al hacer scroll (1.3s)
+  ✓  11 [w1280] › tests/osel-menu-fijo-check.spec.js:82:3 › Palomita del catálogo en los selectores › selector de propietario: la opción elegida lleva el icono «check» a 16px en --c-link (650ms)
+  ✓  12 [w1280] › tests/osel-menu-fijo-check.spec.js:99:3 › Palomita del catálogo en los selectores › selector de propiedad: la misma palomita del catálogo (665ms)
+(node:20948) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  13 [w1280] › tests/osel-menu-fijo-check.spec.js:21:3 › Menú fijo del propietario en celda › sigue anclado bajo su campo al hacer scroll y se cierra si la celda sale de la vista (760ms)
+  ✓  14 [w1280] › tests/osel-menu-fijo-check.spec.js:49:3 › Menú fijo del propietario en celda › el editor de celda y el menú ⋮ de la cabecera siguen a su ancla al hacer scroll (1.0s)
+  ✓  15 [w1280] › tests/osel-menu-fijo-check.spec.js:82:3 › Palomita del catálogo en los selectores › selector de propietario: la opción elegida lleva el icono «check» a 16px en --c-link (632ms)
+  ✓  16 [w1280] › tests/osel-menu-fijo-check.spec.js:99:3 › Palomita del catálogo en los selectores › selector de propiedad: la misma palomita del catálogo (658ms)
+
+  16 passed (14.7s)

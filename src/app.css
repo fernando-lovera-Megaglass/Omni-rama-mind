@@ -19231,10 +19231,22 @@ body.has-slideover {
 }
 
 .osel__panel .osel__opt .osel__check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
   margin-left: auto;
   color: var(--c-link);
-  font-weight: 700;
   visibility: hidden;
+}
+
+/* La palomita es el icono «check» del catálogo (16px, --c-link), no un glifo de texto (pedido del usuario, 11-dic-2026). */
+.osel__panel .osel__opt .osel__check svg,
+.psel__panel .psel__opt .psel__check svg {
+  display: block;
+  width: 16px;
+  height: 16px;
 }
 
 .osel__opt:hover,
@@ -19427,9 +19439,13 @@ body.has-slideover {
 }
 
 .psel__panel .psel__opt .psel__check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
   margin-left: auto;
   color: var(--c-link);
-  font-weight: 700;
   visibility: hidden;
 }
 

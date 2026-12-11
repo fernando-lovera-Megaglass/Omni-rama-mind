@@ -1,0 +1,13 @@
+{
+  "fase": "despues",
+  "w": 1440,
+  "psel": {
+    "selected": "Tipo de Cliente",
+    "check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" str",
+    "checkBox": {
+      "w": 16,
+      "h": 16
+    },
+    "color": "rgb(0, 97, 98)"
+  }
+}
