@@ -1,0 +1,126 @@
+{
+  "fase": "antes",
+  "w": 1440,
+  "type": "contacts",
+  "theme": "light",
+  "arriba": {
+    "theme": "light",
+    "hidden": false,
+    "kpis": {
+      "x": 121,
+      "y": 360,
+      "w": 1270,
+      "h": 84,
+      "right": 1391,
+      "bottom": 444
+    },
+    "panel": {
+      "x": 104,
+      "y": 229,
+      "w": 1304,
+      "h": 1541,
+      "right": 1408,
+      "bottom": 1770
+    },
+    "sticky": null,
+    "position": "sticky",
+    "top": "56px",
+    "bg": "rgb(255, 255, 255)",
+    "borders": "1px 1px 1px 1px",
+    "radius": "8px",
+    "overflow": "visible",
+    "track": {
+      "x": 162,
+      "y": 361,
+      "w": 1188,
+      "h": 74,
+      "right": 1350,
+      "bottom": 435
+    },
+    "trackOverflow": 612,
+    "n": 6,
+    "rows": 1,
+    "kpiW": [
+      300,
+      300,
+      300,
+      300,
+      300,
+      300
+    ],
+    "kpiH": [
+      74,
+      74,
+      74,
+      74,
+      74,
+      74
+    ],
+    "kpiRight": 1962,
+    "nav": 2,
+    "bar": 1,
+    "recuadroCompleto": true,
+    "scrollY": 0,
+    "underCenter": "kpis"
+  },
+  "trasScroll": {
+    "theme": "light",
+    "hidden": false,
+    "kpis": {
+      "x": 121,
+      "y": 56,
+      "w": 1270,
+      "h": 84,
+      "right": 1391,
+      "bottom": 140
+    },
+    "panel": {
+      "x": 104,
+      "y": -271,
+      "w": 1304,
+      "h": 1541,
+      "right": 1408,
+      "bottom": 1270
+    },
+    "sticky": null,
+    "position": "sticky",
+    "top": "56px",
+    "bg": "rgb(255, 255, 255)",
+    "borders": "1px 1px 1px 1px",
+    "radius": "8px",
+    "overflow": "visible",
+    "track": {
+      "x": 162,
+      "y": 57,
+      "w": 1188,
+      "h": 74,
+      "right": 1350,
+      "bottom": 131
+    },
+    "trackOverflow": 612,
+    "n": 6,
+    "rows": 1,
+    "kpiW": [
+      300,
+      300,
+      300,
+      300,
+      300,
+      300
+    ],
+    "kpiH": [
+      74,
+      74,
+      74,
+      74,
+      74,
+      74
+    ],
+    "kpiRight": 1962,
+    "nav": 2,
+    "bar": 1,
+    "recuadroCompleto": true,
+    "scrollY": 500,
+    "underCenter": "kpis"
+  }
+}

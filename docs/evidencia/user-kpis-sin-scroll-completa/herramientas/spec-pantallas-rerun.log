@@ -1,0 +1,311 @@
+[WebServer] (node:50919) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 74 tests using 1 worker
+
+(node:50931) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [w1440] › tests/editor-propiedades.spec.js:28:3 › Editor de propiedad (Ajustes › Propiedades) › propiedad de selección de Omni: detalles, gestor de opciones, persistencia y ficha (5.4s)
+  ✓   2 [w1440] › tests/editor-propiedades.spec.js:119:3 › Editor de propiedad (Ajustes › Propiedades) › propiedad personalizada: etiqueta, reglas, opciones con valor predeterminado y formulario de creación (2.9s)
+  ✓   3 [w1440] › tests/editor-propiedades.spec.js:156:3 › Editor de propiedad (Ajustes › Propiedades) › las propiedades gestionadas en otra pantalla lo dicen y no muestran el gestor (3.1s)
+  ✓   4 [w1440] › tests/frontend-negocios.spec.js:21:3 › Negocios — homogeneización (lista) › lápices, iconos y pie de la lista (4.3s)
+  ✓   5 [w1440] › tests/frontend-negocios.spec.js:84:3 › Negocios — homogeneización (lista) › «Editar filtros rápidos» lleva a Ajustes (1.1s)
+  ✓   6 [w1440] › tests/frontend-negocios.spec.js:91:3 › Negocios — homogeneización (lista) › vista de panel: sin ✎ ⧉ ↻ ⚙ y con las acciones de la tarjeta del catálogo (1.3s)
+  ✓   7 [w1440] › tests/frontend-negocios.spec.js:110:3 › Negocios — homogeneización (ficha) › cuadrícula, iconos del catálogo y botones de la ficha (1.2s)
+  ✓   8 [w1440] › tests/kpis-sticky-scroll.spec.js:47:3 › contacts: la tira cabe entera sin scroll, queda fija bajo la barra superior y la tabla pasa por debajo (1.0s)
+  ✓   9 [w1440] › tests/kpis-sticky-scroll.spec.js:47:3 › companies: la tira cabe entera sin scroll, queda fija bajo la barra superior y la tabla pasa por debajo (1.2s)
+  ✓  10 [w1440] › tests/kpis-sticky-scroll.spec.js:47:3 › deals: la tira cabe entera sin scroll, queda fija bajo la barra superior y la tabla pasa por debajo (841ms)
+  ✓  11 [w1440] › tests/kpis-sticky-scroll.spec.js:47:3 › tickets: la tira cabe entera sin scroll, queda fija bajo la barra superior y la tabla pasa por debajo (878ms)
+  ✓  12 [w1440] › tests/kpis-sticky-scroll.spec.js:47:3 › tasks: la tira cabe entera sin scroll, queda fija bajo la barra superior y la tabla pasa por debajo (1.0s)
+  ✓  13 [w1440] › tests/kpis-sticky-scroll.spec.js:82:3 › a 880px de ancho (tema light) las métricas envuelven en dos filas y el recuadro sigue completo (986ms)
+  ✓  14 [w1440] › tests/kpis-sticky-scroll.spec.js:82:3 › a 880px de ancho (tema dark) las métricas envuelven en dos filas y el recuadro sigue completo (1.1s)
+  ✘  15 [w1440] › tests/kpis-sticky-scroll.spec.js:102:1 › al cambiar el ancho de la ventana las filas se recalculan sin desbordar (1.4s)
+(node:51080) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  16 [w1440] › tests/kpis-sticky-scroll.spec.js:118:1 › la tira estática de marketing no es pegajosa ni cambia (1.6s)
+  ✓  17 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: informes › visual (1.2s)
+  ✓  18 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: informes › funcional: botones y enlaces responden, sin errores en consola (10.9s)
+  ✘  19 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: negocios-lista › visual (2.1s)
+(node:51100) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  20 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: negocios-lista › funcional: botones y enlaces responden, sin errores en consola (25.3s)
+  ✓  21 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: negocios-ficha › visual (1.5s)
+  ✓  22 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: negocios-ficha › funcional: botones y enlaces responden, sin errores en consola (28.2s)
+  ✓  23 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: tickets-lista › visual (1.3s)
+  ✓  24 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: tickets-lista › funcional: botones y enlaces responden, sin errores en consola (24.7s)
+  ✘  25 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: tickets-ficha › visual (1.6s)
+(node:51197) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  26 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: tickets-ficha › funcional: botones y enlaces responden, sin errores en consola (25.0s)
+  ✓  27 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: marketing-preferencias › visual (660ms)
+  ✓  28 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: marketing-preferencias › funcional: botones y enlaces responden, sin errores en consola (582ms)
+  ✓  29 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: marketing-correo › visual (1.7s)
+  ✓  30 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: marketing-correo › funcional: botones y enlaces responden, sin errores en consola (22.8s)
+  ✓  31 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: secuencias › visual (1.3s)
+  ✓  32 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: secuencias › funcional: botones y enlaces responden, sin errores en consola (10.3s)
+  ✓  33 [w1440] › tests/tira-metricas-borde.spec.js:12:3 › companies: la tira de métricas es una sola caja con divisores (821ms)
+  ✓  34 [w1440] › tests/tira-metricas-borde.spec.js:12:3 › contacts: la tira de métricas es una sola caja con divisores (659ms)
+  ✓  35 [w1440] › tests/tira-metricas-borde.spec.js:12:3 › deals: la tira de métricas es una sola caja con divisores (804ms)
+  ✓  36 [w1440] › tests/tira-metricas-borde.spec.js:37:3 › informes: las tarjetas sueltas conservan su borde completo y su radio (519ms)
+  ✓  37 [w1440] › tests/tira-metricas-borde.spec.js:37:3 › marketing: las tarjetas sueltas conservan su borde completo y su radio (685ms)
+(node:51263) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  38 [w1280] › tests/editor-propiedades.spec.js:28:3 › Editor de propiedad (Ajustes › Propiedades) › propiedad de selección de Omni: detalles, gestor de opciones, persistencia y ficha (1.9s)
+  ✓  39 [w1280] › tests/editor-propiedades.spec.js:119:3 › Editor de propiedad (Ajustes › Propiedades) › propiedad personalizada: etiqueta, reglas, opciones con valor predeterminado y formulario de creación (1.6s)
+  ✓  40 [w1280] › tests/editor-propiedades.spec.js:156:3 › Editor de propiedad (Ajustes › Propiedades) › las propiedades gestionadas en otra pantalla lo dicen y no muestran el gestor (748ms)
+  ✓  41 [w1280] › tests/frontend-negocios.spec.js:21:3 › Negocios — homogeneización (lista) › lápices, iconos y pie de la lista (1.1s)
+  ✓  42 [w1280] › tests/frontend-negocios.spec.js:84:3 › Negocios — homogeneización (lista) › «Editar filtros rápidos» lleva a Ajustes (656ms)
+  ✓  43 [w1280] › tests/frontend-negocios.spec.js:91:3 › Negocios — homogeneización (lista) › vista de panel: sin ✎ ⧉ ↻ ⚙ y con las acciones de la tarjeta del catálogo (1.1s)
+  ✓  44 [w1280] › tests/frontend-negocios.spec.js:110:3 › Negocios — homogeneización (ficha) › cuadrícula, iconos del catálogo y botones de la ficha (1.1s)
+  ✓  45 [w1280] › tests/kpis-sticky-scroll.spec.js:47:3 › contacts: la tira cabe entera sin scroll, queda fija bajo la barra superior y la tabla pasa por debajo (722ms)
+  ✓  46 [w1280] › tests/kpis-sticky-scroll.spec.js:47:3 › companies: la tira cabe entera sin scroll, queda fija bajo la barra superior y la tabla pasa por debajo (1.1s)
+  ✓  47 [w1280] › tests/kpis-sticky-scroll.spec.js:47:3 › deals: la tira cabe entera sin scroll, queda fija bajo la barra superior y la tabla pasa por debajo (1.0s)
+  ✓  48 [w1280] › tests/kpis-sticky-scroll.spec.js:47:3 › tickets: la tira cabe entera sin scroll, queda fija bajo la barra superior y la tabla pasa por debajo (804ms)
+  ✓  49 [w1280] › tests/kpis-sticky-scroll.spec.js:47:3 › tasks: la tira cabe entera sin scroll, queda fija bajo la barra superior y la tabla pasa por debajo (838ms)
+  ✓  50 [w1280] › tests/kpis-sticky-scroll.spec.js:82:3 › a 880px de ancho (tema light) las métricas envuelven en dos filas y el recuadro sigue completo (772ms)
+  ✓  51 [w1280] › tests/kpis-sticky-scroll.spec.js:82:3 › a 880px de ancho (tema dark) las métricas envuelven en dos filas y el recuadro sigue completo (815ms)
+  ✘  52 [w1280] › tests/kpis-sticky-scroll.spec.js:102:1 › al cambiar el ancho de la ventana las filas se recalculan sin desbordar (756ms)
+(node:51292) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  53 [w1280] › tests/kpis-sticky-scroll.spec.js:118:1 › la tira estática de marketing no es pegajosa ni cambia (528ms)
+  ✓  54 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: informes › visual (1.2s)
+  ✓  55 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: informes › funcional: botones y enlaces responden, sin errores en consola (10.2s)
+  ✘  56 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: negocios-lista › visual (1.9s)
+(node:51309) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  57 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: negocios-lista › funcional: botones y enlaces responden, sin errores en consola (25.0s)
+  ✓  58 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: negocios-ficha › visual (1.1s)
+  ✓  59 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: negocios-ficha › funcional: botones y enlaces responden, sin errores en consola (26.3s)
+  ✘  60 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: tickets-lista › visual (2.0s)
+(node:51362) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  61 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: tickets-lista › funcional: botones y enlaces responden, sin errores en consola (25.1s)
+  ✓  62 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: tickets-ficha › visual (3.3s)
+  ✓  63 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: tickets-ficha › funcional: botones y enlaces responden, sin errores en consola (24.9s)
+  ✓  64 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: marketing-preferencias › visual (658ms)
+  ✓  65 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: marketing-preferencias › funcional: botones y enlaces responden, sin errores en consola (575ms)
+  ✓  66 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: marketing-correo › visual (1.3s)
+  ✓  67 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: marketing-correo › funcional: botones y enlaces responden, sin errores en consola (22.6s)
+  ✓  68 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: secuencias › visual (1.4s)
+  ✓  69 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: secuencias › funcional: botones y enlaces responden, sin errores en consola (10.1s)
+  ✓  70 [w1280] › tests/tira-metricas-borde.spec.js:12:3 › companies: la tira de métricas es una sola caja con divisores (1.1s)
+  ✓  71 [w1280] › tests/tira-metricas-borde.spec.js:12:3 › contacts: la tira de métricas es una sola caja con divisores (664ms)
+  ✓  72 [w1280] › tests/tira-metricas-borde.spec.js:12:3 › deals: la tira de métricas es una sola caja con divisores (805ms)
+  ✓  73 [w1280] › tests/tira-metricas-borde.spec.js:37:3 › informes: las tarjetas sueltas conservan su borde completo y su radio (562ms)
+  ✓  74 [w1280] › tests/tira-metricas-borde.spec.js:37:3 › marketing: las tarjetas sueltas conservan su borde completo y su radio (599ms)
+
+
+  1) [w1440] › tests/kpis-sticky-scroll.spec.js:102:1 › al cambiar el ancho de la ventana las filas se recalculan sin desbordar 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 1
+    Received:    2
+
+      40 |   expect(g.minW).toBeGreaterThanOrEqual(180);
+      41 |   expect(g.rows).toBeLessThanOrEqual(2);
+    > 42 |   if (g.rows === 2) expect(Math.abs(g.perRow[0] - g.perRow[1])).toBeLessThanOrEqual(1); // filas repartidas por igual
+         |                                                                 ^
+      43 |   expect(g.kpis.h).toBe(g.rows * g.kpiH + (g.rows - 1) + 2); // métricas + divisor de 1px entre filas + bordes
+      44 | };
+      45 |
+        at expectStripOk (/Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/kpis-sticky-scroll.spec.js:42:65)
+        at /Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/kpis-sticky-scroll.spec.js:111:3
+
+    Error Context: test-results/kpis-sticky-scroll-al-camb-bda9c-se-recalculan-sin-desbordar-w1440/error-context.md
+
+  2) [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: negocios-lista › visual ───────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      31210 pixels (ratio 0.03 of all image pixels) are different.
+
+      Snapshot: negocios-lista.png
+
+    Call log:
+      - Expect "toHaveScreenshot(negocios-lista.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 31210 pixels (ratio 0.03 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 31210 pixels (ratio 0.03 of all image pixels) are different.
+
+
+      141 |     test('visual', async ({ page }) => {
+      142 |       await open(page, route);
+    > 143 |       await expect(page).toHaveScreenshot(`${route.id}.png`, { fullPage: false, animations: 'disabled', caret: 'hide' });
+          |                          ^
+      144 |     });
+      145 |
+      146 |     test('funcional: botones y enlaces responden, sin errores en consola', async ({ page, context }) => {
+        at /Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/pantallas.spec.js:143:26
+
+    attachment #1: negocios-lista (image/png) ──────────────────────────────────────────────────────
+    Expected: tests/pantallas.spec.js-snapshots/negocios-lista-w1440-darwin.png
+    Received: test-results/pantallas-Pantalla-negocios-lista-visual-w1440/negocios-lista-actual.png
+    Diff:     test-results/pantallas-Pantalla-negocios-lista-visual-w1440/negocios-lista-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/pantallas-Pantalla-negocios-lista-visual-w1440/error-context.md
+
+  3) [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: tickets-ficha › visual ────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      660 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: tickets-ficha.png
+
+    Call log:
+      - Expect "toHaveScreenshot(tickets-ficha.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 660 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 660 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      141 |     test('visual', async ({ page }) => {
+      142 |       await open(page, route);
+    > 143 |       await expect(page).toHaveScreenshot(`${route.id}.png`, { fullPage: false, animations: 'disabled', caret: 'hide' });
+          |                          ^
+      144 |     });
+      145 |
+      146 |     test('funcional: botones y enlaces responden, sin errores en consola', async ({ page, context }) => {
+        at /Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/pantallas.spec.js:143:26
+
+    attachment #1: tickets-ficha (image/png) ───────────────────────────────────────────────────────
+    Expected: tests/pantallas.spec.js-snapshots/tickets-ficha-w1440-darwin.png
+    Received: test-results/pantallas-Pantalla-tickets-ficha-visual-w1440/tickets-ficha-actual.png
+    Diff:     test-results/pantallas-Pantalla-tickets-ficha-visual-w1440/tickets-ficha-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/pantallas-Pantalla-tickets-ficha-visual-w1440/error-context.md
+
+  4) [w1280] › tests/kpis-sticky-scroll.spec.js:102:1 › al cambiar el ancho de la ventana las filas se recalculan sin desbordar 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 1
+    Received:    2
+
+      40 |   expect(g.minW).toBeGreaterThanOrEqual(180);
+      41 |   expect(g.rows).toBeLessThanOrEqual(2);
+    > 42 |   if (g.rows === 2) expect(Math.abs(g.perRow[0] - g.perRow[1])).toBeLessThanOrEqual(1); // filas repartidas por igual
+         |                                                                 ^
+      43 |   expect(g.kpis.h).toBe(g.rows * g.kpiH + (g.rows - 1) + 2); // métricas + divisor de 1px entre filas + bordes
+      44 | };
+      45 |
+        at expectStripOk (/Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/kpis-sticky-scroll.spec.js:42:65)
+        at /Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/kpis-sticky-scroll.spec.js:111:3
+
+    Error Context: test-results/kpis-sticky-scroll-al-camb-bda9c-se-recalculan-sin-desbordar-w1280/error-context.md
+
+  5) [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: negocios-lista › visual ───────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      24232 pixels (ratio 0.03 of all image pixels) are different.
+
+      Snapshot: negocios-lista.png
+
+    Call log:
+      - Expect "toHaveScreenshot(negocios-lista.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 24232 pixels (ratio 0.03 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 24232 pixels (ratio 0.03 of all image pixels) are different.
+
+
+      141 |     test('visual', async ({ page }) => {
+      142 |       await open(page, route);
+    > 143 |       await expect(page).toHaveScreenshot(`${route.id}.png`, { fullPage: false, animations: 'disabled', caret: 'hide' });
+          |                          ^
+      144 |     });
+      145 |
+      146 |     test('funcional: botones y enlaces responden, sin errores en consola', async ({ page, context }) => {
+        at /Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/pantallas.spec.js:143:26
+
+    attachment #1: negocios-lista (image/png) ──────────────────────────────────────────────────────
+    Expected: tests/pantallas.spec.js-snapshots/negocios-lista-w1280-darwin.png
+    Received: test-results/pantallas-Pantalla-negocios-lista-visual-w1280/negocios-lista-actual.png
+    Diff:     test-results/pantallas-Pantalla-negocios-lista-visual-w1280/negocios-lista-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/pantallas-Pantalla-negocios-lista-visual-w1280/error-context.md
+
+  6) [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: tickets-lista › visual ────────────────────
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      423 pixels (ratio 0.01 of all image pixels) are different.
+
+      Snapshot: tickets-lista.png
+
+    Call log:
+      - Expect "toHaveScreenshot(tickets-lista.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 423 pixels (ratio 0.01 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 423 pixels (ratio 0.01 of all image pixels) are different.
+
+
+      141 |     test('visual', async ({ page }) => {
+      142 |       await open(page, route);
+    > 143 |       await expect(page).toHaveScreenshot(`${route.id}.png`, { fullPage: false, animations: 'disabled', caret: 'hide' });
+          |                          ^
+      144 |     });
+      145 |
+      146 |     test('funcional: botones y enlaces responden, sin errores en consola', async ({ page, context }) => {
+        at /Users/fernandolovera/Documents/Craft Anything/app-hubspot-com/app/tests/pantallas.spec.js:143:26
+
+    attachment #1: tickets-lista (image/png) ───────────────────────────────────────────────────────
+    Expected: tests/pantallas.spec.js-snapshots/tickets-lista-w1280-darwin.png
+    Received: test-results/pantallas-Pantalla-tickets-lista-visual-w1280/tickets-lista-actual.png
+    Diff:     test-results/pantallas-Pantalla-tickets-lista-visual-w1280/tickets-lista-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/pantallas-Pantalla-tickets-lista-visual-w1280/error-context.md
+
+  6 failed
+    [w1440] › tests/kpis-sticky-scroll.spec.js:102:1 › al cambiar el ancho de la ventana las filas se recalculan sin desbordar 
+    [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: negocios-lista › visual ────────────────────
+    [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: tickets-ficha › visual ─────────────────────
+    [w1280] › tests/kpis-sticky-scroll.spec.js:102:1 › al cambiar el ancho de la ventana las filas se recalculan sin desbordar 
+    [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: negocios-lista › visual ────────────────────
+    [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: tickets-lista › visual ─────────────────────
+  68 passed (6.2m)

@@ -35,10 +35,9 @@ test.describe('Negocios — homogeneización (lista)', () => {
     expect(await box(page.locator('[data-action="advanced"].icon-btn'))).toMatchObject({ w: 32, h: 32 });
     expect((await box(page.locator('.views__tab .ico--grid').first())).opacity).toBe(0.85);
 
-    // 3) La tira de métricas (1b7dd5e) sigue siendo una sola caja con sus dos botones ‹ › de 32.
+    // 3) La tira de métricas (1b7dd5e) sigue siendo una sola caja; sin flechas ni barra desde la corrección del 14-dic-2026.
     await expect(page.locator('#kpis')).toBeVisible();
-    await expect(page.locator('#kpis .kpis__nav')).toHaveCount(2);
-    expect(await box(page.locator('#kpis .kpis__nav').first())).toMatchObject({ w: 32, h: 32 });
+    await expect(page.locator('#kpis .kpis__nav, #kpis .kpis__bar')).toHaveCount(0);
 
     // 1) Lápiz de celda: icono «edit» a 13px, visible al pasar el ratón.
     const cell = page.locator('.table tbody tr:first-child td.cell--editable:has(.cell__pen)').first();

@@ -1,0 +1,12 @@
+[deals] pill: Todos los pipelines | rows page: 25 | total: undefined
+[deals] menu items: Todos los pipelines150 | FUERZA DE VENTAS33 | SACA SUMINISTRO32 | SACA Instalaciones26 | Proyectos Nacionales Desarrolladores17 | Ventas Extranjero18 | JFC Cargo Destino8 | Acristala obras8 | Acristala Proyectos8
+[deals] stage cell: Evalua | headers: name,stage,pipeline,stage_forecast_category,amount,closeDate,lastActivity,owner
+[deals] kpis: Valor total de los negocios=$22.21 M | Valor ponderado de los negocios=$9.32 M | Valor de pipeline abierto=$13.87 M | Ingresos de cierre ganados=$1.54 M | Valor de los nuevos negocios=$148.09 mil | Antigüedad media de los negocios=5,7 meses | Negocios abiertos=21
+[deals] picked: SACA SUMINISTRO | rows: 6 | all rows in pipeline: true | stage cells without pipeline: true | stored: SACA SUMINISTRO
+[deals] search acris: Acristala obras | Acristala Proyectos
+[deals] create pipeline prefill: true | first stage: oferta_aw
+[deals] created pipeline: true | stage: oferta_aw
+[deals] board cards: 7 | kpis hidden in board: true
+[deals] after pick query cleared: true | items: 9
+[deals] all again: Todos los pipelines | kpis hidden: false
+[deals] OK

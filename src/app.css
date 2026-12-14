@@ -5141,107 +5141,43 @@ td.cell--hl .cell__pen {
   display: none;
 }
 
-.kpis__nav {
-  flex: 0 0 32px;
-  height: 32px;
-  border: 1px solid var(--c-border);
-  border-radius: 50%;
-  background: var(--c-white);
-  color: var(--c-muted);
-  font-size: 18px;
-  line-height: 1;
-  cursor: pointer;
-  font-family: inherit;
+/* Tira de métricas de las listas sin scroll horizontal (corrección del usuario, 14-dic-2026; DESIGN.md «Tira de
+   métricas (listas)»): las métricas ya no miden 300px fijos ni se desplazan con flechas ni barra — flexan para que
+   quepan TODAS en el ancho disponible (mínimo 180px) y, si ni con el mínimo caben en una fila, la tira las reparte en
+   dos filas por igual (src/list.js fija --kpi-cols). Divisores: border-right entre métricas (la pista es 1px más ancha
+   y la caja recorta con overflow: hidden, así el divisor del final de cada fila coincide con el borde de la caja: sin
+   doble borde) y 1px --c-border entre filas (row-gap sobre el fondo --c-border de la pista). El recuadro (borde 1px
+   --c-border, radio --r-md) se ve completo a cualquier ancho. */
+.panel--list .kpis {
+  align-items: stretch; /* solo la pista dentro: sin separación ni centrado (las tarjetas sueltas de informes conservan los suyos) */
+  gap: 0;
+  position: sticky; /* pegajosa bajo la barra superior (aprobado 11-dic-2026) */
+  top: var(--topbar-h);
+  z-index: 24; /* por encima de la tabla y sus columnas fijas (3–4), bajo la barra superior (40) y la masiva (25) */
+  overflow: hidden;
+  /* anillo blanco que cubre los márgenes (--sp-8 arriba, --sp-16 abajo y a los lados) mientras está pegada: las filas
+     pasan por debajo sin asomar; a reposo se confunde con el panel */
+  box-shadow: 0 0 0 var(--sp-16) var(--c-white);
 }
 
-.kpis__nav:hover {
-  background: var(--c-head);
-}
-
-.kpis__scroll {
+.panel--list .kpis__track {
   flex: 1;
   min-width: 0;
   display: flex;
-  flex-direction: column;
-}
-
-.kpis__track {
-  flex: 1;
-  display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.kpis__track::-webkit-scrollbar {
-  display: none;
-}
-
-.kpis__track.is-dragging {
-  scroll-snap-type: none;
-}
-
-/* Barra horizontal bajo las métricas (pedido del usuario, 11-dic-2026): antes la pista ocultaba su barra y solo se
-   navegaba con las flechas .kpis__nav; la nativa sigue oculta (en macOS es superpuesta y no se ve hasta desplazar) y la
-   tira dibuja la suya, fina y siempre visible mientras la pista desborde (src/list.js la sincroniza): banda de --sp-8
-   con pista transparente y pulgar .kpis__thumb de --sp-4 en --c-border (--c-muted al pasar el ratón o arrastrar),
-   radio --r-pill. La tira pasa de 76 a 84px (DESIGN.md «Tira de métricas»); las flechas siguen igual. */
-.kpis__bar {
-  position: relative;
-  height: var(--sp-8);
-  margin: 0 var(--sp-8);
-  border-radius: var(--r-pill);
-  background: transparent;
-  cursor: pointer;
-  touch-action: none;
-}
-
-.kpis__bar:focus-visible {
-  outline: 2px solid var(--c-link);
-  outline-offset: 1px;
-}
-
-.kpis__bar.is-idle {
-  visibility: hidden; /* sin desbordamiento no hay nada que desplazar; conserva su alto para que la tira no salte */
-}
-
-.kpis__thumb {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: var(--sp-4);
-  margin: auto 0;
-  border-radius: var(--r-pill);
+  flex-wrap: wrap;
+  row-gap: 1px;
+  margin-right: -1px;
   background: var(--c-border);
 }
 
-.kpis__bar:hover .kpis__thumb,
-.kpis__bar.is-dragging .kpis__thumb {
-  background: var(--c-muted);
-}
-
-/* Tira pegajosa en las listas (pedido del usuario, 11-dic-2026): al desplazar la tabla la tira queda fija bajo la barra
-   superior (--topbar-h), por encima de la tabla y por debajo de la barra superior (z 40) y de la barra de selección
-   masiva .bulk (z 25); fondo --c-white y, para que las filas no asomen por sus márgenes (--sp-8 arriba, --sp-16 abajo),
-   dos bandas blancas que a reposo se confunden con el panel. Solo en las listas (.panel--list); la tira estática de
-   marketing y las tarjetas sueltas no cambian. */
-.panel--list .kpis {
-  position: sticky;
-  top: var(--topbar-h);
-  z-index: 24;
-}
-
-.panel--list .kpis::before,
-.panel--list .kpis::after {
-  content: '';
-  position: absolute;
-  left: -1px;
-  right: -1px;
-  height: var(--sp-8);
+.panel--list .kpis__track > .kpi {
+  flex: 1 1 calc(100% / var(--kpi-cols, 1));
+  min-width: 180px;
+  box-sizing: border-box;
   background: var(--c-white);
+  scroll-snap-align: none;
 }
+
 
 .panel--list .kpis::before {
   bottom: 100%;

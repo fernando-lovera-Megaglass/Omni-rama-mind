@@ -23,8 +23,8 @@ const PANTALLAS = [
   { id: 'contactos-ficha', url: '/contacts/record/?id=1', ready: 'h1:visible' },
   { id: 'empresas-lista', url: '/companies/', ready: '#rows tr[data-id]' },
   { id: 'empresas-ficha', url: '/companies/record/?id=1', ready: 'h1:visible' },
-  // «‹» de las métricas: al cargar la pista ya está en el extremo izquierdo, no hay nada que desplazar.
-  { id: 'negocios-lista', url: '/deals/', ready: '#rows tr[data-id]', inert: ['button "‹"'] },
+  // La tira de métricas ya no tiene flechas ‹ › (sin scroll horizontal, corrección del usuario 14-dic-2026).
+  { id: 'negocios-lista', url: '/deals/', ready: '#rows tr[data-id]' },
   { id: 'negocios-ficha', url: '/deals/record/?id=1', ready: 'h1:visible' },
   { id: 'tickets-lista', url: '/tickets/', ready: '#rows tr[data-id]' },
   { id: 'tickets-ficha', url: '/tickets/record/?id=1', ready: 'h1:visible' },

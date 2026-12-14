@@ -1,0 +1,25 @@
+[WebServer] (node:51741) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 14 tests using 1 worker
+
+(node:51743) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [w1440] › tests/kpis-sticky-scroll.spec.js:82:3 › a 880px de ancho (tema light) las métricas envuelven en dos filas y el recuadro sigue completo (2.3s)
+  ✓   2 [w1440] › tests/kpis-sticky-scroll.spec.js:82:3 › a 880px de ancho (tema dark) las métricas envuelven en dos filas y el recuadro sigue completo (1.2s)
+  ✓   3 [w1440] › tests/kpis-sticky-scroll.spec.js:102:1 › al cambiar el ancho de la ventana las filas se recalculan sin desbordar (1.6s)
+  ✓   4 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: tickets-lista › visual (1.4s)
+  ✓   5 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: tickets-lista › funcional: botones y enlaces responden, sin errores en consola (25.0s)
+  ✓   6 [w1440] › tests/pantallas.spec.js:141:5 › Pantalla: tickets-ficha › visual (1.1s)
+  ✓   7 [w1440] › tests/pantallas.spec.js:146:5 › Pantalla: tickets-ficha › funcional: botones y enlaces responden, sin errores en consola (24.4s)
+(node:51803) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [w1280] › tests/kpis-sticky-scroll.spec.js:82:3 › a 880px de ancho (tema light) las métricas envuelven en dos filas y el recuadro sigue completo (1.1s)
+  ✓   9 [w1280] › tests/kpis-sticky-scroll.spec.js:82:3 › a 880px de ancho (tema dark) las métricas envuelven en dos filas y el recuadro sigue completo (861ms)
+  ✓  10 [w1280] › tests/kpis-sticky-scroll.spec.js:102:1 › al cambiar el ancho de la ventana las filas se recalculan sin desbordar (1.3s)
+  ✓  11 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: tickets-lista › visual (1.8s)
+  ✓  12 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: tickets-lista › funcional: botones y enlaces responden, sin errores en consola (25.7s)
+  ✓  13 [w1280] › tests/pantallas.spec.js:141:5 › Pantalla: tickets-ficha › visual (1.4s)
+  ✓  14 [w1280] › tests/pantallas.spec.js:146:5 › Pantalla: tickets-ficha › funcional: botones y enlaces responden, sin errores en consola (24.4s)
+
+  14 passed (1.9m)

@@ -27,17 +27,9 @@ for (const type of ['companies', 'contacts', 'deals']) {
       expect(s, `métrica ${i + 1}`).toMatchObject({ top: '0px', bottom: '0px', left: '0px', radius: '0px', right: i === n - 1 ? '0px' : '1px' });
       if (i < n - 1) expect(s.rightColor).toBe(BORDER);
     }
-    // los botones ‹ › circulares de 32px con borde
-    const nav = strip.locator('.kpis__nav');
-    await expect(nav).toHaveCount(2);
-    for (let i = 0; i < 2; i++) {
-      const b = await nav.nth(i).boundingBox();
-      expect(Math.round(b.width)).toBe(32);
-      expect(Math.round(b.height)).toBe(32);
-      expect(await sides(nav.nth(i))).toMatchObject({ top: '1px', right: '1px', bottom: '1px', left: '1px', radius: '50%' });
-    }
-    // los botones siguen desplazando la tira
-    await nav.nth(1).click();
+    // sin flechas ni barra: la tira no tiene scroll horizontal (corrección del usuario, 14-dic-2026)
+    await expect(strip.locator('.kpis__nav, .kpis__bar')).toHaveCount(0);
+    expect(await strip.locator('.kpis__track').evaluate((t) => t.scrollWidth - t.clientWidth)).toBeLessThanOrEqual(0);
   });
 }
 
