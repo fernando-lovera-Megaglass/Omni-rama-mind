@@ -3575,12 +3575,15 @@
     },
     {
       "id": "user-kpis-sin-scroll-completa",
-      "status": "review",
+      "status": "done",
       "title": "Tira de métricas: sin scroll horizontal, todas las métricas visibles y recuadro completo",
       "instruction": "Corrección pedida por el usuario (14-dic-2026) a la ronda 29e627f: la tira de métricas quedó con scroll horizontal interno y el usuario NO lo quiere. Lo que pide textualmente: «dentro de la tira no se pudiera hacer el scroll, y que el recuadro se viera completo». Hoy (.kpis__track, métricas de 300px fijos) 6 métricas = 1800px que desbordan el panel (en un viewport de ~880px CSS la pista tiene 680px), por eso hay barra y flechas. Cambios: 1) Las métricas pasan de ancho fijo 300px a ancho flexible (flex: 1 1 0 con un mínimo razonable ~180px) para que TODAS las métricas quepan siempre en el ancho disponible; cuando ni con el mínimo caben en una fila, la tira las reparte en dos filas (flex-wrap), nunca desborda. 2) Se ELIMINA el scroll horizontal de la pista y con él la barra arrastrable .kpis__bar y las flechas .kpis__nav ‹ › (quitándolas se arregla también que las flechas quedaban montadas sobre los bordes de la caja haciéndolo ver cortado). 3) El recuadro de la tira (borde 1px --c-border, radio --r-md) debe verse COMPLETO en los cuatro lados a cualquier ancho (verificar 1440, 1280 y ~880px de ancho de viewport, tema claro y oscuro). 4) Se conserva: position sticky bajo la barra superior en las listas (eso ya está aprobado y funciona), los divisores border-right entre métricas (sin doble borde en los extremos ni en el salto de fila), las alturas y tipografías actuales de la métrica. La tira puede crecer en altura cuando va a dos filas; anotar la nueva altura en DESIGN.md. 5) Actualizar DESIGN.md (línea «Tira de métricas (listas)»): la tira nunca tiene scroll horizontal, las métricas flexan y envuelven, sin flechas ni barra; y quitar de tests/kpis-sticky-scroll.spec.js o adaptar lo que pruebe la barra/flechas eliminadas. Verificar con la suite de Playwright y dejar evidencia con capturas en docs/evidencia/user-kpis-sin-scroll-completa/ (1440, 1280 y 880, claro y oscuro, sin scroll y tras 500px de scroll vertical).",
       "queuedAt": "2026-12-14T20:34:46.516Z",
       "queuedBy": "kimi",
-      "buildingAt": "2026-12-14T20:34:46.627Z"
+      "buildingAt": "2026-12-14T20:34:46.627Z",
+      "closedAt": "2026-12-14T22:43:49.804Z",
+      "closedBy": "kimi",
+      "closeNote": "Aprobada por el usuario 14-dic-2026. Verificada en vivo por Kimi a 880px en tema claro y oscuro: 6 métricas en 2 filas, sin scroll horizontal ni vertical posible, sin flechas ni barra, recuadro completo, pegajosa conservada (top 56 tras scroll). Sin errores JS."
     }
   ]
 }
