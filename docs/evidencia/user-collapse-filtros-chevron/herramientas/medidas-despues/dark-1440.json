@@ -1,0 +1,53 @@
+{
+  "fase": "despues",
+  "w": 1440,
+  "theme": "dark",
+  "abierto": {
+    "theme": "dark",
+    "text": "",
+    "kind": "svg",
+    "btn": {
+      "x": 1351,
+      "y": 201,
+      "w": 40,
+      "h": 40
+    },
+    "glyph": {
+      "x": 1363,
+      "y": 213,
+      "w": 16,
+      "h": 16
+    },
+    "dx": 0,
+    "dy": 0,
+    "btnColor": "rgb(230, 235, 240)",
+    "icoColor": "rgb(147, 161, 176)",
+    "icoSize": "16px×16px",
+    "tip": "Ocultar filtros",
+    "filtersHidden": false
+  },
+  "cerrado": {
+    "theme": "dark",
+    "text": "",
+    "kind": "svg",
+    "btn": {
+      "x": 1351,
+      "y": 201,
+      "w": 40,
+      "h": 40
+    },
+    "glyph": {
+      "x": 1363,
+      "y": 213,
+      "w": 16,
+      "h": 16
+    },
+    "dx": 0,
+    "dy": 0,
+    "btnColor": "rgb(230, 235, 240)",
+    "icoColor": "rgb(147, 161, 176)",
+    "icoSize": "16px×16px",
+    "tip": "Mostrar filtros",
+    "filtersHidden": true
+  }
+}

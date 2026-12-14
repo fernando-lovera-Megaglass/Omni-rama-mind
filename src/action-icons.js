@@ -67,6 +67,10 @@ export const ACT_ICONS = {
   prop: ico('<path d="M4 4.5h6.6L20 13.9a1.8 1.8 0 0 1 0 2.5l-5.6 5.6a1.8 1.8 0 0 1-2.5 0L2.5 12.6V4.5z" transform="translate(1 0)"/><circle cx="8" cy="9" r="1.4"/>'),
   // Palomita de la opción elegida en los selectores de propietario y de propiedad (pedido del usuario, 11-dic-2026).
   check: ico('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
+  // Chevrons de «Mostrar u ocultar filtros» de las listas (pedido del usuario, 14-dic-2026): centrados en el botón
+  // circular en vez del glifo ︿ / ﹀, que seguía las métricas de la fuente.
+  'chevron-up': ico('<path d="M6 15l6-6 6 6"/>'),
+  'chevron-down': ico('<path d="M6 9l6 6 6-6"/>'),
   system: ico('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8"/>'),
 };
 

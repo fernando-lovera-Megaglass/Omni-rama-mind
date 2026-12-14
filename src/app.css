@@ -7353,6 +7353,24 @@ td.cell--hl .cell__pen {
   font-size: 16px;
 }
 
+/* «Mostrar u ocultar filtros» (pedido del usuario, 14-dic-2026): el chevron del catálogo (chevron-up / chevron-down,
+   16px, --c-muted como los demás iconos de los botones de icono) centrado en el círculo por el inline-flex del botón,
+   en vez del glifo de texto ︿ / ﹀ que se dibujaba con las métricas de la fuente y quedaba descentrado. */
+.icon-btn--round .collapse-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: var(--c-muted);
+}
+
+.icon-btn--round .collapse-ico svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
 .icon-btn--round:hover {
   background: var(--c-head);
   border-color: var(--c-muted);

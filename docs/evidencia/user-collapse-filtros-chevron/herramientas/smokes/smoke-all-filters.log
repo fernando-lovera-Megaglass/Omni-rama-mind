@@ -1,0 +1,19 @@
+[all-filters] panel open: true | title: Todos los filtros | sections: Asociación + Filtros avanzados | connector: Y
+[all-filters] assoc row objects: Empresa asociada, Negocio asociado, Ticket asociado | modes: any,name | value hidden: true
+[all-filters] any company → 374 (expected 374) | pill: 1 | clear-all visible: true
+[all-filters] company name contains "cristales" → 70 (expected 70)
+[all-filters] popover open: true | categories: 11 | properties: 227 | icon kinds: enum,text,bool,date,number
+[all-filters] search "ciudad" → city,ip_city
+[all-filters] after choosing city: popover hidden true | rows: 1 | ops: in,nin,contains,ncontains,starts,ends,filled,empty
+[all-filters] assoc Y city contains Madrid → 35 (expected 35) | summary: 1 condición en 1 grupo
+[all-filters] date operators: on,before,after,between,lastdays,olderdays,nextdays,today,yesterday,thisweek,lastweek,thismonth,lastmonth,thisquarter,thisyear,lastyear,filled,empty
+[all-filters] three filters with Y → 23 (expected 23) | badge: 3
+[all-filters] owner chip: Propietario del contacto: LMLaura M. | set: true | × present: true | rows: 4
+[all-filters] after chip ×: 23 | × gone: true
+[all-filters] after Borrar todo: 420 (all 420) | advanced: 0 | chips set: 0 | clear-all hidden: true
+[all-filters] translated: true 4 | ilike city %Madrid% | in lifecycle Cliente,Lead | not phone is  | neq phone  | gte created 2026-10-08T06:00:00.000Z
+[all-filters] empty on a mapped column: or job_title.is.null,job_title.eq.
+[all-filters] extra jsonb property: not customer_type in ("Particular") | ilike extra->>hs_buying_role %Usuario%
+[all-filters] number operators (companies): true gte revenue 1000 | lte revenue 5000 | gt employees 10
+[all-filters] count through a client stub: 7
+[all-filters] OK

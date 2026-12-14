@@ -494,7 +494,7 @@ export function mountList(cfg) {
             <button class="icon-btn icon-btn--round icon-btn--ico tip" type="button" aria-label="Ver configuración" aria-haspopup="true" aria-expanded="false" id="vsettings-btn"><span class="ico ico--gear"></span><span class="tip__text">Ver configuración</span></button>
             <div class="menu__panel menu__panel--right vsmenu" id="vsettings-menu" role="menu"></div>
           </div>
-          <button class="icon-btn icon-btn--round tip" type="button" data-action="toggle-filters" aria-label="Mostrar u ocultar filtros" id="collapse-btn"><span id="collapse-ico">︿</span><span class="tip__text" id="collapse-tip">Ocultar filtros</span></button>
+          <button class="icon-btn icon-btn--round tip" type="button" data-action="toggle-filters" aria-label="Mostrar u ocultar filtros" id="collapse-btn"><span class="collapse-ico" id="collapse-ico" aria-hidden="true">${ACT_ICONS['chevron-up']}</span><span class="tip__text" id="collapse-tip">Ocultar filtros</span></button>
         </div>
       </div>
 
@@ -1371,7 +1371,7 @@ export function mountList(cfg) {
     $('filter-pill').innerHTML = `<span class="ico ico--filter"></span> Filtro${activeFilters ? ` (${activeFilters})` : ''}`;
     $('filter-pill').classList.toggle('is-set', activeFilters > 0);
     $('quickbar').hidden = !state.showFilters;
-    $('collapse-ico').textContent = state.showFilters ? '︿' : '﹀';
+    $('collapse-ico').innerHTML = ACT_ICONS[state.showFilters ? 'chevron-up' : 'chevron-down']; // chevrons del catálogo (user, 14-dic-2026)
     $('collapse-tip').textContent = state.showFilters ? 'Ocultar filtros' : 'Mostrar filtros';
     const sortCol = col(state.sort.key);
     $('sort-pill').innerHTML = `⇅ Ordenar por${sortCol ? `: ${sortCol.label} ${state.sort.dir > 0 ? '↑' : '↓'}` : ''}`;

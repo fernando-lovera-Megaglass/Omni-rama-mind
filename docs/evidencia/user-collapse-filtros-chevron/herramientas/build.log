@@ -1,0 +1,117 @@
+
+> login-page-rebuild@1.0.0 build
+> vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 261 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/marketing/preferences/index.html             0.89 kB │ gzip:   0.42 kB
+dist/layout/index.html                            1.72 kB │ gzip:   0.73 kB
+dist/views/index.html                             1.80 kB │ gzip:   0.73 kB
+dist/sequences/create/index.html                  1.92 kB │ gzip:   0.66 kB
+dist/automation/create/index.html                 2.13 kB │ gzip:   0.80 kB
+dist/segments/editor/index.html                   2.19 kB │ gzip:   0.74 kB
+dist/automation/editor/index.html                 2.27 kB │ gzip:   0.74 kB
+dist/segments/index.html                          2.32 kB │ gzip:   0.86 kB
+dist/data/import/index.html                       2.36 kB │ gzip:   0.77 kB
+dist/sequences/index.html                         2.39 kB │ gzip:   0.88 kB
+dist/marketing/email/index.html                   2.52 kB │ gzip:   0.81 kB
+dist/calls/index.html                             2.55 kB │ gzip:   0.90 kB
+dist/snippets/index.html                          2.56 kB │ gzip:   0.90 kB
+dist/data/index.html                              2.67 kB │ gzip:   0.94 kB
+dist/automation/index.html                        2.99 kB │ gzip:   0.99 kB
+dist/inbox/index.html                             3.27 kB │ gzip:   1.04 kB
+dist/templates/index.html                         3.34 kB │ gzip:   1.05 kB
+dist/reports/index.html                           3.96 kB │ gzip:   1.21 kB
+dist/settings/index.html                          4.04 kB │ gzip:   1.19 kB
+dist/contacts/index.html                          4.45 kB │ gzip:   1.25 kB
+dist/companies/index.html                         4.45 kB │ gzip:   1.26 kB
+dist/tasks/index.html                             4.61 kB │ gzip:   1.28 kB
+dist/deals/index.html                             4.70 kB │ gzip:   1.30 kB
+dist/tickets/index.html                           4.79 kB │ gzip:   1.31 kB
+dist/tasks/record/index.html                      4.91 kB │ gzip:   1.18 kB
+dist/deals/record/index.html                      4.92 kB │ gzip:   1.19 kB
+dist/tickets/record/index.html                    4.92 kB │ gzip:   1.18 kB
+dist/contacts/record/index.html                   4.92 kB │ gzip:   1.18 kB
+dist/companies/record/index.html                  4.92 kB │ gzip:   1.19 kB
+dist/index.html                                   5.21 kB │ gzip:   2.34 kB
+dist/assets/main-BQn0Asw6.css                     5.98 kB │ gzip:   1.78 kB
+dist/assets/app-BiAzyGf_.css                    323.35 kB │ gzip:  53.71 kB
+dist/assets/tslib.es6-Ci5FaxOL.js                 0.66 kB │ gzip:   0.38 kB
+dist/assets/activity-outcomes-DcZo1n6j.js         0.71 kB │ gzip:   0.45 kB
+dist/assets/modulepreload-polyfill-B5Qt9EMX.js    0.71 kB │ gzip:   0.40 kB
+dist/assets/crm-associations-C88h8jF-.js          0.85 kB │ gzip:   0.45 kB
+dist/assets/fixed-anchor-eoH2uO9k.js              0.89 kB │ gzip:   0.47 kB
+dist/assets/invitations-CsMV2vwT.js               1.39 kB │ gzip:   0.78 kB
+dist/assets/marketing-preferences-ypFL1DW4.js     1.66 kB │ gzip:   0.95 kB
+dist/assets/twilio-DS7xwCcp.js                    1.71 kB │ gzip:   0.81 kB
+dist/assets/empty-state-SZ_RKyJO.js               1.72 kB │ gzip:   0.90 kB
+dist/assets/pagination-D8P4FI-z.js                1.74 kB │ gzip:   0.81 kB
+dist/assets/std-views-EXWmiwYV.js                 1.92 kB │ gzip:   0.86 kB
+dist/assets/deal-tags-KxJQsuLr.js                 2.24 kB │ gzip:   1.05 kB
+dist/assets/activity-associations-C0hziPtI.js     2.25 kB │ gzip:   1.11 kB
+dist/assets/rich-text-CdH-H_DM.js                 2.75 kB │ gzip:   1.31 kB
+dist/assets/ticket-rules-yP2WoQkI.js              3.13 kB │ gzip:   1.66 kB
+dist/assets/filter-chip-BzL3N97Y.js               3.59 kB │ gzip:   1.51 kB
+dist/assets/snippet-autocomplete-Cf2eIeiA.js      3.90 kB │ gzip:   1.87 kB
+dist/assets/mention-autocomplete-BDc87ClR.js      4.36 kB │ gzip:   2.06 kB
+dist/assets/owner-select-DwOP4gu-.js              4.51 kB │ gzip:   1.90 kB
+dist/assets/gmail-CAlRVM4f.js                     4.67 kB │ gzip:   2.26 kB
+dist/assets/task-reminders-Bj79m4qH.js            5.20 kB │ gzip:   2.36 kB
+dist/assets/main-DdRxEPU_.js                      5.54 kB │ gzip:   2.34 kB
+dist/assets/snippets-data-Cax9Kg1-.js             5.78 kB │ gzip:   2.27 kB
+dist/assets/object-tags-RjyUFYdp.js               6.24 kB │ gzip:   2.97 kB
+dist/assets/segments-data-Cbx-qh6Y.js             7.22 kB │ gzip:   2.99 kB
+dist/assets/scheduled-emails-D9L9cOTi.js          7.67 kB │ gzip:   3.04 kB
+dist/assets/tickets-DnO09fc2.js                   7.86 kB │ gzip:   3.18 kB
+dist/assets/contacts-CeGAdpU-.js                  7.86 kB │ gzip:   3.17 kB
+dist/assets/connected-emails-CYXVc-9j.js          8.24 kB │ gzip:   3.14 kB
+dist/assets/create-contact-CSNeCEx-.js            9.06 kB │ gzip:   3.76 kB
+dist/assets/task-queue-DMiqf1at.js                9.23 kB │ gzip:   3.80 kB
+dist/assets/templates-data-BDy6O-aw.js            9.48 kB │ gzip:   3.49 kB
+dist/assets/automation-create-D6y4MyHT.js         9.53 kB │ gzip:   3.75 kB
+dist/assets/action-icons-D_0IM4gl.js              9.68 kB │ gzip:   3.10 kB
+dist/assets/views-CNf1DoRI.js                    10.75 kB │ gzip:   3.98 kB
+dist/assets/notifications-D0EAYxtP.js            11.14 kB │ gzip:   4.65 kB
+dist/assets/create-ticket-DklljcFq.js            11.30 kB │ gzip:   4.13 kB
+dist/assets/tasks-kq2O33Gh.js                    12.32 kB │ gzip:   4.75 kB
+dist/assets/tokens-BOhEXa8q.js                   13.26 kB │ gzip:   5.09 kB
+dist/assets/sequence-enroll-BDZzHX8l.js          13.40 kB │ gzip:   5.18 kB
+dist/assets/create-deal-Bw8hYKId.js              14.19 kB │ gzip:   5.08 kB
+dist/assets/deals-P-eGNvhu.js                    14.44 kB │ gzip:   5.27 kB
+dist/assets/workflow-engine-C3FyJ7kz.js          14.81 kB │ gzip:   5.96 kB
+dist/assets/companies-DYkQ307A.js                15.28 kB │ gzip:   5.83 kB
+dist/assets/snippets-KWprnUmm.js                 16.42 kB │ gzip:   5.83 kB
+dist/assets/segments-DReR5_qv.js                 17.17 kB │ gzip:   5.59 kB
+dist/assets/segments-editor-DbdDozM7.js          17.29 kB │ gzip:   5.88 kB
+dist/assets/sequences-create-COzBKHmg.js         17.74 kB │ gzip:   5.94 kB
+dist/assets/data-DGLeF40x.js                     17.95 kB │ gzip:   6.71 kB
+dist/assets/page-IpBRboXi.js                     21.55 kB │ gzip:   8.02 kB
+dist/assets/sequences-CMqTuS3P.js                22.12 kB │ gzip:   7.70 kB
+dist/assets/calls-CLhfxKfN.js                    24.50 kB │ gzip:   8.82 kB
+dist/assets/templates-C4bB1KMT.js                24.68 kB │ gzip:   8.35 kB
+dist/assets/automation-BHnkUKdx.js               25.16 kB │ gzip:   7.88 kB
+dist/assets/call-MbDCjP-g.js                     26.34 kB │ gzip:   8.87 kB
+dist/assets/shell-D2l82wBI.js                    27.00 kB │ gzip:   9.53 kB
+dist/assets/layout-2BM1pfRL.js                   27.16 kB │ gzip:   8.30 kB
+dist/assets/filter-editor-07sDBr0S.js            29.01 kB │ gzip:  10.13 kB
+dist/assets/inbox-CKGB43uT.js                    30.84 kB │ gzip:  10.03 kB
+dist/assets/workflows-data-D8M4xohB.js           31.56 kB │ gzip:  10.42 kB
+dist/assets/sequences-data-C-rgSJMG.js           33.10 kB │ gzip:  11.19 kB
+dist/assets/reports-CtOL6zAi.js                  38.35 kB │ gzip:  13.39 kB
+dist/assets/automation-editor-B1r7HYXV.js        39.79 kB │ gzip:  12.42 kB
+dist/assets/attachments-Cu9SSicX.js              40.93 kB │ gzip:  14.55 kB
+dist/assets/data-import-DrFgsXBD.js              41.28 kB │ gzip:  13.54 kB
+dist/assets/marketing-email-BK0KK4GC.js          46.05 kB │ gzip:  15.37 kB
+dist/assets/import-engine-B5vDheni.js            51.76 kB │ gzip:  18.71 kB
+dist/assets/compose--OjMyZIq.js                  61.26 kB │ gzip:  18.28 kB
+dist/assets/record-A2L4ltc5.js                  145.71 kB │ gzip:  44.38 kB
+dist/assets/list-BK2s6Vza.js                    150.37 kB │ gzip:  46.31 kB
+dist/assets/data-B6niUi0h.js                    188.40 kB │ gzip:  57.47 kB
+dist/assets/twilio-CV6ySOy-.js                  195.68 kB │ gzip:  51.12 kB
+dist/assets/auth--Q6S8JBs.js                    230.18 kB │ gzip:  61.15 kB
+dist/assets/settings-BdlDDGFm.js                267.88 kB │ gzip:  77.93 kB
+dist/assets/xlsx-OBRp1OTM.js                    428.98 kB │ gzip: 143.08 kB
+✓ built in 2.04s

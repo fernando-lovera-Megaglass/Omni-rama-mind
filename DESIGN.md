@@ -131,7 +131,7 @@ botón que no existe, primero se documenta aquí y luego se construye.**
 | Fantasma | `.btn--ghost` | — | — | — | — | fondo `--c-white`, texto `--c-link`, borde `--c-border`; hover `--c-head` |
 | Botón enlace | `.link-btn` | alto del texto (18px) | 0 | 14px / 600 | — | texto `--c-link`, sin borde ni fondo («+ Agregar», «Ver todos») |
 | Botón de icono | `.icon-btn` | 32 × 32px | — | 18px | `--r-sm` | con `.ico` dentro, fondo transparente |
-| Botón de icono redondo | `.icon-btn.icon-btn--round` | 40 × 40px | — | 16px | 50 % | barra de herramientas de listas (vista panel/tabla, engranaje, plegar). **Regla de centrado (30-nov-2026): el botón es `inline-flex` con `align-items` + `justify-content: center` — el glifo queda centrado ópticamente SIEMPRE, nunca sobre la línea de texto (`display: block`); la variante `--sm` (32px) lleva glifo de 15px.** Aplica a TODOS los usos: barra de listas, «Personalizar» del panel de vista previa, engranajes de `.assoc-card` |
+| Botón de icono redondo | `.icon-btn.icon-btn--round` | 40 × 40px | — | 16px | 50 % | barra de herramientas de listas (vista panel/tabla, engranaje, plegar). **Regla de centrado (30-nov-2026): el botón es `inline-flex` con `align-items` + `justify-content: center` — el glifo queda centrado ópticamente SIEMPRE, nunca sobre la línea de texto (`display: block`); la variante `--sm` (32px) lleva glifo de 15px.** Aplica a TODOS los usos: barra de listas, «Personalizar» del panel de vista previa, engranajes de `.assoc-card`. «Mostrar u ocultar filtros» (`#collapse-btn`, 14-dic-2026): dentro va `.collapse-ico` con `chevron-up` / `chevron-down` del catálogo (16px, `--c-muted`), centrado por el `inline-flex`; antes era el glifo «︿ / ﹀», descentrado por las métricas de la fuente |
 | Botón de icono pequeño | `.icon-btn.icon-btn--sm` | 32 × 32px | — | 15px | `--r-pill` (redondo) | «+» y «✎» de la fila de filtros, acciones de la ficha; misma regla de centrado que el botón redondo (30-nov-2026): `inline-flex` centrado y glifo (`.ico` o `svg`) de 15px |
 | Botón de icono xs | `.icon-btn.icon-btn--xs` | 22 × 22px | — | 14px | `--r-sm` | acciones discretas dentro de tarjetas (regenerar resumen, mover) |
 | Botón de acción de ficha | `.quick` + `.quick__ico` | 64px; 56px de ancho con laterales de 300px (dos filas, separación `--sp-8`) · **≥ 1440px y en el panel de vista previa (`.preview__quick`, 28-nov-2026)**: los seis en una sola fila, `flex: 1 1 0`, separación `--sp-4` (aprobado 27-nov-2026) | 4px 0 | 12.8px / 600 | — | columna: icono redondo de 36px con borde `--c-border` arriba (glifo de 18px; 20px, el de la escala, a ≥ 1440px) y etiqueta `--c-link` abajo; Nota, Correo, Llamar, Tarea, Reunión, Más; iconos de línea 24×24 trazo 1.8px (`action-icons.js`) |
@@ -221,7 +221,7 @@ el panel ya muestra esa fila, lo cierra (alterna; corregido 28-nov-2026).
 | Familia | Archivo | Técnica | Cuántos | Dónde se usa |
 |---|---|---|---|---|
 | **Iconos del sistema** `.ico--*` | `src/app.css` | máscara SVG (`mask-image`) sobre `background: currentColor` | 41 | menús, barra lateral, barra superior, buscadores, filtros, botones de icono, pestañas |
-| **Iconos de línea** `ACT_ICONS` / `FIELD_ICONS` | `src/action-icons.js` | `<svg>` de línea: viewBox 24×24, **trazo 1.8px**, extremos y uniones redondos, `stroke: currentColor` | 70 | acciones de ficha (Nota, Correo…), actividades, workflows, secuencias, tipos de campo, acciones destructivas (papelera) |
+| **Iconos de línea** `ACT_ICONS` / `FIELD_ICONS` | `src/action-icons.js` | `<svg>` de línea: viewBox 24×24, **trazo 1.8px**, extremos y uniones redondos, `stroke: currentColor` | 72 | acciones de ficha (Nota, Correo…), actividades, workflows, secuencias, tipos de campo, acciones destructivas (papelera) |
 
 ### Color
 
@@ -263,6 +263,8 @@ Los tamaños viejos (19, 18, 15, 14, 11px) migran al más cercano (homogeneizaci
   **refresh**, **export** (nuevos, aprobados por el usuario 30-nov-2026: flecha circular y
   bandeja con flecha hacia arriba, 1.8px; «Actualizar» y «Exportar» del pie de lista),
   thumbsDown, copy, link, image, attach, expand, shrink, clock, info, alert, preview,
+  **chevron-up**, **chevron-down** (nuevos, pedido del usuario 14-dic-2026: «Mostrar u ocultar filtros» de las
+  listas, 16px `--c-muted` centrados en el botón circular en vez del glifo «︿ / ﹀»),
   **check** (nuevo, pedido del usuario 11-dic-2026: la palomita de la opción elegida en los
   selectores de propietario y de propiedad, 16px `--c-link`, en vez del glifo «✓»),
   bell, megaphone, chat, form, swap, lightning, delay, goto, **map** (nuevo, aprobado
@@ -375,8 +377,9 @@ definición oficial y la meta de la migración por módulos:
   de la barra de cola son los pendientes comunes. Con Tareas quedan homogeneizados los cinco módulos; solo Contactos
   conserva ⧉ ↻ ⚙ en su ficha (pendiente de su propia tarea).
 - **Pendiente en todos los módulos** (caracteres que siguen usándose como icono, por una tarea aparte): «⋯» (más
-  opciones), «↑ ↓ ⇅» (ordenar), «︿» (mostrar u ocultar filtros), «+» (añadir filtro / columna / crear tareas),
-  «↗» (enlace externo), «⋮» (menú de columna y acciones de actividad), «✦» (asistente).
+  opciones), «↑ ↓ ⇅» (ordenar), «+» (añadir filtro / columna / crear tareas),
+  «↗» (enlace externo), «⋮» (menú de columna y acciones de actividad), «✦» (asistente). «Mostrar u ocultar
+  filtros» ya no usa «︿ / ﹀»: lleva los chevrons `chevron-up` / `chevron-down` del catálogo (14-dic-2026).
 
 ## 6. Reglas de uso
 
