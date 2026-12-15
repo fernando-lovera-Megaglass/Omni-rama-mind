@@ -806,8 +806,13 @@ let teamReady = Promise.resolve('');
 export const viewsLive = () => viewRows !== null;
 export const currentTeam = () => myTeam;
 // The person's team: team_members.team when the account sets it (read at start-up with the rest).
+let myRole = ''; // team_members.role ('admin' | 'member') once read; '' = unknown
 async function fetchMyTeam() {
-  try { const { data: me } = await supabase.from('team_members').select('team').eq('user_id', settingsUserId).maybeSingle(); myTeam = String((me && me.team) || '').trim(); } catch { myTeam = ''; }
+  try {
+    const { data: me } = await supabase.from('team_members').select('team, role').eq('user_id', settingsUserId).maybeSingle();
+    myTeam = String((me && me.team) || '').trim();
+    myRole = String((me && me.role) || '').trim();
+  } catch { myTeam = ''; myRole = ''; }
   return myTeam;
 }
 // The team the record pages and preview panels resolve their team view with (layout-defaults.resolveLayout):
@@ -824,6 +829,50 @@ export function userTeam() {
   return String((me && me.team) || '').trim();
 }
 export const refreshUserTeam = () => (dbLive ? fetchMyTeam() : Promise.resolve(userTeam()));
+// ---------- Acceso a pipelines y segmentos (manuales de negocios y de segmentos; decisión del usuario del
+// 15-dic-2026: en pantalla, con la tabla de miembros de Supabase). Hecho por Orlando Genaro Flores. ----------
+// Quién es la persona: con sesión, su correo y su equipo / rol de team_members (compartidos por toda la cuenta);
+// sin sesión (modo local), el directorio de Configuración › Usuarios y equipos de este navegador.
+const ADMIN_ROLES = ['Superadministrador', 'Administrador'];
+const localDirectory = () => {
+  const stored = read('crm:users', null);
+  return Array.isArray(stored) ? stored : OWNERS.filter((o) => o !== 'Sin asignar').map((o, i) => ({ name: o, email: '', team: TEAMS[i % 3], role: i === 0 ? 'Superadministrador' : 'Usuario' }));
+};
+export function accessIdentity() {
+  const email = String(settingsUserEmail || '').toLowerCase();
+  const dir = localDirectory();
+  const entry = (email && dir.find((u) => u && String(u.email || '').toLowerCase() === email)) || (!email ? dir.find((u) => u && u.name === ACTOR) : null);
+  if (email) return { email, name: entry ? entry.name : '', team: myTeam || String((entry && entry.team) || ''), admin: myRole === 'admin', known: true };
+  return { email: String((entry && entry.email) || '').toLowerCase(), name: entry ? entry.name : ACTOR, team: String((entry && entry.team) || ''), admin: Boolean(entry && ADMIN_ROLES.includes(entry.role)), known: Boolean(entry) };
+}
+const sameEmail = (a, b) => Boolean(a) && String(a).toLowerCase() === String(b || '').toLowerCase();
+// ¿Puede la persona usar este pipeline de negocios? (Configuración › Objetos › Negocios › Pipelines › «Asignar
+// usuarios y equipos»). Como dice esa ventana, restringe el pipeline, no los registros que ya tiene.
+export function pipelineAccessible(def, id = accessIdentity()) {
+  const acc = (def && def.access) || { mode: 'all' };
+  if (!acc.mode || acc.mode === 'all' || id.admin) return true;
+  const users = acc.users || [];
+  const emails = acc.emails || [];
+  if (emails.some((e) => sameEmail(e, id.email)) || (id.name && users.includes(id.name))) return true;
+  return acc.mode !== 'private' && Boolean(id.team) && (acc.teams || []).includes(id.team);
+}
+// Los pipelines que se ofrecen al elegir (tablero, crear negocio, cambiar de pipeline). Si la configuración no deja
+// ninguno a la persona, se ofrecen todos para no romper la pantalla (Configuración lo debe corregir).
+export function accessibleDealPipelines() {
+  const defs = dealPipelineDefs();
+  const mine = defs.filter((d) => pipelineAccessible(d));
+  return (mine.length ? mine : defs).map((d) => d.name);
+}
+// ¿Puede la persona ver / editar este segmento? (pestaña «Acceso» del editor: Todos / Solo yo / Equipos concretos).
+// «Solo yo» es quien lo guardó (access.ownerEmail; los antiguos sin dueño guardado, por el nombre del creador).
+export function segmentAccessible(seg, what = 'view', id = accessIdentity()) {
+  const acc = (seg && seg.access) || {};
+  const mode = acc[what] || 'all';
+  if (mode === 'all' || id.admin) return true;
+  const mine = acc.ownerEmail ? sameEmail(acc.ownerEmail, id.email) : Boolean(id.name) && seg.creator === id.name;
+  if (mine) return true;
+  return mode === 'teams' && Boolean(id.team) && (acc.teams || []).includes(id.team);
+}
 bindLayoutTeam(userTeam);
 const VIEWS_MIGRATED_KEY = 'crm:views:migrated';
 export const viewFromRow = (r, userId = settingsUserId) => ({ ...(r.payload || {}), id: r.id, name: r.name, share: r.share || 'private', owner: r.owner_name || '', ownerId: r.owner_id, teams: Array.isArray(r.teams) ? r.teams : [], updated: r.updated_at ? new Date(r.updated_at).getTime() : Date.now(), mine: r.owner_id === userId });

@@ -9,6 +9,13 @@
 //   by:    quién lo hizo
 export const UPDATES = [
   {
+    id: '2026-12-15-acceso-pipelines-segmentos',
+    date: '2026-12-15',
+    title: 'El acceso a pipelines y segmentos ya se respeta',
+    text: 'Si un pipeline de negocios está asignado a ciertos usuarios o equipos, los demás ya no lo ven al elegir pipeline en el tablero, al crear un negocio ni al cambiarlo de pipeline (sus negocios siguen en la tabla). Los segmentos con «Solo yo» o «Equipos concretos» en la pestaña Acceso ya no aparecen ni se pueden editar por quien no tiene permiso. Los administradores ven todo.',
+    by: 'Orlando Genaro Flores',
+  },
+  {
     id: '2026-12-15-importacion-propiedades',
     date: '2026-12-15',
     title: 'Importación más fiel y propiedades protegidas',

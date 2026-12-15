@@ -1,5 +1,13 @@
 # Progreso — Omni CRM
 
+## 2026-12-15 · Acceso a pipelines de negocios y a segmentos (hecho por Orlando Genaro Flores)
+
+- A4 del análisis de los manuales (`especificacion-negocios-pipelines-crm.md` §3 «gestionar acceso por usuarios/equipos»; `especificacion-segmentos-propiedades-crm.md` §2 pestaña `Acceso`). El acceso se guardaba pero no limitaba nada. **Decisión del usuario: aplicarlo en pantalla con la tabla de miembros de Supabase, sin migración** (quien sepa programar podría consultar los datos directamente; la validación en la base queda pendiente si se decide).
+- `src/data.js`: `accessIdentity()`. Con sesión toma el correo y, de `team_members`, el equipo y el rol (`fetchMyTeam` lee ahora también `role`; `admin` ve todo); sin sesión usa el directorio local de Configuración. `pipelineAccessible`, `accessibleDealPipelines` (si no le queda ninguno se ofrecen todos para no romper la pantalla) y `segmentAccessible(seg, 'view' | 'edit')`.
+- Pipelines de negocios: el selector del tablero, «Crear negocio», el editor de la tabla, el formulario genérico y «Cambiar pipeline» de la ficha solo ofrecen los permitidos. Como dice la ventana «Asignar usuarios y equipos», restringe el pipeline, no sus registros. Esa ventana guarda ahora también el correo de cada usuario elegido, y «Privado para mí» guarda a quien lo activa: antes guardaba siempre «Fernando L.».
+- Segmentos: la lista y su contador solo muestran los que la persona puede ver. Borrar, convertir y mover en bloque solo tocan los que puede editar. El editor no abre uno sin permiso de ver (aviso + «Volver a Segmentos») y no guarda ni cambia miembros sin permiso de editar. Al guardar queda `access.ownerEmail` para «Solo yo». El filtro «Pertenencia» solo ofrece segmentos visibles.
+- Prueba nueva `scripts/smoke-manuales-acceso.mjs` (falla con el código anterior y pasa con el nuevo). Verificado en el navegador a 1440px: un usuario sin rol de administrador del equipo «Soporte» no ve el pipeline asignado a «Ventas Norte» en el tablero ni en «Crear negocio», y un segmento «Solo yo» de otra persona desaparece de la lista y no abre por enlace. 0 errores en consola. Evidencia en `docs/evidencia/reglas-manuales/`.
+
 ## 2026-12-15 · Importación y propiedades según los manuales (hecho por Orlando Genaro Flores)
 
 - **A6** (`especificacion-importacion-contactos-crm.md` §5): «`ID de registro` siempre prevalece». `src/import-engine.js` busca por ID cualquier fila que lo traiga aunque el identificador elegido sea el correo o el dominio. Un ID que no existe da `INVALID_RECORD_ID` en vez de crear un contacto, y con ID el correo del archivo reemplaza al principal (manual: «con `ID de registro` incluida, sí lo reemplaza»).

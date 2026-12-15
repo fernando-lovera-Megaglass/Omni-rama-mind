@@ -21,7 +21,7 @@ import { listInvitations, invite, revoke, invitationsEnabled } from './invitatio
 import { currentUser, signInWithOtp, authMessage, authEnabled } from './auth.js';
 import { TEAMS, loadLayout, cardCatalog, loadViewsList, saveViewsList, resetLayout, resetPreview, layoutUpdatedAt, deleteViewLayout, savePreview, renameRecordView } from './layout-defaults.js';
 import { STD_VIEWS, defaultTabs } from './std-views.js';
-import { getViewStore, TRASH_DAYS, userTeam, tzAbbr } from './data.js';
+import { getViewStore, TRASH_DAYS, userTeam, tzAbbr, accessIdentity } from './data.js';
 import { getSignature, setSignature, emailTemplates } from './compose.js';
 import { paneHtml as connectedEmailsPane, mountConnectedEmails } from './connected-emails-ui.js';
 import { paneChannels as paneIbChannels, paneInboxes as paneIbInboxes, paneAvailability as paneIbAvailability, paneSpam as paneIbSpam, mountInboxSettings } from './inbox-settings-ui.js';
@@ -1135,7 +1135,11 @@ function openAccessDrawer(i) {
   modalBody.addEventListener('input', (ev) => { if (ev.target.id === 'acc-q') { q = ev.target.value; paint(); } });
   modalBody.addEventListener('click', (ev) => { const b = ev.target.closest('[data-acc-tab]'); if (b) { tab = b.dataset.accTab; q = ''; paint(); } });
   document.getElementById('acc-save').onclick = () => {
-    p.access = draft.mode === 'all' ? { mode: 'all' } : draft.mode === 'private' ? { mode: 'private', teams: [], users: ['Fernando L.'] } : { mode: 'select', teams: draft.teams, users: draft.users };
+    // With the e-mail of each chosen user (the session is matched by it) and, for «Privado para mí», the person who
+    // saves it (it used to be a fixed «Fernando L.»). Orlando Genaro Flores, 15-dic-2026.
+    const me = accessIdentity();
+    const emailsOf = (names) => names.map((n) => (users().find((u) => u.name === n) || {}).email).filter(Boolean);
+    p.access = draft.mode === 'all' ? { mode: 'all' } : draft.mode === 'private' ? { mode: 'private', teams: [], users: [me.name].filter(Boolean), emails: [me.email].filter(Boolean) } : { mode: 'select', teams: draft.teams, users: draft.users, emails: emailsOf(draft.users) };
     persistPipelines(defs, draft.mode === 'all' ? 'Pipeline disponible para todos' : draft.mode === 'private' ? 'Pipeline privado para ti' : 'Acceso al pipeline guardado');
     closeModal();
     render();

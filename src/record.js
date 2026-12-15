@@ -13,7 +13,7 @@ import { changeDealStage } from './deal-close.js';
 import { changeTicketStatus, ticketAutomationMessages } from './ticket-rules.js';
 import { saveAssociatedActivity } from './activity-associations.js';
 import './filter-chip.js';
-import { validatePropertyValues, companyDomainPrefill, companyDomains, mergeRecords, mergeConflicts, mergeFillable, TRASH_DAYS, dealPipelineDefs, assocRequiredRefusal } from './data.js';
+import { validatePropertyValues, companyDomainPrefill, companyDomains, mergeRecords, mergeConflicts, mergeFillable, TRASH_DAYS, dealPipelineDefs, assocRequiredRefusal, accessibleDealPipelines } from './data.js';
 import { suggestedKeep } from './duplicates.js';
 import { cancelScheduled, rescheduleEmail, scheduledById, datetimeInput as scheduledInput, whenText as scheduledWhen, timeZoneName as scheduledTz } from './scheduled-emails.js';
 import { attachMentionAutocomplete, mentionsIn } from './mention-autocomplete.js';
@@ -2034,7 +2034,9 @@ function wirePipelineEditor(form) {
   if (!sel) return;
   // The account's pipelines as they are now (one created in Ajustes during the session included).
   const current = rec.pipeline || '';
-  sel.innerHTML = dealPipelineDefs().map((p) => `<option value="${esc(p.name)}" ${p.name === current ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
+  // Only the pipelines the person may use (Asignar usuarios y equipos); the record's own one stays shown.
+  const usable = accessibleDealPipelines();
+  sel.innerHTML = dealPipelineDefs().filter((p) => usable.includes(p.name) || p.name === current).map((p) => `<option value="${esc(p.name)}" ${p.name === current ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
   if (current && !dealPipelineDefs().some((p) => p.name === current)) sel.insertAdjacentHTML('afterbegin', `<option value="${esc(current)}" selected>${esc(current)}</option>`);
 }
 // Pipeline + initial stage: the stage goes through changeDealStage (the destination pipeline's rules, closed
