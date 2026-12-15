@@ -239,7 +239,21 @@ export function parseNumber(raw, numberFormat = 'auto') {
   const n = Number(s);
   return Number.isFinite(n) ? n : NaN;
 }
-export function parseDate(raw, dateFormat = 'dmy') {
+// La hora de un valor con fecha y hora se lee en la zona horaria elegida en el asistente («Zona horaria»), no en la
+// del navegador de quien importa; un valor solo con fecha queda como antes. Hecho por Orlando Genaro Flores (15-dic-2026).
+const tzOffsetMs = (utcMs, timeZone) => {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(new Date(utcMs)).map((x) => [x.type, x.value]));
+  return Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day), Number(parts.hour) % 24, Number(parts.minute), Number(parts.second)) - utcMs;
+};
+export function zonedTime(year, month, day, hh, mm, ss, timeZone) {
+  const wall = Date.UTC(year, month - 1, day, hh, mm, ss);
+  try {
+    let utc = wall - tzOffsetMs(wall, timeZone);
+    utc = wall - tzOffsetMs(utc, timeZone); // second pass: the offset at the real instant (daylight-saving changes)
+    return new Date(utc);
+  } catch { return null; }
+}
+export function parseDate(raw, dateFormat = 'dmy', timeZone = '') {
   const s = String(raw ?? '').trim();
   if (!s) return null;
   if (/^\d{11,14}$/.test(s)) { const d = new Date(Number(s)); return Number.isNaN(d.getTime()) ? null : d; }
@@ -264,6 +278,8 @@ export function parseDate(raw, dateFormat = 'dmy') {
   let d = new Date(year, month - 1, day, hh, mm, m[6] ? Number(m[6]) : 0);
   if (m[7]) { const off = m[7].replace(':', ''); const sign = off[0] === '-' ? -1 : 1; const oh = Number(off.slice(1, 3)); const om = Number(off.slice(3, 5)); d = new Date(Date.UTC(year, month - 1, day, hh, mm) - sign * (oh * 60 + om) * 60000); }
   if (d.getMonth() !== month - 1 && !m[7]) return null;
+  // (después de validar el día: 31/02 sigue siendo inválido)
+  if (timeZone && m[4] && !m[7]) { const z = zonedTime(year, month, day, hh, mm, m[6] ? Number(m[6]) : 0, timeZone); if (z && !Number.isNaN(z.getTime())) d = z; }
   return d;
 }
 export function normalizePhone(raw) {
@@ -324,7 +340,7 @@ export function convertValue(p, raw, opts = {}) {
     case 'phone': { const v = normalizePhone(s); return v ? { value: v } : { value: undefined, error: 'COULD_NOT_PARSE_NUMBER' }; }
     case 'number': case 'currency': case 'id': { const n = parseNumber(s, opts.numberFormat); return Number.isNaN(n) ? { value: undefined, error: 'COULD_NOT_PARSE_NUMBER' } : { value: n }; }
     case 'percent': { const n = parseNumber(s.replace('%', ''), opts.numberFormat); if (Number.isNaN(n)) return { value: undefined, error: 'COULD_NOT_PARSE_NUMBER' }; return { value: s.includes('%') || n > 1 ? n : Math.round(n * 10000) / 100 }; }
-    case 'date': case 'datetime': { const d = parseDate(s, opts.dateFormat); if (!d) return { value: undefined, error: 'COULD_NOT_PARSE_DATE' }; const y = d.getFullYear(); if (y < 1900 || y > 2999) return { value: undefined, error: 'OUT_OF_VALID_DATE_RANGE' }; return { value: d.toISOString() }; }
+    case 'date': case 'datetime': { const d = parseDate(s, opts.dateFormat, opts.timezone); if (!d) return { value: undefined, error: 'COULD_NOT_PARSE_DATE' }; const y = d.getFullYear(); if (y < 1900 || y > 2999) return { value: undefined, error: 'OUT_OF_VALID_DATE_RANGE' }; return { value: d.toISOString() }; }
     case 'bool': { const v = strip(s); if (BOOL_TRUE.includes(v)) return { value: 'Sí' }; if (BOOL_FALSE.includes(v)) return { value: 'No' }; return { value: undefined, error: 'INVALID_ENUMERATION_OPTION' }; }
     case 'user': return resolveOwner(s);
     case 'priority': return pickOption([{ value: 'low', label: 'Baja' }, { value: 'medium', label: 'Media' }, { value: 'high', label: 'Alta' }], s);
@@ -467,9 +483,13 @@ export function planImport(table, mapping, options = {}) {
     let match = null;
     let fileDup = false;
     // the row's unique value, kept even when the row is dropped so the duplicate check can group it
-    let fileKey = keyField && data[keyField] ? normKey(data[keyField]) : uniqueKey === 'hs_object_id' && data.hs_object_id !== undefined ? `#${String(Math.round(Number(data.hs_object_id)))}` : null;
+    // Manual de importación: «ID de registro (siempre prevalece sobre cualquier otro identificador)». Una fila con
+    // ID se busca por ID aunque el identificador elegido sea el correo o el dominio (Orlando Genaro Flores, 15-dic-2026).
+    const rowHasId = data.hs_object_id !== undefined && data.hs_object_id !== null && String(data.hs_object_id).trim() !== '';
+    const byRecordId = rowHasId && (uniqueKey === 'hs_object_id' || hasIdColumn);
+    let fileKey = byRecordId ? `#${String(Math.round(Number(data.hs_object_id)))}` : keyField && data[keyField] ? normKey(data[keyField]) : null;
     if (!dropCode) {
-      if (uniqueKey === 'hs_object_id' && data.hs_object_id !== undefined) {
+      if (byRecordId) {
         const id = String(Math.round(Number(data.hs_object_id)));
         fileKey = `#${id}`;
         if (seenId.has(id)) dropCode = 'DUPLICATE_RECORD_ID';
@@ -534,7 +554,7 @@ export function planImport(table, mapping, options = {}) {
     if (dropCode) { if (!rowErrors.some(([, code]) => code === dropCode)) addErr(rowNumber, null, dropCode); records.push({ rowNumber, action: 'skip', code: dropCode, duplicateOf, fileKey, ...matchInfo, data, cells }); return; }
     delete data.hs_object_id;
     const secondary = Boolean(match && keyField && normKey(match[keyField]) !== normKey(data[keyField]));
-    if (secondary && uniqueKey !== 'hs_object_id') delete data[keyField]; // a secondary e-mail/domain never replaces the primary one unless the record ID is used
+    if (secondary && !byRecordId) delete data[keyField]; // a secondary e-mail/domain never replaces the primary one unless the record ID is used
     records.push({ rowNumber, action: match ? 'update' : 'create', matchId: match ? match.id : null, secondary, duplicateOf, fileKey, ...matchInfo, data, cells });
   });
   unmapped.forEach((h) => errors.push({ row: 0, column: h, key: '', code: 'PROPERTY_DEFINITION_NOT_FOUND', impact: errorImpact('PROPERTY_DEFINITION_NOT_FOUND'), rowDropped: false }));
@@ -731,6 +751,8 @@ export async function runImport(id, plan, { onProgress, isCanceled, chunk = 40, 
   const type = plan.object || 'contacts';
   const noOverwrite = new Set(plan.noOverwrite || []);
   const marketing = Boolean(plan.marketing) && type === 'contacts';
+  // «Base legal del procesamiento» del asistente: queda en cada contacto creado o actualizado (hs_legal_basis).
+  const legalBasis = type === 'contacts' && plan.legalBasis ? String(plan.legalBasis) : '';
   const result = { created: 0, updated: 0, associations: 0, autoCompanies: 0, createdCompanies: 0, failed: plan.records.filter((r) => r.action === 'skip').length, createdIds: [] };
   // Companies that exist before the run: a company the e-mail-domain rule creates during it is part of the
   // import (it goes to the ledger, so «Deshacer» removes it too).
@@ -744,6 +766,7 @@ export async function runImport(id, plan, { onProgress, isCanceled, chunk = 40, 
       for (const r of todo.slice(i, i + chunk)) {
         const stamp = { hs_import_ids: String(id) };
         if (marketing) stamp.hs_marketable_status = 'Contacto de marketing';
+        if (legalBasis) stamp.hs_legal_basis = legalBasis;
         if (r.action === 'create') {
           const defaults = newRecordDefaults(type, r.data);
           const data = { ...defaults, ...r.data, ...stamp };
@@ -776,6 +799,7 @@ export async function runImport(id, plan, { onProgress, isCanceled, chunk = 40, 
           const prev = current ? String(current.hs_import_ids || '') : '';
           setField(type, r.matchId, 'hs_import_ids', [...new Set([...prev.split(';').filter(Boolean), String(id)])].join(';'));
           if (marketing) setField(type, r.matchId, 'hs_marketable_status', 'Contacto de marketing');
+          if (legalBasis) setField(type, r.matchId, 'hs_legal_basis', legalBasis);
           result.updated += 1;
         }
       }
@@ -913,7 +937,7 @@ export async function runBatchImport(id, batch, hooks = {}) {
       if (hooks.isCanceled?.()) { setState(id, 'CANCELED'); return publish(); }
       // Re-plan each file so repeated keys across files see the preceding writes.
       const plan = planImport(file.table, file.mapping.filter((m) => !CROSS_KEYS[m.key]), { ...batch.options, object: file.object, uniqueKey: objectDef(file.object).defaultUnique, deferAssociations: true });
-      const result = await runImport(id, { ...plan, batch: true, noOverwrite: file.mapping.filter((m) => m.noOverwrite).map((m) => m.key), marketing: batch.options.marketing }, { ...hooks, onProgress: undefined });
+      const result = await runImport(id, { ...plan, batch: true, noOverwrite: file.mapping.filter((m) => m.noOverwrite).map((m) => m.key), marketing: batch.options.marketing, legalBasis: batch.options.legalBasis }, { ...hooks, onProgress: undefined });
       byObject[file.object].created += result.created;
       byObject[file.object].updated += result.updated;
       failedRows.push(...plan.records.filter((r) => r.action === 'skip').map((r) => ({ row: r.rowNumber, code: r.code, cells: maskRow(file.table.headers, file.mapping, r.cells), file: file.table.fileName, headers: file.table.headers })));

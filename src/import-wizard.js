@@ -304,7 +304,7 @@ async function finish() {
     if (state.canceled) { E.setState(entry.id, 'CANCELED', 'Cancelada mientras estaba en cola.'); renderReview(); return; }
     E.setState(entry.id, 'STARTED', 'Salió de la cola.');
   }
-  await (multi ? E.runBatchImport : E.runImport)(entry.id, { ...plan, noOverwrite: state.mapping.filter((m) => m.noOverwrite && m.key).map((m) => m.key), marketing: o.marketing, createSegment: o.createSegment, segmentName: `Importación: ${state.name}` }, {
+  await (multi ? E.runBatchImport : E.runImport)(entry.id, { ...plan, noOverwrite: state.mapping.filter((m) => m.noOverwrite && m.key).map((m) => m.key), marketing: o.marketing, legalBasis: o.legalBasis, timezone: o.timezone, createSegment: o.createSegment, segmentName: `Importación: ${state.name}` }, {
     onProgress: (p) => { state.progress = p; renderReview(); },
     isCanceled: () => state.canceled,
   });

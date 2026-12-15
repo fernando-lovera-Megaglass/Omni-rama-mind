@@ -9,6 +9,13 @@
 //   by:    quién lo hizo
 export const UPDATES = [
   {
+    id: '2026-12-15-importacion-propiedades',
+    date: '2026-12-15',
+    title: 'Importación más fiel y propiedades protegidas',
+    text: 'Al importar, el «ID de registro» siempre manda sobre el correo o el dominio, la «Zona horaria» elegida se aplica a las fechas con hora y la «Base legal» queda guardada en cada contacto. En Configuración ya no se puede archivar ni eliminar una propiedad que usan segmentos o workflows (ni eliminar una con valores), y no se puede borrar una etapa de negocios que tiene negocios.',
+    by: 'Orlando Genaro Flores',
+  },
+  {
     id: '2026-12-15-reglas-manuales',
     date: '2026-12-15',
     title: 'Las reglas de negocios y tickets ahora se cumplen siempre',
