@@ -6,7 +6,7 @@
 // classes as src/create-deal.js. Pipeline and Estado are chained: the statuses of the chosen pipeline, the first
 // open one by default (the same rule as the list's normalize). The insert goes through data.js (addRecord), which
 // also associates the contact's primary company (autoAssociateTicketCompany) unless a company was chosen here.
-import { addRecord, addActivity, setField, allContacts, allCompanies, allDeals, findRecord, OWNERS, PRIORITIES, TODAY, ticketPipelines, ticketStatusesFor, firstOpenTicketStatus, assocLabels, initials, validatePropertyValues } from './data.js';
+import { addRecord, addActivity, setField, allContacts, allCompanies, allDeals, findRecord, OWNERS, PRIORITIES, TODAY, ticketPipelines, ticketStatusesFor, firstOpenTicketStatus, assocLabels, initials, validatePropertyValues, assocRequiredRefusal } from './data.js';
 import { toast, recordToastAction } from './shell.js';
 import { authEnabled, currentUser } from './auth.js';
 import { customFieldsHtml, ownerForUser } from './create-contact.js';
@@ -216,6 +216,8 @@ export function mountCreateTicket({ root = document.getElementById('list-root') 
     try {
       const rec = build();
       if (fromConversation && (!context?.contactId || !findRecord('contacts', context.contactId))) throw new Error('La conversación necesita un contacto asociado.');
+      const assocBlock = assocRequiredRefusal('tickets', rec); // «Exigir un contacto o una empresa asociados»
+      if (assocBlock) throw new Error(assocBlock);
       await validatePropertyValues('tickets', rec);
       // data.js logs «Ticket creado a partir de Creación manual» on the ticket and associates the contact's primary
       // company when none was chosen; the entries on the contacts / companies follow the panel's checkboxes.

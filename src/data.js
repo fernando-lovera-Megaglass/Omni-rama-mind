@@ -934,6 +934,20 @@ export function setField(type, id, field, value, opts = {}) {
   validatePropertyValuesLocal(type, { [field]: value }, id);
   if (type === 'tasks' && field === 'recur') value = normalizeRecur(value); // the editors hand over the freq string
   if (type === 'companies' && field === 'hs_additional_domains') value = normalizeAdditionalDomains(value, findIn(type, id)?.domain);
+  // El dominio se guarda limpio (sin https://, www., ruta ni mayúsculas) para que agrupe a los contactos por
+  // dominio igual al crear que al editar. Un texto que no parece dominio se deja tal cual (lo valida el editor).
+  if (type === 'companies' && field === 'domain') value = cleanCompanyDomain(value);
+  // Reglas del pipeline en cualquier camino que cambie la etapa / el estado (opts.ruleChecked: el llamador ya las revisó).
+  if (type === 'tickets' && field === 'status' && !opts.ruleChecked) {
+    const cur = findIn(type, id);
+    const block = cur && cur.status !== value ? ticketStatusRefusal(cur, cur.status, value) : null;
+    if (block) throw new Error(`${block}.`);
+  }
+  if (type === 'deals' && field === 'stage' && !opts.ruleChecked) {
+    const cur = findIn(type, id);
+    const block = cur && cur.stage !== value ? dealStageRefusal(cur, value) : null;
+    if (block) throw new Error(`${block}.`);
+  }
   if (type === 'companies' && field === 'domain') {
     const enriched = companyDomainEnrichment({ ...findIn(type, id), domain: value });
     for (const [key, next] of Object.entries(enriched)) setField(type, id, key, next, opts);
@@ -1422,6 +1436,7 @@ export function addRecord(type, fields, opts = {}) {
   // A new task without an explicit reminder gets the default one from Ajustes (none for completed ones).
   if (type === 'tasks' && fields && fields.reminderAt === undefined && fields.status !== 'done') fields = { ...fields, reminderAt: reminderFromDue(fields.due) };
   if (type === 'companies' && fields && fields.hs_additional_domains !== undefined) fields = { ...fields, hs_additional_domains: normalizeAdditionalDomains(fields.hs_additional_domains, fields.domain) };
+  if (type === 'companies' && fields && fields.domain !== undefined) fields = { ...fields, domain: cleanCompanyDomain(fields.domain) };
   if (type === 'companies') fields = { ...fields, ...companyDomainEnrichment(fields) };
   validatePropertyValuesLocal(type, fields);
   if (dbLive) {
@@ -1637,7 +1652,7 @@ function afterAdd(type, rec, opts = {}) {
   if (type === 'tasks') recomputeForTask(rec); // «Próxima actividad» of its contact / company / deal
   // A record created for another owner (a task for a colleague, a deal assigned on creation) notifies them too;
   // imports and restores do not (origin other than a manual creation).
-  if (rec.owner && (type === 'tasks' || !opts.origin || opts.origin === 'Creación manual')) { try { notifyAssigned({ type, id: rec.id, name: rec.name || `${rec.first || ''} ${rec.last || ''}`.trim(), owner: rec.owner, previousOwner: '' }); } catch (e) { console.error('[notificaciones] asignación', e); } }
+  if (rec.owner && ownerNotifyEnabled(type) && (type === 'tasks' || !opts.origin || opts.origin === 'Creación manual')) { try { notifyAssigned({ type, id: rec.id, name: rec.name || `${rec.first || ''} ${rec.last || ''}`.trim(), owner: rec.owner, previousOwner: '' }); } catch (e) { console.error('[notificaciones] asignación', e); } }
   return rec;
 }
 function afterSet(type, id, field, value, opts = {}, previousValue) {
@@ -1652,7 +1667,7 @@ function afterSet(type, id, field, value, opts = {}, previousValue) {
   }
   // A new owner (contact, company, deal, ticket or task) gets «Se te ha asignado…» in the bell, unless it is the
   // person making the change, «Sin asignar» or the same owner saved again (Ajustes › Notificaciones › Registro asignado).
-  if (field === 'owner' && previousValue !== value) { try { const r = findIn(type, id); if (r) notifyAssigned({ type, id, name: r.name || `${r.first || ''} ${r.last || ''}`.trim(), owner: value, previousOwner: previousValue }); } catch (e) { console.error('[notificaciones] asignación', e); } }
+  if (field === 'owner' && previousValue !== value && ownerNotifyEnabled(type)) { try { const r = findIn(type, id); if (r) notifyAssigned({ type, id, name: r.name || `${r.first || ''} ${r.last || ''}`.trim(), owner: value, previousOwner: previousValue }); } catch (e) { console.error('[notificaciones] asignación', e); } }
   // The record's followers hear about a new owner or stage (deal stage, ticket status, lifecycle stage).
   if (previousValue !== value && (field === 'owner' || (type === 'deals' && field === 'stage') || (type === 'tickets' && field === 'status') || ((type === 'contacts' || type === 'companies') && field === 'lifecycle'))) {
     const r = findIn(type, id);
@@ -2192,6 +2207,87 @@ export const objectSettings = (key) => {
   const v = settingsLive() ? getSetting(key) : read(key, null);
   return v && typeof v === 'object' ? v : {};
 };
+// «Notificar al propietario al asignar un registro» (Configuración › Objetos): activado salvo que se apague.
+// Las tareas no tienen ese ajuste y avisan siempre.
+export const ownerNotifyEnabled = (type) => type === 'tasks' || objectSettings(`crm:settings:obj-${type}`).notifyOwner !== false;
+// «Exigir un contacto o una empresa asociados» (Configuración › Objetos › Negocios / Tickets): por qué el negocio o
+// el ticket `r` no puede quedar sin asociaciones ('' = permitido). `drop` = la asociación que se va a quitar
+// ({ kind: 'contacts' | 'companies', id }). Hecho por Orlando Genaro Flores (15-dic-2026).
+export const assocRequired = (type) => (type === 'deals' || type === 'tickets') && objectSettings(`crm:settings:obj-${type}`).assocReq === true;
+const linkedIdsOf = (r, kind) => {
+  const ids = new Set((r[`assoc_${kind}`] || []).map(Number).filter(Boolean));
+  const fk = Number(kind === 'contacts' ? r.contactId : r.companyId);
+  if (fk) ids.add(fk);
+  return ids;
+};
+export function assocRequiredRefusal(type, r, drop = null) {
+  if (!r || !assocRequired(type)) return '';
+  const left = ['contacts', 'companies'].reduce((n, kind) => {
+    const ids = linkedIdsOf(r, kind);
+    if (drop && drop.kind === kind) ids.delete(Number(drop.id));
+    return n + ids.size;
+  }, 0);
+  return left ? '' : `${type === 'deals' ? 'El negocio' : 'El ticket'} debe tener al menos un contacto o una empresa asociados (Configuración › Objetos).`;
+}
+// Reglas de los pipelines (Configuración › Objetos › Negocios / Tickets › Pipelines › Reglas). Viven aquí para que
+// setField las aplique en cualquier camino (ficha, tabla, edición masiva, flujos), como pide el manual: «aplica en
+// UI, API e integraciones». Excepción del manual: desde una etapa cerrada sí se puede retroceder al reabrir.
+// src/deal-close.js y src/ticket-rules.js las usan. Hecho por Orlando Genaro Flores (15-dic-2026).
+export const TICKET_REQUIRED_PROPS = [
+  ['owner', 'Propietario del ticket'],
+  ['priority', 'Prioridad'],
+  ['source', 'Fuente'],
+  ['contactId', 'Contacto asociado'],
+  ['description', 'Descripción'],
+];
+export const ticketDefinition = (r, defs = ticketPipelineDefs()) => defs.find((d) => d.name === r.pipeline) || defs[0];
+const ticketStatusOf = (d, key) => ((d && d.stages) || []).find((s) => s[0] === key);
+export const isClosedStatus = (d, key) => (ticketStatusOf(d, key) || [])[2] === 'closed';
+const ticketStatusText = (d, key) => (ticketStatusOf(d, key) || [key, key])[1];
+const ticketPropKey = (p) => (TICKET_REQUIRED_PROPS.find(([k, l]) => l === p || k === p) || [p])[0];
+const ticketPropLabel = (k) => (TICKET_REQUIRED_PROPS.find(([key]) => key === k) || [k, k])[1];
+const emptyProp = (v) => v === undefined || v === null || String(v).trim() === '' || v === 'Sin asignar';
+export const requiredTicketKeys = (d, to) => [...new Set((((d && d.required) || {})[to] || []).map(ticketPropKey))];
+export function missingTicketProps(r, to, d = ticketDefinition(r)) {
+  return requiredTicketKeys(d, to).filter((k) => emptyProp(r[k])).map(ticketPropLabel);
+}
+// Por qué un ticket no puede pasar de `from` a `to` (null = permitido): reglas del pipeline y propiedades exigidas.
+export function ticketStatusRefusal(r, from, to) {
+  const d = ticketDefinition(r);
+  if (!d) return 'No se encontró el pipeline del ticket';
+  const keys = (d.stages || []).map((s) => s[0]);
+  const i = keys.indexOf(from);
+  const j = keys.indexOf(to);
+  if (j < 0) return 'El estado no pertenece al pipeline del ticket';
+  if (from === to) return null;
+  const rules = d.rules || {};
+  if (rules.lockClosed && isClosedStatus(d, from)) return `"${d.name}" no permite mover tickets cerrados`;
+  if (rules.noBack && i >= 0 && j < i && !isClosedStatus(d, from)) return `"${d.name}" no permite retroceder de estado`;
+  const missing = missingTicketProps(r, to, d);
+  if (missing.length) return `Para pasar a "${ticketStatusText(d, to)}" completa: ${missing.join(', ')}`;
+  return null;
+}
+// Reglas estructurales de la etapa de un negocio (las propiedades que faltan las pide el diálogo de deal-close.js).
+export function dealStageRefusal(r, to) {
+  const defs = dealPipelineDefs();
+  const d = defs.find((x) => x.name === r.pipeline) || defs[0];
+  if (!d) return 'No se encontró el pipeline del negocio';
+  const rules = d.rules || {};
+  const keys = (d.stages || []).map((s) => s[0]);
+  const i = keys.indexOf(r.stage), j = keys.indexOf(to);
+  if (j < 0) return 'La etapa no pertenece al pipeline del negocio';
+  if (r.stage === to) return null;
+  if (rules.lockClosed && isClosedStage(r.stage)) return `"${d.name}" no permite mover negocios cerrados`;
+  if (rules.noBack && j < i && !isClosedStage(r.stage)) return `"${d.name}" no permite retroceder de etapa`;
+  if (rules.noSkip && j > i + 1 && !isClosedStage(to)) return `"${d.name}" solo permite avanzar a la etapa siguiente`;
+  return null;
+}
+// «Cuando hay reglas activas, no se permite editar en bloque el pipeline/etapa de los registros de ese pipeline.»
+export function pipelineHasRules(type, pipelineName) {
+  const defs = type === 'deals' ? dealPipelineDefs() : type === 'tickets' ? ticketPipelineDefs() : [];
+  const d = defs.find((x) => x.name === pipelineName);
+  return Boolean(d && Object.values(d.rules || {}).some(Boolean));
+}
 export const companyAutoEnabled = () => objectSettings(COMPANY_AUTO_KEY).autoCreate !== false;
 export const excludedDomains = () => (read(EXCLUDED_DOMAINS_KEY, null) || DEFAULT_EXCLUDED_DOMAINS).map((d) => String(d).trim().toLowerCase()).filter(Boolean).slice(0, EXCLUDED_DOMAINS_MAX);
 export const isFreeEmailDomain = (d) => FREE_EMAIL_DOMAINS.includes(String(d || '').toLowerCase());
@@ -2209,6 +2305,11 @@ export function siteDomain(url) {
   if (!s) return null;
   s = s.replace(/^[a-z]+:\/\//, '').replace(/^www\./, '').split(/[/?#\s]/)[0].replace(/:\d+$/, '');
   return DOMAIN_RE.test(s) ? s : null;
+}
+// El dominio principal de una empresa tal como se guarda: «https://WWW.Empresa.com/contacto» → «empresa.com».
+export function cleanCompanyDomain(value) {
+  if (value === undefined || value === null) return value;
+  return siteDomain(value) || String(value).trim();
 }
 export function companyNameFromDomain(domain) {
   const label = String(domain || '').split('.')[0];

@@ -185,12 +185,21 @@ assert(updated.stageEnteredAt);
 assert.equal(data.allTasks().filter(t => Number(t.dealId) === Number(d.id)).length, taskCount + 1);
 assert.equal(await changeDealStage(updated, 'won'), true);
 assert.equal(data.allTasks().filter(t => Number(t.dealId) === Number(d.id)).length, taskCount + 1);
+// Manual de negocios: «sí se puede retroceder desde una etapa Cerrada al reabrir el registro» (15-dic-2026).
 def.rules = { noBack: true };
 data.saveDealPipelineDefs(defs);
 click(document.querySelector(`[data-stage="${d.stage}"]`));
 await wait(10);
-assert.equal(data.findRecord('deals', d.id).stage, 'won');
+assert.equal(data.findRecord('deals', d.id).stage, d.stage, 'a closed deal can be reopened with noBack on');
 assert.equal($('deal-close-modal'), null);
+const opens = def.stages.filter(s => !data.isClosedStage(s[0]));
+if (opens.length > 1) {
+  data.setField('deals', d.id, 'stage', opens[1][0], { ruleChecked: true });
+  assert.equal(await changeDealStage(data.findRecord('deals', d.id), opens[0][0]), false, 'noBack still refuses between open stages');
+  assert.throws(() => data.setField('deals', d.id, 'stage', opens[0][0]), /retroceder/, 'setField applies noBack on every path');
+}
+data.setField('deals', d.id, 'stage', 'won', { ruleChecked: true });
+updated = data.findRecord('deals', d.id);
 def.rules = { lockClosed: true };
 data.saveDealPipelineDefs(defs);
 assert.equal(await changeDealStage(updated, 'lost'), false);
@@ -213,7 +222,9 @@ log('OK: record required editors, automation once, noBack, lockClosed, noSkip an
 // The About editor must obey the same rules and accept fractional currency amounts.
 def.rules = { noBack: true };
 data.saveDealPipelineDefs(defs);
-data.setField('deals', d.id, 'stage', 'won');
+// (a closed deal may be reopened, so the refusal is checked going back between open stages)
+const backFrom = openStages.length > 1 ? openStages[1][0] : 'won';
+data.setField('deals', d.id, 'stage', backFrom);
 const editStage = value => {
   click(document.querySelector('#rec-props [data-key="stage"] .props__edit'));
   const select = document.querySelector('#rec-props [data-edit="stage"]');
@@ -222,8 +233,9 @@ const editStage = value => {
 };
 editStage(openStages[0][0]);
 await wait(20);
-assert.equal(data.findRecord('deals', d.id).stage, 'won');
+assert.equal(data.findRecord('deals', d.id).stage, backFrom === 'won' ? openStages[0][0] : backFrom);
 assert.equal($('deal-close-modal'), null);
+data.setField('deals', d.id, 'stage', 'won', { ruleChecked: true });
 def.rules = {};
 data.saveDealPipelineDefs(defs);
 data.setField('deals', d.id, 'stage', openStages[0][0]);

@@ -1,4 +1,4 @@
-import { validatePropertyValues } from './data.js';
+import { validatePropertyValues, assocRequiredRefusal } from './data.js';
 // "Crear negocio" as in the original: a slide-over panel on the right of the Negocios list with the fields in
 // the original's order (Nombre del negocio, Pipeline, Etapa del negocio, Valor with its currency, Fecha de
 // cierre, Propietario, Descripción de la oferta, Fecha de creación), the association sections (Contactos with
@@ -258,6 +258,8 @@ export function mountCreateDeal({ root = document.getElementById('list-root') ||
     showError('');
     try {
       const rec = build();
+      const assocBlock = assocRequiredRefusal('deals', rec); // «Exigir un contacto o una empresa asociados»
+      if (assocBlock) throw new Error(assocBlock);
       const nItems = state.items.filter((x) => String(x.name || '').trim()).length;
       // The association entries follow the panel's checkboxes (below), so data.js only logs the creation itself.
       await validatePropertyValues('deals', rec);

@@ -10,9 +10,10 @@ import { propertyEditor } from './property-editor.js';
 import { mountCreateDeal } from './create-deal.js';
 import { mountCreateTicket } from './create-ticket.js';
 import { changeDealStage } from './deal-close.js';
+import { changeTicketStatus, ticketAutomationMessages } from './ticket-rules.js';
 import { saveAssociatedActivity } from './activity-associations.js';
 import './filter-chip.js';
-import { validatePropertyValues, companyDomainPrefill, companyDomains, mergeRecords, mergeConflicts, mergeFillable, TRASH_DAYS, dealPipelineDefs } from './data.js';
+import { validatePropertyValues, companyDomainPrefill, companyDomains, mergeRecords, mergeConflicts, mergeFillable, TRASH_DAYS, dealPipelineDefs, assocRequiredRefusal } from './data.js';
 import { suggestedKeep } from './duplicates.js';
 import { cancelScheduled, rescheduleEmail, scheduledById, datetimeInput as scheduledInput, whenText as scheduledWhen, timeZoneName as scheduledTz } from './scheduled-emails.js';
 import { attachMentionAutocomplete, mentionsIn } from './mention-autocomplete.js';
@@ -1623,6 +1624,10 @@ function logAssociation(kind, other, op, label = '') {
 function unlinkAssociation(kind, otherId) {
   const other = byId(ALL[kind](), otherId);
   if (!other) return;
+  // «Exigir un contacto o una empresa asociados»: the deal / ticket (this one, or the one on the card) keeps one.
+  const assocBlock = ['deals', 'tickets'].includes(type) && ['contacts', 'companies'].includes(kind) ? assocRequiredRefusal(type, rec, { kind, id: other.id })
+    : ['contacts', 'companies'].includes(type) && ['deals', 'tickets'].includes(kind) ? assocRequiredRefusal(kind, other, { kind: type, id: rec.id }) : '';
+  if (assocBlock) { toast(assocBlock); return; }
   if (!window.confirm(`¿Desasociar «${other.name}» de ${cfg.title(rec)}?`)) return;
   // The page repaints at once (optimistic cache), but the «desasociado» event and the toast wait for the database
   // to confirm every write: if it refuses one, setField has put the record back as it was and shown the error,
@@ -2074,6 +2079,9 @@ async function save(key, value, label) {
   const from = rec[key];
   if (type === 'deals' && key === 'stage') {
     if (!await changeDealStage(rec, value)) { renderAll(); return; }
+  } else if (type === 'tickets' && key === 'status') {
+    // the ticket pipeline's rules and automation, as on the board
+    try { const done = changeTicketStatus(rec, value); ticketAutomationMessages(rec, value, done).forEach((m) => toast(m)); } catch (e) { toast(e.message || String(e)); renderAll(); return; }
   } else {
     // a rule of the lifecycle stage (Ajustes) may refuse the change: show why and leave the record as it was
     try { setField(type, rec.id, key, value); } catch (e) { toast(e.message || String(e)); renderAll(); return; }
@@ -2085,7 +2093,14 @@ async function save(key, value, label) {
     const statuses = ticketStatusesFor(value);
     const f = cfg.fields.find((x) => x[0] === 'status');
     if (f) f[3] = opt(statuses.map(([k, l]) => [k, l]));
-    if (!statuses.some((s) => s[0] === rec.status)) setField(type, rec.id, 'status', firstOpenTicketStatus(value));
+    // the destination pipeline's rules may refuse its first status: the pipeline goes back, as for deals
+    if (!statuses.some((s) => s[0] === rec.status)) {
+      try { changeTicketStatus(findRecord(type, id), firstOpenTicketStatus(value)); } catch (e) {
+        setField(type, rec.id, 'pipeline', from);
+        if (f) f[3] = opt(ticketStatusesFor(from).map(([k, l]) => [k, l]));
+        toast(e.message || String(e)); rec = findRecord(type, id); renderAll(); return;
+      }
+    }
   }
   rec = findRecord(type, id);
   const lbl = label || (cfg.fields.find((f) => f[0] === key) || props[key] || { label: key })[1] || props[key]?.label || key;

@@ -1,12 +1,16 @@
 // Pipeline rules and automation of tickets (Ajustes › Objetos › Tickets › Pipelines › «Reglas del pipeline» /
 // «Automatizar»): the ticket counterpart of src/deal-close.js, used by the board of src/tickets.js (canMove /
-// onMove) and by the settings editor. Every pipeline definition may carry, with the same shape as deals:
+// onMove), by every other status editor (changeTicketStatus) and by the settings editor. Every pipeline
+// definition may carry, with the same shape as deals:
 //   rules      = { noBack, lockClosed }
 //   required   = { [statusKey]: ['Propietario del ticket', 'Prioridad', …] }   (labels of TICKET_REQUIRED_PROPS)
 //   automation = { [statusKey]: { task, notify } }
-// Stored with the pipeline (localStorage today; pipelines.extra jsonb once the tables migration applies).
+// The rules themselves live in src/data.js (setField applies them on every path, as the manual asks).
 // DOM-free on purpose: the callers show the toasts.
-import { ticketPipelineDefs, addRecord, findRecord } from './data.js';
+import { addRecord, findRecord, setField, ticketDefinition, isClosedStatus, requiredTicketKeys, missingTicketProps, ticketStatusRefusal, TICKET_REQUIRED_PROPS } from './data.js';
+import { addNotification, recordHref } from './notifications.js';
+
+export { ticketDefinition, isClosedStatus, requiredTicketKeys, missingTicketProps, TICKET_REQUIRED_PROPS };
 
 export const TICKET_PIPE_RULES = [
   ['noBack', 'Impedir retroceder de estado', 'Un ticket no puede volver a un estado anterior de su pipeline.'],
@@ -16,46 +20,13 @@ export const TICKET_PIPE_AUTOS = [
   ['task', 'Crear una tarea de seguimiento para el propietario del ticket'],
   ['notify', 'Enviar una notificación al propietario del ticket'],
 ];
-export const TICKET_REQUIRED_PROPS = [
-  ['owner', 'Propietario del ticket'],
-  ['priority', 'Prioridad'],
-  ['source', 'Fuente'],
-  ['contactId', 'Contacto asociado'],
-  ['description', 'Descripción'],
-];
+const labelOfStatus = (d, key) => (((d && d.stages) || []).find((s) => s[0] === key) || [key, key])[1];
 
-export const ticketDefinition = (r, defs = ticketPipelineDefs()) => defs.find((d) => d.name === r.pipeline) || defs[0];
-const statusOf = (d, key) => (d.stages || []).find((s) => s[0] === key);
-export const isClosedStatus = (d, key) => (statusOf(d, key) || [])[2] === 'closed';
-const labelOfStatus = (d, key) => (statusOf(d, key) || [key, key])[1];
-const propKey = (p) => (TICKET_REQUIRED_PROPS.find(([k, l]) => l === p || k === p) || [p])[0];
-const propLabel = (k) => (TICKET_REQUIRED_PROPS.find(([key]) => key === k) || [k, k])[1];
-const empty = (v) => v === undefined || v === null || String(v).trim() === '' || v === 'Sin asignar';
-
-// Property keys required to enter `to` in the pipeline `d`.
-export const requiredTicketKeys = (d, to) => [...new Set((((d && d.required) || {})[to] || []).map(propKey))];
-// Labels of the required properties the ticket still lacks for `to`.
-export function missingTicketProps(r, to, d = ticketDefinition(r)) {
-  return requiredTicketKeys(d, to).filter((k) => empty(r[k])).map(propLabel);
-}
 // Why a ticket may not move from `from` to `to` (null = allowed): structural rules first, then required properties.
-export function ticketMoveRefusal(r, from, to) {
-  const d = ticketDefinition(r);
-  if (!d) return 'No se encontró el pipeline del ticket';
-  const keys = d.stages.map((s) => s[0]);
-  const i = keys.indexOf(from);
-  const j = keys.indexOf(to);
-  if (j < 0) return 'El estado no pertenece al pipeline del ticket';
-  if (from === to) return null;
-  const rules = d.rules || {};
-  if (rules.lockClosed && isClosedStatus(d, from)) return `"${d.name}" no permite mover tickets cerrados`;
-  if (rules.noBack && i >= 0 && j < i) return `"${d.name}" no permite retroceder de estado`;
-  const missing = missingTicketProps(r, to, d);
-  if (missing.length) return `Para pasar a "${labelOfStatus(d, to)}" completa: ${missing.join(', ')}`;
-  return null;
-}
+export const ticketMoveRefusal = (r, from, to) => ticketStatusRefusal(r, from, to);
+
 // Runs the automation of the status the ticket just entered: a follow-up task for the owner (associated to the
-// ticket and its contact) and/or a notification. Returns what happened so the caller can tell the person.
+// ticket and its contact) and/or a notification in the owner's bell. Returns what happened so the caller can tell the person.
 export function runTicketAutomation(r, to, label = '') {
   const d = ticketDefinition(r);
   const a = ((d && d.automation) || {})[to] || {};
@@ -77,6 +48,27 @@ export function runTicketAutomation(r, to, label = '') {
       lastActivity: now.toISOString(),
     }) || true;
   }
-  if (a.notify) out.notified = true;
+  if (a.notify && current.owner && current.owner !== 'Sin asignar') {
+    addNotification({ kind: 'app', to: current.owner, title: `«${current.name}» ahora está en «${statusLabel}»`, text: 'Automatización del pipeline de tickets.', href: recordHref('tickets', current.id) });
+    out.notified = true;
+  }
   return out;
 }
+// Status change from the record page, the table, the preview panel or the bulk editor: the pipeline rules
+// (throws the refusal), the change itself and the status automation. Hecho por Orlando Genaro Flores (15-dic-2026).
+export function changeTicketStatus(r, to, label = '') {
+  const current = findRecord('tickets', r.id) || r;
+  if (current.status === to) return { changed: false, task: null, notified: false };
+  const refusal = ticketStatusRefusal(current, current.status, to);
+  if (refusal) throw new Error(refusal);
+  setField('tickets', current.id, 'status', to, { ruleChecked: true });
+  return { changed: true, ...runTicketAutomation(current, to, label) };
+}
+// The toasts that tell the person what the automation did.
+export const ticketAutomationMessages = (r, to, done, label = '') => {
+  const statusLabel = label || labelOfStatus(ticketDefinition(r), to);
+  return [
+    ...(done && done.task ? [`Tarea de seguimiento creada para ${r.owner}`] : []),
+    ...(done && done.notified ? [`Notificación enviada a ${r.owner}: "${r.name}" ahora está en "${statusLabel}"`] : []),
+  ];
+};

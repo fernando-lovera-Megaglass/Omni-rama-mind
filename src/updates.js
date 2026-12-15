@@ -9,6 +9,13 @@
 //   by:    quién lo hizo
 export const UPDATES = [
   {
+    id: '2026-12-15-reglas-manuales',
+    date: '2026-12-15',
+    title: 'Las reglas de negocios y tickets ahora se cumplen siempre',
+    text: '«Exigir un contacto o una empresa asociados» ya no deja crear ni desasociar sin asociación. «Notificar al propietario» apagado ya no avisa. Las reglas de los pipelines de tickets se aplican desde la ficha, la tabla y los flujos, no solo en el tablero, y la edición masiva de etapa se bloquea si el pipeline tiene reglas. Un negocio o ticket cerrado se puede reabrir. El dominio de las empresas se guarda limpio.',
+    by: 'Orlando Genaro Flores',
+  },
+  {
     id: '2026-12-15-novedades',
     date: '2026-12-15',
     title: 'Novedades de Omni en el menú de Ayuda',
