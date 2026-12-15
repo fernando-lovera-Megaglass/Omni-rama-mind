@@ -1,5 +1,13 @@
 # Progreso — Omni CRM
 
+## 2026-12-15 · «Novedades de Omni» en el menú Ayuda, con contador de no vistas (hecho por Orlando Genaro Flores)
+
+- Pedido del usuario: debajo de «Contactar con soporte», las actualizaciones que hacemos y quién las hizo, con aviso a cada usuario. Decisiones del usuario: solo nuestras actualizaciones (archivo del proyecto, sin tabla nueva) y aviso con el contador sobre el icono «?».
+- `src/updates.js`: lista `UPDATES` (la más reciente primero: id, fecha, título, texto, «by») y la marca de vistas por usuario (`omni:updates:seen:<id de usuario>` en este navegador). **Cada cambio que se suba agrega aquí su novedad.**
+- `src/shell.js`: el icono «?» lleva el mismo contador `.count` de la campana con las no vistas (y `aria-label` «Ayuda (n novedades sin ver)»); el menú suma `.menu__sep` + «Novedades de Omni» con `.badge`; al abrirlo, modal del sistema `.bmodal.bmodal--top` con cada novedad como `.notif` (las nuevas con `.notif--unread`) y «<fecha> · Hecho por <nombre>»; el contador queda en cero. Sin CSS nuevo: solo componentes de DESIGN.md.
+- Verificado en el navegador a 1440 y 1280px (contactos y negocios): contador, menú, modal, cierre con × y Esc, «Comunidad» sigue con su diálogo, 0 errores en consola. Evidencia en `docs/evidencia/novedades-omni/` (antes/después). Prueba nueva `scripts/smoke-novedades.mjs` en verde; `vite build` OK.
+- Las capturas base de Playwright son de macOS (`-darwin`): desde Windows no se pueden comparar. El contador rojo del «?» aparece en la barra superior de todas las pantallas para quien no ha visto las novedades, así que las capturas base cambiarán en esa zona: regenerarlas requiere la aprobación del usuario (en la Mac).
+
 ## 2026-12-15 · Ajustes de Configuración › Objetos sin efecto con sesión de Supabase (hecho por Orlando Genaro Flores)
 
 - Hallado al comparar Omni con `especificacion-empresas-crm.md` §2: con sesión, Configuración guarda `crm:settings:obj-<tipo>` en `account_settings` (`src/settings-store.js`), pero la regla de empresa automática del contacto, la de empresa del ticket, el modo de color de etapas del tablero de negocios y los ajustes de las listas (vista por defecto, métricas, contador del tablero) los leían de `localStorage`, donde nunca se escriben con sesión: apagar un interruptor no surtía efecto en producción.
