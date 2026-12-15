@@ -1,5 +1,5 @@
 import { ACT_ICONS } from './action-icons.js';
-import { dealForecastLabel } from './data.js';
+import { dealForecastLabel, objectSettings } from './data.js';
 import { boot } from './page.js';
 import { mountList, tag, link } from './list.js';
 import { ownerHtml, ownerAvatarHtml } from './owner.js';
@@ -17,7 +17,7 @@ const defs = dealPipelineDefs();
 const stagesOf = (pipeline) => (defs.find((p) => p.name === pipeline) || { stages: DEAL_STAGES }).stages;
 // The stage's own name only (as the original: the pipeline has its own column, so the cell never repeats it).
 const stageLabel = (r) => labelOf(stagesOf(r.pipeline), r.stage) || labelOf(allDealStages(), r.stage) || String(r.stage || '');
-const colorMode = () => { try { return (JSON.parse(localStorage.getItem('crm:settings:obj-deals')) || {}).stageColor || 'none'; } catch { return 'none'; } };
+const colorMode = () => objectSettings('crm:settings:obj-deals').stageColor || 'none';
 const stageCell = (r) => {
   const label = stageLabel(r);
   const cls = r.stage === 'won' ? 'is-won' : isClosedStage(r.stage) ? 'is-lost' : '';

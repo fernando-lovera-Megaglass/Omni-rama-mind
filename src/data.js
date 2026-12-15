@@ -2185,7 +2185,14 @@ export const EXCLUDED_DOMAINS_KEY = 'crm:companies:excluded-domains';
 export const EXCLUDED_DOMAINS_MAX = 1000;
 export const DEFAULT_EXCLUDED_DOMAINS = ['gmail.com', 'hotmail.com', 'outlook.com', 'yahoo.com'];
 export const FREE_EMAIL_DOMAINS = ['gmail.com', 'googlemail.com', 'yahoo.com', 'yahoo.es', 'yahoo.com.mx', 'ymail.com', 'hotmail.com', 'hotmail.es', 'hotmail.com.mx', 'outlook.com', 'outlook.es', 'live.com', 'live.com.mx', 'msn.com', 'icloud.com', 'me.com', 'mac.com', 'aol.com', 'protonmail.com', 'proton.me', 'gmx.com', 'gmx.es', 'mail.com', 'yandex.com', 'zoho.com', 'prodigy.net.mx', 'terra.com', 'terra.com.mx'];
-export const companyAutoEnabled = () => (read(COMPANY_AUTO_KEY, {}) || {}).autoCreate !== false;
+// Ajustes de objeto (Configuración › Objetos, claves crm:settings:obj-<tipo>). Con sesión, Configuración los
+// guarda en account_settings (src/settings-store.js) y aquí llegan con los ajustes leídos al iniciar; en modo
+// local (o sin la tabla) se leen de localStorage como antes.
+export const objectSettings = (key) => {
+  const v = settingsLive() ? getSetting(key) : read(key, null);
+  return v && typeof v === 'object' ? v : {};
+};
+export const companyAutoEnabled = () => objectSettings(COMPANY_AUTO_KEY).autoCreate !== false;
 export const excludedDomains = () => (read(EXCLUDED_DOMAINS_KEY, null) || DEFAULT_EXCLUDED_DOMAINS).map((d) => String(d).trim().toLowerCase()).filter(Boolean).slice(0, EXCLUDED_DOMAINS_MAX);
 export const isFreeEmailDomain = (d) => FREE_EMAIL_DOMAINS.includes(String(d || '').toLowerCase());
 const DOMAIN_RE = /^[a-z0-9.-]+\.[a-z]{2,}$/;
@@ -2342,7 +2349,7 @@ export function applyCompanyAutomation({ dryRun = false } = {}) {
 // contact's primary company, unless the switch in Configuración › Objetos › Tickets is off or the ticket
 // already has a company.
 export const TICKET_SETTINGS_KEY = 'crm:settings:obj-tickets';
-export const ticketAutoCompanyEnabled = () => (read(TICKET_SETTINGS_KEY, {}) || {}).autoCompany !== false;
+export const ticketAutoCompanyEnabled = () => objectSettings(TICKET_SETTINGS_KEY).autoCompany !== false;
 export function autoAssociateTicketCompany(ticketOrId, { force = false } = {}) {
   if (!force && !ticketAutoCompanyEnabled()) return { action: 'skipped', reason: 'disabled' };
   const t = ticketOrId && typeof ticketOrId === 'object' ? ticketOrId : findRecord('tickets', ticketOrId);
