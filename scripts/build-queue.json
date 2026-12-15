@@ -3605,6 +3605,13 @@
       "queuedAt": "2026-12-14T23:24:58.786Z",
       "queuedBy": "kimi",
       "startedAt": "2026-12-14T23:51:55.819Z"
+    },
+    {
+      "id": "user-calendario-ajustes",
+      "lane": "user",
+      "status": "review",
+      "createdAt": "2026-12-15T17:30:09.981Z",
+      "instruction": "AJUSTES AL CALENDARIO PROPIO (ronda user-calendario-ajustes, pedido del usuario 15-dic-2026 con captura anotada; continúa la tarea user-calendario-propio, commit 3f27dfb). Dos cambios, ambos documentados en DESIGN.md §2 «Selector de fecha»:\n\n1) CABECERA CLICABLE CON VISTAS DE MESES Y AÑOS. En el calendario (.dpick, src/date-picker.js), la cabecera «octubre de 2026» deja de ser texto fijo: al hacer clic en el MES se abre una vista con los 12 meses del año visible (cuadrícula 3×4, nombres cortos del sistema: ene…dic); al hacer clic en el AÑO (desde la vista de días o desde la de meses) se abre una vista de años (cuadrícula 3×4 con un rango de 12 años centrado en el año visible). En las vistas de meses y años los chevrons ‹ › navegan por año y por rango de 12 años respectivamente; al elegir mes o año se vuelve a la cuadrícula de días con ese mes/año; el mes/año actual y el seleccionado se distinguen con los mismos tokens que el día (hoy distinguible, seleccionado con --c-link). Teclado coherente (flechas, Enter, Escape vuelve a la vista anterior). Mismo ancho de panel (280px) y mismos tokens.\n\n2) CELDA DE FECHA SIN CUADRO EXTERIOR. En las listas (editor de celda de src/list.js), al editar una celda de fecha ya NO aparece el cuadro exterior «Editar Fecha de cierre» (#cellpop) con el campo de texto encima: el calendario se abre DIRECTAMENTE anclado bajo la celda (mismo anclaje fixed-anchor). Elegir un día guarda y cierra; «Borrar» limpia el valor y cierra; «Hoy» pone hoy, guarda y cierra; Escape o clic fuera cierra sin cambios. El resto de puntos (ficha, filtros, formularios) conserva su campo de texto con botón como hasta ahora — el cambio es solo en el editor de celda de las listas.\n\nRégimen vigente: estilo propio Omni según app/DESIGN.md; un solo commit al final; amplía tests/calendario-propio.spec.js con las vistas de mes/año y la celda directa; evidencia antes/después en docs/evidencia/user-calendario-ajustes/; no despliegues nada a producción."
     }
   ]
 }

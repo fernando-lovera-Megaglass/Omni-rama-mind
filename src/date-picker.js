@@ -58,8 +58,12 @@ function setNative(native, value) {
 
 // ---------- el calendario (uno para toda la página) ----------
 let pop = null;
-let cur = null; // { wrap, native, input, view: Date (día 1 del mes a la vista), cursor: Date, release }
+// cur: { wrap, anchor, native, input, mode: 'days' | 'months' | 'years', prevMode, yearStart, view: Date (día 1 del mes a
+// la vista), cursor: Date, release, direct, onPick, onClose, picked }
+let cur = null;
 const isOpen = (wrap) => Boolean(cur && cur.wrap === wrap);
+// El mismo día del cursor en otro mes / año (recortado al último día del mes destino).
+const sameDayIn = (c, y, mo) => { const last = new Date(y, mo + 1, 0).getDate(); return new Date(y, mo, Math.min(c.getDate(), last), c.getHours(), c.getMinutes()); };
 function ensurePop() {
   if (pop) return pop;
   pop = document.createElement('div');
@@ -76,14 +80,23 @@ function ensurePop() {
   pop.addEventListener('click', (e) => {
     if (!cur) return;
     const nav = e.target.closest('.dpick__nav');
-    if (nav) { showMonth(new Date(cur.view.getFullYear(), cur.view.getMonth() + Number(nav.dataset.dir), 1)); return; }
+    if (nav) { navigate(Number(nav.dataset.dir)); return; }
+    const tb = e.target.closest('.dpick__tbtn'); // mes o año de la cabecera (15-dic-2026): abre la vista de meses / años
+    if (tb) { setMode(tb.dataset.mode); return; }
+    const month = e.target.closest('.dpick__month');
+    if (month) { pickMonth(Number(month.dataset.month)); return; }
+    const year = e.target.closest('.dpick__year');
+    if (year) { pickYear(Number(year.dataset.year)); return; }
     const day = e.target.closest('.dpick__day');
     if (day) { pick(parseNative(day.dataset.date)); return; }
     const act = e.target.closest('[data-act]');
     if (!act) return;
     if (act.dataset.act === 'today') pick(new Date());
-    else if (act.dataset.act === 'clear') { setNative(cur.native, ''); close(); }
+    else if (act.dataset.act === 'clear') clear();
   });
+  // Calendario directo (sin campo): el panel tiene el foco y recibe el teclado.
+  pop.tabIndex = -1;
+  pop.addEventListener('keydown', (e) => { if (cur && cur.direct && e.key !== 'Escape' && handleKey(e)) e.stopPropagation(); });
   pop.addEventListener('change', (e) => {
     if (!cur || !e.target.matches('.dpick__time input')) return;
     const [h, mi] = String(e.target.value || '00:00').split(':').map(Number);
@@ -93,15 +106,24 @@ function ensurePop() {
     render();
   });
   // Si el foco sale del calendario (Tab desde «Hora») hacia fuera del campo, se cierra.
-  pop.addEventListener('focusout', (e) => { if (cur && !(e.relatedTarget && (pop.contains(e.relatedTarget) || cur.wrap.contains(e.relatedTarget)))) close(); });
-  document.addEventListener('mousedown', (e) => { if (cur && !pop.contains(e.target) && !cur.wrap.contains(e.target)) close(); }, true);
-  document.addEventListener('keydown', (e) => { if (cur && e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); const input = cur.input; close(); input.focus(); } }, true);
+  pop.addEventListener('focusout', (e) => { if (cur && !(e.relatedTarget && (pop.contains(e.relatedTarget) || (cur.wrap && cur.wrap.contains(e.relatedTarget))))) close(); });
+  document.addEventListener('mousedown', (e) => { if (cur && !pop.contains(e.target) && !(cur.wrap && cur.wrap.contains(e.target))) close(); }, true);
+  // Esc: en la vista de meses o de años vuelve a la vista anterior; en la de días cierra.
+  document.addEventListener('keydown', (e) => {
+    if (!cur || e.key !== 'Escape') return;
+    e.stopPropagation();
+    e.preventDefault();
+    if (cur.mode !== 'days') { setMode(cur.prevMode || 'days'); return; }
+    const input = cur.input;
+    close();
+    if (input) input.focus();
+  }, true);
   document.body.appendChild(pop);
   return pop;
 }
 function place() {
   if (!cur) return;
-  const r = cur.wrap.getBoundingClientRect();
+  const r = cur.anchor.getBoundingClientRect();
   const vw = window.innerWidth || document.documentElement.clientWidth;
   const vh = window.innerHeight || document.documentElement.clientHeight;
   const w = pop.offsetWidth || 300;
@@ -110,25 +132,50 @@ function place() {
   pop.style.top = `${Math.round(below || r.top - 4 - h < 8 ? r.bottom + 4 : r.top - 4 - h)}px`;
   pop.style.left = `${Math.round(Math.max(8, Math.min(r.left, vw - w - 8)))}px`;
 }
+// Tres vistas (ajuste del usuario, 15-dic-2026): días (cabecera ‹ mes de año › con el mes y el año clicables), meses
+// (los 12 del año a la vista, 3 × 4; ‹ › por año; el año clicable) y años (12 años centrados en el año a la vista,
+// 3 × 4; ‹ › por rango de 12). Elegir un mes o un año vuelve a los días con ese mes / año. El mes / año de hoy y el
+// elegido se marcan con los mismos tokens que el día.
 function render() {
   if (!cur) return;
-  const { native, view, cursor } = cur;
+  const { native, view, cursor, mode } = cur;
   const selected = parseNative(native.value);
-  const today = ymd(new Date());
-  const sel = selected ? ymd(selected) : '';
-  const cursorKey = ymd(cursor);
-  const first = new Date(view.getFullYear(), view.getMonth(), 1);
-  const offset = (first.getDay() + 6) % 7; // la semana empieza en lunes
-  const cells = [];
-  for (let i = 0; i < 42; i += 1) {
-    const d = new Date(view.getFullYear(), view.getMonth(), 1 - offset + i);
-    const key = ymd(d);
-    const out = d.getMonth() !== view.getMonth();
-    const cls = ['dpick__day', out ? 'is-out' : '', key === sel ? 'is-selected' : '', key === today ? 'is-today' : '', key === cursorKey ? 'is-focus' : ''].filter(Boolean).join(' ');
-    cells.push(`<button type="button" class="${cls}" data-date="${key}" aria-label="${d.getDate()} de ${MONTHS_LONG[d.getMonth()]} de ${d.getFullYear()}" aria-pressed="${key === sel}" tabindex="-1">${d.getDate()}</button>`);
+  const now = new Date();
+  const titleEl = pop.querySelector('.dpick__title');
+  const gridEl = pop.querySelector('.dpick__grid');
+  const [prev, next] = pop.querySelectorAll('.dpick__nav');
+  const state = (sel, tod, foc) => [sel ? 'is-selected' : '', tod ? 'is-today' : '', foc ? 'is-focus' : ''].filter(Boolean).join(' ');
+  if (mode === 'months') {
+    const y = view.getFullYear();
+    titleEl.innerHTML = `<button type="button" class="dpick__tbtn" data-mode="years" aria-label="Elegir año">${y}</button>`;
+    prev.setAttribute('aria-label', 'Año anterior'); next.setAttribute('aria-label', 'Año siguiente');
+    gridEl.className = 'dpick__grid dpick__grid--months';
+    gridEl.innerHTML = MONTHS_SHORT.map((m, i) => `<button type="button" class="dpick__month ${state(selected && selected.getFullYear() === y && selected.getMonth() === i, now.getFullYear() === y && now.getMonth() === i, cursor.getFullYear() === y && cursor.getMonth() === i)}" data-month="${i}" aria-label="${MONTHS_LONG[i]} de ${y}" tabindex="-1">${m}</button>`).join('');
+  } else if (mode === 'years') {
+    const start = cur.yearStart;
+    titleEl.innerHTML = `<span class="dpick__trange">${start} – ${start + 11}</span>`;
+    prev.setAttribute('aria-label', 'Años anteriores'); next.setAttribute('aria-label', 'Años siguientes');
+    gridEl.className = 'dpick__grid dpick__grid--years';
+    gridEl.innerHTML = Array.from({ length: 12 }, (_, i) => start + i).map((y) => `<button type="button" class="dpick__year ${state(selected && selected.getFullYear() === y, now.getFullYear() === y, cursor.getFullYear() === y)}" data-year="${y}" tabindex="-1">${y}</button>`).join('');
+  } else {
+    const today = ymd(now);
+    const sel = selected ? ymd(selected) : '';
+    const cursorKey = ymd(cursor);
+    const first = new Date(view.getFullYear(), view.getMonth(), 1);
+    const offset = (first.getDay() + 6) % 7; // la semana empieza en lunes
+    const cells = [];
+    for (let i = 0; i < 42; i += 1) {
+      const d = new Date(view.getFullYear(), view.getMonth(), 1 - offset + i);
+      const key = ymd(d);
+      const out = d.getMonth() !== view.getMonth();
+      const cls = ['dpick__day', out ? 'is-out' : '', state(key === sel, key === today, key === cursorKey)].filter(Boolean).join(' ');
+      cells.push(`<button type="button" class="${cls}" data-date="${key}" aria-label="${d.getDate()} de ${MONTHS_LONG[d.getMonth()]} de ${d.getFullYear()}" aria-pressed="${key === sel}" tabindex="-1">${d.getDate()}</button>`);
+    }
+    titleEl.innerHTML = `<button type="button" class="dpick__tbtn" data-mode="months" aria-label="Elegir mes">${MONTHS_LONG[view.getMonth()]}</button> <span class="dpick__tsep">de</span> <button type="button" class="dpick__tbtn" data-mode="years" aria-label="Elegir año">${view.getFullYear()}</button>`;
+    prev.setAttribute('aria-label', 'Mes anterior'); next.setAttribute('aria-label', 'Mes siguiente');
+    gridEl.className = 'dpick__grid';
+    gridEl.innerHTML = `${WEEKDAYS.map((d) => `<span class="dpick__wd" aria-hidden="true">${d}</span>`).join('')}${cells.join('')}`;
   }
-  pop.querySelector('.dpick__title').textContent = `${MONTHS_LONG[view.getMonth()]} de ${view.getFullYear()}`;
-  pop.querySelector('.dpick__grid').innerHTML = `${WEEKDAYS.map((d) => `<span class="dpick__wd" aria-hidden="true">${d}</span>`).join('')}${cells.join('')}`;
   // La fila «Hora» no se reconstruye (perdería el foco mientras se escribe): solo se actualiza su valor.
   const timeEl = pop.querySelector('.dpick__time input');
   if (timeEl && document.activeElement !== timeEl) timeEl.value = selected ? hm(selected) : hm(cursor);
@@ -146,6 +193,46 @@ function build(native) {
     <div class="dpick__foot"><button type="button" class="link-btn" data-act="today">Hoy</button><button type="button" class="link-btn" data-act="clear">Borrar</button></div>`;
 }
 function showMonth(d) { if (!cur) return; cur.view = new Date(d.getFullYear(), d.getMonth(), 1); render(); place(); }
+// ‹ ›: un mes en la vista de días, un año en la de meses, doce años en la de años.
+function navigate(dir) {
+  if (!cur) return;
+  if (cur.mode === 'months') { const y = cur.view.getFullYear() + dir; cur.view = new Date(y, cur.view.getMonth(), 1); cur.cursor = sameDayIn(cur.cursor, y, cur.cursor.getMonth()); render(); place(); return; }
+  if (cur.mode === 'years') { cur.yearStart += dir * 12; render(); place(); return; }
+  showMonth(new Date(cur.view.getFullYear(), cur.view.getMonth() + dir, 1));
+}
+function setMode(mode) {
+  if (!cur) return;
+  if (mode === 'years') { cur.prevMode = cur.mode === 'months' ? 'months' : 'days'; cur.yearStart = cur.view.getFullYear() - 5; }
+  else if (mode === 'months') cur.prevMode = 'days';
+  cur.mode = mode;
+  render();
+  place();
+}
+function pickMonth(mo) {
+  if (!cur) return;
+  const y = cur.view.getFullYear();
+  cur.view = new Date(y, mo, 1);
+  cur.cursor = sameDayIn(cur.cursor, y, mo);
+  cur.mode = 'days';
+  render();
+  place();
+}
+function pickYear(y) {
+  if (!cur) return;
+  const mo = cur.view.getMonth();
+  cur.view = new Date(y, mo, 1);
+  cur.cursor = sameDayIn(cur.cursor, y, mo);
+  cur.mode = 'days';
+  render();
+  place();
+}
+// «Borrar»: vacía el campo y cierra (en el calendario directo avisa con onPick('')).
+function clear() {
+  if (!cur) return;
+  setNative(cur.native, '');
+  if (cur.direct) { const cb = cur.onPick; cur.picked = true; close(); if (cb) cb(''); return; }
+  close();
+}
 function moveCursor(days, months = 0) {
   if (!cur) return;
   const c = cur.cursor;
@@ -164,6 +251,7 @@ function pick(date) {
   const d = isDateTime(native) ? new Date(date.getFullYear(), date.getMonth(), date.getDate(), h || 0, mi || 0) : new Date(date.getFullYear(), date.getMonth(), date.getDate());
   setNative(native, nativeValueOf(native, d));
   cur.cursor = d;
+  if (cur.direct) { const cb = cur.onPick; const value = nativeValueOf(native, d); cur.picked = true; close(); if (cb) cb(value); return; }
   if (isDateTime(native)) { showMonth(d); return; } // queda abierto para ajustar la hora
   const input = cur.input;
   close();
@@ -177,7 +265,7 @@ function open(wrap) {
   if (native.disabled || native.readOnly) return;
   const selected = parseNative(native.value);
   const start = selected || new Date();
-  cur = { wrap, native, input, view: new Date(start.getFullYear(), start.getMonth(), 1), cursor: start, release: null };
+  cur = { wrap, anchor: wrap, native, input, mode: 'days', prevMode: 'days', yearStart: start.getFullYear() - 5, view: new Date(start.getFullYear(), start.getMonth(), 1), cursor: start, release: null, direct: false };
   wrap.classList.add('is-open');
   wrap._dpick.btn.setAttribute('aria-expanded', 'true');
   p.hidden = false;
@@ -186,26 +274,69 @@ function open(wrap) {
   // alive(): el campo ya no es el del calendario, o su editor desapareció del DOM (celda / fila cerradas): se cierra.
   cur.release = anchorFixedPanel({ anchor: wrap, place, close, alive: () => { if (cur && cur.wrap === wrap && !wrap.isConnected) close(); return Boolean(cur && cur.wrap === wrap); } });
 }
+// Calendario directo sobre un elemento, sin campo de texto (editor de celda de las listas, ajuste del usuario
+// 15-dic-2026): anclado bajo `anchor` con el mismo anclaje fijo; elegir un día, «Hoy» o «Borrar» avisan con
+// onPick(valor ISO, '' al borrar) y cierran; Esc o un clic fuera cierran sin cambios y avisan con onClose().
+export function openDatePickerAt({ anchor, value = '', within = null, onPick = null, onClose = null }) {
+  const p = ensurePop();
+  if (cur) close();
+  const native = document.createElement('input');
+  native.type = 'date';
+  native.value = value || '';
+  const selected = parseNative(native.value);
+  const start = selected || new Date();
+  cur = { wrap: null, anchor, native, input: null, mode: 'days', prevMode: 'days', yearStart: start.getFullYear() - 5, view: new Date(start.getFullYear(), start.getMonth(), 1), cursor: start, release: null, direct: true, onPick, onClose, picked: false };
+  p.hidden = false;
+  build(native);
+  render();
+  cur.release = anchorFixedPanel({ anchor, within, place, close, alive: () => Boolean(cur && cur.anchor === anchor && anchor.isConnected) });
+  p.focus({ preventScroll: true });
+}
 export function closeDatePicker() { close(); }
 function close() {
   if (!cur) return;
-  const { wrap, release, input } = cur;
+  const { wrap, release, input, direct, onClose, picked } = cur;
   cur = null;
   if (release) release();
   if (pop) {
     // Si el foco estaba en «Hora», vuelve al campo (así los editores en línea siguen guardando al perder el foco).
-    if (pop.contains(document.activeElement) && wrap.isConnected) input.focus();
+    if (!direct && pop.contains(document.activeElement) && wrap.isConnected) input.focus();
     pop.hidden = true;
     pop.innerHTML = '';
   }
-  wrap.classList.remove('is-open');
-  if (wrap._dpick) wrap._dpick.btn.setAttribute('aria-expanded', 'false');
+  if (wrap) {
+    wrap.classList.remove('is-open');
+    if (wrap._dpick) wrap._dpick.btn.setAttribute('aria-expanded', 'false');
+  }
+  if (direct && !picked && onClose) onClose();
 }
 // Teclado sobre el campo con el calendario abierto: flechas entre días, AvPág / RePág entre meses, Inicio / Fin
 // semana, Enter elige el día del cursor, Esc cierra (el foco nunca sale del campo).
 function handleKey(e) {
   if (!cur) return false;
   const k = e.key;
+  const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -3, ArrowDown: 3 }[k];
+  if (cur.mode === 'months') {
+    // flechas entre meses (3 por fila), AvPág / RePág entre años, Enter elige el mes del cursor
+    const c = cur.cursor;
+    if (step !== undefined) { const n = c.getMonth() + step; const y = c.getFullYear() + Math.floor(n / 12); cur.cursor = sameDayIn(c, y, ((n % 12) + 12) % 12); cur.view = new Date(y, cur.cursor.getMonth(), 1); }
+    else if (k === 'PageUp' || k === 'PageDown') { const y = c.getFullYear() + (k === 'PageUp' ? -1 : 1); cur.cursor = sameDayIn(c, y, c.getMonth()); cur.view = new Date(y, c.getMonth(), 1); }
+    else if (k === 'Enter') { cur.view = new Date(c.getFullYear(), c.getMonth(), 1); pickMonth(c.getMonth()); e.preventDefault(); return true; }
+    else return false;
+    render(); place(); e.preventDefault(); return true;
+  }
+  if (cur.mode === 'years') {
+    // flechas entre años (3 por fila), AvPág / RePág entre rangos de 12, Enter elige el año del cursor
+    const c = cur.cursor;
+    if (step !== undefined || k === 'PageUp' || k === 'PageDown') {
+      const y = c.getFullYear() + (step !== undefined ? step : k === 'PageUp' ? -12 : 12);
+      cur.cursor = sameDayIn(c, y, c.getMonth());
+      while (y < cur.yearStart) cur.yearStart -= 12;
+      while (y > cur.yearStart + 11) cur.yearStart += 12;
+    } else if (k === 'Enter') { pickYear(c.getFullYear()); e.preventDefault(); return true; }
+    else return false;
+    render(); place(); e.preventDefault(); return true;
+  }
   if (k === 'ArrowLeft') moveCursor(-1); else if (k === 'ArrowRight') moveCursor(1); else if (k === 'ArrowUp') moveCursor(-7); else if (k === 'ArrowDown') moveCursor(7);
   else if (k === 'PageUp') moveCursor(0, -1); else if (k === 'PageDown') moveCursor(0, 1);
   else if (k === 'Home') moveCursor(-((cur.cursor.getDay() + 6) % 7)); else if (k === 'End') moveCursor(6 - ((cur.cursor.getDay() + 6) % 7));
@@ -272,8 +403,9 @@ function enhance(native) {
   // Tab desde el campo hacia fuera (no hacia «Hora» ni el botón): el calendario se cierra.
   input.addEventListener('focusout', (e) => { if (isOpen(wrap) && !(e.relatedTarget && (wrap.contains(e.relatedTarget) || (pop && pop.contains(e.relatedTarget))))) close(); });
   btn.addEventListener('click', () => (isOpen(wrap) ? close() : open(wrap)));
-  // Con el foco en el botón (clic con el ratón) las flechas también mueven el cursor; Enter / espacio siguen abriendo y cerrando.
-  btn.addEventListener('keydown', (e) => { if (isOpen(wrap) && e.key !== 'Enter' && e.key !== ' ') handleKey(e); });
+  // Con el foco en el botón (clic con el ratón) el teclado del calendario también funciona, Enter incluido (elige el
+  // día / mes / año del cursor en vez de cerrar); el espacio sigue abriendo y cerrando.
+  btn.addEventListener('keydown', (e) => { if (isOpen(wrap) && e.key !== ' ' && handleKey(e)) e.stopPropagation(); });
   wrap._dpick = { native, input, btn, refresh };
   refresh();
 }

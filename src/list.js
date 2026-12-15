@@ -15,7 +15,7 @@ import { isFollowing, toggleFollow } from './follows.js';
 // column editor (full property catalog), advanced filters, CSV export/import, create drawer.
 import { wireMenus, closeMenus, toast, linkHtml, wireLinkTooltips, recordToastAction } from './shell.js';
 import { anchorFixedPanel } from './fixed-anchor.js';
-import { enhanceDatePickers } from './date-picker.js';
+import { enhanceDatePickers, openDatePickerAt, closeDatePicker } from './date-picker.js';
 import { ACT_ICONS } from './action-icons.js';
 import { enhancePropertySelect, propertyIconHtml } from './property-select.js';
 import { ownerHtml, companyAvatarHtml } from './owner.js';
@@ -2166,7 +2166,9 @@ export function mountList(cfg) {
     } else if (ek.kind === 'textarea') {
       body = `<textarea class="cellpop__input" id="cp-value" rows="4">${esc(v)}</textarea>`;
     } else if (ek.kind === 'date') {
-      body = `<input class="cellpop__input" id="cp-value" type="date" value="${v ? new Date(v).toISOString().slice(0, 10) : ''}" />`;
+      // Calendario directo bajo la celda (ajuste del usuario, 15-dic-2026): sin el cuadro «Editar …» ni campo de texto.
+      // El nativo oculto (sin mejorar) sigue siendo el valor que lee currentValue() / saveCell().
+      body = `<input class="cellpop__input" id="cp-value" type="date" data-native-date value="${v ? localDateInput(v) : ''}" />`;
     } else if (ek.kind === 'number') {
       body = `<input class="cellpop__input" id="cp-value" type="number" value="${esc(v)}" />`;
     } else if (ek.kind === 'email') {
@@ -2177,6 +2179,24 @@ export function mountList(cfg) {
       body = `<input class="cellpop__input" id="cp-value" type="text" value="${esc(v)}" />`;
     }
     $('cellpop-body').innerHTML = body;
+    if (ek.kind === 'date') {
+      // The popover stays hidden: the calendar itself is the editor. A day, «Hoy» or «Borrar» save and close; the
+      // same value, Esc or a click outside close without changes.
+      cell.initial = currentValue();
+      openDatePickerAt({
+        anchor: td,
+        value: $('cp-value').value,
+        within: $('table-wrap'),
+        onPick: (value) => {
+          if (!cell || cell.td !== td) return;
+          $('cp-value').value = value;
+          if (JSON.stringify(currentValue()) === JSON.stringify(cell.initial)) { closeCellEditor(); return; }
+          saveCell();
+        },
+        onClose: () => { if (cell && cell.td === td) closeCellEditor(); },
+      });
+      return;
+    }
     enhanceOwnerSelects(pop);
     enhancePhoneInputs(pop);
     enhanceDatePickers(pop); // the system calendar (src/date-picker.js) in place of the browser's date picker
@@ -2193,12 +2213,17 @@ export function mountList(cfg) {
     }
     validate();
   }
+  // A date cell works on the local calendar day: the input shows the stored instant's local date and a chosen day is
+  // stored at local noon, so the day never shifts with the time zone (the rule of create-deal.js).
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const localDateInput = (v) => { const x = new Date(v); return Number.isNaN(x.getTime()) ? '' : `${x.getFullYear()}-${pad2(x.getMonth() + 1)}-${pad2(x.getDate())}`; };
+  const fromLocalDate = (s) => (/^\d{4}-\d{2}-\d{2}$/.test(String(s || '')) ? new Date(`${s}T12:00:00`).toISOString() : '');
   function currentValue() {
     if (!cell) return '';
     const el = $('cp-value');
     if (!el) return '';
     if (el.type === 'number') return el.value === '' ? '' : Number(el.value);
-    if (el.type === 'date') return el.value ? new Date(el.value).toISOString() : '';
+    if (el.type === 'date') return fromLocalDate(el.value);
     return el.value.trim();
   }
   function validate() {
@@ -2220,6 +2245,7 @@ export function mountList(cfg) {
     document.querySelectorAll('td.is-editing').forEach((x) => x.classList.remove('is-editing'));
     if (cell && cell.release) cell.release();
     cell = null;
+    closeDatePicker(); // the direct calendar of a date cell (no-op when none is open)
   }
   async function saveCell() {
     if (!cell || !validate()) return;
