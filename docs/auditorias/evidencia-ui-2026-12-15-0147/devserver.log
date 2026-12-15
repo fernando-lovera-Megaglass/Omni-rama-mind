@@ -1,0 +1,9 @@
+
+> login-page-rebuild@1.0.0 dev
+> vite --port 4174 --strictPort
+
+
+  VITE v5.4.21  ready in 103 ms
+
+  ➜  Local:   http://localhost:4174/
+  ➜  Network: use --host to expose

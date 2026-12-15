@@ -1,0 +1,8 @@
+tareas-ficha "Notas +": ERROR → TypeError: Cannot read properties of null (reading 'scrollIntoView')
+tareas-ficha "Recordatorio +": sin error
+tareas-ficha "Repetir +": sin error
+marketing-correo table-wrap: {"existe":true,"overflowX":"auto","clientWidth":1144,"scrollWidth":1869,"rectW":1144,"viewport":1280,"canScroll":true,"hasBarClass":"table-wrap"}
+datos monitor wrap: {"existe":true,"overflowX":"auto","clientWidth":902,"scrollWidth":1572,"canScroll":true,"isOverflowing":false}
+importar textarea: {"existe":true,"overflowX":"auto","clientWidth":449,"scrollWidth":1202,"wrap":"pre","placeholder":"Nombre\tApellidos\tCorreo electrónico\tNúmero de teléfono\tEmpre"}
+configuracion gtabs: {"existe":true,"overflowX":"auto","clientWidth":828,"scrollWidth":1084,"canScroll":true,"parentOverflow":"visible"}
+informes kpis @1280: [{"label":"Negocios creados","right":421,"vw":1280},{"label":"Ingresos cerrados","right":729,"vw":1280},{"label":"Contactos nuevos","right":1037,"vw":1280},{"label":"Tasa de cierre","right":1345,"vw":1280}]

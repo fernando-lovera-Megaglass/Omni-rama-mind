@@ -1,0 +1,2748 @@
+[
+  {
+    "id": "contactos-lista",
+    "w": 1440,
+    "overflows": [
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Nombre ⇅ ⋮ Orden ascendente Orden descendente Filtrar por es",
+        "w": 215,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Correo ⇅ ⋮ Orden ascendente Orden descendente Filtrar por es",
+        "w": 215,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Número de teléfono ⇅ ⋮ Orden ascendente Orden descendente Fi",
+        "w": 154,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Número de teléfono",
+        "w": 76,
+        "dw": 59
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Propietario del contacto ⇅ ⋮ Orden ascendente Orden descende",
+        "w": 169,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Propietario del contacto",
+        "w": 91,
+        "dw": 74
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Contacto → Empresas ⇅ ⋮ Orden ascendente Orden descendente F",
+        "w": 184,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Contacto → Empresas",
+        "w": 106,
+        "dw": 44
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Estado del lead ⇅ ⋮ Orden ascendente Orden descendente Filtr",
+        "w": 131,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Estado del lead",
+        "w": 53,
+        "dw": 52
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th.is-sorted",
+        "text": "Fecha de creación ↓ ⋮ Orden ascendente Orden descendente Fil",
+        "w": 142,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th.is-sorted > div.th__inner > button.th-sort.is-sorted > span.th__label",
+        "text": "Fecha de creación",
+        "w": 56,
+        "dw": 68
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link",
+        "text": "ana.ruiz@cristalesnorte.com",
+        "w": 183,
+        "dw": 30
+      },
+      {
+        "dir": "h",
+        "sel": "div.firstcell > div.firstcell__content > span.name > a",
+        "text": "Camila Serrano",
+        "w": 103,
+        "dw": 6
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link",
+        "text": "camila.serrano@hotmail.com",
+        "w": 183,
+        "dw": 35
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link",
+        "text": "carmen.ruiz@cristalesnorte.com",
+        "w": 183,
+        "dw": 56
+      },
+      {
+        "dir": "h",
+        "sel": "div.firstcell > div.firstcell__content > span.name > a",
+        "text": "Guadalupe Prieto",
+        "w": 103,
+        "dw": 20
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link",
+        "text": "guadalupe.prieto@cristalesalba.com",
+        "w": 183,
+        "dw": 87
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link",
+        "text": "paula.ruiz@cristalesnorte.com",
+        "w": 183,
+        "dw": 43
+      },
+      {
+        "dir": "h",
+        "sel": "div.firstcell > div.firstcell__content > span.name > a",
+        "text": "Santiago Prieto",
+        "w": 103,
+        "dw": 7
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link",
+        "text": "santiago.prieto@cristalesalba.com",
+        "w": 183,
+        "dw": 74
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link",
+        "text": "irene.ruiz+seed325@cristalesnorte.com",
+        "w": 183,
+        "dw": 103
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link",
+        "text": "diego.serrano@ventanasmonterrey.com",
+        "w": 183,
+        "dw": 110
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td",
+        "text": "VMVentanas Monterrey",
+        "w": 184,
+        "dw": 12
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link",
+        "text": "oscar.prieto+seed379@cristalesalba.com",
+        "w": 183,
+        "dw": 113
+      },
+      {
+        "dir": "h",
+        "sel": "div.firstcell > div.firstcell__content > span.name > a",
+        "text": "Ximena Garduño",
+        "w": 103,
+        "dw": 16
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link",
+        "text": "ximena.garduno@ventanasandina.com",
+        "w": 183,
+        "dw": 105
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td",
+        "text": "VMVentanas Monterrey",
+        "w": 184,
+        "dw": 12
+      },
+      {
+        "dir": "h",
+        "sel": "div.firstcell > div.firstcell__content > span.name > a",
+        "text": "Renata Garduño",
+        "w": 103,
+        "dw": 13
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link",
+        "text": "renata.garduno@ventanasandina.com",
+        "w": 183,
+        "dw": 100
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "id": "inicio-sesion",
+    "w": 1440,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "informes",
+    "w": 1440,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "contactos-ficha",
+    "w": 1440,
+    "overflows": [
+      {
+        "dir": "h",
+        "sel": "div.record__identity > div.record__who > p#rec-mail > a",
+        "text": "ana.ruiz@cristalesnorte.com",
+        "w": 184,
+        "dw": 16
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "id": "empresas-lista",
+    "w": 1440,
+    "overflows": [
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Nombre de la empresa ⇅ ⋮ Orden ascendente Orden descendente ",
+        "w": 180,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Nombre de la empresa",
+        "w": 102,
+        "dw": 53
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Dominio ⇅ ⋮ Orden ascendente Orden descendente Filtrar por e",
+        "w": 154,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Número de teléfono ⇅ ⋮ Orden ascendente Orden descendente Fi",
+        "w": 128,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Número de teléfono",
+        "w": 50,
+        "dw": 85
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Propietario de la empresa ⇅ ⋮ Orden ascendente Orden descend",
+        "w": 141,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Propietario de la empresa",
+        "w": 63,
+        "dw": 113
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Sector ⇅ ⋮ Orden ascendente Orden descendente Filtrar por es",
+        "w": 122,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Ciudad ⇅ ⋮ Orden ascendente Orden descendente Filtrar por es",
+        "w": 122,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Ciudad",
+        "w": 44,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Contactos ⇅ ⋮ Orden ascendente Orden descendente Filtrar por",
+        "w": 122,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Contactos",
+        "w": 44,
+        "dw": 25
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Negocios abiertos ⇅ ⋮ Orden ascendente Orden descendente Fil",
+        "w": 122,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Negocios abiertos",
+        "w": 44,
+        "dw": 80
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th.is-sorted",
+        "text": "Fecha de creación ↓ ⋮ Orden ascendente Orden descendente Fil",
+        "w": 119,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "div.firstcell > div.firstcell__content > span.name > a",
+        "text": "Cristales Norte",
+        "w": 72,
+        "dw": 33
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link",
+        "text": "cristalesnorte.com",
+        "w": 122,
+        "dw": 20
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link.cell-link--plain",
+        "text": "+34 974 542 329",
+        "w": 96,
+        "dw": 15
+      },
+      {
+        "dir": "h",
+        "sel": "tr > td.cell--editable > span.owner > span.owner__name",
+        "text": "Fernando L.",
+        "w": 77,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "div.firstcell > div.firstcell__content > span.name > a",
+        "text": "Vidrios Delta",
+        "w": 72,
+        "dw": 19
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link",
+        "text": "vidriosdelta.com",
+        "w": 122,
+        "dw": 8
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link.cell-link--plain",
+        "text": "+34 697 843 526",
+        "w": 96,
+        "dw": 15
+      },
+      {
+        "dir": "h",
+        "sel": "div.firstcell > div.firstcell__content > span.name > a",
+        "text": "Construcciones Ibérica",
+        "w": 72,
+        "dw": 91
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link",
+        "text": "construccionesiberica.com",
+        "w": 122,
+        "dw": 77
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link.cell-link--plain",
+        "text": "+52 55 8517 8517",
+        "w": 96,
+        "dw": 21
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "Ciudad de México",
+        "w": 122,
+        "dw": 32
+      },
+      {
+        "dir": "h",
+        "sel": "div.firstcell > div.firstcell__content > span.name > a",
+        "text": "Ventanas Monterrey",
+        "w": 72,
+        "dw": 70
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link",
+        "text": "ventanasmonterrey.com",
+        "w": 122,
+        "dw": 61
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link.cell-link--plain",
+        "text": "+1 (305) 632-4279",
+        "w": 96,
+        "dw": 26
+      },
+      {
+        "dir": "h",
+        "sel": "div.firstcell > div.firstcell__content > span.name > a",
+        "text": "Arquitectura Sierra",
+        "w": 72,
+        "dw": 63
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "id": "empresas-ficha",
+    "w": 1440,
+    "overflows": [
+      {
+        "dir": "h",
+        "sel": "div.assoc-card__row > span.assoc-card__value > a.cell-link > span.cell-link__text",
+        "text": "irene.ruiz+seed325@cristalesnorte.com",
+        "w": 225,
+        "dw": 48
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "id": "negocios-lista",
+    "w": 1440,
+    "overflows": [
+      {
+        "dir": "h",
+        "sel": "div#views-bar > div#view-tabs > div.views__tabwrap > button.views__tab",
+        "text": "Negocios en los que estoy colaborando",
+        "w": 220,
+        "dw": 110
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Nombre del negocio ⇅ ⋮ Orden ascendente Orden descendente Fi",
+        "w": 202,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Nombre del negocio",
+        "w": 124,
+        "dw": 14
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Etapa del negocio ⇅ ⋮ Orden ascendente Orden descendente Fil",
+        "w": 137,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Etapa del negocio",
+        "w": 59,
+        "dw": 64
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Pipeline ⇅ ⋮ Orden ascendente Orden descendente Filtrar por ",
+        "w": 159,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Categoría de previsión ⇅ ⋮ Orden ascendente Orden descendent",
+        "w": 137,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Categoría de previsión",
+        "w": 59,
+        "dw": 95
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Valor ⇅ ⋮ Orden ascendente Orden descendente Filtrar por est",
+        "w": 123,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th.is-sorted",
+        "text": "Fecha de cierre ↑ ⋮ Orden ascendente Orden descendente Filtr",
+        "w": 159,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th.is-sorted > div.th__inner > button.th-sort.is-sorted > span.th__label",
+        "text": "Fecha de cierre",
+        "w": 73,
+        "dw": 32
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Último contacto ⇅ ⋮ Orden ascendente Orden descendente Filtr",
+        "w": 130,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Último contacto",
+        "w": 52,
+        "dw": 57
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Propietario del negocio ⇅ ⋮ Orden ascendente Orden descenden",
+        "w": 163,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Propietario del negocio",
+        "w": 85,
+        "dw": 74
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Instalación ventanas Cristales Norte",
+        "w": 132,
+        "dw": 126
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "FUERZA DE VENTAS",
+        "w": 159,
+        "dw": 12
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Cerramiento terraza Grupo del",
+        "w": 132,
+        "dw": 85
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "FUERZA DE VENTAS",
+        "w": 159,
+        "dw": 12
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Mampara de baño Interiores Sierra",
+        "w": 132,
+        "dw": 118
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > span.stage",
+        "text": "Negociación con el cliente",
+        "w": 105,
+        "dw": 73
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "SACA SUMINISTRO",
+        "w": 159,
+        "dw": 8
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Fachada de vidrio Ventanas Andina",
+        "w": 132,
+        "dw": 119
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "SACA Instalaciones",
+        "w": 159,
+        "dw": 6
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Reforma oficina Promociones Central",
+        "w": 132,
+        "dw": 131
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "SACA Instalaciones",
+        "w": 159,
+        "dw": 6
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Puertas correderas Mamparas Levante",
+        "w": 132,
+        "dw": 141
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > span.stage",
+        "text": "Cotización trabajada (Enviada)",
+        "w": 105,
+        "dw": 107
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Fachada de vidrio Diseño Levante",
+        "w": 132,
+        "dw": 108
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > span.stage",
+        "text": "Cita programada",
+        "w": 105,
+        "dw": 12
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "id": "negocios-ficha",
+    "w": 1440,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "tickets-lista",
+    "w": 1440,
+    "overflows": [
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Nombre del ticket ⇅ ⋮ Orden ascendente Orden descendente Fil",
+        "w": 207,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Pipeline ⇅ ⋮ Orden ascendente Orden descendente Filtrar por ",
+        "w": 141,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Estado del ticket ⇅ ⋮ Orden ascendente Orden descendente Fil",
+        "w": 141,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Estado del ticket",
+        "w": 63,
+        "dw": 50
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Prioridad ⇅ ⋮ Orden ascendente Orden descendente Filtrar por",
+        "w": 141,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Contacto asociado ⇅ ⋮ Orden ascendente Orden descendente Fil",
+        "w": 141,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Contacto asociado",
+        "w": 63,
+        "dw": 65
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Propietario del ticket ⇅ ⋮ Orden ascendente Orden descendent",
+        "w": 163,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Propietario del ticket",
+        "w": 85,
+        "dw": 57
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Fuente ⇅ ⋮ Orden ascendente Orden descendente Filtrar por es",
+        "w": 141,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th.is-sorted",
+        "text": "Fecha de creación ↓ ⋮ Orden ascendente Orden descendente Fil",
+        "w": 135,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th.is-sorted > div.th__inner > button.th-sort.is-sorted > span.th__label",
+        "text": "Fecha de creación",
+        "w": 49,
+        "dw": 75
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Cristal roto en entrega",
+        "w": 137,
+        "dw": 22
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "Cotizaciones Proyectos",
+        "w": 141,
+        "dw": 66
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Medidas no coinciden",
+        "w": 137,
+        "dw": 15
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "Cotizaciones SACA",
+        "w": 141,
+        "dw": 38
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Condensación entre vidrios",
+        "w": 137,
+        "dw": 54
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "Cotizaciones Acristala",
+        "w": 141,
+        "dw": 59
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "Recepción de información",
+        "w": 141,
+        "dw": 84
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Retraso en instalación",
+        "w": 137,
+        "dw": 19
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "Cotizaciones Proyectos",
+        "w": 141,
+        "dw": 66
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "Generación de cotizacion",
+        "w": 141,
+        "dw": 80
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--locked > a",
+        "text": "Lorena Garduño",
+        "w": 109,
+        "dw": 6
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Solicitud de presupuesto",
+        "w": 137,
+        "dw": 36
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "Cotizaciones Kafer",
+        "w": 141,
+        "dw": 38
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "Cotizacion Enviada",
+        "w": 141,
+        "dw": 41
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "Cotizaciones Proyectos",
+        "w": 141,
+        "dw": 66
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "Generación de Negocio",
+        "w": 141,
+        "dw": 68
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Consulta de garantía",
+        "w": 137,
+        "dw": 11
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "Cotizaciones SACA",
+        "w": 141,
+        "dw": 38
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "id": "tickets-ficha",
+    "w": 1440,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "tareas-lista",
+    "w": 1440,
+    "overflows": [
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Título ⇅ ⋮ Orden ascendente Orden descendente Filtrar por es",
+        "w": 186,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Hecha ⇅ ⋮ Orden ascendente Orden descendente Filtrar por est",
+        "w": 126,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Contacto asociado ⇅ ⋮ Orden ascendente Orden descendente Fil",
+        "w": 126,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Contacto asociado",
+        "w": 48,
+        "dw": 80
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th.is-sorted",
+        "text": "Fecha de vencimiento ↑ ⋮ Orden ascendente Orden descendente ",
+        "w": 119,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Tipo de tarea ⇅ ⋮ Orden ascendente Orden descendente Filtrar",
+        "w": 126,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Tipo de tarea",
+        "w": 48,
+        "dw": 43
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Prioridad ⇅ ⋮ Orden ascendente Orden descendente Filtrar por",
+        "w": 126,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Prioridad",
+        "w": 48,
+        "dw": 15
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Estado ⇅ ⋮ Orden ascendente Orden descendente Filtrar por es",
+        "w": 126,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Asignada a ⇅ ⋮ Orden ascendente Orden descendente Filtrar po",
+        "w": 146,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Asignada a",
+        "w": 68,
+        "dw": 9
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Cola ⇅ ⋮ Orden ascendente Orden descendente Filtrar por esta",
+        "w": 129,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a.is-done",
+        "text": "Llamar a Ana Ruiz",
+        "w": 116,
+        "dw": 14
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "Completada",
+        "w": 126,
+        "dw": 12
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Preparar reunión con Clara Ruiz",
+        "w": 116,
+        "dw": 110
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Llamar a Santiago Ruiz",
+        "w": 116,
+        "dw": 50
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--locked > a",
+        "text": "Santiago Ruiz",
+        "w": 94,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Preparar reunión con Sara Ruiz",
+        "w": 116,
+        "dw": 105
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a.is-done",
+        "text": "Llamar a Silvia Ruiz",
+        "w": 116,
+        "dw": 25
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "Completada",
+        "w": 126,
+        "dw": 12
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Enviar presupuesto a Alicia Ruiz",
+        "w": 116,
+        "dw": 111
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a.is-done",
+        "text": "Enviar catálogo a Ignacio Ruiz",
+        "w": 116,
+        "dw": 103
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "Completada",
+        "w": 126,
+        "dw": 12
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Enviar presupuesto a Irene Ruiz",
+        "w": 116,
+        "dw": 110
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Enviar catálogo a Mateo Ruiz",
+        "w": 116,
+        "dw": 92
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Enviar presupuesto a Elena Ruiz",
+        "w": 116,
+        "dw": 111
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Seguimiento con Carmen Ruiz",
+        "w": 116,
+        "dw": 95
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Confirmar medidas con Eva Ruiz",
+        "w": 116,
+        "dw": 114
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a.is-done",
+        "text": "Seguimiento con Óscar Ruiz",
+        "w": 116,
+        "dw": 81
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "id": "tareas-ficha",
+    "w": 1440,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "diseno-de-registro",
+    "w": 1440,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "administrar-vistas",
+    "w": 1440,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "configuracion",
+    "w": 1440,
+    "overflows": [
+      {
+        "dir": "h",
+        "sel": "main#settings-root > div.settings > section.spane > div.gtabs",
+        "text": "PerfilCorreoLlamadasCalendarioTareasActividadesSeguridadAuto",
+        "w": 988,
+        "dw": 96
+      },
+      {
+        "dir": "right",
+        "sel": "div.settings > section.spane > div.gtabs > button",
+        "text": "Automatización",
+        "right": 1496,
+        "vw": 1440
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "id": "datos",
+    "w": 1440,
+    "overflows": [
+      {
+        "dir": "h",
+        "sel": "div.dint__body > section.dint__monitor > div#dint-pane > div.table-wrap.dint__tablewrap",
+        "text": "Nombre de la importaciónEstado de la importaciónRegistros nu",
+        "w": 902,
+        "dw": 670
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "id": "datos-importar",
+    "w": 1440,
+    "overflows": [
+      {
+        "dir": "h",
+        "sel": "section.imp__card > div.imp__upload > label.field > textarea#imp-paste",
+        "text": "",
+        "w": 451,
+        "dw": 753
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "id": "segmentos",
+    "w": 1440,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "segmento-crear",
+    "w": 1440,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "bandeja",
+    "w": 1440,
+    "overflows": [
+      {
+        "dir": "h",
+        "sel": "li.inbox__item.is-active > button.inbox__itembtn > span.inbox__itembody > span.inbox__subject",
+        "text": "[Prueba] Cotización de ventanas para oficina",
+        "w": 250,
+        "dw": 59
+      },
+      {
+        "dir": "h",
+        "sel": "li.inbox__item.is-active > button.inbox__itembtn > span.inbox__itembody > span.inbox__excerpt",
+        "text": "Son 8 corredizas de 1.5 x 1.2 m y 4 abatibles de 0.9 x 1.2 m",
+        "w": 250,
+        "dw": 171
+      },
+      {
+        "dir": "h",
+        "sel": "li.inbox__item.is-unread > button.inbox__itembtn > span.inbox__itembody > span.inbox__subject",
+        "text": "[Prueba] Medidas para la mampara",
+        "w": 250,
+        "dw": 3
+      },
+      {
+        "dir": "h",
+        "sel": "li.inbox__item.is-unread > button.inbox__itembtn > span.inbox__itembody > span.inbox__excerpt",
+        "text": "Estamos disponibles jueves o viernes por la mañana.",
+        "w": 250,
+        "dw": 76
+      },
+      {
+        "dir": "h",
+        "sel": "li.inbox__item.is-unread > button.inbox__itembtn > span.inbox__itembody > span.inbox__subject",
+        "text": "[Prueba] Formulario: presupuesto de fachada",
+        "w": 250,
+        "dw": 72
+      },
+      {
+        "dir": "h",
+        "sel": "li.inbox__item.is-unread > button.inbox__itembtn > span.inbox__itembody > span.inbox__excerpt",
+        "text": "Nombre: Andrés Garduño · Empresa: Fachadas del Sur · Mensaje",
+        "w": 250,
+        "dw": 207
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "id": "llamadas",
+    "w": 1440,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "marketing-preferencias",
+    "w": 1440,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "marketing-correo",
+    "w": 1440,
+    "overflows": [
+      {
+        "dir": "h",
+        "sel": "body.app > div.shell > main#mkt-root > div.table-wrap",
+        "text": "Nombre del correo ⇅Entregado ⇅Tasa de apertura ⇅Tasa de clic",
+        "w": 1304,
+        "dw": 565
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "id": "plantillas",
+    "w": 1440,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "fragmentos",
+    "w": 1440,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "secuencias",
+    "w": 1440,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "secuencia-crear",
+    "w": 1440,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "workflows",
+    "w": 1440,
+    "overflows": [
+      {
+        "dir": "h",
+        "sel": "table.table.tpls__table > tbody#wf-rows > tr > td.wfl__desc",
+        "text": "Pasa los tickets urgentes a «En espera de nosotros» y avisa ",
+        "w": 320,
+        "dw": 185
+      },
+      {
+        "dir": "h",
+        "sel": "table.table.tpls__table > tbody#wf-rows > tr > td.wfl__desc",
+        "text": "Asigna un propietario a los leads nuevos, crea la tarea de l",
+        "w": 320,
+        "dw": 393
+      },
+      {
+        "dir": "h",
+        "sel": "table.table.tpls__table > tbody#wf-rows > tr > td.wfl__desc",
+        "text": "Avisa cuando un negocio de FUERZA DE VENTAS no tiene ningún ",
+        "w": 320,
+        "dw": 287
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "id": "workflow-editor",
+    "w": 1440,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "workflow-crear",
+    "w": 1440,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "contactos-lista",
+    "w": 1280,
+    "overflows": [
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Nombre ⇅ ⋮ Orden ascendente Orden descendente Filtrar por es",
+        "w": 187,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Correo ⇅ ⋮ Orden ascendente Orden descendente Filtrar por es",
+        "w": 187,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Número de teléfono ⇅ ⋮ Orden ascendente Orden descendente Fi",
+        "w": 133,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Número de teléfono",
+        "w": 55,
+        "dw": 80
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Propietario del contacto ⇅ ⋮ Orden ascendente Orden descende",
+        "w": 147,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Propietario del contacto",
+        "w": 69,
+        "dw": 96
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Contacto → Empresas ⇅ ⋮ Orden ascendente Orden descendente F",
+        "w": 160,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Contacto → Empresas",
+        "w": 82,
+        "dw": 68
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Estado del lead ⇅ ⋮ Orden ascendente Orden descendente Filtr",
+        "w": 113,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th.is-sorted",
+        "text": "Fecha de creación ↓ ⋮ Orden ascendente Orden descendente Fil",
+        "w": 123,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link",
+        "text": "ana.ruiz@cristalesnorte.com",
+        "w": 155,
+        "dw": 58
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link.cell-link--plain",
+        "text": "+57 1 321 4008",
+        "w": 101,
+        "dw": 3
+      },
+      {
+        "dir": "h",
+        "sel": "div.firstcell > div.firstcell__content > span.name > a",
+        "text": "Camila Serrano",
+        "w": 75,
+        "dw": 34
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link",
+        "text": "camila.serrano@hotmail.com",
+        "w": 155,
+        "dw": 63
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "Sin estado",
+        "w": 113,
+        "dw": 14
+      },
+      {
+        "dir": "h",
+        "sel": "div.firstcell > div.firstcell__content > span.name > a",
+        "text": "Alicia Prieto",
+        "w": 75,
+        "dw": 10
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link.cell-link--plain",
+        "text": "+52 55 5288 5288",
+        "w": 101,
+        "dw": 18
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "Conectado",
+        "w": 113,
+        "dw": 16
+      },
+      {
+        "dir": "h",
+        "sel": "div.firstcell > div.firstcell__content > span.name > a",
+        "text": "Carmen Ruiz",
+        "w": 75,
+        "dw": 15
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link",
+        "text": "carmen.ruiz@cristalesnorte.com",
+        "w": 155,
+        "dw": 84
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link.cell-link--plain",
+        "text": "+34 672 629 769",
+        "w": 101,
+        "dw": 7
+      },
+      {
+        "dir": "h",
+        "sel": "div.firstcell > div.firstcell__content > span.name > a",
+        "text": "Guadalupe Prieto",
+        "w": 75,
+        "dw": 48
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link",
+        "text": "guadalupe.prieto@cristalesalba.com",
+        "w": 155,
+        "dw": 115
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link.cell-link--plain",
+        "text": "+34 656 228 600",
+        "w": 101,
+        "dw": 11
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "Sin estado",
+        "w": 113,
+        "dw": 14
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link",
+        "text": "paula.ruiz@cristalesnorte.com",
+        "w": 155,
+        "dw": 71
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "En progreso",
+        "w": 113,
+        "dw": 24
+      },
+      {
+        "dir": "h",
+        "sel": "div.firstcell > div.firstcell__content > span.name > a",
+        "text": "Santiago Prieto",
+        "w": 75,
+        "dw": 35
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link",
+        "text": "santiago.prieto@cristalesalba.com",
+        "w": 155,
+        "dw": 102
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link.cell-link--plain",
+        "text": "+34 918 663 270",
+        "w": 101,
+        "dw": 10
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "id": "inicio-sesion",
+    "w": 1280,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "informes",
+    "w": 1280,
+    "overflows": [
+      {
+        "dir": "h",
+        "sel": "div.funnel > ol.funnel__rows > li.funnel__row > span.funnel__label",
+        "text": "Proyecto en Cotización por parte del cliente",
+        "w": 263,
+        "dw": 34
+      },
+      {
+        "dir": "right",
+        "sel": "main.content > div#kpis > div.kpi > span.kpi__label",
+        "text": "Tasa de cierre",
+        "right": 1321,
+        "vw": 1280
+      },
+      {
+        "dir": "right",
+        "sel": "main.content > div#kpis > div.kpi > span.kpi__value",
+        "text": "25 %",
+        "right": 1321,
+        "vw": 1280
+      },
+      {
+        "dir": "right",
+        "sel": "main.content > div#kpis > div.kpi > span.kpi__delta.is-down",
+        "text": "▼ 25 % frente al periodo anterior",
+        "right": 1321,
+        "vw": 1280
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "id": "contactos-ficha",
+    "w": 1280,
+    "overflows": [
+      {
+        "dir": "h",
+        "sel": "div.record__identity > div.record__who > p#rec-mail > a",
+        "text": "ana.ruiz@cristalesnorte.com",
+        "w": 144,
+        "dw": 56
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "id": "empresas-lista",
+    "w": 1280,
+    "overflows": [
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Nombre de la empresa ⇅ ⋮ Orden ascendente Orden descendente ",
+        "w": 156,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Nombre de la empresa",
+        "w": 78,
+        "dw": 77
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Dominio ⇅ ⋮ Orden ascendente Orden descendente Filtrar por e",
+        "w": 134,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Número de teléfono ⇅ ⋮ Orden ascendente Orden descendente Fi",
+        "w": 111,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Propietario de la empresa ⇅ ⋮ Orden ascendente Orden descend",
+        "w": 122,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Propietario de la empresa",
+        "w": 44,
+        "dw": 132
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Sector ⇅ ⋮ Orden ascendente Orden descendente Filtrar por es",
+        "w": 106,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Ciudad ⇅ ⋮ Orden ascendente Orden descendente Filtrar por es",
+        "w": 106,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Contactos ⇅ ⋮ Orden ascendente Orden descendente Filtrar por",
+        "w": 106,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Negocios abiertos ⇅ ⋮ Orden ascendente Orden descendente Fil",
+        "w": 106,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th.is-sorted",
+        "text": "Fecha de creación ↓ ⋮ Orden ascendente Orden descendente Fil",
+        "w": 103,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "div.firstcell > div.firstcell__content > span.name > a",
+        "text": "Cristales Norte",
+        "w": 48,
+        "dw": 57
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link",
+        "text": "cristalesnorte.com",
+        "w": 102,
+        "dw": 40
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link.cell-link--plain",
+        "text": "+34 974 542 329",
+        "w": 79,
+        "dw": 32
+      },
+      {
+        "dir": "h",
+        "sel": "tr > td.cell--editable > span.owner > span.owner__name",
+        "text": "Fernando L.",
+        "w": 58,
+        "dw": 23
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "Construcción",
+        "w": 106,
+        "dw": 14
+      },
+      {
+        "dir": "h",
+        "sel": "div.firstcell > div.firstcell__content > span.name > a",
+        "text": "Vidrios Delta",
+        "w": 48,
+        "dw": 43
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link",
+        "text": "vidriosdelta.com",
+        "w": 102,
+        "dw": 28
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link.cell-link--plain",
+        "text": "+34 697 843 526",
+        "w": 79,
+        "dw": 32
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "Arquitectura",
+        "w": 106,
+        "dw": 11
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--locked",
+        "text": "25 jun 2026",
+        "w": 103,
+        "dw": 5
+      },
+      {
+        "dir": "h",
+        "sel": "div.firstcell > div.firstcell__content > span.name > a",
+        "text": "Construcciones Ibérica",
+        "w": 48,
+        "dw": 115
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link",
+        "text": "construccionesiberica.com",
+        "w": 102,
+        "dw": 97
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link.cell-link--plain",
+        "text": "+52 55 8517 8517",
+        "w": 79,
+        "dw": 38
+      },
+      {
+        "dir": "h",
+        "sel": "tr > td.cell--editable > span.owner.owner--none > span.owner__name.muted",
+        "text": "Sin asignar",
+        "w": 58,
+        "dw": 18
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "Ciudad de México",
+        "w": 106,
+        "dw": 48
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--locked",
+        "text": "10 jun 2026",
+        "w": 103,
+        "dw": 5
+      },
+      {
+        "dir": "h",
+        "sel": "div.firstcell > div.firstcell__content > span.name > a",
+        "text": "Ventanas Monterrey",
+        "w": 48,
+        "dw": 94
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link",
+        "text": "ventanasmonterrey.com",
+        "w": 102,
+        "dw": 81
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > a.cell-link.cell-link--plain",
+        "text": "+1 (305) 632-4279",
+        "w": 79,
+        "dw": 43
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "id": "empresas-ficha",
+    "w": 1280,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "negocios-lista",
+    "w": 1280,
+    "overflows": [
+      {
+        "dir": "h",
+        "sel": "div#views-bar > div#view-tabs > div.views__tabwrap > button.views__tab",
+        "text": "Negocios en los que estoy colaborando",
+        "w": 220,
+        "dw": 110
+      },
+      {
+        "dir": "h",
+        "sel": "div#kpis-track > div.kpi.tip > div.kpi__head > span.kpi__label",
+        "text": "Valor ponderado de los negocios",
+        "w": 185,
+        "dw": 18
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Nombre del negocio ⇅ ⋮ Orden ascendente Orden descendente Fi",
+        "w": 176,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Nombre del negocio",
+        "w": 98,
+        "dw": 40
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Etapa del negocio ⇅ ⋮ Orden ascendente Orden descendente Fil",
+        "w": 119,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Etapa del negocio",
+        "w": 41,
+        "dw": 82
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Pipeline ⇅ ⋮ Orden ascendente Orden descendente Filtrar por ",
+        "w": 138,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Categoría de previsión ⇅ ⋮ Orden ascendente Orden descendent",
+        "w": 119,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Categoría de previsión",
+        "w": 41,
+        "dw": 113
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Valor ⇅ ⋮ Orden ascendente Orden descendente Filtrar por est",
+        "w": 106,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th.is-sorted",
+        "text": "Fecha de cierre ↑ ⋮ Orden ascendente Orden descendente Filtr",
+        "w": 138,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th.is-sorted > div.th__inner > button.th-sort.is-sorted > span.th__label",
+        "text": "Fecha de cierre",
+        "w": 52,
+        "dw": 53
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Último contacto ⇅ ⋮ Orden ascendente Orden descendente Filtr",
+        "w": 113,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Propietario del negocio ⇅ ⋮ Orden ascendente Orden descenden",
+        "w": 141,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Propietario del negocio",
+        "w": 63,
+        "dw": 96
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Instalación ventanas Cristales Norte",
+        "w": 106,
+        "dw": 152
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "FUERZA DE VENTAS",
+        "w": 138,
+        "dw": 33
+      },
+      {
+        "dir": "h",
+        "sel": "tr > td.cell--editable > span.owner > span.owner__name",
+        "text": "Fernando L.",
+        "w": 77,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Cerramiento terraza Grupo del",
+        "w": 106,
+        "dw": 111
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > span.stage",
+        "text": "OFERTA A+W",
+        "w": 87,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "FUERZA DE VENTAS",
+        "w": 138,
+        "dw": 33
+      },
+      {
+        "dir": "h",
+        "sel": "tr > td.cell--editable > span.owner > span.owner__name",
+        "text": "Fernando L.",
+        "w": 77,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Mampara de baño Interiores Sierra",
+        "w": 106,
+        "dw": 144
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--editable > span.stage",
+        "text": "Negociación con el cliente",
+        "w": 87,
+        "dw": 91
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "SACA SUMINISTRO",
+        "w": 138,
+        "dw": 29
+      },
+      {
+        "dir": "h",
+        "sel": "tr > td.cell--editable > span.owner > span.owner__name",
+        "text": "Fernando L.",
+        "w": 77,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Fachada de vidrio Ventanas Andina",
+        "w": 106,
+        "dw": 145
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "SACA Instalaciones",
+        "w": 138,
+        "dw": 27
+      },
+      {
+        "dir": "h",
+        "sel": "tr > td.cell--editable > span.owner > span.owner__name",
+        "text": "Fernando L.",
+        "w": 77,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Reforma oficina Promociones Central",
+        "w": 106,
+        "dw": 157
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "id": "negocios-ficha",
+    "w": 1280,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "tickets-lista",
+    "w": 1280,
+    "overflows": [
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Nombre del ticket ⇅ ⋮ Orden ascendente Orden descendente Fil",
+        "w": 180,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Nombre del ticket",
+        "w": 102,
+        "dw": 19
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Pipeline ⇅ ⋮ Orden ascendente Orden descendente Filtrar por ",
+        "w": 122,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Pipeline",
+        "w": 44,
+        "dw": 10
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Estado del ticket ⇅ ⋮ Orden ascendente Orden descendente Fil",
+        "w": 122,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Estado del ticket",
+        "w": 44,
+        "dw": 69
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Prioridad ⇅ ⋮ Orden ascendente Orden descendente Filtrar por",
+        "w": 122,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Prioridad",
+        "w": 44,
+        "dw": 19
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Contacto asociado ⇅ ⋮ Orden ascendente Orden descendente Fil",
+        "w": 122,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Contacto asociado",
+        "w": 44,
+        "dw": 84
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Propietario del ticket ⇅ ⋮ Orden ascendente Orden descendent",
+        "w": 141,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Propietario del ticket",
+        "w": 63,
+        "dw": 79
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Fuente ⇅ ⋮ Orden ascendente Orden descendente Filtrar por es",
+        "w": 122,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Fuente",
+        "w": 44,
+        "dw": 3
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th.is-sorted",
+        "text": "Fecha de creación ↓ ⋮ Orden ascendente Orden descendente Fil",
+        "w": 119,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Cristal roto en entrega",
+        "w": 110,
+        "dw": 49
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "Cotizaciones Proyectos",
+        "w": 122,
+        "dw": 85
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "Sin Contactar",
+        "w": 122,
+        "dw": 25
+      },
+      {
+        "dir": "h",
+        "sel": "tr > td.cell--editable > span.owner > span.owner__name",
+        "text": "Fernando L.",
+        "w": 77,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Medidas no coinciden",
+        "w": 110,
+        "dw": 42
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "Cotizaciones SACA",
+        "w": 122,
+        "dw": 57
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "Sin Contactar",
+        "w": 122,
+        "dw": 25
+      },
+      {
+        "dir": "h",
+        "sel": "tr > td.cell--editable > span.owner > span.owner__name",
+        "text": "Fernando L.",
+        "w": 77,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Condensación entre vidrios",
+        "w": 110,
+        "dw": 81
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "Cotizaciones Acristala",
+        "w": 122,
+        "dw": 78
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "Recepción de información",
+        "w": 122,
+        "dw": 103
+      },
+      {
+        "dir": "h",
+        "sel": "tr > td.cell--editable > span.owner > span.owner__name",
+        "text": "Fernando L.",
+        "w": 77,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Retraso en instalación",
+        "w": 110,
+        "dw": 46
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "Cotizaciones Proyectos",
+        "w": 122,
+        "dw": 85
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "Generación de cotizacion",
+        "w": 122,
+        "dw": 99
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "id": "tickets-ficha",
+    "w": 1280,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "tareas-lista",
+    "w": 1280,
+    "overflows": [
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Título ⇅ ⋮ Orden ascendente Orden descendente Filtrar por es",
+        "w": 161,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Hecha ⇅ ⋮ Orden ascendente Orden descendente Filtrar por est",
+        "w": 109,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Contacto asociado ⇅ ⋮ Orden ascendente Orden descendente Fil",
+        "w": 109,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th.is-sorted",
+        "text": "Fecha de vencimiento ↑ ⋮ Orden ascendente Orden descendente ",
+        "w": 103,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Tipo de tarea ⇅ ⋮ Orden ascendente Orden descendente Filtrar",
+        "w": 109,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Prioridad ⇅ ⋮ Orden ascendente Orden descendente Filtrar por",
+        "w": 109,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Estado ⇅ ⋮ Orden ascendente Orden descendente Filtrar por es",
+        "w": 109,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Asignada a ⇅ ⋮ Orden ascendente Orden descendente Filtrar po",
+        "w": 126,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "th.th > div.th__inner > button.th-sort > span.th__label",
+        "text": "Asignada a",
+        "w": 48,
+        "dw": 29
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > thead > tr#head-row > th.th",
+        "text": "Cola ⇅ ⋮ Orden ascendente Orden descendente Filtrar por esta",
+        "w": 115,
+        "dw": 4
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a.is-done",
+        "text": "Llamar a Ana Ruiz",
+        "w": 91,
+        "dw": 39
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "Completada",
+        "w": 109,
+        "dw": 29
+      },
+      {
+        "dir": "h",
+        "sel": "tr > td.cell--editable > span.owner > span.owner__name",
+        "text": "Fernando L.",
+        "w": 62,
+        "dw": 19
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Preparar reunión con Clara Ruiz",
+        "w": 91,
+        "dw": 135
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "1 nov 2026",
+        "w": 103,
+        "dw": 3
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "No iniciada",
+        "w": 109,
+        "dw": 24
+      },
+      {
+        "dir": "h",
+        "sel": "tr > td.cell--editable > span.owner > span.owner__name",
+        "text": "Fernando L.",
+        "w": 62,
+        "dw": 19
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Llamar a Santiago Ruiz",
+        "w": 91,
+        "dw": 75
+      },
+      {
+        "dir": "h",
+        "sel": "tbody#rows > tr > td.cell--locked > a",
+        "text": "Santiago Ruiz",
+        "w": 77,
+        "dw": 21
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "1 nov 2026",
+        "w": 103,
+        "dw": 3
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "No iniciada",
+        "w": 109,
+        "dw": 24
+      },
+      {
+        "dir": "h",
+        "sel": "tr > td.cell--editable > span.owner > span.owner__name",
+        "text": "Fernando L.",
+        "w": 62,
+        "dw": 19
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Preparar reunión con Sara Ruiz",
+        "w": 91,
+        "dw": 130
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "1 nov 2026",
+        "w": 103,
+        "dw": 3
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "No iniciada",
+        "w": 109,
+        "dw": 24
+      },
+      {
+        "dir": "h",
+        "sel": "tr > td.cell--editable > span.owner > span.owner__name",
+        "text": "Fernando L.",
+        "w": 62,
+        "dw": 19
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a.is-done",
+        "text": "Llamar a Silvia Ruiz",
+        "w": 91,
+        "dw": 50
+      },
+      {
+        "dir": "h",
+        "sel": "table#table > tbody#rows > tr > td.cell--editable",
+        "text": "Completada",
+        "w": 109,
+        "dw": 29
+      },
+      {
+        "dir": "h",
+        "sel": "tr > td.cell--editable > span.owner > span.owner__name",
+        "text": "Fernando L.",
+        "w": 62,
+        "dw": 19
+      },
+      {
+        "dir": "h",
+        "sel": "td.table__first.cell--editable > div.firstcell > div.firstcell__content > a",
+        "text": "Enviar presupuesto a Alicia Ruiz",
+        "w": 91,
+        "dw": 136
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "id": "tareas-ficha",
+    "w": 1280,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "diseno-de-registro",
+    "w": 1280,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "administrar-vistas",
+    "w": 1280,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "configuracion",
+    "w": 1280,
+    "overflows": [
+      {
+        "dir": "h",
+        "sel": "main#settings-root > div.settings > section.spane > div.gtabs",
+        "text": "PerfilCorreoLlamadasCalendarioTareasActividadesSeguridadAuto",
+        "w": 828,
+        "dw": 256
+      },
+      {
+        "dir": "right",
+        "sel": "div.settings > section.spane > div.gtabs > button",
+        "text": "Seguridad",
+        "right": 1316,
+        "vw": 1280
+      },
+      {
+        "dir": "right",
+        "sel": "div.settings > section.spane > div.gtabs > button",
+        "text": "Automatización",
+        "right": 1496,
+        "vw": 1280
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "id": "datos",
+    "w": 1280,
+    "overflows": [
+      {
+        "dir": "h",
+        "sel": "div.dint__body > section.dint__monitor > div#dint-pane > div.table-wrap.dint__tablewrap",
+        "text": "Nombre de la importaciónEstado de la importaciónRegistros nu",
+        "w": 902,
+        "dw": 670
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "id": "datos-importar",
+    "w": 1280,
+    "overflows": [
+      {
+        "dir": "h",
+        "sel": "section.imp__card > div.imp__upload > label.field > textarea#imp-paste",
+        "text": "",
+        "w": 451,
+        "dw": 753
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "id": "segmentos",
+    "w": 1280,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "segmento-crear",
+    "w": 1280,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "bandeja",
+    "w": 1280,
+    "overflows": [
+      {
+        "dir": "h",
+        "sel": "li.inbox__item.is-active > button.inbox__itembtn > span.inbox__itembody > span.inbox__subject",
+        "text": "[Prueba] Cotización de ventanas para oficina",
+        "w": 250,
+        "dw": 59
+      },
+      {
+        "dir": "h",
+        "sel": "li.inbox__item.is-active > button.inbox__itembtn > span.inbox__itembody > span.inbox__excerpt",
+        "text": "Son 8 corredizas de 1.5 x 1.2 m y 4 abatibles de 0.9 x 1.2 m",
+        "w": 250,
+        "dw": 171
+      },
+      {
+        "dir": "h",
+        "sel": "li.inbox__item.is-unread > button.inbox__itembtn > span.inbox__itembody > span.inbox__subject",
+        "text": "[Prueba] Medidas para la mampara",
+        "w": 250,
+        "dw": 3
+      },
+      {
+        "dir": "h",
+        "sel": "li.inbox__item.is-unread > button.inbox__itembtn > span.inbox__itembody > span.inbox__excerpt",
+        "text": "Estamos disponibles jueves o viernes por la mañana.",
+        "w": 250,
+        "dw": 76
+      },
+      {
+        "dir": "h",
+        "sel": "li.inbox__item.is-unread > button.inbox__itembtn > span.inbox__itembody > span.inbox__subject",
+        "text": "[Prueba] Formulario: presupuesto de fachada",
+        "w": 250,
+        "dw": 72
+      },
+      {
+        "dir": "h",
+        "sel": "li.inbox__item.is-unread > button.inbox__itembtn > span.inbox__itembody > span.inbox__excerpt",
+        "text": "Nombre: Andrés Garduño · Empresa: Fachadas del Sur · Mensaje",
+        "w": 250,
+        "dw": 207
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "id": "llamadas",
+    "w": 1280,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "marketing-preferencias",
+    "w": 1280,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "marketing-correo",
+    "w": 1280,
+    "overflows": [
+      {
+        "dir": "h",
+        "sel": "body.app > div.shell > main#mkt-root > div.table-wrap",
+        "text": "Nombre del correo ⇅Entregado ⇅Tasa de apertura ⇅Tasa de clic",
+        "w": 1144,
+        "dw": 725
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "id": "plantillas",
+    "w": 1280,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "fragmentos",
+    "w": 1280,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "secuencias",
+    "w": 1280,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "secuencia-crear",
+    "w": 1280,
+    "overflows": [],
+    "consoleErrors": []
+  },
+  {
+    "id": "workflows",
+    "w": 1280,
+    "overflows": [
+      {
+        "dir": "h",
+        "sel": "table.table.tpls__table > tbody#wf-rows > tr > td.wfl__desc",
+        "text": "Pasa los tickets urgentes a «En espera de nosotros» y avisa ",
+        "w": 320,
+        "dw": 185
+      },
+      {
+        "dir": "h",
+        "sel": "table.table.tpls__table > tbody#wf-rows > tr > td.wfl__desc",
+        "text": "Asigna un propietario a los leads nuevos, crea la tarea de l",
+        "w": 320,
+        "dw": 393
+      },
+      {
+        "dir": "h",
+        "sel": "table.table.tpls__table > tbody#wf-rows > tr > td.wfl__desc",
+        "text": "Avisa cuando un negocio de FUERZA DE VENTAS no tiene ningún ",
+        "w": 320,
+        "dw": 287
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "id": "workflow-editor",
+    "w": 1280,
+    "overflows": [
+      {
+        "dir": "h",
+        "sel": "div.wfe > header.wfe__bar > div.wfe__name > h1#wfe-title",
+        "text": "[Prueba] Tickets de prioridad alta",
+        "w": 146,
+        "dw": 128
+      }
+    ],
+    "consoleErrors": []
+  },
+  {
+    "id": "workflow-crear",
+    "w": 1280,
+    "overflows": [],
+    "consoleErrors": []
+  }
+]

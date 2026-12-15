@@ -1,0 +1,1080 @@
+[
+  {
+    "width": 1280,
+    "id": "inicio-sesion",
+    "url": "/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1280,
+    "id": "informes",
+    "url": "/reports/",
+    "pageOverflow": true,
+    "page": {
+      "clientWidth": 1280,
+      "scrollWidth": 1345
+    },
+    "els": [
+      {
+        "sel": "main",
+        "cls": "content",
+        "client": 1208,
+        "scroll": 1273,
+        "overflowX": "visible"
+      },
+      {
+        "sel": ".kpis",
+        "cls": "kpis",
+        "client": 1110,
+        "scroll": 1224,
+        "overflowX": "visible"
+      },
+      {
+        "sel": ".card",
+        "cls": "card card--report",
+        "client": 562,
+        "scroll": 746,
+        "overflowX": "visible"
+      },
+      {
+        "escaped": true,
+        "tag": "DIV",
+        "cls": "kpi",
+        "right": 1345
+      },
+      {
+        "escaped": true,
+        "tag": "SPAN",
+        "cls": "kpi__label",
+        "right": 1321
+      },
+      {
+        "escaped": true,
+        "tag": "SPAN",
+        "cls": "kpi__value",
+        "right": 1321
+      },
+      {
+        "escaped": true,
+        "tag": "SPAN",
+        "cls": "kpi__delta is-down",
+        "right": 1321
+      }
+    ],
+    "overflowing": true
+  },
+  {
+    "width": 1280,
+    "id": "contactos-lista",
+    "url": "/contacts/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1280,
+    "id": "contactos-ficha",
+    "url": "/contacts/record/?id=1",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1280,
+    "id": "empresas-lista",
+    "url": "/companies/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1280,
+    "id": "empresas-ficha",
+    "url": "/companies/record/?id=1",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1280,
+    "id": "negocios-lista",
+    "url": "/deals/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1280,
+    "id": "negocios-ficha",
+    "url": "/deals/record/?id=1",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1280,
+    "id": "tickets-lista",
+    "url": "/tickets/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1280,
+    "id": "tickets-ficha",
+    "url": "/tickets/record/?id=1",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1280,
+    "id": "tareas-lista",
+    "url": "/tasks/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1280,
+    "id": "tareas-ficha",
+    "url": "/tasks/record/?id=1",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1280,
+    "id": "diseno-de-registro",
+    "url": "/layout/?type=contacts",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1280,
+    "id": "administrar-vistas",
+    "url": "/views/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1280,
+    "id": "configuracion",
+    "url": "/settings/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280
+    },
+    "els": [
+      {
+        "sel": ".gtabs",
+        "cls": "gtabs",
+        "client": 828,
+        "scroll": 1084,
+        "overflowX": "auto"
+      },
+      {
+        "escaped": true,
+        "tag": "BUTTON",
+        "cls": "",
+        "right": 1316
+      }
+    ],
+    "overflowing": true
+  },
+  {
+    "width": 1280,
+    "id": "datos",
+    "url": "/data/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280
+    },
+    "els": [
+      {
+        "sel": ".table-wrap",
+        "cls": "table-wrap dint__tablewrap",
+        "client": 902,
+        "scroll": 1572,
+        "overflowX": "auto"
+      },
+      {
+        "escaped": true,
+        "tag": "TABLE",
+        "cls": "table dint__table",
+        "right": 1797
+      },
+      {
+        "escaped": true,
+        "tag": "THEAD",
+        "cls": "",
+        "right": 1797
+      },
+      {
+        "escaped": true,
+        "tag": "TR",
+        "cls": "",
+        "right": 1797
+      },
+      {
+        "escaped": true,
+        "tag": "TH",
+        "cls": "",
+        "right": 1429
+      },
+      {
+        "escaped": true,
+        "tag": "TBODY",
+        "cls": "",
+        "right": 1797
+      },
+      {
+        "escaped": true,
+        "tag": "TR",
+        "cls": "",
+        "right": 1797
+      },
+      {
+        "escaped": true,
+        "tag": "TD",
+        "cls": "dint__empty",
+        "right": 1797
+      }
+    ],
+    "overflowing": true
+  },
+  {
+    "width": 1280,
+    "id": "datos-importar",
+    "url": "/data/import/?from=contacts",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280
+    },
+    "els": [
+      {
+        "sel": "#imp-paste",
+        "cls": "",
+        "client": 449,
+        "scroll": 1202,
+        "overflowX": "auto"
+      }
+    ],
+    "overflowing": true
+  },
+  {
+    "width": 1280,
+    "id": "segmentos",
+    "url": "/segments/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1280,
+    "id": "segmento-crear",
+    "url": "/segments/editor/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1280,
+    "id": "bandeja",
+    "url": "/inbox/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1280,
+    "id": "llamadas",
+    "url": "/calls/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1280,
+    "id": "marketing-preferencias",
+    "url": "/marketing/preferences/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1280,
+    "id": "marketing-correo",
+    "url": "/marketing/email/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280
+    },
+    "els": [
+      {
+        "sel": ".table-wrap",
+        "cls": "table-wrap",
+        "client": 1144,
+        "scroll": 1869,
+        "overflowX": "auto"
+      },
+      {
+        "escaped": true,
+        "tag": "TABLE",
+        "cls": "table mk-table",
+        "right": 1973
+      },
+      {
+        "escaped": true,
+        "tag": "THEAD",
+        "cls": "",
+        "right": 1973
+      },
+      {
+        "escaped": true,
+        "tag": "TR",
+        "cls": "",
+        "right": 1973
+      },
+      {
+        "escaped": true,
+        "tag": "TH",
+        "cls": "",
+        "right": 1450
+      },
+      {
+        "escaped": true,
+        "tag": "BUTTON",
+        "cls": "psort",
+        "right": 1434
+      },
+      {
+        "escaped": true,
+        "tag": "TBODY",
+        "cls": "",
+        "right": 1973
+      },
+      {
+        "escaped": true,
+        "tag": "TR",
+        "cls": "",
+        "right": 1973
+      }
+    ],
+    "overflowing": true
+  },
+  {
+    "width": 1280,
+    "id": "plantillas",
+    "url": "/templates/",
+    "pageOverflow": true,
+    "page": {
+      "clientWidth": 1280,
+      "scrollWidth": 1309
+    },
+    "els": [
+      {
+        "sel": "main",
+        "cls": "content",
+        "client": 1208,
+        "scroll": 1237,
+        "overflowX": "visible"
+      },
+      {
+        "sel": ".table-wrap",
+        "cls": "table-wrap",
+        "client": 838,
+        "scroll": 924,
+        "overflowX": "visible"
+      },
+      {
+        "sel": ".tpls__main",
+        "cls": "tpls__main",
+        "client": 838,
+        "scroll": 924,
+        "overflowX": "visible"
+      },
+      {
+        "escaped": true,
+        "tag": "TABLE",
+        "cls": "table tpls__table",
+        "right": 1309
+      },
+      {
+        "escaped": true,
+        "tag": "THEAD",
+        "cls": "",
+        "right": 1309
+      },
+      {
+        "escaped": true,
+        "tag": "TR",
+        "cls": "",
+        "right": 1309
+      },
+      {
+        "escaped": true,
+        "tag": "TH",
+        "cls": "",
+        "right": 1309
+      },
+      {
+        "escaped": true,
+        "tag": "BUTTON",
+        "cls": "",
+        "right": 1293
+      }
+    ],
+    "overflowing": true
+  },
+  {
+    "width": 1280,
+    "id": "fragmentos",
+    "url": "/snippets/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1280,
+    "id": "secuencias",
+    "url": "/sequences/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1280,
+    "id": "secuencia-crear",
+    "url": "/sequences/create/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1280,
+    "id": "workflows",
+    "url": "/automation/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1280,
+    "id": "workflow-editor",
+    "url": "/automation/editor/?id=d9000000-0000-4000-8000-000000000003",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1280,
+    "id": "workflow-crear",
+    "url": "/automation/create/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1440,
+    "id": "inicio-sesion",
+    "url": "/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1440,
+    "id": "informes",
+    "url": "/reports/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "els": [
+      {
+        "sel": ".card",
+        "cls": "card card--report",
+        "client": 642,
+        "scroll": 746,
+        "overflowX": "visible"
+      }
+    ],
+    "overflowing": true
+  },
+  {
+    "width": 1440,
+    "id": "contactos-lista",
+    "url": "/contacts/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1440,
+    "id": "contactos-ficha",
+    "url": "/contacts/record/?id=1",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1440,
+    "id": "empresas-lista",
+    "url": "/companies/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1440,
+    "id": "empresas-ficha",
+    "url": "/companies/record/?id=1",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1440,
+    "id": "negocios-lista",
+    "url": "/deals/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1440,
+    "id": "negocios-ficha",
+    "url": "/deals/record/?id=1",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "els": [
+      {
+        "sel": ".card",
+        "cls": "card",
+        "client": 338,
+        "scroll": 350,
+        "overflowX": "visible"
+      }
+    ],
+    "overflowing": true
+  },
+  {
+    "width": 1440,
+    "id": "tickets-lista",
+    "url": "/tickets/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1440,
+    "id": "tickets-ficha",
+    "url": "/tickets/record/?id=1",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1440,
+    "id": "tareas-lista",
+    "url": "/tasks/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1440,
+    "id": "tareas-ficha",
+    "url": "/tasks/record/?id=1",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1440,
+    "id": "diseno-de-registro",
+    "url": "/layout/?type=contacts",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1440,
+    "id": "administrar-vistas",
+    "url": "/views/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1440,
+    "id": "configuracion",
+    "url": "/settings/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "els": [
+      {
+        "sel": ".gtabs",
+        "cls": "gtabs",
+        "client": 988,
+        "scroll": 1084,
+        "overflowX": "auto"
+      },
+      {
+        "escaped": true,
+        "tag": "BUTTON",
+        "cls": "",
+        "right": 1496
+      }
+    ],
+    "overflowing": true
+  },
+  {
+    "width": 1440,
+    "id": "datos",
+    "url": "/data/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "els": [
+      {
+        "sel": ".table-wrap",
+        "cls": "table-wrap dint__tablewrap",
+        "client": 902,
+        "scroll": 1572,
+        "overflowX": "auto"
+      },
+      {
+        "escaped": true,
+        "tag": "TABLE",
+        "cls": "table dint__table",
+        "right": 1877
+      },
+      {
+        "escaped": true,
+        "tag": "THEAD",
+        "cls": "",
+        "right": 1877
+      },
+      {
+        "escaped": true,
+        "tag": "TR",
+        "cls": "",
+        "right": 1877
+      },
+      {
+        "escaped": true,
+        "tag": "TH",
+        "cls": "",
+        "right": 1509
+      },
+      {
+        "escaped": true,
+        "tag": "TBODY",
+        "cls": "",
+        "right": 1877
+      },
+      {
+        "escaped": true,
+        "tag": "TR",
+        "cls": "",
+        "right": 1877
+      },
+      {
+        "escaped": true,
+        "tag": "TD",
+        "cls": "dint__empty",
+        "right": 1877
+      }
+    ],
+    "overflowing": true
+  },
+  {
+    "width": 1440,
+    "id": "datos-importar",
+    "url": "/data/import/?from=contacts",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "els": [
+      {
+        "sel": "#imp-paste",
+        "cls": "",
+        "client": 449,
+        "scroll": 1202,
+        "overflowX": "auto"
+      }
+    ],
+    "overflowing": true
+  },
+  {
+    "width": 1440,
+    "id": "segmentos",
+    "url": "/segments/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1440,
+    "id": "segmento-crear",
+    "url": "/segments/editor/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1440,
+    "id": "bandeja",
+    "url": "/inbox/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1440,
+    "id": "llamadas",
+    "url": "/calls/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1440,
+    "id": "marketing-preferencias",
+    "url": "/marketing/preferences/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1440,
+    "id": "marketing-correo",
+    "url": "/marketing/email/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "els": [
+      {
+        "sel": ".table-wrap",
+        "cls": "table-wrap",
+        "client": 1304,
+        "scroll": 1869,
+        "overflowX": "auto"
+      },
+      {
+        "escaped": true,
+        "tag": "TABLE",
+        "cls": "table mk-table",
+        "right": 1973
+      },
+      {
+        "escaped": true,
+        "tag": "THEAD",
+        "cls": "",
+        "right": 1973
+      },
+      {
+        "escaped": true,
+        "tag": "TR",
+        "cls": "",
+        "right": 1973
+      },
+      {
+        "escaped": true,
+        "tag": "TH",
+        "cls": "",
+        "right": 1450
+      },
+      {
+        "escaped": true,
+        "tag": "TBODY",
+        "cls": "",
+        "right": 1973
+      },
+      {
+        "escaped": true,
+        "tag": "TR",
+        "cls": "",
+        "right": 1973
+      },
+      {
+        "escaped": true,
+        "tag": "TD",
+        "cls": "",
+        "right": 1450
+      }
+    ],
+    "overflowing": true
+  },
+  {
+    "width": 1440,
+    "id": "plantillas",
+    "url": "/templates/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1440,
+    "id": "fragmentos",
+    "url": "/snippets/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1440,
+    "id": "secuencias",
+    "url": "/sequences/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1440,
+    "id": "secuencia-crear",
+    "url": "/sequences/create/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1440,
+    "id": "workflows",
+    "url": "/automation/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1440,
+    "id": "workflow-editor",
+    "url": "/automation/editor/?id=d9000000-0000-4000-8000-000000000003",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "els": [],
+    "overflowing": false
+  },
+  {
+    "width": 1440,
+    "id": "workflow-crear",
+    "url": "/automation/create/",
+    "pageOverflow": false,
+    "page": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "els": [],
+    "overflowing": false
+  }
+]

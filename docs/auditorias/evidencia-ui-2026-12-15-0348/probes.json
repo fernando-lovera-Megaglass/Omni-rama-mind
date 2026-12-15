@@ -1,0 +1,48 @@
+{
+  "gtabs": {
+    "clientWidth": 988,
+    "scrollWidth": 1084,
+    "canScroll": true,
+    "lastTab": "Automatización"
+  },
+  "gtabs1280": {
+    "clientWidth": 828,
+    "scrollWidth": 1084,
+    "canScroll": true
+  },
+  "kpisInformes1280": {
+    "n": 4,
+    "kpiClient": 1110,
+    "kpiScroll": 1224,
+    "hasTrack": false,
+    "lastCardRight": 1345,
+    "vw": 1280
+  },
+  "mktCorreo": {
+    "clientWidth": 1144,
+    "scrollWidth": 1869,
+    "overflowX": "auto",
+    "cls": "table-wrap"
+  },
+  "impPaste": {
+    "clientWidth": 449,
+    "scrollWidth": 1202,
+    "ws": "pre"
+  },
+  "btnGreen": {
+    "exists": true,
+    "bg": "rgb(31, 111, 96)",
+    "h": 40,
+    "txt": "Crear fragmento"
+  },
+  "h1ficha": {
+    "fontSize": "24px",
+    "weight": "500",
+    "lineHeight": "30px"
+  },
+  "task-Notas +": [
+    "PAGEERROR: Cannot read properties of null (reading 'scrollIntoView')"
+  ],
+  "task-Recordatorio +": [],
+  "task-Repetir +": []
+}

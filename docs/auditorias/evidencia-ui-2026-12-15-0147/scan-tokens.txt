@@ -1,0 +1,51 @@
+== app.css (fuera de :root / dark) ==
+Colores literales: 426
+  #d94c53 x30
+  #fff x18
+  #cbd6e2 x17
+  #0091ae x14
+  #e3e8ee x12
+  #ff7a59 x11
+  #f3f6f9 x10
+  #1f9a63 x9
+  #6b7a8d x9
+  #7fd1de x8
+  #b5551c x8
+  #00a38d x7
+
+font-size literales: 285
+  15px x63
+  12px x34
+  16px x32
+  18px x26
+  14px x24
+  13px x23
+  20px x19
+  22px x16
+  11px x14
+  10px x12
+
+rellenos/márgenes/gap sin var(): 1745
+Alturas deuda 36px/44px/34px: 97 (36px x48, 44px x29, 34px x20)
+
+== src/*.js ==
+Colores literales en JS: 105
+  #0091ae x10
+  #6a78d1 x8
+  #7c98b6 x8
+  #006162 x7
+  #f2547d x6
+  #ff7a59 x5
+  #dfe3eb x5
+  #fbddd8 x4
+  #fbeece x4
+  #ebebeb x4
+Archivos con más literales:
+  data.js x22
+  list.js x16
+  marketing-templates.js x13
+  object-tags.js x10
+  reports.js x10
+  owner.js x8
+  deal-tags.js x6
+  conversations-data.js x4
