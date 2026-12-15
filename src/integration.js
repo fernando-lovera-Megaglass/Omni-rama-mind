@@ -1,6 +1,6 @@
 // Gestión de datos › Integración de datos: the four ways to bring data in (file import, app sync, transfer,
 // Data Hub) and the monitor of imports and synchronisations (file imports, app syncs, Data Studio syncs).
-import { undoInfo, confirmUndoImport, importHistory } from './import-engine.js';
+import { undoInfo, confirmUndoImport, importHistory, stateLabel } from './import-engine.js';
 import { boot } from './page.js';
 import { wireMenus, closeMenus, toast } from './shell.js';
 import { OWNERS, TODAY, formatDate, tzAbbr, initials, colorFor, strip } from './data.js';
@@ -39,19 +39,23 @@ async function refreshApps() {
 const syncStatus = a => busy.has(a.key) ? 'Sincronizando…' : a.sync?.last_error || a.accountError || (a.sync?.cursor?.page ? 'Lote guardado; quedan más datos' : a.sync?.last_sync_at ? 'Último lote completado' : 'Sin sincronizaciones');
 const syncButton = a => `<button class="link-btn" type="button" data-sync="${esc(a.key)}" ${busy.has(a.key) ? 'disabled' : ''}>${a.sync?.cursor?.page ? 'Continuar sincronización' : 'Sincronizar ahora'}</button>`;
 
+// Column labels all in Spanish (Paquete A, hallazgo 4): the table header and «Editar columnas» read the same list.
 const COLUMNS = [
-  ['name', 'Nombre de la importación', true], ['state', 'Import State', true], ['newRecords', 'New Records', true], ['updated', 'Registros actualizados', true],
-  ['associations', 'New Associations', true], ['errors', 'Errors', true], ['by', 'Creado por ID de usuario', true], ['when', 'Fecha y hora de creación del objeto', true],
+  ['name', 'Nombre de la importación', true], ['state', 'Estado de la importación', true], ['newRecords', 'Registros nuevos', true], ['updated', 'Registros actualizados', true],
+  ['associations', 'Asociaciones nuevas', true], ['errors', 'Errores', true], ['by', 'Creado por ID de usuario', true], ['when', 'Fecha y hora de creación del objeto', true],
   ['object', 'Objeto', false], ['source', 'Fuente de la importación', false], ['system', 'Sistema de la importación', false],
 ];
 const columns = () => load(COLS_KEY, null) || COLUMNS.filter((c) => c[2]).map((c) => c[0]);
+// Numeric columns align to the right by KEY, whatever their position (Paquete A, hallazgo 5).
+const NUMERIC = new Set(['newRecords', 'updated', 'associations', 'errors']);
 
 const SYSTEMS = [['', 'Todos'], ['file', 'Importación de archivo'], ['paste', 'Datos pegados'], ['api', 'API'], ['mobile', 'Aplicación móvil']];
 const SOURCES = [['', 'Todas'], ['xlsx', 'Archivo .xlsx'], ['xls', 'Archivo .xls'], ['csv', 'Archivo .csv'], ['paste', 'Datos pegados'], ['api', 'API']];
-// Import states (specification §9): STARTED, PROCESSING, DONE, FAILED, CANCELED, DEFERRED.
-const STATE_LABELS = { STARTED: 'Iniciada', PROCESSING: 'Procesando', DONE: 'Listo', FAILED: 'Fallida', CANCELED: 'Cancelada', DEFERRED: 'En cola', done: 'Listo', error: 'Con errores' };
-const stateClass = (s) => ({ FAILED: 'dint__dot--error', error: 'dint__dot--error', PROCESSING: 'dint__dot--busy', STARTED: 'dint__dot--busy', DEFERRED: 'dint__dot--wait', CANCELED: 'dint__dot--wait' }[s] || '');
-const DATES = [['', 'Cualquier fecha'], ['30', 'Últimos 30 días'], ['90', 'Últimos 90 días'], ['365', 'Este año']];
+// Import states (specification §9): STARTED, PROCESSING, DONE, FAILED, CANCELED, DEFERRED. One label per state in
+// the monitor and in the review page: stateLabel() of import-engine.js (Paquete A, hallazgo 10).
+const stateClass = (s) => ({ FAILED: 'dint__dot--error', PROCESSING: 'dint__dot--busy', STARTED: 'dint__dot--busy', DEFERRED: 'dint__dot--wait', CANCELED: 'dint__dot--wait' }[s] || '');
+// «Este año» is the calendar year (Paquete A, hallazgo 7), not the last 365 days.
+const DATES = [['', 'Cualquier fecha'], ['30', 'Últimos 30 días'], ['90', 'Últimos 90 días'], ['year', 'Este año']];
 const systemLabel = (v) => (SYSTEMS.find((s) => s[0] === v) || ['', v])[1];
 const sourceLabel = (v) => (SOURCES.find((s) => s[0] === v) || ['', v])[1];
 
@@ -84,7 +88,7 @@ root.innerHTML = `
       <section class="dint__card">
         <div class="dint__art dint__art--transfer" aria-hidden="true"><span></span><span></span><span></span></div>
         <h2>Transfiere tus datos</h2>
-        <p>Transfiere tus datos sin problemas con la herramienta de transferencia inteligente. <a href="#" data-act="transfer-info">Más información <span class="ext">↗</span></a></p>
+        <p>Transfiere tus datos sin problemas con la herramienta de transferencia inteligente. <button class="link-btn" type="button" data-act="transfer-info">Más información</button></p>
         <button class="btn btn--ghost btn--pillx" type="button" data-act="transfer">Transferir datos</button>
       </section>
       <section class="dint__card">
@@ -127,7 +131,8 @@ function filteredImports() {
     if (state.system && r.system !== state.system) return false;
     if (state.source && r.source !== state.source) return false;
     if (state.by && r.by !== state.by) return false;
-    if (state.date && (TODAY - new Date(r.when)) / 86400000 > Number(state.date)) return false;
+    if (state.date === 'year') { if (new Date(r.when).getFullYear() !== TODAY.getFullYear()) return false; }
+    else if (state.date && (TODAY - new Date(r.when)) / 86400000 > Number(state.date)) return false;
     return true;
   }).sort((a, b) => new Date(b.when) - new Date(a.when));
 }
@@ -141,7 +146,7 @@ const chip = (key, label, current, options) => `
 function cellHtml(key, r) {
   switch (key) {
     case 'name': return `<a class="dint__name" href="./import/?id=${r.id}">${esc(r.name)}</a>`;
-    case 'state': return `<span class="dint__state"><span class="dint__dot ${stateClass(r.state)}"></span>${r.undone ? 'Anulada' : STATE_LABELS[r.state] || 'Listo'}</span>`;
+    case 'state': return `<span class="dint__state"><span class="dint__dot ${r.undone ? 'dint__dot--wait' : stateClass(r.state)}"></span>${r.undone ? 'Anulada' : stateLabel(r.state)}</span>`;
     case 'newRecords': return String(r.newRecords);
     case 'updated': return r.updated ? String(r.updated) : '<span class="muted">--</span>';
     case 'associations': return r.associations ? String(r.associations) : '<span class="muted">--</span>';
@@ -162,21 +167,25 @@ function renderPane() {
     const cols = columns();
     const rows = filteredImports();
     const people = [...new Set(imports().map((r) => r.by))];
+    // One compact row (Paquete A, hallazgos 6 y 7): short chip labels on the left (they wrap only if they don't
+    // fit), the search box and «Editar columnas» on the right.
     pane.innerHTML = `
       <div class="dint__filters">
         <div class="dint__chips">
-          ${chip('system', 'Sistema de la importación', state.system, SYSTEMS)}
-          ${chip('source', 'Fuente de la importación', state.source, SOURCES)}
-          ${chip('by', 'Creado por ID de usuario', state.by, [['', 'Todos los usuarios'], ...people.map((p) => [p, p])])}
-          ${chip('date', 'Fecha y hora de creación del objeto', state.date, DATES)}
+          ${chip('system', 'Sistema', state.system, SYSTEMS)}
+          ${chip('source', 'Fuente', state.source, SOURCES)}
+          ${chip('by', 'Creado por', state.by, [['', 'Todos los usuarios'], ...people.map((p) => [p, p])])}
+          ${chip('date', 'Fecha de creación', state.date, DATES)}
         </div>
-        <button class="btn btn--ghost btn--pillx" type="button" data-act="columns">Editar columnas</button>
+        <div class="dint__tools">
+          <div class="search search--sm dint__search"><input type="search" id="dint-q" value="${esc(state.q)}" placeholder="Buscar" aria-label="Buscar importaciones" /><span class="ico ico--search" aria-hidden="true"></span></div>
+          <button class="btn btn--ghost btn--pillx" type="button" data-act="columns">Editar columnas</button>
+        </div>
       </div>
-      <div class="search search--sm dint__search"><input type="search" id="dint-q" value="${esc(state.q)}" placeholder="Buscar" aria-label="Buscar importaciones" /><span class="ico ico--search" aria-hidden="true"></span></div>
       <div class="table-wrap dint__tablewrap">
         <table class="table dint__table">
-          <thead><tr>${cols.map((k) => `<th>${esc((COLUMNS.find((c) => c[0] === k) || [k, k])[1])}</th>`).join('')}<th>Acciones</th></tr></thead>
-          <tbody>${rows.length ? rows.map((r) => `<tr data-id="${r.id}">${cols.map((k) => `<td data-key="${k}">${cellHtml(k, r)}</td>`).join('')}<td><div class="menu"><button class="btn btn--ghost btn--sm" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Acciones de ${esc(r.name)}">Acciones <span class="caret"></span></button><div class="menu__panel"><a class="menu__item" href="./import/?id=${r.id}">Ver detalle</a>${undoInfo(r.id) ? `<button class="menu__item" type="button" data-undo-import="${r.id}">Deshacer importación…</button>` : ''}</div></div></td></tr>`).join('') : `<tr><td colspan="${cols.length + 1}" class="dint__empty">${imports().length
+          <thead><tr>${cols.map((k) => `<th data-key="${k}"${NUMERIC.has(k) ? ' class="dint__num"' : ''}>${esc((COLUMNS.find((c) => c[0] === k) || [k, k])[1])}</th>`).join('')}<th>Acciones</th></tr></thead>
+          <tbody>${rows.length ? rows.map((r) => `<tr data-id="${r.id}">${cols.map((k) => `<td data-key="${k}"${NUMERIC.has(k) ? ' class="dint__num"' : ''}>${cellHtml(k, r)}</td>`).join('')}<td><div class="menu"><button class="btn btn--ghost btn--sm" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Acciones de ${esc(r.name)}">Acciones <span class="caret"></span></button><div class="menu__panel"><a class="menu__item" href="./import/?id=${r.id}">Ver detalle</a>${undoInfo(r.id) ? `<button class="menu__item" type="button" data-undo-import="${r.id}">Deshacer importación…</button>` : ''}</div></div></td></tr>`).join('') : `<tr><td colspan="${cols.length + 1}" class="dint__empty">${imports().length
             ? '<span class="muted">No hay importaciones que coincidan con estos filtros.</span>'
             : emptyStateHtml({ art: 'records', compact: true, title: 'Aún no has importado datos', text: 'Las importaciones que hagas aparecerán aquí con su estado, sus recuentos y sus errores. Empieza con Importar datos.', action: { label: 'Importar datos', href: './import/' } })}</td></tr>`}</tbody>
         </table>
@@ -191,7 +200,7 @@ function renderPane() {
       ? `<p class="muted">Resultados del último lote guardado en Supabase. Consultados incluye registros sin cambios; creados y actualizados son escrituras reales en el CRM.</p><div class="table-wrap"><table class="table"><thead><tr><th>Aplicación / cuenta</th><th>Estado</th><th>Consultados</th><th>Creados</th><th>Actualizados</th><th>Último lote guardado</th><th></th></tr></thead><tbody>${list.map(a=>`<tr data-app="${esc(a.id)}"><td><strong>${esc(a.name)}</strong><br>${esc(a.email)}<p>${esc(a.description)}</p></td><td>${esc(syncStatus(a))}</td><td>${a.sync?.fetched ?? '—'}</td><td>${a.sync?.created ?? '—'}</td><td>${a.sync?.updated ?? '—'}</td><td>${a.sync?.last_sync_at ? esc(fmtWhen(a.sync.last_sync_at)) : 'Nunca'}</td><td>${syncButton(a)}</td></tr>`).join('')}</tbody></table></div>`
       : '<p class="muted dint__empty">No hay aplicaciones con permisos de sincronización. Conecta o autoriza tu cuenta de Google.</p>';
   } else {
-    pane.innerHTML = `<div class="dint__studio"><span class="tag tag--beta">Beta</span><h3>Sincronizaciones de Data Studio</h3><p class="muted">Data Studio conecta almacenes de datos externos con el CRM. Todavía no hay sincronizaciones configuradas.</p><button class="btn btn--ghost btn--pillx" type="button" data-act="datahub">Aumentar de nivel a Data Hub 🔒</button></div>`;
+    pane.innerHTML = `<div class="dint__studio"><span class="tag tag--beta">Beta</span><h3>Sincronizaciones de Data Studio</h3><p class="muted">Data Studio conecta almacenes de datos externos con el CRM. Todavía no hay sincronizaciones configuradas.</p><button class="btn btn--ghost btn--pillx" type="button" data-act="datahub">Aumentar de nivel a Data Hub <span class="dint__lock" aria-hidden="true">🔒</span></button></div>`;
   }
 }
 
@@ -206,6 +215,41 @@ function openModal(title, body, foot = '') {
 function closeModal() {
   $('dint-modal').classList.remove('is-open');
   $('dint-modal').setAttribute('aria-hidden', 'true');
+}
+
+// ---------- Data Hub ----------
+// «Aumentar de nivel a Data Hub» opens the informative modal of the plan (Paquete A, hallazgo 13), not a toast:
+// what Data Hub includes, that this version of Omni doesn't include it, and what can be done meanwhile.
+function openDataHub() {
+  let m = $('datahub-modal');
+  if (!m) {
+    m = document.createElement('div');
+    m.className = 'bmodal';
+    m.id = 'datahub-modal';
+    m.innerHTML = `<div class="bmodal__scrim" data-bm="close"></div>
+      <div class="bmodal__panel" role="dialog" aria-modal="true" aria-labelledby="datahub-title">
+        <div class="bmodal__head"><h3 id="datahub-title">Data Hub</h3><button class="bmodal__close" type="button" data-bm="close" aria-label="Cerrar">×</button></div>
+        <div class="bmodal__body">
+          <p>Data Hub unifica los datos de todas tus fuentes (archivos, aplicaciones conectadas y almacenes externos) y los activa en cualquier lugar de Omni.</p>
+          <ul class="dint__hublist">
+            <li><strong>Sincronizaciones de Data Studio</strong>: conecta almacenes de datos externos con el CRM y mantenlos al día.</li>
+            <li><strong>Modelo de datos unificado</strong>: una sola vista de cada contacto y empresa, con deduplicación automática.</li>
+            <li><strong>Activación</strong>: usa esos datos en listas, segmentos, workflows y campañas de marketing.</li>
+          </ul>
+          <p class="muted">Data Hub no está incluido en tu versión de Omni. Mientras tanto puedes importar archivos y sincronizar aplicaciones desde esta página.</p>
+        </div>
+        <div class="bmodal__foot"><button class="btn btn--primary" type="button" data-bm="close">Entendido</button><a class="btn btn--ghost" href="./import/">Importar datos</a></div>
+      </div>`;
+    document.body.appendChild(m);
+    m.addEventListener('click', (e) => { if (e.target.closest('[data-bm="close"]')) closeDataHub(); });
+  }
+  m.classList.add('is-open');
+  const first = m.querySelector('.bmodal__foot .btn--primary');
+  if (first) first.focus();
+}
+function closeDataHub() {
+  const m = $('datahub-modal');
+  if (m) m.classList.remove('is-open');
 }
 
 // ---------- connected apps ----------
@@ -268,10 +312,10 @@ root.addEventListener('click', (e) => {
   else if (a === 'apps') openApps();
   else if (a === 'columns') openColumns();
   else if (a === 'transfer') location.href = './import/?transfer=1';
-  else if (a === 'transfer-info') location.href = './import/?transfer=1';
-  else if (a === 'datahub') toast('Data Hub no está disponible en esta versión.');
+  else if (a === 'transfer-info') location.href = './import/?transfer=1'; // atajo interno al asistente de transferencia (sus instrucciones son la información)
+  else if (a === 'datahub') openDataHub();
 });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal(); closeDataHub(); } });
 
 wireMenus(root);
 renderPane();

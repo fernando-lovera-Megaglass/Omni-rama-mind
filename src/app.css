@@ -1,6 +1,7 @@
 /* Shared theme tokens (same values as the sign-in page) */
 :root {
   --font-body: "Lexend Deca", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace; /* datos tabulados: área de pegar de la importación */
 
   --c-white: #ffffff;
   --c-text: #333333;
@@ -2303,18 +2304,38 @@ h1 {
   color: var(--c-text);
 }
 
-.dint__card p a {
+.dint__card p a,
+.dint__card p .link-btn {
   color: var(--c-link);
   font-weight: 600;
+  font-size: inherit;
   text-decoration: none;
 }
 
+/* El botón de la tarjeta envuelve su texto si no cabe en la tarjeta (Paquete A, hallazgo 14): alto mínimo 36px,
+   nunca cruza el borde a 1440 ni a 1280. */
 .dint__card .btn--pillx {
   align-self: flex-start;
-  height: 36px;
+  max-width: 100%;
+  height: auto;
+  min-height: 36px;
+  padding: var(--sp-8) var(--sp-20); /* el relleno lateral de .btn--pillx (DESIGN.md §2) */
   border-color: var(--c-nav);
   color: var(--c-text);
   font-weight: 600;
+  line-height: 20px;
+  white-space: normal;
+  text-align: center;
+}
+
+/* Lista del modal informativo «Data Hub» (hallazgo 13). */
+.dint__hublist {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  font-size: var(--fs-sm);
 }
 
 .dint__card-tag {
@@ -2449,15 +2470,27 @@ h1 {
   margin-bottom: var(--sp-10);
 }
 
+/* Monitor (Paquete A, hallazgo 6): una sola fila — chips a la izquierda (envuelven solo si no caben), buscador y
+   «Editar columnas» a la derecha. */
 .dint__chips {
   display: flex;
   flex-wrap: wrap;
   gap: var(--sp-4);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.dint__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+  flex: none;
+  margin-left: auto;
 }
 
 .dint__search {
   width: 176px;
-  margin-bottom: var(--sp-10);
+  margin: 0;
 }
 
 .dint__tablewrap {
@@ -2480,8 +2513,9 @@ h1 {
   padding: 0 var(--sp-8);
 }
 
-.dint__table th:nth-child(n + 3):nth-child(-n + 6),
-.dint__table td:nth-child(n + 3):nth-child(-n + 6) {
+/* Alineación por clave de columna, no por posición (Paquete A, hallazgo 5): registros nuevos / actualizados,
+   asociaciones y errores llevan .dint__num aunque la persona reordene o quite columnas. */
+.dint__table .dint__num {
   text-align: right;
 }
 
@@ -3255,14 +3289,20 @@ h1 {
   margin-bottom: var(--sp-16);
 }
 
-.imp__upload textarea {
+/* El área de pegar muestra el ejemplo (y lo pegado) en monoespaciada, con las tabulaciones como columnas (Paquete A,
+   hallazgo 1). Con .field delante para ganar a la regla general .field textarea, que va después en este archivo. */
+.imp__upload .field textarea {
   width: 100%;
   padding: var(--sp-8);
   border: 1px solid var(--c-border);
   border-radius: var(--r-sm);
   font: inherit;
-  font-size: var(--fs-sm);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
   font-weight: 400;
+  white-space: pre;
+  overflow: auto;
+  tab-size: 12;
 }
 
 .imp__or {
@@ -3588,6 +3628,225 @@ h1 {
   font-weight: 600;
   color: var(--c-link);
   margin: var(--sp-16) 0 var(--sp-8);
+}
+
+/* ---------- Importación, Paquete A (14-dic-2026): zona de carga con tarjetas, mapeo que cabe, errores que envuelven,
+   revisión como página propia (DESIGN.md §2 «Zona de carga con archivos», «Mapeo de columnas») ---------- */
+/* Zona con archivos: las tarjetas van DENTRO de la zona punteada, que deja de ser un botón (hallazgo 1). */
+.imp__drop.is-filled {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-10);
+  padding: var(--sp-16);
+  border-color: var(--c-link);
+  text-align: left;
+  font-weight: 400;
+  color: var(--c-text);
+  cursor: default;
+}
+
+.imp__files {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+}
+
+/* Tarjeta de archivo: icono «file» del catálogo, nombre, filas · columnas y × (.icon-btn--sm) para quitarlo. */
+.imp__file {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-10);
+  min-height: 48px;
+  padding: var(--sp-8) var(--sp-10);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  background: var(--c-white);
+}
+
+.imp__file-ico {
+  flex: none;
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  color: var(--c-link);
+}
+
+.imp__file-ico svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.imp__file-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.imp__file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.imp__file-meta {
+  font-size: var(--fs-xs);
+}
+
+.imp__file-x {
+  flex: none;
+  color: var(--c-muted);
+}
+
+.imp__file-x .ico {
+  width: 15px;
+  height: 15px;
+}
+
+.imp__add {
+  align-self: flex-start;
+  cursor: pointer;
+}
+
+/* La llave del catálogo marca los identificadores únicos (antes el emoji 🔑), en línea con el texto. */
+.imp__key {
+  display: inline-flex;
+  align-items: center;
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
+  color: var(--c-link);
+}
+
+.imp__key svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+/* Mapeo (hallazgos 2 y 3): la tabla cabe en la tarjeta a 1440 y 1280 (columnas fijas, sin desplazamiento invisible):
+   vista previa con puntos suspensivos, selector con buscador de 240px como máximo, casilla compacta con la ayuda en
+   tooltip y la columna «Asignado» (botón de errores) siempre a la vista. */
+.imp__mapwrap {
+  overflow: visible;
+}
+
+.imp__map {
+  table-layout: fixed;
+  width: 100%;
+}
+
+.imp__map th,
+.imp__map td {
+  padding: var(--sp-8) var(--sp-10) var(--sp-8) 0;
+  vertical-align: middle;
+}
+
+.imp__map th:nth-child(1) { width: 20%; }
+.imp__map th:nth-child(2) { width: 22%; }
+.imp__map th:nth-child(3) { width: 30%; }
+.imp__map th:nth-child(4) { width: 11%; }
+.imp__map th:nth-child(5) { width: 17%; }
+
+.imp__map td:first-child strong {
+  overflow-wrap: anywhere;
+}
+
+.imp__preview {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.imp__map .psel {
+  width: 100%;
+  max-width: 240px;
+}
+
+.imp__map .psel__btn {
+  width: 100%;
+  min-width: 0;
+}
+
+.imp__check--tip {
+  display: inline-flex;
+  gap: var(--sp-4);
+  cursor: help;
+}
+
+.imp__check-info {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  color: var(--c-muted);
+}
+
+.imp__check-info svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.imp__map .tip__text {
+  left: 0;
+  transform: none;
+}
+
+.imp__map .tip__text::before {
+  left: 16px;
+}
+
+/* Errores de la revisión (hallazgo 8): seis columnas dentro de la tarjeta; los códigos son valores y envuelven. */
+.imp__errwrap {
+  overflow: visible;
+}
+
+.imp__errors {
+  table-layout: fixed;
+  width: 100%;
+}
+
+.imp__errors th,
+.imp__errors td {
+  padding: var(--sp-8) var(--sp-10) var(--sp-8) 0;
+}
+
+.imp__errors th:nth-child(1) { width: 18%; }
+.imp__errors th:nth-child(2) { width: 12%; }
+.imp__errors th:nth-child(3) { width: 16%; }
+.imp__errors th:nth-child(4) { width: 28%; }
+.imp__errors th:nth-child(5) { width: 8%; }
+.imp__errors th:nth-child(6) { width: 18%; }
+
+.imp__errors td code,
+.imp__errors td,
+.imp__errors th {
+  overflow-wrap: anywhere;
+}
+
+/* Revisión (hallazgo 12): cabecera propia con el nombre de la importación y la píldora de estado a la derecha. */
+.imp__head--review {
+  gap: var(--sp-16);
+}
+
+.imp__head--review h1 {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.imp__head--review .imp__back {
+  flex: none;
+}
+
+.imp__review-meta {
+  margin: 0 0 var(--sp-8);
 }
 
 @media (max-width: 900px) {
@@ -19503,6 +19762,57 @@ body.has-slideover {
 .psel__empty {
   padding: var(--sp-10) calc(var(--sp-8) + var(--sp-4));
   font-size: var(--fs-sm);
+}
+
+/* Acciones del propio desplegable (mapeo de la importación, Paquete A 14-dic-2026): «No importar columna» y
+   «+ Crear nueva propiedad…» bajo la lista, siempre visibles, en --c-link como los .link-btn. */
+.psel__acts {
+  flex: none;
+  padding: var(--sp-4) 0;
+  border-top: 1px solid var(--c-border);
+}
+
+.psel__panel .psel__act {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 36px;
+  padding: 0 calc(var(--sp-8) + var(--sp-4));
+  border: 0;
+  background: transparent;
+  color: var(--c-link);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.psel__panel .psel__act:hover,
+.psel__panel .psel__act:focus {
+  background: var(--c-row-hover);
+  outline: none;
+}
+
+/* Llave del catálogo tras la etiqueta de un identificador único (data-unique), en la lista y en el trigger. */
+.psel__key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--c-muted);
+}
+
+.psel__key svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.psel__btn .psel__key {
+  margin-left: var(--sp-4);
 }
 
 /* ---------- Field-kind dropdown (icon per field type) over the native #prop-kind select ---------- */

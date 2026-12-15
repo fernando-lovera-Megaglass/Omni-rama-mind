@@ -74,6 +74,8 @@ export const ACT_ICONS = {
   // ‹ › del calendario del sistema (src/date-picker.js, 14-dic-2026): mes anterior / siguiente.
   'chevron-left': ico('<path d="M15 6l-6 6 6 6"/>'),
   'chevron-right': ico('<path d="M9 6l6 6-6 6"/>'),
+  // Llave: identificador único de un objeto en el asistente de importación (Paquete A, 14-dic-2026; antes el emoji 🔑).
+  key: ico('<circle cx="7.5" cy="15.5" r="4"/><path d="M10.5 12.5 20 3"/><path d="M16.5 6.5 19 9"/><path d="M13.5 9.5 16 12"/>'),
   system: ico('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8"/>'),
 };
 

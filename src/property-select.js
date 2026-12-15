@@ -77,14 +77,19 @@ export function enhancePropertySelect(sel, opts = {}) {
   const search = panel.querySelector('input');
   const listEl = panel.querySelector('.psel__list');
   const kindOf = (o) => o.getAttribute('data-kind') || 'text';
-  const usable = (o) => o.tagName === 'OPTION' && !o.disabled && o.value !== '';
+  // An <option data-action> («No importar columna», «+ Crear nueva propiedad…» of the import mapping, Paquete A
+  // 14-dic-2026) is an action of the menu itself: listed under the properties, always visible, never filtered.
+  const isAction = (o) => o.tagName === 'OPTION' && o.hasAttribute('data-action');
+  const usable = (o) => o.tagName === 'OPTION' && !o.disabled && o.value !== '' && !isAction(o);
+  // A unique identifier (data-unique) shows the catalog's key icon after its label (the import mapping's 🔑).
+  const keyHtml = (o) => (o && o.hasAttribute('data-unique') ? `<span class="psel__key" title="Identificador único" aria-label="Identificador único">${ACT_ICONS.key}</span>` : '');
   // Closed: the chosen property's icon + label + the small arrow; the empty option's text as placeholder.
   const renderBtn = () => {
     if (!ownTrigger) return;
     const o = sel.selectedOptions[0];
     const has = Boolean(o) && o.value !== '';
     const placeholder = (sel.options[0] && sel.options[0].value === '' && sel.options[0].textContent.trim()) || 'Propiedad…';
-    trigger.innerHTML = `${has ? propertyIconHtml(kindOf(o)) : ''}<span class="psel__label${has ? '' : ' muted'}">${esc(has ? o.textContent.trim() : placeholder)}</span><span class="ico ico--arrow-down psel__arrow" aria-hidden="true"></span>`;
+    trigger.innerHTML = `${has ? propertyIconHtml(kindOf(o)) : ''}<span class="psel__label${has ? '' : ' muted'}">${esc(has ? o.textContent.trim() : placeholder)}</span>${has ? keyHtml(o) : ''}<span class="ico ico--arrow-down psel__arrow" aria-hidden="true"></span>`;
   };
   const renderList = () => {
     const q = strip(search.value.trim());
@@ -101,12 +106,14 @@ export function enhancePropertySelect(sel, opts = {}) {
       }
     });
     const current = sel.value;
-    listEl.innerHTML = groups.length
+    const actions = [...sel.options].filter(isAction);
+    listEl.innerHTML = (groups.length
       ? groups.map((g) => `${g.title ? `<div class="psel__cat">${esc(g.title)}</div>` : ''}${g.items.map((o) => {
         const on = o.value === current;
-        return `<button type="button" class="psel__opt${on ? ' is-selected' : ''}" role="option" aria-selected="${on}" data-value="${esc(o.value)}" data-kind="${esc(kindOf(o))}" data-group="${esc(kindGroup(kindOf(o)))}">${propertyIconHtml(kindOf(o))}<span class="psel__text">${esc(o.textContent.trim())}</span><span class="psel__check" aria-hidden="true">${ACT_ICONS.check}</span></button>`;
+        return `<button type="button" class="psel__opt${on ? ' is-selected' : ''}" role="option" aria-selected="${on}" data-value="${esc(o.value)}" data-kind="${esc(kindOf(o))}" data-group="${esc(kindGroup(kindOf(o)))}">${propertyIconHtml(kindOf(o))}<span class="psel__text">${esc(o.textContent.trim())}</span>${keyHtml(o)}<span class="psel__check" aria-hidden="true">${ACT_ICONS.check}</span></button>`;
       }).join('')}`).join('')
-      : '<div class="psel__empty muted">Ninguna propiedad coincide con la búsqueda.</div>';
+      : '<div class="psel__empty muted">Ninguna propiedad coincide con la búsqueda.</div>')
+      + (actions.length ? `<div class="psel__acts">${actions.map((o) => `<button type="button" class="psel__act" data-value="${esc(o.value)}" data-action="${esc(o.getAttribute('data-action'))}">${esc(o.textContent.trim())}</button>`).join('')}</div>` : '');
   };
   const open = () => {
     closePropertySelects(wrap);
@@ -119,14 +126,16 @@ export function enhancePropertySelect(sel, opts = {}) {
   };
   const pick = (value) => {
     closePsel(wrap);
-    if (sel.value !== value) { sel.value = value; sel.dispatchEvent(Ev('input')); sel.dispatchEvent(Ev('change')); }
+    // an action («+ Crear nueva propiedad…») fires even when it is already the select's value
+    const action = [...sel.options].some((o) => isAction(o) && o.value === value && o.value !== '');
+    if (sel.value !== value || action) { sel.value = value; sel.dispatchEvent(Ev('input')); sel.dispatchEvent(Ev('change')); }
     renderBtn();
     if (ownTrigger && trigger.isConnected) trigger.focus();
   };
   trigger.addEventListener('click', () => (wrap.classList.contains('is-open') ? closePsel(wrap) : open()));
   // Keep the focus inside the control while choosing.
   listEl.addEventListener('mousedown', (e) => e.preventDefault());
-  listEl.addEventListener('click', (e) => { const o = e.target.closest('.psel__opt'); if (o) pick(o.dataset.value); });
+  listEl.addEventListener('click', (e) => { const o = e.target.closest('.psel__opt, .psel__act'); if (o) pick(o.dataset.value); });
   search.addEventListener('input', renderList);
   search.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') { e.preventDefault(); const first = listEl.querySelector('.psel__opt'); if (first) pick(first.dataset.value); } else if (e.key === 'ArrowDown') { e.preventDefault(); const first = listEl.querySelector('.psel__opt'); if (first) first.focus(); }
