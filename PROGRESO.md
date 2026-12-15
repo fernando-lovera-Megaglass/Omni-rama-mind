@@ -1,5 +1,13 @@
 # Progreso — Omni CRM
 
+## 2026-12-15 · Importación y propiedades según los manuales (hecho por Orlando Genaro Flores)
+
+- **A6** (`especificacion-importacion-contactos-crm.md` §5): «`ID de registro` siempre prevalece». `src/import-engine.js` busca por ID cualquier fila que lo traiga aunque el identificador elegido sea el correo o el dominio. Un ID que no existe da `INVALID_RECORD_ID` en vez de crear un contacto, y con ID el correo del archivo reemplaza al principal (manual: «con `ID de registro` incluida, sí lo reemplaza»).
+- **A5** (§ pasos del asistente): la «Zona horaria» elegida ya se aplica. `parseDate(raw, formato, zona)` lee en esa zona los valores con fecha y hora (con horario de verano); los que solo traen fecha y los que traen desfase escrito quedan como antes. La «Base legal del procesamiento» queda en cada contacto creado o actualizado, en la propiedad nueva `hs_legal_basis` («Base legal para procesar los datos del contacto», grupo de marketing).
+- **B3** (`especificacion-segmentos-propiedades-crm.md` §3 y `especificacion-negocios-pipelines-crm.md` §3): en Configuración › Propiedades no se puede archivar (sola o en bloque) una propiedad que nombran segmentos del mismo objeto o workflows. Tampoco se puede eliminar si además tiene registros con valor; el aviso dice cuáles y sugiere archivar para conservar los valores. Eliminar una etapa de negocios con negocios ahora se niega, como ya hacían los estados de tickets.
+- Prueba nueva `scripts/smoke-manuales-importacion.mjs`: falla con el código anterior y pasa con el nuevo. Verificado en el navegador (archivar y eliminar una propiedad usada por un segmento: se niega con el aviso; 0 errores en consola). `vite build` OK. Sin CSS nuevo ni cambios de base de datos.
+- Pendiente de decisión del usuario: A4 (acceso por pipeline y por segmento) y B4 (cotizaciones reales en el correo).
+
 ## 2026-12-15 · Reglas de los manuales que Omni guardaba sin aplicar (hecho por Orlando Genaro Flores)
 
 - Hallado al comparar Omni con los manuales `especificacion-negocios-pipelines-crm.md` §5, `especificacion-tickets-crm.md` §5 y `especificacion-empresas-crm.md`. El usuario aprobó corregir todo lo que no cambia el diseño (bloques A y B del análisis).

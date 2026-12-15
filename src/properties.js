@@ -323,6 +323,7 @@ export const PROPERTIES = {
       ['hs_marketable_status', 'Estado de contacto de marketing', 'enum', ['Contacto de marketing', 'Contacto que no es de marketing']],
       ['hs_marketable_reason_type', 'Motivo del estado de marketing', 'enum', ['Formulario', 'Importación', 'Manual', 'Workflow']],
       ['hs_marketable_until_renewal', 'De marketing hasta la próxima renovación', 'bool', YESNO],
+      ['hs_legal_basis', 'Base legal para procesar los datos del contacto', 'enum', ['Consentimiento', 'Interés legítimo', 'Contrato']], // la escribe la importación (manual de importación, «base legal de procesamiento»)
     ]),
     g('Interacciones en redes sociales', [
       ['twitterhandle', 'Nombre de usuario de Twitter', 'text'],
