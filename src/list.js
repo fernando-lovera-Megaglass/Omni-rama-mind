@@ -253,18 +253,57 @@ export function mountList(cfg) {
     return DEFAULT_W;
   }
   const widthOf = (key, i) => state.widths[key] || naturalWidth(key, i);
-  // When the columns don't fill the table area, the last column takes the spare room (display only).
+  // Minimum width per column type (Paquete C, hallazgo 3): a column shrinks proportionally down to 55 % of its natural
+  // width (never under MIN_W) before the table scrolls; the cell keeps the ellipsis and the full value in its title.
+  const FIT_MIN_RATIO = 0.55;
+  const minWidthOf = (key, i) => Math.max(MIN_W, Math.round(naturalWidth(key, i) * FIT_MIN_RATIO));
+  const FIXED_W = 48 + 44; // checkbox column + «+» column
+  // The widths the table shows: when the columns don't fill the area the last one takes the spare room; when they
+  // exceed it, they shrink in proportion down to their minimums so the default columns fit at 1440 and 1280 without
+  // an invisible horizontal scroll. Only when even the minimums don't fit (columns the person added) do the natural
+  // widths stay and the table scrolls (with the sticky columns of .is-overflowing).
+  function fittedWidths(keys, avail) {
+    const natural = keys.map((k, i) => widthOf(k, i));
+    const total = natural.reduce((s, w) => s + w, 0);
+    const room = avail - FIXED_W;
+    if (room >= total) return natural.map((w, i) => (i === keys.length - 1 ? w + (room - total) : w));
+    const mins = keys.map((k, i) => minWidthOf(k, i));
+    if (mins.reduce((s, w) => s + w, 0) > room) return natural; // no cabe ni al mínimo: ancho natural y scroll
+    const widths = natural.slice();
+    const clamped = new Set();
+    for (let pass = 0; pass < keys.length; pass += 1) {
+      const fixed = [...clamped].reduce((s, i) => s + mins[i], 0);
+      const flex = natural.reduce((s, w, i) => (clamped.has(i) ? s : s + w), 0);
+      const factor = (room - fixed) / flex;
+      let changed = false;
+      natural.forEach((w, i) => {
+        if (clamped.has(i)) return;
+        const next = Math.floor(w * factor);
+        if (next < mins[i]) { clamped.add(i); widths[i] = mins[i]; changed = true; } else widths[i] = next;
+      });
+      if (!changed) break;
+    }
+    const spare = room - widths.reduce((s, w) => s + w, 0);
+    if (spare > 0) widths[keys.length - 1] += spare; // the rounding remainder goes to the last column
+    return widths;
+  }
   function fitColumns() {
     const wrapEl = $('table-wrap');
     const colsEl = [...$('colgroup').querySelectorAll('col[data-key]')];
     if (!wrapEl || !colsEl.length) return;
-    colsEl.forEach((c, i) => { c.style.width = `${widthOf(c.dataset.key, i)}px`; });
-    const base = 48 + 44 + colsEl.reduce((s, c, i) => s + widthOf(c.dataset.key, i), 0);
     const avail = wrapEl.clientWidth;
-    const last = colsEl[colsEl.length - 1];
-    if (avail > base) last.style.width = `${widthOf(last.dataset.key, colsEl.length - 1) + (avail - base)}px`;
-    table.style.width = `${Math.max(base, avail)}px`;
-    wrapEl.classList.toggle('is-overflowing', base > avail);
+    const keys = colsEl.map((c) => c.dataset.key);
+    const widths = fittedWidths(keys, avail);
+    colsEl.forEach((c, i) => { c.style.width = `${widths[i]}px`; });
+    const total = FIXED_W + widths.reduce((s, w) => s + w, 0);
+    table.style.width = `${Math.max(total, avail)}px`;
+    wrapEl.classList.toggle('is-overflowing', total > avail);
+    // The sticky offsets of the frozen columns follow the widths actually shown.
+    if (state.frozenCount > 0) {
+      const lefts = [];
+      widths.reduce((acc, w, i) => { lefts[i] = acc; return acc + w; }, 48);
+      table.querySelectorAll('th.fz, td.fz').forEach((el) => { const i = keys.indexOf(el.dataset.key); if (i >= 0) el.style.setProperty('--fzl', `${lefts[i]}px`); });
+    }
   }
   function pushLayout() {
     layoutHistory.push({ columns: state.columns.slice(), widths: { ...state.widths } });
@@ -1090,10 +1129,12 @@ export function mountList(cfg) {
         </div>
       </div>`;
 
+    // «Más ▾» (Paquete C, hallazgo 2): las pestañas que no caben en la fila van aquí (fitViews, medido por ancho).
+    const more = `<div class="menu views__more" hidden><button class="views__tab views__more-btn" type="button" aria-haspopup="true" aria-expanded="false">Más <span class="caret"></span></button><div class="menu__panel menu__panel--right" id="view-tabs-more"></div></div>`;
     $('views-bar').innerHTML = `
-      <div class="views__tabs" role="tablist" id="view-tabs">${tabs}${picker}</div>
+      <div class="views__tabs" role="tablist" id="view-tabs">${tabs}${more}${picker}</div>
       <a class="views__all" href="#" data-action="allviews">Todas las vistas</a>`;
-    $('views-bar').querySelectorAll('button.views__tab').forEach((t) => {
+    $('views-bar').querySelectorAll('button.views__tab:not(.views__more-btn)').forEach((t) => {
       t.insertAdjacentHTML('afterbegin', '<span class="ico ico--grid" aria-hidden="true"></span>');
     });
 
@@ -1106,6 +1147,30 @@ export function mountList(cfg) {
         : 'Has cambiado los filtros, el orden o las columnas de esta vista.';
     }
     wireMenus($('views-bar'));
+    fitViews();
+  }
+  // The view tabs that do not fit in the bar move into «Más ▾» (the active one always stays visible), measured in
+  // the browser; a harness without layout keeps every tab in place. Tabs are never cut, squeezed or wrapped.
+  function fitViews() {
+    const bar = $('view-tabs');
+    const more = bar && bar.querySelector('.views__more');
+    if (!more) return;
+    const panel = more.querySelector('.menu__panel');
+    const tabs = [...bar.querySelectorAll(':scope > .views__tabwrap')];
+    tabs.forEach((t) => { t.hidden = false; });
+    panel.innerHTML = '';
+    more.hidden = true;
+    if (!bar.clientWidth) return;
+    const fits = () => bar.scrollWidth <= bar.clientWidth + 1;
+    if (fits()) return;
+    more.hidden = false;
+    const folded = [];
+    for (let i = tabs.length - 1; i >= 0 && !fits(); i -= 1) {
+      if (tabs[i].classList.contains('is-active')) continue;
+      tabs[i].hidden = true;
+      folded.unshift(tabs[i]);
+    }
+    panel.innerHTML = folded.map((t) => `<button class="menu__item" type="button" role="tab" data-more-view="${esc(t.dataset.view)}">${esc(t.querySelector('.views__tab').textContent.trim())}</button>`).join('');
   }
 
   // dialog for create / rename / clone / share
@@ -1580,7 +1645,7 @@ export function mountList(cfg) {
         return `
         <section class="kcol" data-group="${esc(value)}">
           <header class="kcol__head">
-            <h2>${esc(label)}${showCount ? ` <span class="kcol__count">${rows.length}</span>` : ''}</h2>
+            <h2 title="${esc(label)}">${esc(label)}${showCount ? ` <span class="kcol__count">${rows.length}</span>` : ''}</h2>
             ${b.sum ? `<span class="kcol__sum" title="Total de la etapa">${esc(b.sum(rows))}</span>` : ''}
             ${b.weighted ? `<span class="kcol__sum kcol__sum--weighted" title="Cantidad neta (ponderada): importe de la etapa × probabilidad de cierre">${esc(b.weighted(rows))}</span>` : ''}
             <span class="kcol__tools">
@@ -2230,8 +2295,32 @@ export function mountList(cfg) {
   window.addEventListener('resize', () => {
     if (cell) placePopover(cell.td);
     fitColumns();
+    fitViews();
     layoutKpis();
   });
+  // The columns and the view tabs are measured in the browser: refit when the font arrives after the first paint
+  // and whenever the table area or the bar changes size without a window resize (preview panel, side nav).
+  if (typeof ResizeObserver !== 'undefined') {
+    let raf = 0;
+    const refit = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; fitColumns(); fitViews(); }); };
+    const ro = new ResizeObserver(refit);
+    if ($('table-wrap')) ro.observe($('table-wrap'));
+    if ($('views-bar')) ro.observe($('views-bar'));
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitColumns(); fitViews(); });
+  // Escape closes the open drawer or dialog of the list (Paquete C, hallazgo 4). In capture, before the menus'
+  // own handler: an open menu / selector inside the drawer closes first (that Escape is theirs), a search box with
+  // text empties itself (native), and the inline editors and the calendar stop their own Escape.
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const open = [...root.querySelectorAll('.drawer.is-open')].pop();
+    if (!open) return;
+    if (e.target && e.target.matches && e.target.matches('input[type="search"]') && e.target.value) return;
+    if (open.querySelector('.menu.is-open, .psel.is-open, .osel.is-open, .ksel.is-open')) return;
+    if (document.querySelector('.dpick__pop:not([hidden])')) return;
+    e.preventDefault();
+    closeDrawer(open.id);
+  }, true);
   // Shadow on the frozen column once the table is scrolled sideways, so it reads as "fixed" and not as cut off.
   wrap.addEventListener('scroll', () => {
     wrap.classList.toggle('is-scrolled', wrap.scrollLeft > 0);
@@ -3077,6 +3166,8 @@ export function mountList(cfg) {
       activateView(open.dataset.openView);
       return;
     }
+    const moreView = e.target.closest('[data-more-view]');
+    if (moreView) { closeMenus(); activateView(moreView.dataset.moreView); return; } // a folded tab, from «Más ▾»
     const tab = e.target.closest('button.views__tab[data-view]');
     if (tab && tab.dataset.view !== state.viewId) {
       if (isDirty() && !window.confirm('Tienes cambios sin guardar en esta vista. ¿Cambiar de vista y descartarlos?')) return;

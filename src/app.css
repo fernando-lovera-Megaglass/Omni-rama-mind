@@ -836,11 +836,34 @@ h1 {
   overflow: visible;
 }
 
+/* Una sola fila siempre (Paquete C, hallazgo 2): las pestañas que no caben se pliegan en «Más ▾» (fitViews() de
+   src/list.js, medido por ancho); nunca se envuelven ni se aprietan. */
 .views__tabs {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  flex: 1 1 auto;
+  min-width: 0;
   align-items: flex-end;
   gap: var(--sp-2);
+}
+
+.views__tabwrap[hidden] {
+  display: none;
+}
+
+.views__more {
+  flex: none;
+}
+
+.views__more[hidden] {
+  display: none;
+}
+
+.views__more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: 0 var(--sp-10);
 }
 
 .views__tabwrap {
@@ -1100,6 +1123,7 @@ h1 {
 }
 
 .views__all {
+  flex: none;
   padding: 0 var(--sp-8) 12px;
   white-space: nowrap;
 }
@@ -3965,6 +3989,7 @@ h1 {
   display: inline-flex;
   align-items: center;
   gap: var(--sp-8);
+  flex: none; /* en una sola línea a cualquier ancho: el buscador cede, el botón nunca se apila (Paquete C, hallazgo 1) */
   height: 36px;
   padding: 0 var(--sp-10);
   border: 0;
@@ -3972,6 +3997,7 @@ h1 {
   background: transparent;
   color: var(--c-text);
   font-weight: 400;
+  white-space: nowrap;
 }
 
 .topbar__assistant:hover {
@@ -5114,14 +5140,43 @@ td.cell--hl .cell__pen {
   display: none;
 }
 
+/* Columnas del tablero (Paquete C, hallazgo 5): todas del MISMO ancho fijo (324px), que el contenido no puede estirar
+   (el mínimo automático de un ítem flex es su contenido: por eso width / min / max explícitos y min-width: 0 en los
+   hijos); el nombre de la etapa recorta con puntos suspensivos (título completo en title) y, con desplazamiento,
+   siempre asoma una porción de la columna siguiente. */
 .kcol {
   flex: 0 0 324px;
+  width: 324px;
+  min-width: 324px;
+  max-width: 324px;
   background: var(--c-soft);
   border-radius: var(--r-md);
   display: flex;
   flex-direction: column;
   max-height: calc(100vh - 330px);
   min-height: 320px;
+}
+
+.kcol > * {
+  min-width: 0;
+}
+
+.kcol__sum {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kcard {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.kcard__lines,
+.kcard__sub {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .kcol.is-over {
@@ -5226,6 +5281,9 @@ td.cell--hl .cell__pen {
 /* Collapsed stage: a narrow strip with the name written downwards */
 .kcol--collapsed {
   flex: 0 0 52px;
+  width: 52px;
+  min-width: 52px;
+  max-width: 52px;
   min-height: 320px;
   align-items: stretch;
   cursor: pointer;
@@ -14347,10 +14405,6 @@ a.is-done {
   .coled__groups,
   .coled__selected {
     max-height: 40vh;
-  }
-
-  .views {
-    flex-wrap: wrap;
   }
 
   .views__all {

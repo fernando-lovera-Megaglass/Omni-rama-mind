@@ -2591,10 +2591,10 @@
     {
       "id": "gap-ui-topbar-asistente-envuelve-1280",
       "lane": "claude",
-      "status": "backlog",
+      "status": "review",
       "createdAt": "2026-11-23T00:35:29-06:00",
       "instruction": "TEXTO APILADO EN LA BARRA SUPERIOR A 1280px (afecta a TODAS las pantallas: Contactos, Empresas, Negocios, Tickets, Integración de datos, etc.). El botón «✦ Asistente de Omni» de la barra superior (src/shell.js ~línea 204, clase .topbar__assistant en src/app.css ~línea 3690) se rompe en dos líneas («Asistente de / Omni») a 1280px: el botón no tiene white-space:nowrap y la buscadora .topbar__search (flex: 0 1 480px) le roba el espacio; la barra de 56px (--topbar-h) queda con el texto apilado y desalineado. A 1440px se ve bien. Verificado con Playwright en modo demo: contacts, tickets, deals y data a 1280 muestran el botón en dos líneas. Componente raíz: .topbar__assistant en src/app.css (UN solo fix para toda la app). Cómo debe verse: como HubSpot, el botón del asistente en una sola línea a cualquier ancho: añade white-space:nowrap y flex-shrink:0 al botón (o reduce el flex-basis de la buscadora antes de romper el botón). Aplica la regla 3 de DESIGN.md (anchos de prueba obligatorios 1440/1280). Criterio de aceptación: captura antes/después con Playwright junto a la referencia de docs/referencia-hubspot/ (si existe la pantalla), sin texto encimado/cortado/apretado a 1440px y 1280px, botones funcionando y `npx playwright test` en verde; evidencia en docs/evidencia/<id>/ y status \"review\" al terminar. No despliegues nada a producción; solo código local.",
-      "note": "En espera de decisión del usuario (régimen 23-nov: la UI solo se cambia a petición)."
+      "note": "En espera de decisión del usuario (régimen 23-nov: la UI solo se cambia a petición). | Encolado en Paquete C (14-dic-2026)."
     },
     {
       "id": "gap-ui-ficha-resumen-derecho-roto",
@@ -2663,10 +2663,10 @@
     {
       "id": "gap-ui-vistas-tabs-segunda-fila",
       "lane": "claude",
-      "status": "backlog",
+      "status": "review",
       "createdAt": "2026-11-23T02:05:00-06:00",
       "instruction": "LA BARRA DE VISTAS SE ROMPE EN DOS FILAS (las 4 listas: Contactos, Empresas, Negocios, Tickets; verificado con Playwright a 1440px y a 1280px). Con las vistas guardadas reales de la cuenta (p. ej. Contactos: «Todos los contactos», «Mis contactos», «Contactos sin asignar», «Creados este mes», «Contactos trabajados», «50 TOP Glaziers», «Glaziers Florida», «Glaziers Arizona») las pestañas se reparten en DOS filas apiladas y el botón «+» y el enlace «Todas las vistas» caen a la segunda fila — en HubSpot la barra de vistas es SIEMPRE una sola fila: las pestañas que no caben se pliegan en un desplegable «Más ▾» al final (mismo patrón que ya resolviste para las pestañas de la ficha en fitTabs() de src/record.js ~línea 1057). Causa raíz: `.views__tabs { display:flex; flex-wrap: wrap; }` en src/app.css ~línea 840 y el refuerzo `.views { flex-wrap: wrap; }` de la media query ~línea 13943 — quita el wrap y añade el plegado en «Más» medido por ancho (renderViews de src/list.js ~línea 1071), sin cortar ni apretar ninguna pestaña. DESIGN.md §3 reglas 1 y 3. Criterio de aceptación: captura antes/después con Playwright junto a la referencia de docs/referencia-hubspot/ si existe, sin texto encimado/cortado/apretado a 1440px y 1280px, botones funcionando de verdad y `npx playwright test` en verde. Deja la tarea en \"review\" con evidencia en docs/evidencia/<id>/. No despliegues nada a producción; solo código local.",
-      "note": "En espera de decisión del usuario (régimen 23-nov: la UI solo se cambia a petición)."
+      "note": "En espera de decisión del usuario (régimen 23-nov: la UI solo se cambia a petición). | Encolado en Paquete C (14-dic-2026)."
     },
     {
       "id": "gap-ui-playbooks-guias-falsas",
@@ -2743,10 +2743,10 @@
     {
       "id": "gap-ui-listas-tabla-desborda-defecto",
       "lane": "claude",
-      "status": "backlog",
+      "status": "review",
       "createdAt": "2026-11-23T04:32:00-06:00",
       "instruction": "LAS TABLAS DE LISTA DESBORDAN 350-600px CON LAS COLUMNAS POR DEFECTO (Contactos, Empresas, Negocios, Tickets y Tareas; medido con Playwright en modo demo, 23-nov): a 1440px el contenedor (.table-wrap) mide 1302px pero la tabla mide 1662px en Contactos, 1762px en Negocios y 1912px en Tareas; a 1280px Tickets mide 1722px contra un contenedor de 1142px. Consecuencia: con la configuración de fábrica, 1-3 columnas predeterminadas quedan FUERA de pantalla tras un scroll horizontal invisible en macOS (en Contactos a 1280px la última cabecera queda cercenada en el borde y los valores de «Estado del lead» se reducen a una letra: «N», «S», «C»). En HubSpot las columnas predeterminadas caben a la vista a 1440px y 1280px; el scroll horizontal solo aparece cuando el usuario AÑADE columnas. Causa raíz: anchos fijos en píxeles que nunca se encogen — naturalWidth()/widthOf()/fitColumns() de src/list.js (~líneas 215-243: primera columna 280px, email 270, empresa 240, propietario 220, teléfono 200, resto 190) + .table--fixed de src/app.css (~línea 7630); fitColumns() solo ESTIRA la última columna cuando sobra espacio, jamás reduce. Corrección en el componente raíz (src/list.js): cuando la suma de anchos supere el contenedor, reducir las columnas proporcionalmente hasta un mínimo por tipo (ya existe MIN_W=80) con text-overflow: ellipsis y title con el valor completo, antes de activar el scroll; el scroll (con las columnas pegajosas de .table-wrap.is-overflowing, que funcionan bien) queda reservado para cuando el usuario añade columnas desde «Editar columnas». UN solo fix para las cinco listas. DESIGN.md §3 reglas 1 y 3. Criterio de aceptación: captura antes/después con Playwright junto a la referencia de docs/referencia-hubspot/ si existe, sin texto encimado/cortado/apretado a 1440px y 1280px, botones funcionando de verdad y `npx playwright test` en verde. Deja la tarea en \"review\" con evidencia en docs/evidencia/<id>/. No despliegues nada a producción; solo código local.",
-      "note": "En espera de decisión del usuario (régimen 23-nov: la UI solo se cambia a petición)."
+      "note": "En espera de decisión del usuario (régimen 23-nov: la UI solo se cambia a petición). | Encolado en Paquete C (14-dic-2026)."
     },
     {
       "id": "gap-ui-editor-layout-columna-central-1440",
@@ -2759,18 +2759,18 @@
     {
       "id": "gap-ui-drawers-sin-escape",
       "lane": "claude",
-      "status": "backlog",
+      "status": "review",
       "createdAt": "2026-11-23T04:32:00-06:00",
       "instruction": "LOS DIÁLOGOS DE LAS LISTAS NO SE CIERRAN CON Escape (Contactos, Empresas, Negocios, Tickets, Tareas; verificado con Playwright: abrir «Editar columnas» en Contactos, pulsar Escape → #columns-drawer conserva .is-open y sigue interceptando los clics de la página). openDrawer()/closeDrawer() de src/list.js (~líneas 2423-2439) solo cierran con la X, con «Cancelar» o con clic en el overlay; ningún .drawer de la lista tiene keydown para Escape. Afecta a #columns-drawer (Editar columnas, ~línea 625), #view-dialog (Crear vista, ~700), #allviews-drawer (Todas las vistas, ~723), #colinfo-dialog (Información de la columna, ~745) y #adv-drawer (Filtros avanzados). En HubSpot todo diálogo modal se cierra con Escape. Corrección en el componente raíz: un keydown global que cierre el .drawer.is-open visible al pulsar Escape, respetando la excepción ya implementada en el panel de vista previa (Escape primero cancela la edición inline en curso, src/list.js ~línea 2360) y sin interferir con el panel de vista previa ni los menús. DESIGN.md §2 (componentes «Panel lateral» .drawer y «Modal» .bmodal) y §3 regla 2. Criterio de aceptación: captura antes/después con Playwright junto a la referencia de docs/referencia-hubspot/ si existe, sin texto encimado/cortado/apretado a 1440px y 1280px, botones funcionando de verdad y `npx playwright test` en verde. Deja la tarea en \"review\" con evidencia en docs/evidencia/<id>/. No despliegues nada a producción; solo código local.",
-      "note": "En espera de decisión del usuario (régimen 23-nov: la UI solo se cambia a petición)."
+      "note": "En espera de decisión del usuario (régimen 23-nov: la UI solo se cambia a petición). | Encolado en Paquete C (14-dic-2026)."
     },
     {
       "id": "gap-ui-kanban-columnas-elasticas",
       "lane": "claude",
-      "status": "backlog",
+      "status": "review",
       "createdAt": "2026-11-23T04:32:00-06:00",
       "instruction": "LAS COLUMNAS DEL TABLERO TIENEN ANCHO ELÁSTICO Y ESCONDEN ETAPAS (Negocios y Tickets, vista de tablero; medido con Playwright en Negocios: 7 columnas de 324 a 433px cada una, 2560px en total contra 1302px visibles a 1440px y 1142px a 1280px). La base es .kcol { flex: 0 0 324px } (src/app.css ~línea 4821), pero el mínimo automático de los ítems flex (min-width:auto = min-content) deja que el contenido estire cada columna: en la misma fila «Proyecto en Cotización por parte del cliente» mide 433px y otra 324px, y a 1280px solo se ven 3 de las 7 etapas sin señal de que hay más (scroll invisible en macOS; a 1440px apenas asoma la cuarta). En HubSpot todas las columnas del tablero tienen el MISMO ancho fijo (~272px), el nombre de la etapa se trunca con elipsis y siempre asoma una porción de la siguiente columna como affordance de scroll. Corrección en el componente raíz .kcol (src/app.css): ancho uniforme garantizado (width/min/max coherentes y min-width:0 en los hijos para que el elipsis de .kcol__head h2 funcione — revisar también .kcol__sum y el contenido de las tarjetas), igual para el tablero de Tickets, y verificar que siempre «asome» la siguiente columna cuando haya overflow. DESIGN.md §3 reglas 1 y 3. Criterio de aceptación: captura antes/después con Playwright junto a la referencia de docs/referencia-hubspot/ si existe, sin texto encimado/cortado/apretado a 1440px y 1280px, botones funcionando de verdad y `npx playwright test` en verde. Deja la tarea en \"review\" con evidencia en docs/evidencia/<id>/. No despliegues nada a producción; solo código local.",
-      "note": "En espera de decisión del usuario (régimen 23-nov: la UI solo se cambia a petición)."
+      "note": "En espera de decisión del usuario (régimen 23-nov: la UI solo se cambia a petición). | Encolado en Paquete C (14-dic-2026)."
     },
     {
       "id": "gap-ui-importacion-dropzone-sin-archivo",
