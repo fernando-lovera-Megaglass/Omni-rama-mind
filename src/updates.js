@@ -1,0 +1,79 @@
+// «Novedades de Omni» (menú Ayuda de la barra superior; pedido del usuario, 15-dic-2026).
+// Solo las actualizaciones de nuestro equipo: se agregan aquí, la más reciente PRIMERO, con cada cambio que se
+// sube. Cada una dice qué cambió, quién lo hizo y cuándo. Cada usuario ve un contador en el icono «?» con las
+// que aún no ha abierto; se ponen en cero al abrir las novedades (marca por usuario en este navegador).
+//   id:    único y estable (fecha + tema), nunca se reutiliza
+//   date:  AAAA-MM-DD
+//   title: una línea, en lenguaje de usuario
+//   text:  qué cambia para la persona que usa Omni
+//   by:    quién lo hizo
+export const UPDATES = [
+  {
+    id: '2026-12-15-avisos-negocios',
+    date: '2026-12-15',
+    title: 'Avisos automáticos de tus negocios y «Contacto sin trabajar»',
+    text: 'Una vez al día, la campana te avisa de tus negocios que cierran en menos de 30 días sin actividad en 15 días ni nada programado, de los que tienen la fecha de cierre atrasada y de los que no tienen contacto o empresa asociados. Además, la propiedad «Sin trabajar» de los contactos ya se calcula: es «Sí» si el contacto no tiene propietario o no se le ha llamado, escrito ni visitado desde que se le asignó.',
+    by: 'Orlando Genaro Flores',
+  },
+  {
+    id: '2026-12-15-cotizaciones-easyglass',
+    date: '2026-12-15',
+    title: 'Cotizaciones reales de EasyGlass en el correo',
+    text: 'El menú «Cotizaciones» del correo ya no muestra ejemplos: busca en EasyGlass las cotizaciones de la empresa del destinatario y, al elegir una, pone en el correo su folio, proyecto, cliente, importe y fecha. Si EasyGlass todavía no está conectado, el menú lo avisa.',
+    by: 'Orlando Genaro Flores',
+  },
+  {
+    id: '2026-12-15-acceso-pipelines-segmentos',
+    date: '2026-12-15',
+    title: 'El acceso a pipelines y segmentos ya se respeta',
+    text: 'Si un pipeline de negocios está asignado a ciertos usuarios o equipos, los demás ya no lo ven al elegir pipeline en el tablero, al crear un negocio ni al cambiarlo de pipeline (sus negocios siguen en la tabla). Los segmentos con «Solo yo» o «Equipos concretos» en la pestaña Acceso ya no aparecen ni se pueden editar por quien no tiene permiso. Los administradores ven todo.',
+    by: 'Orlando Genaro Flores',
+  },
+  {
+    id: '2026-12-15-importacion-propiedades',
+    date: '2026-12-15',
+    title: 'Importación más fiel y propiedades protegidas',
+    text: 'Al importar, el «ID de registro» siempre manda sobre el correo o el dominio, la «Zona horaria» elegida se aplica a las fechas con hora y la «Base legal» queda guardada en cada contacto. En Configuración ya no se puede archivar ni eliminar una propiedad que usan segmentos o workflows (ni eliminar una con valores), y no se puede borrar una etapa de negocios que tiene negocios.',
+    by: 'Orlando Genaro Flores',
+  },
+  {
+    id: '2026-12-15-reglas-manuales',
+    date: '2026-12-15',
+    title: 'Las reglas de negocios y tickets ahora se cumplen siempre',
+    text: '«Exigir un contacto o una empresa asociados» ya no deja crear ni desasociar sin asociación. «Notificar al propietario» apagado ya no avisa. Las reglas de los pipelines de tickets se aplican desde la ficha, la tabla y los flujos, no solo en el tablero, y la edición masiva de etapa se bloquea si el pipeline tiene reglas. Un negocio o ticket cerrado se puede reabrir. El dominio de las empresas se guarda limpio.',
+    by: 'Orlando Genaro Flores',
+  },
+  {
+    id: '2026-12-15-novedades',
+    date: '2026-12-15',
+    title: 'Novedades de Omni en el menú de Ayuda',
+    text: 'Aquí verás cada actualización que hacemos en Omni, quién la hizo y cuándo. El número sobre el icono «?» indica cuántas no has visto.',
+    by: 'Orlando Genaro Flores',
+  },
+  {
+    id: '2026-12-15-ajustes-objetos',
+    date: '2026-12-15',
+    title: 'Los ajustes de Configuración › Objetos ya se aplican',
+    text: 'Apagar «Crear y asociar empresas con contactos», la empresa automática de los tickets, el color de etapas de negocios o la vista por defecto de las listas ahora sí tiene efecto para todo el equipo.',
+    by: 'Orlando Genaro Flores',
+  },
+];
+
+const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+export const updateDate = (iso) => {
+  const [y, m, d] = String(iso || '').split('-').map(Number);
+  return y && m && d ? `${d} ${MONTHS[m - 1]} ${y}` : '';
+};
+
+// Lo visto se guarda por usuario: la lista de ids abiertos (así una novedad agregada con fecha anterior también cuenta).
+const seenKey = (userId) => `omni:updates:seen:${userId || 'demo'}`;
+export function seenIds(userId, storage = globalThis.localStorage) {
+  try { const v = JSON.parse(storage.getItem(seenKey(userId))); return Array.isArray(v) ? v : []; } catch { return []; }
+}
+export function unseenUpdates(userId, list = UPDATES, storage = globalThis.localStorage) {
+  const seen = new Set(seenIds(userId, storage));
+  return list.filter((u) => !seen.has(u.id));
+}
+export function markUpdatesSeen(userId, list = UPDATES, storage = globalThis.localStorage) {
+  try { storage.setItem(seenKey(userId), JSON.stringify(list.map((u) => u.id))); } catch { /* Storage may be disabled or full. */ }
+}

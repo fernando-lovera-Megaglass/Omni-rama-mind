@@ -1,0 +1,256 @@
+- generic [active] [ref=f4e1]:
+  - complementary [ref=f4e2]:
+    - link "Omni · Inicio" [ref=f4e3] [cursor=pointer]:
+      - /url: ../
+    - navigation "Principal" [ref=f4e5]:
+      - link "Marcadores" [ref=f4e6] [cursor=pointer]:
+        - /url: "#"
+      - link "Espacios" [ref=f4e11] [cursor=pointer]:
+        - /url: ../reports/
+      - link "CRM 2 sin leer" [ref=f4e15] [cursor=pointer]:
+        - /url: ../contacts/
+        - generic [ref=f4e17]: CRM
+        - generic "2 sin leer" [ref=f4e18]: "2"
+      - link "Marketing" [ref=f4e20] [cursor=pointer]:
+        - /url: ../marketing/email/
+      - link "Contenido" [ref=f4e24] [cursor=pointer]:
+        - /url: "#"
+      - link "Comercio" [ref=f4e28] [cursor=pointer]:
+        - /url: "#"
+      - link "Ventas" [ref=f4e32] [cursor=pointer]:
+        - /url: ../deals/
+      - link "Servicio" [ref=f4e36] [cursor=pointer]:
+        - /url: ../tickets/
+      - link "Automatizaciones" [ref=f4e40] [cursor=pointer]:
+        - /url: ../automation/
+      - link "Informes" [ref=f4e44] [cursor=pointer]:
+        - /url: ../reports/
+      - link "Gestión de datos" [ref=f4e48] [cursor=pointer]:
+        - /url: ../data/
+      - link "Biblioteca" [ref=f4e52] [cursor=pointer]:
+        - /url: ../templates/
+    - navigation "Más" [ref=f4e55]:
+      - link "Copilot" [ref=f4e57] [cursor=pointer]:
+        - /url: "#"
+      - link "Marketplace" [ref=f4e61] [cursor=pointer]:
+        - /url: "#"
+      - button "Expandir navegación" [ref=f4e64] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f4e65]: ›
+  - generic [ref=f4e66]:
+    - banner [ref=f4e67]:
+      - combobox "Buscar en Omni" [ref=f4e69]
+      - button "✦ Asistente de Omni" [ref=f4e71] [cursor=pointer]:
+        - generic [ref=f4e72]: ✦
+        - text: Asistente de Omni
+      - generic [ref=f4e73]:
+        - button "Mejorar" [ref=f4e74] [cursor=pointer]
+        - button "Crear" [ref=f4e77] [cursor=pointer]
+        - button "Llamadas" [ref=f4e79] [cursor=pointer]
+        - button "Marketplace" [ref=f4e81] [cursor=pointer]
+        - button "Notificaciones" [ref=f4e84] [cursor=pointer]:
+          - generic [ref=f4e86]: "2"
+        - button "Ayuda" [ref=f4e88] [cursor=pointer]
+        - button "Cambiar tema" [ref=f4e90] [cursor=pointer]
+        - link "Configuración" [ref=f4e92] [cursor=pointer]:
+          - /url: ../settings/
+        - button "M Megaglass" [ref=f4e96] [cursor=pointer]:
+          - generic [ref=f4e97]: M
+          - generic [ref=f4e98]: Megaglass
+    - main [ref=f4e100]:
+      - generic [ref=f4e240]:
+        - navigation "Configuración" [ref=f4e241]:
+          - generic [ref=f4e242]:
+            - link "‹ Volver" [ref=f4e243] [cursor=pointer]:
+              - /url: ../contacts/
+            - button "Contraer menú" [expanded] [ref=f4e244] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f4e245]: ‹
+          - searchbox "Buscar en la configuración" [ref=f4e247]
+          - generic [ref=f4e249]:
+            - generic [ref=f4e250]: Tus preferencias
+            - link "General" [ref=f4e251] [cursor=pointer]:
+              - /url: "#prefs-general"
+            - link "Notificaciones" [ref=f4e252] [cursor=pointer]:
+              - /url: "#prefs-notif"
+          - generic [ref=f4e253]:
+            - generic [ref=f4e254]: Gestión de la organización
+            - link "Múltiples cuentas" [ref=f4e255] [cursor=pointer]:
+              - /url: "#org-accounts"
+            - link "Copia de recursos" [ref=f4e256] [cursor=pointer]:
+              - /url: "#org-copy"
+          - generic [ref=f4e257]:
+            - generic [ref=f4e258]: Gestión de cuentas
+            - link "Valores predeterminados de la cuenta" [ref=f4e259] [cursor=pointer]:
+              - /url: "#account-defaults"
+            - link "Cuenta y facturación ↗" [ref=f4e260] [cursor=pointer]:
+              - /url: "#account-billing"
+            - link "Registro de auditoría" [ref=f4e261] [cursor=pointer]:
+              - /url: "#data-audit"
+            - link "Usuarios y equipos" [ref=f4e262] [cursor=pointer]:
+              - /url: "#account-users"
+            - link "Actualizaciones de productos ↗" [ref=f4e263] [cursor=pointer]:
+              - /url: "#account-updates"
+            - button "Integraciones ⌄" [ref=f4e265] [cursor=pointer]:
+              - text: Integraciones
+              - generic [ref=f4e266]: ⌄
+            - link "Descargas del mercado" [ref=f4e267] [cursor=pointer]:
+              - /url: "#account-marketplace"
+            - button "Seguimiento y analíticas ⌄" [ref=f4e269] [cursor=pointer]:
+              - text: Seguimiento y analíticas
+              - generic [ref=f4e270]: ⌄
+            - link "Privacidad y consentimiento" [ref=f4e271] [cursor=pointer]:
+              - /url: "#account-privacy"
+            - link "Seguridad" [ref=f4e272] [cursor=pointer]:
+              - /url: "#account-security"
+            - link "IA" [ref=f4e273] [cursor=pointer]:
+              - /url: "#account-ai"
+            - link "Cuenta de pagos" [ref=f4e274] [cursor=pointer]:
+              - /url: "#account-payments"
+          - generic [ref=f4e275]:
+            - generic [ref=f4e276]: Gestión de datos
+            - link "Objetos" [ref=f4e277] [cursor=pointer]:
+              - /url: "#data-objects"
+            - link "Propiedades" [ref=f4e278] [cursor=pointer]:
+              - /url: "#data-properties"
+            - link "Importar y exportar" [ref=f4e279] [cursor=pointer]:
+              - /url: "#data-import"
+            - link "Calidad de los datos" [ref=f4e280] [cursor=pointer]:
+              - /url: "#data-quality"
+            - link "Enriquecimiento de datos" [ref=f4e281] [cursor=pointer]:
+              - /url: "#data-enrich"
+            - link "Sincronización de datos" [ref=f4e282] [cursor=pointer]:
+              - /url: "#data-sync"
+          - generic [ref=f4e283]:
+            - generic [ref=f4e284]: Herramientas
+            - button "Marketing ⌄" [ref=f4e286] [cursor=pointer]:
+              - text: Marketing
+              - generic [ref=f4e287]: ⌄
+            - button "Contenido ⌄" [ref=f4e289] [cursor=pointer]:
+              - text: Contenido
+              - generic [ref=f4e290]: ⌄
+            - button "Ventas ⌄" [ref=f4e292] [cursor=pointer]:
+              - text: Ventas
+              - generic [ref=f4e293]: ⌄
+            - button "Servicio ⌄" [ref=f4e295] [cursor=pointer]:
+              - text: Servicio
+              - generic [ref=f4e296]: ⌄
+            - button "Bandeja de entrada ⌄" [ref=f4e298] [cursor=pointer]:
+              - text: Bandeja de entrada
+              - generic [ref=f4e299]: ⌄
+            - link "Llamadas" [ref=f4e300] [cursor=pointer]:
+              - /url: "#tools-calling"
+            - link "Pagos" [ref=f4e301] [cursor=pointer]:
+              - /url: "#tools-payments"
+        - generic [ref=f4e302]:
+          - generic [ref=f4e303]:
+            - heading "Usuarios y equipos" [level=2] [ref=f4e304]
+            - button "Invitar usuario" [ref=f4e306] [cursor=pointer]
+          - paragraph [ref=f4e307]: Invita por correo a quien deba entrar en Omni (solo los correos invitados pueden crear cuenta) y organiza al equipo en equipos y licencias.
+          - generic [ref=f4e309]:
+            - button "Usuarios" [ref=f4e310] [cursor=pointer]
+            - button "Invitaciones (0)" [ref=f4e311] [cursor=pointer]
+            - button "Licencias" [ref=f4e312] [cursor=pointer]
+            - button "Equipos (8)" [ref=f4e313] [cursor=pointer]
+            - button "Conjuntos de permisos (1)" [ref=f4e314] [cursor=pointer]
+          - generic [ref=f4e315]:
+            - paragraph [ref=f4e316]: Roles, equipos y preferencias se administran localmente en este navegador.
+            - generic "Vistas de usuarios" [ref=f4e317]:
+              - button "Todos" [pressed] [ref=f4e318] [cursor=pointer]
+              - button "Activos" [ref=f4e319] [cursor=pointer]
+              - button "Invitación pendiente" [ref=f4e320] [cursor=pointer]
+              - button "Desactivados" [ref=f4e321] [cursor=pointer]
+            - generic [ref=f4e322]:
+              - button "Rol" [ref=f4e324] [cursor=pointer]
+              - button "Equipos" [ref=f4e327] [cursor=pointer]
+              - button "Último acceso" [ref=f4e330] [cursor=pointer]
+              - button "Estado" [ref=f4e333] [cursor=pointer]
+            - generic [ref=f4e335]:
+              - searchbox "Buscar usuarios" [ref=f4e337]
+              - generic [ref=f4e339]: 4 usuarios
+            - table [ref=f4e340]:
+              - rowgroup [ref=f4e341]:
+                - row [ref=f4e342]:
+                  - columnheader "Seleccionar todo" [ref=f4e343]:
+                    - checkbox "Seleccionar todo" [ref=f4e344]
+                  - columnheader "Nombre" [ref=f4e345]:
+                    - button "Nombre" [ref=f4e346] [cursor=pointer]: Nombre ↑
+                  - columnheader "Equipos" [ref=f4e347]:
+                    - button "Equipos" [ref=f4e348] [cursor=pointer]: Equipos ⇅
+                  - columnheader "Acceso" [ref=f4e349]:
+                    - button "Acceso" [ref=f4e350] [cursor=pointer]: Acceso ⇅
+                  - columnheader "Licencia" [ref=f4e351]
+                  - columnheader "Último acceso" [ref=f4e352]:
+                    - button "Último acceso" [ref=f4e353] [cursor=pointer]: Último acceso ⇅
+                  - columnheader "Estado" [ref=f4e354]:
+                    - button "Estado" [ref=f4e355] [cursor=pointer]: Estado ⇅
+                  - columnheader "Acciones" [ref=f4e356]
+              - rowgroup [ref=f4e357]:
+                - row [ref=f4e358]:
+                  - cell [ref=f4e359]:
+                    - checkbox "Seleccionar Diego G." [ref=f4e360]
+                  - cell [ref=f4e361]:
+                    - generic [ref=f4e362]:
+                      - generic [aria-hidden] [ref=f4e363]: DG
+                      - generic [ref=f4e364]:
+                        - button "Diego G." [ref=f4e365] [cursor=pointer]
+                        - text: diego.g@megaglass.us
+                  - cell "JFC cargo destino" [ref=f4e366]
+                  - cell "Usuario" [ref=f4e368]
+                  - cell "Licencia principal + Sales Hub" [ref=f4e369]: Licencia principal+ Sales Hub
+                  - cell "--" [ref=f4e370]
+                  - cell "Activo" [ref=f4e371]
+                  - cell [ref=f4e373]:
+                    - button "Acciones" [ref=f4e375] [cursor=pointer]: ⋯
+                - row [ref=f4e376]:
+                  - cell [ref=f4e377]:
+                    - checkbox "Seleccionar Fernando L." [ref=f4e378]
+                  - cell "Fernando L. Superadministrador fernando.l@megaglass.us" [ref=f4e379]:
+                    - generic [ref=f4e380]:
+                      - generic [aria-hidden] [ref=f4e381]: FL
+                      - generic [ref=f4e382]:
+                        - button "Fernando L." [ref=f4e383] [cursor=pointer]
+                        - generic [ref=f4e384]: Superadministrador
+                        - text: fernando.l@megaglass.us
+                  - cell "Acristala" [ref=f4e385]
+                  - cell "Superadministrador" [ref=f4e387]
+                  - cell "Licencia principal + Sales Hub" [ref=f4e388]: Licencia principal+ Sales Hub
+                  - cell "--" [ref=f4e389]
+                  - cell "Activo" [ref=f4e390]
+                  - cell [ref=f4e392]:
+                    - button "Acciones" [ref=f4e394] [cursor=pointer]: ⋯
+                - row [ref=f4e395]:
+                  - cell [ref=f4e396]:
+                    - checkbox "Seleccionar Laura M." [ref=f4e397]
+                  - cell [ref=f4e398]:
+                    - generic [ref=f4e399]:
+                      - generic [aria-hidden] [ref=f4e400]: LM
+                      - generic [ref=f4e401]:
+                        - button "Laura M." [ref=f4e402] [cursor=pointer]
+                        - text: laura.m@megaglass.us
+                  - cell "Acristala" [ref=f4e403]
+                  - cell "Usuario" [ref=f4e405]
+                  - cell "Licencia principal" [ref=f4e406]
+                  - cell "--" [ref=f4e407]
+                  - cell "Activo" [ref=f4e408]
+                  - cell [ref=f4e410]:
+                    - button "Acciones" [ref=f4e412] [cursor=pointer]: ⋯
+                - row [ref=f4e413]:
+                  - cell [ref=f4e414]:
+                    - checkbox "Seleccionar Sofía R." [ref=f4e415]
+                  - cell [ref=f4e416]:
+                    - generic [ref=f4e417]:
+                      - generic [aria-hidden] [ref=f4e418]: SR
+                      - generic [ref=f4e419]:
+                        - button "Sofía R." [ref=f4e420] [cursor=pointer]
+                        - text: sofia.r@megaglass.us
+                  - cell "Gerentes" [ref=f4e421]
+                  - cell "Usuario" [ref=f4e423]
+                  - cell "Licencia principal" [ref=f4e424]
+                  - cell "--" [ref=f4e425]
+                  - cell "Activo" [ref=f4e426]
+                  - cell [ref=f4e428]:
+                    - button "Acciones" [ref=f4e430] [cursor=pointer]: ⋯
+            - navigation "Paginación" [ref=f4e432]:
+              - button "‹ Anterior" [disabled] [ref=f4e433]
+              - button "1" [ref=f4e435] [cursor=pointer]
+              - button "Siguiente ›" [disabled] [ref=f4e436]
+              - button "10 por página" [ref=f4e438] [cursor=pointer]

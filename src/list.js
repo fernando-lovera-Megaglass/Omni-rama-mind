@@ -1,10 +1,11 @@
 import { associationIds, hasAssociation, isMultiAssociation } from './crm-associations.js';
 import { createPreviewActions } from './preview-actions.js';
-import { getSetting, activitiesFor, ensureActivitiesFor } from './data.js';
+import { getSetting, objectSettings, activitiesFor, ensureActivitiesFor } from './data.js';
 import { changeDealStage } from './deal-close.js';
+import { changeTicketStatus, ticketAutomationMessages } from './ticket-rules.js';
 import { pagination, bindPagination } from './pagination.js';
 import { customFieldsHtml } from './create-contact.js';
-import { validatePropertyValues, addHistoryEntry, stagesFor, isClosedStage, addActivity, dealStageLabel } from './data.js';
+import { validatePropertyValues, addHistoryEntry, stagesFor, isClosedStage, addActivity, dealStageLabel, pipelineHasRules } from './data.js';
 import { sensitiveValue } from './property-privacy.js';
 import { propertyEditor } from './property-editor.js';
 import { focusPhoneInput } from './phone.js';
@@ -910,8 +911,8 @@ export function mountList(cfg) {
 
   // ---------- saved views ----------
   const stdId = (key) => `std:${key}`;
-  // The object's settings of Configuración › Objetos (kept in this browser): default view, board count, metrics…
-  const objSettingsOf = () => { try { return JSON.parse(localStorage.getItem(`crm:settings:obj-${cfg.type}`)) || {}; } catch { return {}; } };
+  // The object's settings of Configuración › Objetos (account_settings when signed in): default view, board count, metrics…
+  const objSettingsOf = () => objectSettings(`crm:settings:obj-${cfg.type}`);
   const standardViews = () =>
     cfg.views.map((v) => ({ id: stdId(v.key), name: v.label, standard: true, base: v.key, share: 'all', owner: 'Sistema', updated: null }));
   const allViews = () => [...standardViews(), ...store.custom];
@@ -2257,7 +2258,10 @@ export function mountList(cfg) {
     }
     if (cfg.type === 'deals' && cell.key === 'stage' && !await changeDealStage(r, value)) return;
     if (cell !== editing) return;
-    if (!(cfg.type === 'deals' && cell.key === 'stage')) {
+    if (cfg.type === 'tickets' && cell.key === 'status') {
+      // the ticket pipeline's rules and automation, as on the board
+      try { const done = changeTicketStatus(r, value); ticketAutomationMessages(r, value, done).forEach((m) => toast(m)); } catch (e) { toast(e.message || String(e)); cell = null; render(); return; }
+    } else if (!(cfg.type === 'deals' && cell.key === 'stage')) {
       // a rule of the lifecycle stage (Ajustes) may refuse the change: show why and keep the cell as it was
       try { setField(cfg.type, cell.id, cell.key, value); } catch (e) { toast(e.message || String(e)); cell = null; render(); return; }
     }
@@ -2536,6 +2540,8 @@ export function mountList(cfg) {
     const from = r[key];
     if (cfg.type === 'deals' && key === 'stage') {
       if (!await changeDealStage(r, value)) { render(); return; }
+    } else if (cfg.type === 'tickets' && key === 'status') {
+      try { const done = changeTicketStatus(r, value); ticketAutomationMessages(r, value, done).forEach((m) => toast(m)); } catch (e) { toast(e.message || String(e)); render(); return; }
     } else {
       try { setField(cfg.type, r.id, key, value); } catch (e) { toast(e.message || String(e)); render(); return; }
     }
@@ -3440,6 +3446,12 @@ export function mountList(cfg) {
           const value = p.kind === 'number' ? Number(d.value) : d.value;
           if (props[p.key]?.unique && n > 1 && String(value).trim()) throw new Error(`${p.label}: un valor único no se puede asignar a varios registros.`);
           for (const id of state.selected) await validatePropertyValues(cfg.type, { [p.key]: value }, { id });
+          // Manual de pipelines: «Cuando hay reglas activas, no se permite editar en bloque el pipeline/etapa de los
+          // registros de ese pipeline». Hecho por Orlando Genaro Flores (15-dic-2026).
+          if ((cfg.type === 'deals' || cfg.type === 'tickets') && ['pipeline', 'stage', 'status'].includes(p.key)) {
+            const ruled = [...new Set([...state.selected].map((id) => recordById(id)?.pipeline).filter((name) => pipelineHasRules(cfg.type, name)))];
+            if (ruled.length) throw new Error(`${ruled.length === 1 ? `El pipeline «${ruled[0]}» tiene` : `Los pipelines ${ruled.map((x) => `«${x}»`).join(', ')} tienen`} reglas activas: no se permite editar en bloque el pipeline ni ${cfg.type === 'deals' ? 'la etapa' : 'el estado'}. Cámbialo registro por registro.`);
+          }
           let completed = 0;
           for (const id of [...state.selected]) {
             if (cfg.type === 'deals' && p.key === 'stage') {
@@ -3449,6 +3461,14 @@ export function mountList(cfg) {
                 return false;
               }
               // A cancelled or blocked later move must not hide earlier successes.
+              state.selected.delete(id);
+            } else if (cfg.type === 'tickets' && p.key === 'status') {
+              // required properties of the status may refuse a ticket: the earlier ones stay done
+              try { changeTicketStatus(recordById(id), value); } catch (e) {
+                toast(`${completed ? `Estado actualizado en ${completed} de ${n} tickets. ` : ''}${recordById(id)?.name || 'Ticket'}: ${e.message || e}`);
+                render();
+                return false;
+              }
               state.selected.delete(id);
             } else setField(cfg.type, id, p.key, value);
             completed++;

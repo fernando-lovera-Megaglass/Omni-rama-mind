@@ -1,0 +1,254 @@
+- generic [active] [ref=f2e1]:
+  - complementary [ref=f2e2]:
+    - link "Omni · Inicio" [ref=f2e3] [cursor=pointer]:
+      - /url: ../
+    - navigation "Principal" [ref=f2e5]:
+      - link "Marcadores" [ref=f2e6] [cursor=pointer]:
+        - /url: "#"
+      - link "Espacios" [ref=f2e11] [cursor=pointer]:
+        - /url: ../reports/
+      - link "CRM 2 sin leer" [ref=f2e15] [cursor=pointer]:
+        - /url: ../contacts/
+        - generic [ref=f2e17]: CRM
+        - generic "2 sin leer" [ref=f2e18]: "2"
+      - link "Marketing" [ref=f2e20] [cursor=pointer]:
+        - /url: ../marketing/email/
+      - link "Contenido" [ref=f2e24] [cursor=pointer]:
+        - /url: "#"
+      - link "Comercio" [ref=f2e28] [cursor=pointer]:
+        - /url: "#"
+      - link "Ventas" [ref=f2e32] [cursor=pointer]:
+        - /url: ../deals/
+      - link "Servicio" [ref=f2e36] [cursor=pointer]:
+        - /url: ../tickets/
+      - link "Automatizaciones" [ref=f2e40] [cursor=pointer]:
+        - /url: ../automation/
+      - link "Informes" [ref=f2e44] [cursor=pointer]:
+        - /url: ../reports/
+      - link "Gestión de datos" [ref=f2e48] [cursor=pointer]:
+        - /url: ../data/
+      - link "Biblioteca" [ref=f2e52] [cursor=pointer]:
+        - /url: ../templates/
+    - navigation "Más" [ref=f2e55]:
+      - link "Copilot" [ref=f2e57] [cursor=pointer]:
+        - /url: "#"
+      - link "Marketplace" [ref=f2e61] [cursor=pointer]:
+        - /url: "#"
+      - button "Expandir navegación" [ref=f2e64] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f2e65]: ›
+  - generic [ref=f2e66]:
+    - banner [ref=f2e67]:
+      - combobox "Buscar en Omni" [ref=f2e69]
+      - button "✦ Asistente de Omni" [ref=f2e71] [cursor=pointer]:
+        - generic [ref=f2e72]: ✦
+        - text: Asistente de Omni
+      - generic [ref=f2e73]:
+        - button "Mejorar" [ref=f2e74] [cursor=pointer]
+        - button "Crear" [ref=f2e77] [cursor=pointer]
+        - button "Llamadas" [ref=f2e79] [cursor=pointer]
+        - button "Marketplace" [ref=f2e81] [cursor=pointer]
+        - button "Notificaciones" [ref=f2e84] [cursor=pointer]:
+          - generic [ref=f2e86]: "2"
+        - button "Ayuda" [ref=f2e88] [cursor=pointer]
+        - button "Cambiar tema" [ref=f2e90] [cursor=pointer]
+        - link "Configuración" [ref=f2e92] [cursor=pointer]:
+          - /url: ../settings/
+        - button "M Megaglass" [ref=f2e96] [cursor=pointer]:
+          - generic [ref=f2e97]: M
+          - generic [ref=f2e98]: Megaglass
+    - main [ref=f2e100]:
+      - generic [ref=f2e240]:
+        - navigation "Configuración" [ref=f2e241]:
+          - generic [ref=f2e242]:
+            - link "‹ Volver" [ref=f2e243] [cursor=pointer]:
+              - /url: ../contacts/
+            - button "Contraer menú" [expanded] [ref=f2e244] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f2e245]: ‹
+          - searchbox "Buscar en la configuración" [ref=f2e247]
+          - generic [ref=f2e249]:
+            - generic [ref=f2e250]: Tus preferencias
+            - link "General" [ref=f2e251] [cursor=pointer]:
+              - /url: "#prefs-general"
+            - link "Notificaciones" [ref=f2e252] [cursor=pointer]:
+              - /url: "#prefs-notif"
+          - generic [ref=f2e253]:
+            - generic [ref=f2e254]: Gestión de la organización
+            - link "Múltiples cuentas" [ref=f2e255] [cursor=pointer]:
+              - /url: "#org-accounts"
+            - link "Copia de recursos" [ref=f2e256] [cursor=pointer]:
+              - /url: "#org-copy"
+          - generic [ref=f2e257]:
+            - generic [ref=f2e258]: Gestión de cuentas
+            - link "Valores predeterminados de la cuenta" [ref=f2e259] [cursor=pointer]:
+              - /url: "#account-defaults"
+            - link "Cuenta y facturación ↗" [ref=f2e260] [cursor=pointer]:
+              - /url: "#account-billing"
+            - link "Registro de auditoría" [ref=f2e261] [cursor=pointer]:
+              - /url: "#data-audit"
+            - link "Usuarios y equipos" [ref=f2e262] [cursor=pointer]:
+              - /url: "#account-users"
+            - link "Actualizaciones de productos ↗" [ref=f2e263] [cursor=pointer]:
+              - /url: "#account-updates"
+            - button "Integraciones ⌄" [ref=f2e265] [cursor=pointer]:
+              - text: Integraciones
+              - generic [ref=f2e266]: ⌄
+            - link "Descargas del mercado" [ref=f2e267] [cursor=pointer]:
+              - /url: "#account-marketplace"
+            - button "Seguimiento y analíticas ⌄" [ref=f2e269] [cursor=pointer]:
+              - text: Seguimiento y analíticas
+              - generic [ref=f2e270]: ⌄
+            - link "Privacidad y consentimiento" [ref=f2e271] [cursor=pointer]:
+              - /url: "#account-privacy"
+            - link "Seguridad" [ref=f2e272] [cursor=pointer]:
+              - /url: "#account-security"
+            - link "IA" [ref=f2e273] [cursor=pointer]:
+              - /url: "#account-ai"
+            - link "Cuenta de pagos" [ref=f2e274] [cursor=pointer]:
+              - /url: "#account-payments"
+          - generic [ref=f2e275]:
+            - generic [ref=f2e276]: Gestión de datos
+            - link "Objetos" [ref=f2e277] [cursor=pointer]:
+              - /url: "#data-objects"
+            - link "Propiedades" [ref=f2e278] [cursor=pointer]:
+              - /url: "#data-properties"
+            - link "Importar y exportar" [ref=f2e279] [cursor=pointer]:
+              - /url: "#data-import"
+            - link "Calidad de los datos" [ref=f2e280] [cursor=pointer]:
+              - /url: "#data-quality"
+            - link "Enriquecimiento de datos" [ref=f2e281] [cursor=pointer]:
+              - /url: "#data-enrich"
+            - link "Sincronización de datos" [ref=f2e282] [cursor=pointer]:
+              - /url: "#data-sync"
+          - generic [ref=f2e283]:
+            - generic [ref=f2e284]: Herramientas
+            - button "Marketing ⌄" [ref=f2e286] [cursor=pointer]:
+              - text: Marketing
+              - generic [ref=f2e287]: ⌄
+            - button "Contenido ⌄" [ref=f2e289] [cursor=pointer]:
+              - text: Contenido
+              - generic [ref=f2e290]: ⌄
+            - button "Ventas ⌄" [ref=f2e292] [cursor=pointer]:
+              - text: Ventas
+              - generic [ref=f2e293]: ⌄
+            - button "Servicio ⌄" [ref=f2e295] [cursor=pointer]:
+              - text: Servicio
+              - generic [ref=f2e296]: ⌄
+            - button "Bandeja de entrada ⌄" [ref=f2e298] [cursor=pointer]:
+              - text: Bandeja de entrada
+              - generic [ref=f2e299]: ⌄
+            - link "Llamadas" [ref=f2e300] [cursor=pointer]:
+              - /url: "#tools-calling"
+            - link "Pagos" [ref=f2e301] [cursor=pointer]:
+              - /url: "#tools-payments"
+        - generic [ref=f2e302]:
+          - heading "General" [level=2] [ref=f2e303]
+          - generic [ref=f2e304]:
+            - button "Perfil" [ref=f2e305] [cursor=pointer]
+            - button "Correo" [ref=f2e306] [cursor=pointer]
+            - button "Llamadas" [ref=f2e307] [cursor=pointer]
+            - button "Calendario" [ref=f2e308] [cursor=pointer]
+            - button "Tareas" [ref=f2e309] [cursor=pointer]
+            - button "Actividades" [ref=f2e310] [cursor=pointer]
+            - button "Seguridad" [ref=f2e311] [cursor=pointer]
+            - button "Automatización" [ref=f2e312] [cursor=pointer]
+          - paragraph [ref=f2e313]: Estas preferencias solo se aplican a ti.
+          - separator [ref=f2e314]
+          - heading "Global" [level=3] [ref=f2e315]
+          - paragraph [ref=f2e316]: Esto se aplica a todas las cuentas que tienes.
+          - generic [ref=f2e317]:
+            - generic [ref=f2e318]:
+              - generic [ref=f2e319]: Imagen de perfil
+              - generic [ref=f2e320]:
+                - generic [ref=f2e321] [cursor=pointer]: M
+                - generic [ref=f2e323]:
+                  - button "Subir una imagen" [ref=f2e324] [cursor=pointer]
+                  - button "Usar mi Gravatar" [ref=f2e325] [cursor=pointer]
+              - paragraph [ref=f2e326]: "Se recorta en círculo y se ve en toda la cuenta: menús de propietario, asignaciones, equipos y la barra superior."
+            - generic [ref=f2e327]:
+              - generic [ref=f2e328]: Nombre
+              - textbox "Nombre" [ref=f2e329]
+            - generic [ref=f2e330]:
+              - generic [ref=f2e331]: Apellidos
+              - textbox "Apellidos" [ref=f2e332]
+            - generic [ref=f2e333]:
+              - generic [ref=f2e334]: Idioma ⓘ
+              - combobox "Idioma ⓘ" [ref=f2e335]:
+                - option "Español" [selected]
+                - option "Inglés"
+                - option "Portugués"
+                - option "Francés"
+            - generic [ref=f2e336]:
+              - generic [ref=f2e337]: Formato de hora, fecha y número ⓘ
+              - paragraph [ref=f2e338]: "Formato: 8 de noviembre de 2026, 08/11/2026, 20:11 CST y 1,234.56"
+              - combobox "Formato de hora, fecha y número ⓘ" [ref=f2e339]:
+                - option "México y Centroamérica" [selected]
+                - option "España"
+                - option "Estados Unidos"
+                - option "Colombia"
+            - generic [ref=f2e340]:
+              - generic [ref=f2e341]: Divisa preferida ⓘ
+              - combobox "Divisa preferida ⓘ" [ref=f2e342]:
+                - option "Mexican Peso (MXN) MX$" [selected]
+                - option "Euro (EUR) €"
+                - option "US Dollar (USD) $"
+                - option "Colombian Peso (COP) $"
+            - generic [ref=f2e343]:
+              - generic [ref=f2e344]: Número de teléfono
+              - paragraph [ref=f2e345]:
+                - text: Podríamos usar este número de teléfono para contactarte en referencia a eventos de seguridad. Consulta nuestra política de privacidad para
+                - link "obtener más información ↗" [ref=f2e346] [cursor=pointer]:
+                  - /url: "#"
+              - generic [ref=f2e347]:
+                - combobox "País" [ref=f2e348]:
+                  - option "🇲🇽" [selected]
+                  - option "🇪🇸"
+                  - option "🇺🇸"
+                  - option "🇨🇴"
+                  - option "🇦🇷"
+                  - option "🇨🇱"
+                  - option "🇵🇪"
+                - textbox "Número de teléfono" [ref=f2e349]: +52-
+            - separator [ref=f2e350]
+            - heading "Correo" [level=3] [ref=f2e351]
+            - generic [ref=f2e352]:
+              - generic [ref=f2e353]: Dirección de correo
+              - paragraph [ref=f2e354]: Esta es la dirección con la que inicias sesión y a la que llegan las notificaciones.
+              - generic [ref=f2e355]:
+                - textbox "Dirección de correo" [ref=f2e356]
+                - button "Cambiar dirección de correo" [ref=f2e357] [cursor=pointer]
+            - heading "Contraseña" [level=3] [ref=f2e358]
+            - generic [ref=f2e359]:
+              - paragraph [ref=f2e360]: Te enviaremos un enlace para restablecer tu contraseña.
+              - link "Restablecer contraseña" [ref=f2e361] [cursor=pointer]:
+                - /url: "#prefs-general"
+            - separator [ref=f2e362]
+            - heading "Esta cuenta" [level=3] [ref=f2e363]
+            - paragraph [ref=f2e364]: Esto solo se aplica a la cuenta Megaglass.
+            - generic [ref=f2e365]:
+              - generic [ref=f2e366]: Página de inicio predeterminada ⓘ
+              - paragraph [ref=f2e367]: Elige la página que quieres ver al iniciar sesión.
+              - combobox "Página de inicio predeterminada ⓘ" [ref=f2e368]:
+                - option "Panel de informes" [selected]
+                - option "Contactos"
+                - option "Empresas"
+                - option "Negocios"
+                - option "Tickets"
+                - option "Tareas"
+            - generic [ref=f2e369]:
+              - generic [ref=f2e370]: Tema
+              - combobox "Tema" [ref=f2e371]:
+                - option "Claro"
+                - option "Oscuro"
+                - option "Según el sistema" [selected]
+              - paragraph [ref=f2e372]: Cambia el fondo de toda la app. También puedes usar el icono de luna de la barra superior.
+            - generic [ref=f2e373]:
+              - generic [ref=f2e374]: Zona horaria
+              - combobox "Zona horaria" [ref=f2e375]:
+                - option "(UTC-06:00) Ciudad de México" [selected]
+                - option "(UTC+01:00) Madrid"
+                - option "(UTC-05:00) Bogotá"
+                - option "(UTC-05:00) Nueva York"
+                - option "(UTC-03:00) Buenos Aires"
+            - generic [ref=f2e376]:
+              - button "Guardar" [ref=f2e377] [cursor=pointer]
+              - button "Cancelar" [ref=f2e378] [cursor=pointer]

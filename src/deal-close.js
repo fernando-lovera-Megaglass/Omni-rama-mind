@@ -1,5 +1,6 @@
 // Every interactive deal-stage change goes through this gate and commit.
-import { dealPipelineDefs, isClosedStage, setField, findRecord, allCompanies, addRecord, validatePropertyValues } from './data.js';
+import { dealPipelineDefs, isClosedStage, setField, findRecord, allCompanies, addRecord, validatePropertyValues, dealStageRefusal } from './data.js';
+import { addNotification, recordHref } from './notifications.js';
 import { propertyMap } from './properties.js';
 import { propertyEditor } from './property-editor.js';
 import { toast } from './shell.js';
@@ -15,20 +16,9 @@ const requiredKeys = (d, to) => {
   return [...new Set(keys)];
 };
 const missingKeys = (r, to) => requiredKeys(definition(r), to).filter(key => key === 'amount' ? !(Number(r.amount) > 0) : !String(r[key] ?? '').trim());
-// Structural rules only: missing values are collected in the dialog, never a move refusal.
-export function dealMoveRefusal(r, to) {
-  const d = definition(r);
-  if (!d) return 'No se encontró el pipeline del negocio';
-  const rules = d.rules || {};
-  const keys = d.stages.map(s => s[0]);
-  const i = keys.indexOf(r.stage), j = keys.indexOf(to);
-  if (j < 0) return 'La etapa no pertenece al pipeline del negocio';
-  if (r.stage === to) return null;
-  if (rules.lockClosed && isClosedStage(r.stage)) return `"${d.name}" no permite mover negocios cerrados`;
-  if (rules.noBack && j < i) return `"${d.name}" no permite retroceder de etapa`;
-  if (rules.noSkip && j > i + 1 && !isClosedStage(to)) return `"${d.name}" solo permite avanzar a la etapa siguiente`;
-  return null;
-}
+// Structural rules only: missing values are collected in the dialog, never a move refusal. The rules live in
+// src/data.js (dealStageRefusal) so setField applies them on every path; a closed deal may be reopened.
+export const dealMoveRefusal = (r, to) => dealStageRefusal(r, to);
 
 function fieldFor(key, props) {
   if (key === 'company') return [key, 'Empresa asociada', 'select', [['', 'Seleccionar empresa'], ...allCompanies().map(c => [c.name, c.name])]];
@@ -60,13 +50,17 @@ export async function changeDealStage(record, to) {
     const a = definition(current).automation?.[to];
     const values = { ...patch, stageEnteredAt: now.toISOString(), ...(a?.closeDate ? { closeDate: now.toISOString() } : {}), stage: to };
     await validatePropertyValues('deals', values, { id });
-    for (const [key, value] of Object.entries(values)) setField('deals', id, key, value);
+    for (const [key, value] of Object.entries(values)) setField('deals', id, key, value, { ruleChecked: true });
     const label = definition(current).stages.find(s => s[0] === to)?.[1] || to;
     if (a?.task) {
       addRecord('tasks', { name: `Seguimiento: ${current.name} (${label})`, type: 'Llamada', priority: 'medium', status: 'todo', owner: current.owner, due: new Date(now.getTime() + 2 * 86400000).toISOString(), contact: '', contactId: current.contactId || '', dealId: id, lastActivity: now.toISOString() });
       toast(`Tarea de seguimiento creada para ${current.owner}`);
     }
-    if (a?.notify) toast(`Notificación enviada a ${current.owner}: "${current.name}" ahora está en "${label}"`);
+    // «Enviar una notificación al propietario»: llega de verdad a su campana (antes solo era un aviso en pantalla).
+    if (a?.notify && current.owner && current.owner !== 'Sin asignar') {
+      addNotification({ kind: 'app', to: current.owner, title: `«${current.name}» ahora está en «${label}»`, text: 'Automatización del pipeline de negocios.', href: recordHref('deals', id) });
+      toast(`Notificación enviada a ${current.owner}: "${current.name}" ahora está en "${label}"`);
+    }
     return true;
   };
   try {

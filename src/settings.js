@@ -21,7 +21,7 @@ import { listInvitations, invite, revoke, invitationsEnabled } from './invitatio
 import { currentUser, signInWithOtp, authMessage, authEnabled } from './auth.js';
 import { TEAMS, loadLayout, cardCatalog, loadViewsList, saveViewsList, resetLayout, resetPreview, layoutUpdatedAt, deleteViewLayout, savePreview, renameRecordView } from './layout-defaults.js';
 import { STD_VIEWS, defaultTabs } from './std-views.js';
-import { getViewStore, TRASH_DAYS, userTeam, tzAbbr } from './data.js';
+import { getViewStore, TRASH_DAYS, userTeam, tzAbbr, accessIdentity } from './data.js';
 import { getSignature, setSignature, emailTemplates } from './compose.js';
 import { paneHtml as connectedEmailsPane, mountConnectedEmails } from './connected-emails-ui.js';
 import { paneChannels as paneIbChannels, paneInboxes as paneIbInboxes, paneAvailability as paneIbAvailability, paneSpam as paneIbSpam, mountInboxSettings } from './inbox-settings-ui.js';
@@ -311,6 +311,23 @@ function paneDefaults() {
 // ---------- Usuarios y equipos: Usuarios / Licencias / Equipos / Ajustes preestablecidos ----------
 Object.assign(state, { utab: 'users', uq: '', uFilter: { perm: '', team: '', active: '', status: '' }, uSel: new Set(), uSort: { key: 'name', dir: 1 }, uPage: 1, uSize: 10, tq: '' });
 const ROLES = ['Superadministrador', 'Administrador', 'Usuario', 'Solo lectura'];
+// Manual de propiedades: «no se pueden editar … las que están en uso en registros, segmentos o workflows». Antes de
+// archivar una propiedad se buscan los segmentos (del mismo objeto) y los workflows que la nombran; si hay alguno,
+// no se archiva y se dice cuáles. Los valores de los registros no bloquean: archivar los conserva y se puede
+// restaurar. Hecho por Orlando Genaro Flores (15-dic-2026).
+const mentionsProperty = (value, key) => JSON.stringify(value ?? null).includes(`"${key}"`);
+export async function propertyDependencies(type, key, mods = null) {
+  const [S, W] = mods || await Promise.all([import('./segments-data.js'), import('./workflows-data.js')]);
+  if (W.ready) await W.ready.catch(() => {});
+  const segs = (S.segments() || []).filter((s) => (s.object || 'contacts') === type && mentionsProperty(s.filters, key)).map((s) => `segmento «${s.name}»`);
+  const wfs = (W.workflows() || []).filter((w) => mentionsProperty({ trigger: w.trigger, actions: w.actions, goal: w.goal }, key)).map((w) => `workflow «${w.name}»`);
+  return [...segs, ...wfs];
+}
+export function propertyInUseMessage(type, key, uses, verb = 'archivar', hint = 'Quítala de ahí primero.') {
+  const p = customProperties(type).find((x) => x.key === key);
+  const more = uses.length > 3 ? ` y ${uses.length - 3} más` : '';
+  return `«${p ? p.label : key}» no se puede ${verb}: está en uso (${uses.slice(0, 3).join(', ')}${more}). ${hint}`;
+}
 const SEATS = { core: 'Licencia principal', view: 'Solo lectura', sales: 'Sales Hub', service: 'Service Hub' };
 const SEAT_TOTALS = () => load('crm:seats', { core: 10, view: 5, sales: 5, service: 3 });
 const PERM_AREAS = [['crm', 'CRM', ['Ver contactos y empresas', 'Editar registros', 'Eliminar registros', 'Importar y exportar']], ['marketing', 'Marketing', ['Correos de marketing', 'Formularios', 'Anuncios']], ['sales', 'Ventas', ['Negocios y pipelines', 'Cotizaciones', 'Secuencias']], ['service', 'Servicio', ['Tickets', 'Bandeja de entrada', 'Base de conocimientos']], ['reports', 'Informes', ['Ver paneles', 'Crear y editar informes']], ['account', 'Cuenta', ['Configuración de la cuenta', 'Usuarios y equipos', 'Facturación']]];
@@ -1118,7 +1135,11 @@ function openAccessDrawer(i) {
   modalBody.addEventListener('input', (ev) => { if (ev.target.id === 'acc-q') { q = ev.target.value; paint(); } });
   modalBody.addEventListener('click', (ev) => { const b = ev.target.closest('[data-acc-tab]'); if (b) { tab = b.dataset.accTab; q = ''; paint(); } });
   document.getElementById('acc-save').onclick = () => {
-    p.access = draft.mode === 'all' ? { mode: 'all' } : draft.mode === 'private' ? { mode: 'private', teams: [], users: ['Fernando L.'] } : { mode: 'select', teams: draft.teams, users: draft.users };
+    // With the e-mail of each chosen user (the session is matched by it) and, for «Privado para mí», the person who
+    // saves it (it used to be a fixed «Fernando L.»). Orlando Genaro Flores, 15-dic-2026.
+    const me = accessIdentity();
+    const emailsOf = (names) => names.map((n) => (users().find((u) => u.name === n) || {}).email).filter(Boolean);
+    p.access = draft.mode === 'all' ? { mode: 'all' } : draft.mode === 'private' ? { mode: 'private', teams: [], users: [me.name].filter(Boolean), emails: [me.email].filter(Boolean) } : { mode: 'select', teams: draft.teams, users: draft.users, emails: emailsOf(draft.users) };
     persistPipelines(defs, draft.mode === 'all' ? 'Pipeline disponible para todos' : draft.mode === 'private' ? 'Pipeline privado para ti' : 'Acceso al pipeline guardado');
     closeModal();
     render();
@@ -1955,7 +1976,8 @@ root.addEventListener('click', (e) => {
   const smove = e.target.closest('[data-stage-move]');
   if (smove) { const defs = dealPipelineDefs(); const p = collectPipeline(defs[state.pipeEdit]); const i = Number(smove.dataset.i); const j = i + Number(smove.dataset.stageMove); if (j >= 0 && j < p.stages.length) { [p.stages[i], p.stages[j]] = [p.stages[j], p.stages[i]]; persistPipelines(defs); render(); } return; }
   const srm = e.target.closest('[data-stage-rm]');
-  if (srm) { const defs = dealPipelineDefs(); const p = collectPipeline(defs[state.pipeEdit]); p.stages = p.stages.filter((s) => s[0] !== srm.dataset.stageRm); persistPipelines(defs, 'Etapa eliminada'); render(); return; }
+  // manual de negocios: una etapa solo se elimina si ningún negocio la usa (como ya hacen los estados de tickets)
+  if (srm) { const defs = dealPipelineDefs(); const p = collectPipeline(defs[state.pipeEdit]); if (ALL.deals().some((d) => d.pipeline === p.name && d.stage === srm.dataset.stageRm)) { toast('Esa etapa tiene negocios: muévelos a otra etapa antes de eliminarla'); return; } p.stages = p.stages.filter((s) => s[0] !== srm.dataset.stageRm); persistPipelines(defs, 'Etapa eliminada'); render(); return; }
   const ut = e.target.closest('[data-user-toggle]');
   if (ut) { closeMenus(); const us = userRows(); const u = us[Number(ut.dataset.userToggle)]; u.status = u.status === 'Activo' ? 'Desactivado' : 'Activo'; saveUsers(us); render(); toast(`Usuario ${u.status.toLowerCase()}`); return; }
   // users & teams tabs
@@ -1996,7 +2018,17 @@ root.addEventListener('click', (e) => {
   const psort = e.target.closest('[data-props-sort]');
   if (psort) { const k = psort.dataset.propsSort; state.propsSort = { key: k, dir: state.propsSort.key === k ? -state.propsSort.dir : 1 }; render(); return; }
   const parch = e.target.closest('[data-prop-archive], [data-prop-restore]');
-  if (parch) { closeMenus(); const k = parch.dataset.propArchive || parch.dataset.propRestore; const list = customProperties(state.propsObject); const p = list.find((x) => x.key === k); if (p) { p.archived = Boolean(parch.dataset.propArchive); saveCustomProperties(state.propsObject, list); } render(); toast(parch.dataset.propArchive ? 'Propiedad archivada' : 'Propiedad restaurada'); return; }
+  if (parch) {
+    closeMenus();
+    const k = parch.dataset.propArchive || parch.dataset.propRestore;
+    const type = state.propsObject;
+    const archive = Boolean(parch.dataset.propArchive);
+    const apply = () => { const list = customProperties(type); const p = list.find((x) => x.key === k); if (p) { p.archived = archive; saveCustomProperties(type, list); } render(); toast(archive ? 'Propiedad archivada' : 'Propiedad restaurada'); };
+    if (!archive) { apply(); return; }
+    // manual de propiedades: las que están en uso en segmentos o workflows no se pueden quitar
+    propertyDependencies(type, k).then((uses) => { if (uses.length) toast(propertyInUseMessage(type, k, uses)); else apply(); }, () => apply());
+    return;
+  }
   const pgrm = e.target.closest('[data-propgroup-rm]');
   if (pgrm) { save(`crm:propgroups:${state.propsObject}`, propGroupsStore(state.propsObject).filter((g) => g !== pgrm.dataset.propgroupRm)); render(); toast('Grupo eliminado'); return; }
   const irm = e.target.closest('[data-invite-rm]');
@@ -2034,7 +2066,19 @@ root.addEventListener('click', (e) => {
   const pe = e.target.closest('[data-prop-edit]');
   if (pe) { const p = customProperties(state.propsObject).find((x) => x.key === pe.dataset.propEdit); openModal('Editar propiedad', propertyForm(state.propsObject, p), `<button class="btn btn--primary" type="button" id="prop-save">Guardar</button><button class="btn btn--ghost" type="button" data-close>Cancelar</button>`); enhanceKindSelects(document.getElementById('prop-form')); document.getElementById('prop-save').onclick = () => saveProperty(state.propsObject, p.key); return; }
   const pr = e.target.closest('[data-prop-rm]');
-  if (pr) { if (window.confirm('¿Eliminar esta propiedad personalizada?')) { saveCustomProperties(state.propsObject, customProperties(state.propsObject).filter((x) => x.key !== pr.dataset.propRm)); render(); toast('Propiedad eliminada'); } return; }
+  if (pr) {
+    closeMenus();
+    const type = state.propsObject;
+    const k = pr.dataset.propRm;
+    // manual de propiedades: no se elimina la que está en uso en registros, segmentos o workflows
+    const withValue = (ALL[type] ? ALL[type]() : []).filter((r) => r[k] !== undefined && r[k] !== null && String(r[k]).trim() !== '').length;
+    propertyDependencies(type, k).then((uses) => uses, () => []).then((uses) => {
+      const all = [...(withValue ? [`${withValue} registro${withValue > 1 ? 's' : ''} con valor`] : []), ...uses];
+      if (all.length) { toast(propertyInUseMessage(type, k, all, 'eliminar', uses.length ? 'Quítala de ahí primero.' : 'Archívala para conservar esos valores.')); return; }
+      if (window.confirm('¿Eliminar esta propiedad personalizada?')) { saveCustomProperties(type, customProperties(type).filter((x) => x.key !== k)); render(); toast('Propiedad eliminada'); }
+    });
+    return;
+  }
   const pv = e.target.closest('[data-prop-view]');
   if (pv) { const p = propertyList(state.propsObject).find((x) => x.key === pv.dataset.propView); openModal(p.label, `<dl class="props"><div class="props__row"><dt>Nombre interno</dt><dd>${esc(p.key)}</dd></div><div class="props__row"><dt>Tipo</dt><dd>${esc(KINDS[p.kind] || p.kind)}</dd></div><div class="props__row"><dt>Grupo</dt><dd>${esc(p.group)}</dd></div>${p.options ? `<div class="props__row"><dt>Opciones</dt><dd>${p.options.map(esc).join(', ')}</dd></div>` : ''}<div class="props__row"><dt>Usada en</dt><dd>${ALL[state.propsObject]().filter((r) => r[p.key] !== undefined && r[p.key] !== '').length} registros</dd></div></dl>`, `<button class="btn btn--ghost" type="button" data-close>Cerrar</button>`); return; }
   const act = e.target.closest('[data-act]');
@@ -2152,7 +2196,18 @@ root.addEventListener('click', (e) => {
     download(`propiedades-${state.propsObject}.csv`, csv);
     toast(`${rows.length} propiedades exportadas`);
   }
-  else if (a === 'props-archive-sel') { const list = customProperties(state.propsObject); let n = 0; list.forEach((p) => { if (state.propsSel.has(p.key) && !p.archived) { p.archived = true; n += 1; } }); saveCustomProperties(state.propsObject, list); state.propsSel = new Set(); render(); toast(n ? `${n} propiedad${n > 1 ? 'es' : ''} archivada${n > 1 ? 's' : ''}` : 'Solo se pueden archivar propiedades personalizadas'); }
+  else if (a === 'props-archive-sel') {
+    // las que usan segmentos o workflows se quedan activas (manual de propiedades)
+    const type = state.propsObject;
+    Promise.all([...state.propsSel].map((k) => propertyDependencies(type, k).then((uses) => [k, uses], () => [k, []]))).then((checked) => {
+      const blocked = checked.filter(([, uses]) => uses.length);
+      const list = customProperties(type); let n = 0;
+      list.forEach((p) => { if (state.propsSel.has(p.key) && !p.archived && !blocked.some(([k]) => k === p.key)) { p.archived = true; n += 1; } });
+      saveCustomProperties(type, list); state.propsSel = new Set(); render();
+      const done = n ? `${n} propiedad${n > 1 ? 'es' : ''} archivada${n > 1 ? 's' : ''}` : blocked.length ? '' : 'Solo se pueden archivar propiedades personalizadas';
+      toast([done, ...blocked.map(([k, uses]) => propertyInUseMessage(type, k, uses))].filter(Boolean).join(' · '));
+    });
+  }
   else if (a === 'props-clear-sel') { state.propsSel = new Set(); render(); }
   else if (a === 'company-auto-apply') companyAutoModal();
   else if (a === 'excluded-domains') {

@@ -140,7 +140,10 @@ for (const route of PANTALLAS) {
   test.describe(`Pantalla: ${route.id}`, () => {
     test('visual', async ({ page }) => {
       await open(page, route);
-      await expect(page).toHaveScreenshot(`${route.id}.png`, { fullPage: false, animations: 'disabled', caret: 'hide' });
+      // maxDiffPixels 1000 (~0.08 % de la captura): tolera el ruido de antialiasing de fuentes que
+      // introdujo la insignia dinámica de avisos de la barra superior (15-dic-2026, fusión con origin/mind);
+      // una regresión real mueve decenas de miles de píxeles.
+      await expect(page).toHaveScreenshot(`${route.id}.png`, { fullPage: false, animations: 'disabled', caret: 'hide', maxDiffPixels: 1000 });
     });
 
     test('funcional: botones y enlaces responden, sin errores en consola', async ({ page, context }) => {

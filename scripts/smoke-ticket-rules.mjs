@@ -113,10 +113,23 @@ if (now.status !== closedKey || now.pipeline !== pipe.name) fail(`with owner the
 const task = data.allTasks().find((t) => Number(t.ticketId) === Number(ticket.id));
 if (data.allTasks().length !== tasksBefore + 1 || !task || !task.name.startsWith(`Seguimiento: ${ticket.name}`) || task.owner !== 'Fernando L.' || task.status !== 'todo') fail('automation creates the follow-up task for the owner');
 log(`board: with owner → «${closedLabel}»; task «${task.name}» for ${task.owner}`);
-// noBack: cannot go back to the open status; lockClosed: cannot move closed tickets at all
+// noBack: a closed ticket may be reopened (manual: «sí se puede retroceder desde una etapa Cerrada al reabrir»),
+// but between open statuses it cannot go back; lockClosed: cannot move closed tickets at all
 drag(ticket.id, openKey);
 await wait(40);
-if (data.findRecord('tickets', ticket.id).status !== closedKey || !/retroceder/.test(lastToast())) fail(`noBack refusal: «${lastToast()}»`);
+if (data.findRecord('tickets', ticket.id).status !== openKey) fail(`reopening a closed ticket with noBack: «${lastToast()}»`);
+const opens = pipe.stages.filter((s) => s[2] !== 'closed');
+if (opens.length > 1) {
+  drag(ticket.id, opens[1][0]);
+  await wait(40);
+  if (data.findRecord('tickets', ticket.id).status !== opens[1][0]) fail('forward between open statuses');
+  drag(ticket.id, opens[0][0]);
+  await wait(40);
+  if (data.findRecord('tickets', ticket.id).status !== opens[1][0] || !/retroceder/.test(lastToast())) fail(`noBack refusal: «${lastToast()}»`);
+}
+drag(ticket.id, closedKey);
+await wait(40);
+if (data.findRecord('tickets', ticket.id).status !== closedKey) fail('back to the closed status');
 const defs = data.ticketPipelineDefs(); defs[0].rules = { lockClosed: true }; data.saveTicketPipelineDefs(defs);
 const otherOpen = pipe.stages.filter((s) => s[2] !== 'closed')[1];
 drag(ticket.id, otherOpen ? otherOpen[0] : openKey);

@@ -806,8 +806,13 @@ let teamReady = Promise.resolve('');
 export const viewsLive = () => viewRows !== null;
 export const currentTeam = () => myTeam;
 // The person's team: team_members.team when the account sets it (read at start-up with the rest).
+let myRole = ''; // team_members.role ('admin' | 'member') once read; '' = unknown
 async function fetchMyTeam() {
-  try { const { data: me } = await supabase.from('team_members').select('team').eq('user_id', settingsUserId).maybeSingle(); myTeam = String((me && me.team) || '').trim(); } catch { myTeam = ''; }
+  try {
+    const { data: me } = await supabase.from('team_members').select('team, role').eq('user_id', settingsUserId).maybeSingle();
+    myTeam = String((me && me.team) || '').trim();
+    myRole = String((me && me.role) || '').trim();
+  } catch { myTeam = ''; myRole = ''; }
   return myTeam;
 }
 // The team the record pages and preview panels resolve their team view with (layout-defaults.resolveLayout):
@@ -824,6 +829,50 @@ export function userTeam() {
   return String((me && me.team) || '').trim();
 }
 export const refreshUserTeam = () => (dbLive ? fetchMyTeam() : Promise.resolve(userTeam()));
+// ---------- Acceso a pipelines y segmentos (manuales de negocios y de segmentos; decisión del usuario del
+// 15-dic-2026: en pantalla, con la tabla de miembros de Supabase). Hecho por Orlando Genaro Flores. ----------
+// Quién es la persona: con sesión, su correo y su equipo / rol de team_members (compartidos por toda la cuenta);
+// sin sesión (modo local), el directorio de Configuración › Usuarios y equipos de este navegador.
+const ADMIN_ROLES = ['Superadministrador', 'Administrador'];
+const localDirectory = () => {
+  const stored = read('crm:users', null);
+  return Array.isArray(stored) ? stored : OWNERS.filter((o) => o !== 'Sin asignar').map((o, i) => ({ name: o, email: '', team: TEAMS[i % 3], role: i === 0 ? 'Superadministrador' : 'Usuario' }));
+};
+export function accessIdentity() {
+  const email = String(settingsUserEmail || '').toLowerCase();
+  const dir = localDirectory();
+  const entry = (email && dir.find((u) => u && String(u.email || '').toLowerCase() === email)) || (!email ? dir.find((u) => u && u.name === ACTOR) : null);
+  if (email) return { email, name: entry ? entry.name : '', team: myTeam || String((entry && entry.team) || ''), admin: myRole === 'admin', known: true };
+  return { email: String((entry && entry.email) || '').toLowerCase(), name: entry ? entry.name : ACTOR, team: String((entry && entry.team) || ''), admin: Boolean(entry && ADMIN_ROLES.includes(entry.role)), known: Boolean(entry) };
+}
+const sameEmail = (a, b) => Boolean(a) && String(a).toLowerCase() === String(b || '').toLowerCase();
+// ¿Puede la persona usar este pipeline de negocios? (Configuración › Objetos › Negocios › Pipelines › «Asignar
+// usuarios y equipos»). Como dice esa ventana, restringe el pipeline, no los registros que ya tiene.
+export function pipelineAccessible(def, id = accessIdentity()) {
+  const acc = (def && def.access) || { mode: 'all' };
+  if (!acc.mode || acc.mode === 'all' || id.admin) return true;
+  const users = acc.users || [];
+  const emails = acc.emails || [];
+  if (emails.some((e) => sameEmail(e, id.email)) || (id.name && users.includes(id.name))) return true;
+  return acc.mode !== 'private' && Boolean(id.team) && (acc.teams || []).includes(id.team);
+}
+// Los pipelines que se ofrecen al elegir (tablero, crear negocio, cambiar de pipeline). Si la configuración no deja
+// ninguno a la persona, se ofrecen todos para no romper la pantalla (Configuración lo debe corregir).
+export function accessibleDealPipelines() {
+  const defs = dealPipelineDefs();
+  const mine = defs.filter((d) => pipelineAccessible(d));
+  return (mine.length ? mine : defs).map((d) => d.name);
+}
+// ¿Puede la persona ver / editar este segmento? (pestaña «Acceso» del editor: Todos / Solo yo / Equipos concretos).
+// «Solo yo» es quien lo guardó (access.ownerEmail; los antiguos sin dueño guardado, por el nombre del creador).
+export function segmentAccessible(seg, what = 'view', id = accessIdentity()) {
+  const acc = (seg && seg.access) || {};
+  const mode = acc[what] || 'all';
+  if (mode === 'all' || id.admin) return true;
+  const mine = acc.ownerEmail ? sameEmail(acc.ownerEmail, id.email) : Boolean(id.name) && seg.creator === id.name;
+  if (mine) return true;
+  return mode === 'teams' && Boolean(id.team) && (acc.teams || []).includes(id.team);
+}
 bindLayoutTeam(userTeam);
 const VIEWS_MIGRATED_KEY = 'crm:views:migrated';
 export const viewFromRow = (r, userId = settingsUserId) => ({ ...(r.payload || {}), id: r.id, name: r.name, share: r.share || 'private', owner: r.owner_name || '', ownerId: r.owner_id, teams: Array.isArray(r.teams) ? r.teams : [], updated: r.updated_at ? new Date(r.updated_at).getTime() : Date.now(), mine: r.owner_id === userId });
@@ -934,6 +983,20 @@ export function setField(type, id, field, value, opts = {}) {
   validatePropertyValuesLocal(type, { [field]: value }, id);
   if (type === 'tasks' && field === 'recur') value = normalizeRecur(value); // the editors hand over the freq string
   if (type === 'companies' && field === 'hs_additional_domains') value = normalizeAdditionalDomains(value, findIn(type, id)?.domain);
+  // El dominio se guarda limpio (sin https://, www., ruta ni mayúsculas) para que agrupe a los contactos por
+  // dominio igual al crear que al editar. Un texto que no parece dominio se deja tal cual (lo valida el editor).
+  if (type === 'companies' && field === 'domain') value = cleanCompanyDomain(value);
+  // Reglas del pipeline en cualquier camino que cambie la etapa / el estado (opts.ruleChecked: el llamador ya las revisó).
+  if (type === 'tickets' && field === 'status' && !opts.ruleChecked) {
+    const cur = findIn(type, id);
+    const block = cur && cur.status !== value ? ticketStatusRefusal(cur, cur.status, value) : null;
+    if (block) throw new Error(`${block}.`);
+  }
+  if (type === 'deals' && field === 'stage' && !opts.ruleChecked) {
+    const cur = findIn(type, id);
+    const block = cur && cur.stage !== value ? dealStageRefusal(cur, value) : null;
+    if (block) throw new Error(`${block}.`);
+  }
   if (type === 'companies' && field === 'domain') {
     const enriched = companyDomainEnrichment({ ...findIn(type, id), domain: value });
     for (const [key, next] of Object.entries(enriched)) setField(type, id, key, next, opts);
@@ -1187,7 +1250,7 @@ export const trashPurgedAt = () => Number(localStorage.getItem(PURGED_AT_KEY) ||
 // "Gestionar duplicados": merges `otherIds` into `keepId`. Empty fields of the kept record are filled from
 // the others, everything associated to the others now points to it, and the others go to the trash.
 // Properties the merge never copies between records (identity, dates the app maintains, associations handled below).
-export const MERGE_SKIP = new Set(['id', 'created', 'deletedAt', 'lastActivity', 'lastActivityType', 'company', 'companyId', 'parentCompanyId']);
+export const MERGE_SKIP = new Set(['id', 'created', 'deletedAt', 'lastActivity', 'lastActivityType', 'company', 'companyId', 'parentCompanyId', 'hs_is_unworked', 'hubspot_owner_assigneddate']);
 const mergeEmpty = (v) => v === undefined || v === null || v === '' || v === 'Sin asignar';
 // A catalogue value that is only the sample decoration of augment() (never stored) counts as empty for a merge:
 // it must not be offered as a "conflict" nor protect a gap from a real value of the duplicate.
@@ -1422,6 +1485,7 @@ export function addRecord(type, fields, opts = {}) {
   // A new task without an explicit reminder gets the default one from Ajustes (none for completed ones).
   if (type === 'tasks' && fields && fields.reminderAt === undefined && fields.status !== 'done') fields = { ...fields, reminderAt: reminderFromDue(fields.due) };
   if (type === 'companies' && fields && fields.hs_additional_domains !== undefined) fields = { ...fields, hs_additional_domains: normalizeAdditionalDomains(fields.hs_additional_domains, fields.domain) };
+  if (type === 'companies' && fields && fields.domain !== undefined) fields = { ...fields, domain: cleanCompanyDomain(fields.domain) };
   if (type === 'companies') fields = { ...fields, ...companyDomainEnrichment(fields) };
   validatePropertyValuesLocal(type, fields);
   if (dbLive) {
@@ -1637,7 +1701,7 @@ function afterAdd(type, rec, opts = {}) {
   if (type === 'tasks') recomputeForTask(rec); // «Próxima actividad» of its contact / company / deal
   // A record created for another owner (a task for a colleague, a deal assigned on creation) notifies them too;
   // imports and restores do not (origin other than a manual creation).
-  if (rec.owner && (type === 'tasks' || !opts.origin || opts.origin === 'Creación manual')) { try { notifyAssigned({ type, id: rec.id, name: rec.name || `${rec.first || ''} ${rec.last || ''}`.trim(), owner: rec.owner, previousOwner: '' }); } catch (e) { console.error('[notificaciones] asignación', e); } }
+  if (rec.owner && ownerNotifyEnabled(type) && (type === 'tasks' || !opts.origin || opts.origin === 'Creación manual')) { try { notifyAssigned({ type, id: rec.id, name: rec.name || `${rec.first || ''} ${rec.last || ''}`.trim(), owner: rec.owner, previousOwner: '' }); } catch (e) { console.error('[notificaciones] asignación', e); } }
   return rec;
 }
 function afterSet(type, id, field, value, opts = {}, previousValue) {
@@ -1650,9 +1714,12 @@ function afterSet(type, id, field, value, opts = {}, previousValue) {
       setField(type, id, `hs_lifecyclestage_${stageId}_date`, new Date().toISOString());
     }
   }
+  // «Contacto sin trabajar» cuenta desde la asignación más reciente del propietario (manual Beereaders p.8): se
+  // guarda la fecha en extra (o en local), como las fechas del ciclo de vida. Hecho por Orlando Genaro Flores.
+  if (type === 'contacts' && field === 'owner' && previousValue !== value) setField(type, id, 'hubspot_owner_assigneddate', new Date().toISOString());
   // A new owner (contact, company, deal, ticket or task) gets «Se te ha asignado…» in the bell, unless it is the
   // person making the change, «Sin asignar» or the same owner saved again (Ajustes › Notificaciones › Registro asignado).
-  if (field === 'owner' && previousValue !== value) { try { const r = findIn(type, id); if (r) notifyAssigned({ type, id, name: r.name || `${r.first || ''} ${r.last || ''}`.trim(), owner: value, previousOwner: previousValue }); } catch (e) { console.error('[notificaciones] asignación', e); } }
+  if (field === 'owner' && previousValue !== value && ownerNotifyEnabled(type)) { try { const r = findIn(type, id); if (r) notifyAssigned({ type, id, name: r.name || `${r.first || ''} ${r.last || ''}`.trim(), owner: value, previousOwner: previousValue }); } catch (e) { console.error('[notificaciones] asignación', e); } }
   // The record's followers hear about a new owner or stage (deal stage, ticket status, lifecycle stage).
   if (previousValue !== value && (field === 'owner' || (type === 'deals' && field === 'stage') || (type === 'tickets' && field === 'status') || ((type === 'contacts' || type === 'companies') && field === 'lifecycle'))) {
     const r = findIn(type, id);
@@ -1819,7 +1886,19 @@ function activityCounts(recordType) {
 }
 function withActivityCounts(r, counts) {
   const c = counts.get(Number(r.id)) || { all: 0, contacted: 0, lastContacted: '' };
-  return { ...r, num_notes: c.all, num_contacted_notes: c.contacted, notes_last_contacted: r.notes_last_contacted || c.lastContacted || '' };
+  const out = { ...r, num_notes: c.all, num_contacted_notes: c.contacted, notes_last_contacted: r.notes_last_contacted || c.lastContacted || '' };
+  out.hs_is_unworked = contactIsUnworked(out) ? 'Sí' : 'No';
+  return out;
+}
+// «Contacto sin trabajar» (manuales Beereaders p.8 y 365 p.7): Sí cuando no tiene propietario, o cuando no hay
+// actividad de ventas (la que mueve «Último contacto»: llamada, correo, reunión…) desde que se le asignó su
+// propietario más reciente (sin esa fecha, desde que se creó). Hecho por Orlando Genaro Flores (15-dic-2026).
+export function contactIsUnworked(r) {
+  if (!r || !r.owner || r.owner === 'Sin asignar') return true;
+  const last = Date.parse(r.notes_last_contacted || '');
+  if (!Number.isFinite(last)) return true;
+  const since = Date.parse(r.hubspot_owner_assigneddate || r.created || '');
+  return Number.isFinite(since) && last < since;
 }
 
 // ---------- sample values for every catalog property ----------
@@ -2185,7 +2264,95 @@ export const EXCLUDED_DOMAINS_KEY = 'crm:companies:excluded-domains';
 export const EXCLUDED_DOMAINS_MAX = 1000;
 export const DEFAULT_EXCLUDED_DOMAINS = ['gmail.com', 'hotmail.com', 'outlook.com', 'yahoo.com'];
 export const FREE_EMAIL_DOMAINS = ['gmail.com', 'googlemail.com', 'yahoo.com', 'yahoo.es', 'yahoo.com.mx', 'ymail.com', 'hotmail.com', 'hotmail.es', 'hotmail.com.mx', 'outlook.com', 'outlook.es', 'live.com', 'live.com.mx', 'msn.com', 'icloud.com', 'me.com', 'mac.com', 'aol.com', 'protonmail.com', 'proton.me', 'gmx.com', 'gmx.es', 'mail.com', 'yandex.com', 'zoho.com', 'prodigy.net.mx', 'terra.com', 'terra.com.mx'];
-export const companyAutoEnabled = () => (read(COMPANY_AUTO_KEY, {}) || {}).autoCreate !== false;
+// Ajustes de objeto (Configuración › Objetos, claves crm:settings:obj-<tipo>). Con sesión, Configuración los
+// guarda en account_settings (src/settings-store.js) y aquí llegan con los ajustes leídos al iniciar; en modo
+// local (o sin la tabla) se leen de localStorage como antes.
+export const objectSettings = (key) => {
+  const v = settingsLive() ? getSetting(key) : read(key, null);
+  return v && typeof v === 'object' ? v : {};
+};
+// «Notificar al propietario al asignar un registro» (Configuración › Objetos): activado salvo que se apague.
+// Las tareas no tienen ese ajuste y avisan siempre.
+export const ownerNotifyEnabled = (type) => type === 'tasks' || objectSettings(`crm:settings:obj-${type}`).notifyOwner !== false;
+// «Exigir un contacto o una empresa asociados» (Configuración › Objetos › Negocios / Tickets): por qué el negocio o
+// el ticket `r` no puede quedar sin asociaciones ('' = permitido). `drop` = la asociación que se va a quitar
+// ({ kind: 'contacts' | 'companies', id }). Hecho por Orlando Genaro Flores (15-dic-2026).
+export const assocRequired = (type) => (type === 'deals' || type === 'tickets') && objectSettings(`crm:settings:obj-${type}`).assocReq === true;
+export const linkedIdsOf = (r, kind) => {
+  const ids = new Set((r[`assoc_${kind}`] || []).map(Number).filter(Boolean));
+  const fk = Number(kind === 'contacts' ? r.contactId : r.companyId);
+  if (fk) ids.add(fk);
+  return ids;
+};
+export function assocRequiredRefusal(type, r, drop = null) {
+  if (!r || !assocRequired(type)) return '';
+  const left = ['contacts', 'companies'].reduce((n, kind) => {
+    const ids = linkedIdsOf(r, kind);
+    if (drop && drop.kind === kind) ids.delete(Number(drop.id));
+    return n + ids.size;
+  }, 0);
+  return left ? '' : `${type === 'deals' ? 'El negocio' : 'El ticket'} debe tener al menos un contacto o una empresa asociados (Configuración › Objetos).`;
+}
+// Reglas de los pipelines (Configuración › Objetos › Negocios / Tickets › Pipelines › Reglas). Viven aquí para que
+// setField las aplique en cualquier camino (ficha, tabla, edición masiva, flujos), como pide el manual: «aplica en
+// UI, API e integraciones». Excepción del manual: desde una etapa cerrada sí se puede retroceder al reabrir.
+// src/deal-close.js y src/ticket-rules.js las usan. Hecho por Orlando Genaro Flores (15-dic-2026).
+export const TICKET_REQUIRED_PROPS = [
+  ['owner', 'Propietario del ticket'],
+  ['priority', 'Prioridad'],
+  ['source', 'Fuente'],
+  ['contactId', 'Contacto asociado'],
+  ['description', 'Descripción'],
+];
+export const ticketDefinition = (r, defs = ticketPipelineDefs()) => defs.find((d) => d.name === r.pipeline) || defs[0];
+const ticketStatusOf = (d, key) => ((d && d.stages) || []).find((s) => s[0] === key);
+export const isClosedStatus = (d, key) => (ticketStatusOf(d, key) || [])[2] === 'closed';
+const ticketStatusText = (d, key) => (ticketStatusOf(d, key) || [key, key])[1];
+const ticketPropKey = (p) => (TICKET_REQUIRED_PROPS.find(([k, l]) => l === p || k === p) || [p])[0];
+const ticketPropLabel = (k) => (TICKET_REQUIRED_PROPS.find(([key]) => key === k) || [k, k])[1];
+const emptyProp = (v) => v === undefined || v === null || String(v).trim() === '' || v === 'Sin asignar';
+export const requiredTicketKeys = (d, to) => [...new Set((((d && d.required) || {})[to] || []).map(ticketPropKey))];
+export function missingTicketProps(r, to, d = ticketDefinition(r)) {
+  return requiredTicketKeys(d, to).filter((k) => emptyProp(r[k])).map(ticketPropLabel);
+}
+// Por qué un ticket no puede pasar de `from` a `to` (null = permitido): reglas del pipeline y propiedades exigidas.
+export function ticketStatusRefusal(r, from, to) {
+  const d = ticketDefinition(r);
+  if (!d) return 'No se encontró el pipeline del ticket';
+  const keys = (d.stages || []).map((s) => s[0]);
+  const i = keys.indexOf(from);
+  const j = keys.indexOf(to);
+  if (j < 0) return 'El estado no pertenece al pipeline del ticket';
+  if (from === to) return null;
+  const rules = d.rules || {};
+  if (rules.lockClosed && isClosedStatus(d, from)) return `"${d.name}" no permite mover tickets cerrados`;
+  if (rules.noBack && i >= 0 && j < i && !isClosedStatus(d, from)) return `"${d.name}" no permite retroceder de estado`;
+  const missing = missingTicketProps(r, to, d);
+  if (missing.length) return `Para pasar a "${ticketStatusText(d, to)}" completa: ${missing.join(', ')}`;
+  return null;
+}
+// Reglas estructurales de la etapa de un negocio (las propiedades que faltan las pide el diálogo de deal-close.js).
+export function dealStageRefusal(r, to) {
+  const defs = dealPipelineDefs();
+  const d = defs.find((x) => x.name === r.pipeline) || defs[0];
+  if (!d) return 'No se encontró el pipeline del negocio';
+  const rules = d.rules || {};
+  const keys = (d.stages || []).map((s) => s[0]);
+  const i = keys.indexOf(r.stage), j = keys.indexOf(to);
+  if (j < 0) return 'La etapa no pertenece al pipeline del negocio';
+  if (r.stage === to) return null;
+  if (rules.lockClosed && isClosedStage(r.stage)) return `"${d.name}" no permite mover negocios cerrados`;
+  if (rules.noBack && j < i && !isClosedStage(r.stage)) return `"${d.name}" no permite retroceder de etapa`;
+  if (rules.noSkip && j > i + 1 && !isClosedStage(to)) return `"${d.name}" solo permite avanzar a la etapa siguiente`;
+  return null;
+}
+// «Cuando hay reglas activas, no se permite editar en bloque el pipeline/etapa de los registros de ese pipeline.»
+export function pipelineHasRules(type, pipelineName) {
+  const defs = type === 'deals' ? dealPipelineDefs() : type === 'tickets' ? ticketPipelineDefs() : [];
+  const d = defs.find((x) => x.name === pipelineName);
+  return Boolean(d && Object.values(d.rules || {}).some(Boolean));
+}
+export const companyAutoEnabled = () => objectSettings(COMPANY_AUTO_KEY).autoCreate !== false;
 export const excludedDomains = () => (read(EXCLUDED_DOMAINS_KEY, null) || DEFAULT_EXCLUDED_DOMAINS).map((d) => String(d).trim().toLowerCase()).filter(Boolean).slice(0, EXCLUDED_DOMAINS_MAX);
 export const isFreeEmailDomain = (d) => FREE_EMAIL_DOMAINS.includes(String(d || '').toLowerCase());
 const DOMAIN_RE = /^[a-z0-9.-]+\.[a-z]{2,}$/;
@@ -2202,6 +2369,11 @@ export function siteDomain(url) {
   if (!s) return null;
   s = s.replace(/^[a-z]+:\/\//, '').replace(/^www\./, '').split(/[/?#\s]/)[0].replace(/:\d+$/, '');
   return DOMAIN_RE.test(s) ? s : null;
+}
+// El dominio principal de una empresa tal como se guarda: «https://WWW.Empresa.com/contacto» → «empresa.com».
+export function cleanCompanyDomain(value) {
+  if (value === undefined || value === null) return value;
+  return siteDomain(value) || String(value).trim();
 }
 export function companyNameFromDomain(domain) {
   const label = String(domain || '').split('.')[0];
@@ -2342,7 +2514,7 @@ export function applyCompanyAutomation({ dryRun = false } = {}) {
 // contact's primary company, unless the switch in Configuración › Objetos › Tickets is off or the ticket
 // already has a company.
 export const TICKET_SETTINGS_KEY = 'crm:settings:obj-tickets';
-export const ticketAutoCompanyEnabled = () => (read(TICKET_SETTINGS_KEY, {}) || {}).autoCompany !== false;
+export const ticketAutoCompanyEnabled = () => objectSettings(TICKET_SETTINGS_KEY).autoCompany !== false;
 export function autoAssociateTicketCompany(ticketOrId, { force = false } = {}) {
   if (!force && !ticketAutoCompanyEnabled()) return { action: 'skipped', reason: 'disabled' };
   const t = ticketOrId && typeof ticketOrId === 'object' ? ticketOrId : findRecord('tickets', ticketOrId);

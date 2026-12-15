@@ -5,7 +5,7 @@
 // keep a fixed membership edited by hand; "Usar segmento" lists the uses of §4.
 import { boot } from './page.js';
 import { wireMenus, closeMenus, toast } from './shell.js';
-import { ALL, formatDate } from './data.js';
+import { ALL, formatDate, segmentAccessible, accessIdentity } from './data.js';
 import { createFilterEditor, suggestConditions, newCondition } from './filter-editor.js';
 import { segments, segmentById, folders, saveFolders, addSegment, updateSegment, processSegment, segmentMembers, segmentSize, addStaticMembers, removeStaticMembers, describeSegment, filterCounts, objectLabel, objectPlural, SEGMENT_OBJECTS, TYPE_LABELS, CAMPAIGNS, LIMITS, ME, ensureEventData } from './segments-data.js';
 
@@ -34,7 +34,12 @@ const state = {
   accessTab: 'details',
   memberQuery: '',
 };
-boot({ root: '../../', active: 'crm', sub: 'Segmentos', title: state.id ? `${state.name} | Segmentos` : 'Crear segmento' });
+// Pestaña «Acceso»: quien no puede ver el segmento no lo abre ni por enlace; quien no puede editarlo no lo guarda
+// ni cambia sus miembros (Orlando Genaro Flores, 15-dic-2026).
+const canView = !existing || segmentAccessible(existing, 'view');
+const canEdit = !existing || segmentAccessible(existing, 'edit');
+const NO_EDIT = 'No tienes permiso para editar este segmento (pestaña «Acceso»).';
+boot({ root: '../../', active: 'crm', sub: 'Segmentos', title: !canView ? 'Segmentos' : state.id ? `${state.name} | Segmentos` : 'Crear segmento' });
 let editor = null;
 const sub = (r) => r.email || r.domain || r.company || r.pipeline || '';
 // Records the segment holds right now: the fixed members of a saved static segment, otherwise the records
@@ -60,6 +65,7 @@ function renderChooser() {
 
 // ---------- editor ----------
 function render() {
+  if (!canView) { root.innerHTML = '<p class="muted seg__empty">No tienes permiso para ver este segmento (pestaña «Acceso»). <a href="../">Volver a Segmentos</a></p>'; return; }
   if (!state.object) { renderChooser(); return; }
   const counts = filterCounts(state.filters);
   const rows = previewRows();
@@ -112,7 +118,7 @@ function render() {
     set: (c) => { state.filters = c; },
     singular: objectLabel(state.object),
     showCategories: true,
-    segmentOptions: () => segments().filter((s) => s.object === state.object && Number(s.id) !== Number(state.id)).map((s) => [String(s.id), s.name]),
+    segmentOptions: () => segments().filter((s) => s.object === state.object && Number(s.id) !== Number(state.id) && segmentAccessible(s, 'view')).map((s) => [String(s.id), s.name]),
     onChange: () => { state.dirty = true; refreshPreview(); },
   });
   editor.render();
@@ -178,6 +184,8 @@ function readSaveForm() {
 async function saveAndProcess() {
   readSaveForm();
   closeModal();
+  // «Solo yo» es quien lo guarda: el correo de su sesión queda como dueño del segmento
+  if (!state.access.ownerEmail && (!state.id || state.access.view === 'me' || state.access.edit === 'me')) { const me = accessIdentity(); if (me.email) state.access.ownerEmail = me.email; }
   state.saving = true;
   const filters = state.filters.filter((c) => c.key);
   let seg;
@@ -209,6 +217,7 @@ root.addEventListener('click', (e) => {
     toast({ email: 'Correo de marketing: el segmento quedará disponible como destinatarios en la herramienta de correo.', workflow: 'Inscripción en workflow: elige este segmento como desencadenante en Automatizaciones › Workflows.', ads: 'Audiencia de anuncios creada a partir del segmento (sincronización con la red publicitaria).', survey: 'Encuesta de satisfacción: el segmento estático se usará como lista de envío.' }[u]);
     return;
   }
+  if (!canEdit && e.target.closest('[data-add-member], [data-remove-member]')) { toast(NO_EDIT); return; }
   const addM = e.target.closest('[data-add-member]');
   if (addM) { addStaticMembers(state.id, [Number(addM.dataset.addMember)]); state.memberIds = segmentById(state.id).memberIds; state.memberQuery = ''; render(); toast('Registro añadido al segmento'); return; }
   const rmM = e.target.closest('[data-remove-member]');
@@ -224,9 +233,9 @@ root.addEventListener('click', (e) => {
   else if (a === 'name-ok') { const i = $('sedit-name'); state.name = i.value.trim(); if (!state.name) { toast('Escribe el nombre del segmento'); return; } state.editingName = false; render(); }
   else if (a === 'new-folder') { closeMenus(); const name = window.prompt('Nombre de la nueva carpeta:'); if (name && name.trim()) { const list = folders(); if (!list.includes(name.trim())) { list.push(name.trim()); saveFolders(list); } state.folder = name.trim(); state.dirty = true; render(); toast(`Carpeta "${name.trim()}" creada`); } }
   else if (a === 'ai') { const text = $('sedit-ai').value; const conds = suggestConditions(state.object, text); if (!conds.length) { toast('No se reconocieron propiedades en la descripción; añade los filtros a mano.'); return; } state.filters = conds; state.dirty = true; editor.render(); refreshPreview(); toast(`${conds.length} filtro(s) propuestos; revísalos y ajústalos.`); }
-  else if (a === 'save') openSave();
+  else if (a === 'save') { if (!canEdit) { toast(NO_EDIT); return; } openSave(); }
   else if (a === 'describe') { readSaveForm(); state.description = describeSegment({ ...state, filters: state.filters.filter((c) => c.key) }); $('sedit-desc').value = state.description; toast('Descripción generada'); }
-  else if (a === 'save-confirm') saveAndProcess();
+  else if (a === 'save-confirm') { if (!canEdit) { toast(NO_EDIT); return; } saveAndProcess(); }
 });
 root.addEventListener('change', (e) => {
   if (e.target.name === 'segtype') { state.type = e.target.value; readSaveForm(); openSave(); }

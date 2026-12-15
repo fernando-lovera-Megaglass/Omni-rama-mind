@@ -3,7 +3,7 @@
 // segment editor (segments/editor/); cloning, folders, conversion to static and deletion happen here.
 import { boot } from './page.js';
 import { wireMenus, closeMenus, toast } from './shell.js';
-import { formatDate, tzAbbr } from './data.js';
+import { formatDate, tzAbbr, segmentAccessible } from './data.js';
 import { segments, folders, saveFolders, updateSegment, removeSegments, segmentSize, cloneSegment, convertToStatic, matchesSearch, objectLabel, SEGMENT_OBJECTS, TYPE_LABELS, ensureEventData } from './segments-data.js';
 
 boot({ root: '../', active: 'crm', sub: 'Segmentos', title: 'Segmentos' });
@@ -20,8 +20,10 @@ const state = { tab: 'manage', q: '', creator: '', type: '', object: '', used: '
 const sizeCache = new Map();
 const sizeOf = (s) => { const k = `${s.id}:${s.updated}`; if (!sizeCache.has(k)) sizeCache.set(k, segmentSize(s)); return sizeCache.get(k); };
 
+// Pestaña «Acceso» del editor: solo los segmentos que la persona puede ver (Orlando Genaro Flores, 15-dic-2026).
+const visibleSegments = () => segments().filter((s) => segmentAccessible(s, 'view'));
 function filtered() {
-  return segments()
+  return visibleSegments()
     .filter((s) => matchesSearch(s, state.q) && (!state.creator || s.creator === state.creator) && (!state.type || s.type === state.type) && (!state.object || s.object === state.object) && (!state.used || (state.used === 'used' ? s.usedIn > 0 : !s.usedIn)))
     .sort((a, b) => {
       const k = state.sort.key;
@@ -40,7 +42,7 @@ const info = (tip) => `<span class="seg__info" title="${esc(tip)}" aria-label="$
 const sortTh = (key, label, tip) => `<th><button class="th-sort${state.sort.key === key ? ' is-sorted' : ''}" type="button" data-sort="${key}">${label}${tip ? ` ${info(tip)}` : ''}</button></th>`;
 
 function render() {
-  const all = segments();
+  const all = visibleSegments();
   const rows = filtered();
   const pages = Math.max(1, Math.ceil(rows.length / state.size));
   if (state.page > pages) state.page = pages;
@@ -180,8 +182,12 @@ root.addEventListener('click', (e) => {
   const bulk = e.target.closest('[data-bulk]');
   if (bulk) {
     closeMenus();
-    const ids = [...state.selected];
-    if (!ids.length) return;
+    // borrar, convertir y mover solo se aplican a los que la persona puede editar; clonar a los que puede ver
+    const selected = [...state.selected];
+    const ids = bulk.dataset.bulk === 'clone' ? selected : selected.filter((id) => segmentAccessible(segments().find((s) => Number(s.id) === Number(id)), 'edit'));
+    if (!selected.length) return;
+    if (!ids.length) { toast('No tienes permiso para editar los segmentos seleccionados (pestaña «Acceso» de cada segmento).'); return; }
+    if (ids.length < selected.length) toast(`${selected.length - ids.length} de los segmentos seleccionados no se tocan: no tienes permiso para editarlos.`);
     if (bulk.dataset.bulk === 'delete') { if (window.confirm(`¿Eliminar ${ids.length} segmento(s)?`)) { removeSegments(ids); state.selected.clear(); render(); toast('Segmentos eliminados'); } return; }
     if (bulk.dataset.bulk === 'clone') { ids.forEach((id) => cloneSegment(id)); state.selected.clear(); state.page = 1; render(); toast(`${ids.length} segmento(s) clonado(s)`); return; }
     if (bulk.dataset.bulk === 'static') { ids.forEach((id) => convertToStatic(id)); render(); toast('Convertidos en segmentos estáticos'); return; }
@@ -196,7 +202,7 @@ root.addEventListener('click', (e) => {
   const a = act.dataset.act;
   if (a === 'folders') openFolders();
   else if (a === 'folder-create') { const name = $('folder-name').value.trim(); if (!name) { toast('Escribe el nombre de la carpeta'); return; } const list = folders(); if (!list.includes(name)) { list.push(name); saveFolders(list); } openFolders(); toast(`Carpeta "${name}" creada`); }
-  else if (a === 'move-confirm') { const folder = $('move-folder').value; [...state.selected].forEach((id) => updateSegment(id, { folder })); state.selected.clear(); closeModal(); render(); toast(folder ? `Movidos a "${folder}"` : 'Sacados de su carpeta'); }
+  else if (a === 'move-confirm') { const folder = $('move-folder').value; [...state.selected].filter((id) => segmentAccessible(segments().find((s) => Number(s.id) === Number(id)), 'edit')).forEach((id) => updateSegment(id, { folder })); state.selected.clear(); closeModal(); render(); toast(folder ? `Movidos a "${folder}"` : 'Sacados de su carpeta'); }
   else if (a === 'limits') toast('Límites: hasta 250 filtros por segmento (60 de objetos asociados); 1.500 segmentos activos y 1.500 estáticos por cuenta.');
   else if (a === 'permissions') toast('Permisos: cada segmento define en Acceso quién lo ve y quién lo edita.');
   else if (a === 'add-view') toast('Vistas guardadas de segmentos: hasta 50 por usuario.');

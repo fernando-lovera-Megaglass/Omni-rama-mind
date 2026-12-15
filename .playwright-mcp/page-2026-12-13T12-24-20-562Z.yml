@@ -1,0 +1,828 @@
+- generic [active] [ref=f2e1]:
+  - complementary [ref=f2e2]:
+    - link "Omni · Inicio" [ref=f2e3] [cursor=pointer]:
+      - /url: ../
+    - navigation "Principal" [ref=f2e5]:
+      - link "Marcadores" [ref=f2e6] [cursor=pointer]:
+        - /url: "#"
+      - link "Espacios" [ref=f2e11] [cursor=pointer]:
+        - /url: ../reports/
+      - link "CRM 2 sin leer" [ref=f2e15] [cursor=pointer]:
+        - /url: ../contacts/
+        - generic [ref=f2e17]: CRM
+        - generic "2 sin leer" [ref=f2e18]: "2"
+      - link "Marketing" [ref=f2e20] [cursor=pointer]:
+        - /url: ../marketing/email/
+      - link "Contenido" [ref=f2e24] [cursor=pointer]:
+        - /url: "#"
+      - link "Comercio" [ref=f2e28] [cursor=pointer]:
+        - /url: "#"
+      - link "Ventas" [ref=f2e32] [cursor=pointer]:
+        - /url: ../deals/
+      - link "Servicio" [ref=f2e36] [cursor=pointer]:
+        - /url: ../tickets/
+      - link "Automatizaciones" [ref=f2e40] [cursor=pointer]:
+        - /url: ../automation/
+      - link "Informes" [ref=f2e44] [cursor=pointer]:
+        - /url: ../reports/
+      - link "Gestión de datos" [ref=f2e48] [cursor=pointer]:
+        - /url: ../data/
+      - link "Biblioteca" [ref=f2e52] [cursor=pointer]:
+        - /url: ../templates/
+    - navigation "Más" [ref=f2e55]:
+      - link "Copilot" [ref=f2e57] [cursor=pointer]:
+        - /url: "#"
+      - link "Marketplace" [ref=f2e61] [cursor=pointer]:
+        - /url: "#"
+      - button "Expandir navegación" [ref=f2e64] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f2e65]: ›
+  - generic [ref=f2e66]:
+    - banner [ref=f2e67]:
+      - combobox "Buscar en Omni" [ref=f2e69]
+      - button "✦ Asistente de Omni" [ref=f2e71] [cursor=pointer]:
+        - generic [ref=f2e72]: ✦
+        - text: Asistente de Omni
+      - generic [ref=f2e73]:
+        - button "Mejorar" [ref=f2e74] [cursor=pointer]
+        - button "Crear" [ref=f2e77] [cursor=pointer]
+        - button "Llamadas" [ref=f2e79] [cursor=pointer]
+        - button "Marketplace" [ref=f2e81] [cursor=pointer]
+        - button "Notificaciones" [ref=f2e84] [cursor=pointer]:
+          - generic [ref=f2e86]: "2"
+        - button "Ayuda" [ref=f2e88] [cursor=pointer]
+        - button "Cambiar tema" [ref=f2e90] [cursor=pointer]
+        - link "Configuración" [ref=f2e92] [cursor=pointer]:
+          - /url: ../settings/
+        - button "M Megaglass" [ref=f2e96] [cursor=pointer]:
+          - generic [ref=f2e97]: M
+          - generic [ref=f2e98]: Megaglass
+    - main [ref=f2e100]:
+      - generic [ref=f2e101]:
+        - generic [ref=f2e102]:
+          - button [ref=f2e104] [cursor=pointer]:
+            - heading "Empresas" [level=1] [ref=f2e105]
+          - generic [ref=f2e107]:
+            - button "Acciones" [ref=f2e109] [cursor=pointer]
+            - button "Agregar empresas" [ref=f2e111] [cursor=pointer]
+        - generic [ref=f2e112]:
+          - tablist [ref=f2e113]:
+            - generic [ref=f2e114]:
+              - tab "Todas las empresas" [ref=f2e115] [cursor=pointer]
+              - button "Opciones de la vista" [ref=f2e118] [cursor=pointer]
+            - generic [ref=f2e120]:
+              - tab "Mis empresas" [ref=f2e121] [cursor=pointer]
+              - button "Cerrar pestaña" [ref=f2e123] [cursor=pointer]: ×
+            - generic [ref=f2e124]:
+              - tab "Clientes" [ref=f2e125] [cursor=pointer]
+              - button "Cerrar pestaña" [ref=f2e127] [cursor=pointer]: ×
+            - button "Añadir vista (3/50)" [ref=f2e129] [cursor=pointer]: +
+          - link "Todas las vistas" [ref=f2e130] [cursor=pointer]:
+            - /url: "#"
+        - generic [ref=f2e131]:
+          - generic [ref=f2e132]:
+            - generic [ref=f2e133]:
+              - searchbox "Buscar" [ref=f2e136]
+              - button "Filtro" [ref=f2e137] [cursor=pointer]
+              - 'button "⇅ Ordenar por: Fecha de creación ↓" [ref=f2e140] [cursor=pointer]'
+            - generic [ref=f2e141]:
+              - group "Modo de vista" [ref=f2e142]:
+                - button "Vista de panel" [ref=f2e143] [cursor=pointer]
+                - button "Vista de tabla" [ref=f2e145] [cursor=pointer]
+              - button "Ver configuración" [ref=f2e148] [cursor=pointer]
+              - button "Mostrar u ocultar filtros" [ref=f2e150] [cursor=pointer]:
+                - generic [ref=f2e151]: ︿
+          - generic [ref=f2e153]:
+            - button "Propietario de la empresa" [ref=f2e155] [cursor=pointer]
+            - button "Fecha de creación" [ref=f2e158] [cursor=pointer]
+            - button "Última actividad" [ref=f2e161] [cursor=pointer]
+            - button "Sector" [ref=f2e164] [cursor=pointer]
+            - button "Etapa del ciclo de vida" [ref=f2e167] [cursor=pointer]
+            - button "Añadir filtro" [ref=f2e169] [cursor=pointer]: +
+            - button "Editar filtros rápidos" [ref=f2e170] [cursor=pointer]
+            - generic [ref=f2e173]:
+              - button "Filtros avanzados 0" [ref=f2e174] [cursor=pointer]:
+                - text: Filtros avanzados
+                - generic [ref=f2e176]: "0"
+              - button "Quitar filtros avanzados" [ref=f2e177] [cursor=pointer]: ×
+          - table [ref=f2e179]:
+            - rowgroup [ref=f2e192]:
+              - row [ref=f2e193]:
+                - columnheader "Seleccionar todo" [ref=f2e194]:
+                  - checkbox "Seleccionar todo" [ref=f2e195] [cursor=pointer]
+                - columnheader "Nombre de la empresa ⇅ Opciones de columna" [ref=f2e196]:
+                  - generic [ref=f2e197]:
+                    - button "Nombre de la empresa ⇅" [ref=f2e198]:
+                      - generic [ref=f2e199]: Nombre de la empresa
+                      - generic [ref=f2e200]: ⇅
+                    - button "Opciones de columna" [ref=f2e202] [cursor=pointer]: ⋮
+                    - generic "Arrastra para cambiar el ancho" [ref=f2e203]
+                - columnheader "Dominio ⇅ Opciones de columna" [ref=f2e204]:
+                  - generic [ref=f2e205]:
+                    - button "Dominio ⇅" [ref=f2e206]:
+                      - generic [ref=f2e207]: Dominio
+                      - generic [ref=f2e208]: ⇅
+                    - button "Opciones de columna" [ref=f2e210] [cursor=pointer]: ⋮
+                    - generic "Arrastra para cambiar el ancho" [ref=f2e211]
+                - columnheader "Número de teléfono ⇅ Opciones de columna" [ref=f2e212]:
+                  - generic [ref=f2e213]:
+                    - button "Número de teléfono ⇅" [ref=f2e214]:
+                      - generic [ref=f2e215]: Número de teléfono
+                      - generic [ref=f2e216]: ⇅
+                    - button "Opciones de columna" [ref=f2e218] [cursor=pointer]: ⋮
+                    - generic "Arrastra para cambiar el ancho" [ref=f2e219]
+                - columnheader "Propietario de la empresa ⇅ Opciones de columna" [ref=f2e220]:
+                  - generic [ref=f2e221]:
+                    - button "Propietario de la empresa ⇅" [ref=f2e222]:
+                      - generic [ref=f2e223]: Propietario de la empresa
+                      - generic [ref=f2e224]: ⇅
+                    - button "Opciones de columna" [ref=f2e226] [cursor=pointer]: ⋮
+                    - generic "Arrastra para cambiar el ancho" [ref=f2e227]
+                - columnheader "Sector ⇅ Opciones de columna" [ref=f2e228]:
+                  - generic [ref=f2e229]:
+                    - button "Sector ⇅" [ref=f2e230]:
+                      - generic [ref=f2e231]: Sector
+                      - generic [ref=f2e232]: ⇅
+                    - button "Opciones de columna" [ref=f2e234] [cursor=pointer]: ⋮
+                    - generic "Arrastra para cambiar el ancho" [ref=f2e235]
+                - columnheader "Ciudad ⇅ Opciones de columna" [ref=f2e236]:
+                  - generic [ref=f2e237]:
+                    - button "Ciudad ⇅" [ref=f2e238]:
+                      - generic [ref=f2e239]: Ciudad
+                      - generic [ref=f2e240]: ⇅
+                    - button "Opciones de columna" [ref=f2e242] [cursor=pointer]: ⋮
+                    - generic "Arrastra para cambiar el ancho" [ref=f2e243]
+                - columnheader "Contactos ⇅ Opciones de columna" [ref=f2e244]:
+                  - generic [ref=f2e245]:
+                    - button "Contactos ⇅" [ref=f2e246]:
+                      - generic [ref=f2e247]: Contactos
+                      - generic [ref=f2e248]: ⇅
+                    - button "Opciones de columna" [ref=f2e250] [cursor=pointer]: ⋮
+                    - generic "Arrastra para cambiar el ancho" [ref=f2e251]
+                - columnheader "Negocios abiertos ⇅ Opciones de columna" [ref=f2e252]:
+                  - generic [ref=f2e253]:
+                    - button "Negocios abiertos ⇅" [ref=f2e254]:
+                      - generic [ref=f2e255]: Negocios abiertos
+                      - generic [ref=f2e256]: ⇅
+                    - button "Opciones de columna" [ref=f2e258] [cursor=pointer]: ⋮
+                    - generic "Arrastra para cambiar el ancho" [ref=f2e259]
+                - columnheader "Fecha de creación ↓ ↕ Opciones de columna" [ref=f2e260]:
+                  - generic [ref=f2e261]:
+                    - button "Fecha de creación ↓ ↕" [ref=f2e262]:
+                      - generic [ref=f2e263]: Fecha de creación
+                      - generic [ref=f2e264]: ↓
+                      - text: ↕
+                    - button "Opciones de columna" [ref=f2e266] [cursor=pointer]: ⋮
+                    - generic "Arrastra para cambiar el ancho" [ref=f2e267]
+                - columnheader "Añadir columna" [ref=f2e268]:
+                  - button "Añadir columna" [ref=f2e269] [cursor=pointer]: +
+            - rowgroup [ref=f2e270]:
+              - row [ref=f2e271]:
+                - cell [ref=f2e272]:
+                  - checkbox "Seleccionar" [ref=f2e273] [cursor=pointer]
+                - cell [ref=f2e274]:
+                  - generic [ref=f2e275]:
+                    - generic [ref=f2e277]:
+                      - generic [aria-hidden] [ref=f2e278]: CN
+                      - link "Cristales Norte" [ref=f2e279] [cursor=pointer]:
+                        - /url: ./record/?id=1
+                    - button "Vista previa" [ref=f2e280] [cursor=pointer]
+                - cell [ref=f2e284]:
+                  - link "cristalesnorte.com" [ref=f2e285] [cursor=pointer]:
+                    - /url: https://cristalesnorte.com
+                - cell [ref=f2e290]:
+                  - link "+34 974 542 329" [ref=f2e291] [cursor=pointer]:
+                    - /url: tel:+34974542329
+                - cell "Fernando L." [ref=f2e295]:
+                  - generic [ref=f2e296]:
+                    - generic [aria-hidden] [ref=f2e297]: FL
+                    - generic [ref=f2e298]: Fernando L.
+                - cell "Construcción" [ref=f2e302]
+                - cell "Madrid" [ref=f2e306]
+                - cell "35" [ref=f2e310]
+                - cell "3" [ref=f2e312]
+                - cell "10 jul 2026" [ref=f2e314]
+                - cell [ref=f2e316]
+              - row [ref=f2e317]:
+                - cell [ref=f2e318]:
+                  - checkbox "Seleccionar" [ref=f2e319] [cursor=pointer]
+                - cell [ref=f2e320]:
+                  - generic [ref=f2e321]:
+                    - generic [ref=f2e323]:
+                      - generic [aria-hidden] [ref=f2e324]: VD
+                      - link "Vidrios Delta" [ref=f2e325] [cursor=pointer]:
+                        - /url: ./record/?id=2
+                    - button "Vista previa" [ref=f2e326] [cursor=pointer]
+                - cell [ref=f2e330]:
+                  - link "vidriosdelta.com" [ref=f2e331] [cursor=pointer]:
+                    - /url: https://vidriosdelta.com
+                - cell [ref=f2e336]:
+                  - link "+34 697 843 526" [ref=f2e337] [cursor=pointer]:
+                    - /url: tel:+34697843526
+                - cell "Diego G." [ref=f2e341]:
+                  - generic [ref=f2e342]:
+                    - generic [aria-hidden] [ref=f2e343]: DG
+                    - generic [ref=f2e344]: Diego G.
+                - cell "Arquitectura" [ref=f2e348]
+                - cell "Sevilla" [ref=f2e352]
+                - cell "0" [ref=f2e356]
+                - cell "2" [ref=f2e358]
+                - cell "25 jun 2026" [ref=f2e360]
+                - cell [ref=f2e362]
+              - row [ref=f2e363]:
+                - cell [ref=f2e364]:
+                  - checkbox "Seleccionar" [ref=f2e365] [cursor=pointer]
+                - cell [ref=f2e366]:
+                  - generic [ref=f2e367]:
+                    - generic [ref=f2e369]:
+                      - generic [aria-hidden] [ref=f2e370]: CI
+                      - link "Construcciones Ibérica" [ref=f2e371] [cursor=pointer]:
+                        - /url: ./record/?id=3
+                    - button "Vista previa" [ref=f2e372] [cursor=pointer]
+                - cell [ref=f2e376]:
+                  - link "construccionesiberica.com" [ref=f2e377] [cursor=pointer]:
+                    - /url: https://construccionesiberica.com
+                - cell [ref=f2e382]:
+                  - link "+52 55 8517 8517" [ref=f2e383] [cursor=pointer]:
+                    - /url: tel:+525585178517
+                - cell "Sin asignar" [ref=f2e387]
+                - cell "Reformas" [ref=f2e397]
+                - cell "Ciudad de México" [ref=f2e401]
+                - cell "0" [ref=f2e405]
+                - cell "2" [ref=f2e407]
+                - cell "10 jun 2026" [ref=f2e409]
+                - cell [ref=f2e411]
+              - row [ref=f2e412]:
+                - cell [ref=f2e413]:
+                  - checkbox "Seleccionar" [ref=f2e414] [cursor=pointer]
+                - cell [ref=f2e415]:
+                  - generic [ref=f2e416]:
+                    - generic [ref=f2e418]:
+                      - generic [aria-hidden] [ref=f2e419]: VM
+                      - link "Ventanas Monterrey" [ref=f2e420] [cursor=pointer]:
+                        - /url: ./record/?id=4
+                    - button "Vista previa" [ref=f2e421] [cursor=pointer]
+                - cell [ref=f2e425]:
+                  - link "ventanasmonterrey.com" [ref=f2e426] [cursor=pointer]:
+                    - /url: https://ventanasmonterrey.com
+                - cell [ref=f2e431]:
+                  - link "+1 (305) 632-4279" [ref=f2e432] [cursor=pointer]:
+                    - /url: tel:+13056324279
+                - cell "Sofía R." [ref=f2e436]:
+                  - generic [ref=f2e437]:
+                    - generic [aria-hidden] [ref=f2e438]: SR
+                    - generic [ref=f2e439]: Sofía R.
+                - cell "Inmobiliaria" [ref=f2e443]
+                - cell "Miami" [ref=f2e447]
+                - cell "35" [ref=f2e451]
+                - cell "4" [ref=f2e453]
+                - cell "26 may 2026" [ref=f2e455]
+                - cell [ref=f2e457]
+              - row [ref=f2e458]:
+                - cell [ref=f2e459]:
+                  - checkbox "Seleccionar" [ref=f2e460] [cursor=pointer]
+                - cell [ref=f2e461]:
+                  - generic [ref=f2e462]:
+                    - generic [ref=f2e464]:
+                      - generic [aria-hidden] [ref=f2e465]: AS
+                      - link "Arquitectura Sierra" [ref=f2e466] [cursor=pointer]:
+                        - /url: ./record/?id=5
+                    - button "Vista previa" [ref=f2e467] [cursor=pointer]
+                - cell [ref=f2e471]:
+                  - link "arquitecturasierra.com" [ref=f2e472] [cursor=pointer]:
+                    - /url: https://arquitecturasierra.com
+                - cell [ref=f2e477]:
+                  - link "+1 (617) 584-8842" [ref=f2e478] [cursor=pointer]:
+                    - /url: tel:+16175848842
+                - cell "Laura M." [ref=f2e482]:
+                  - generic [ref=f2e483]:
+                    - generic [aria-hidden] [ref=f2e484]: LM
+                    - generic [ref=f2e485]: Laura M.
+                - cell "Decoración" [ref=f2e489]
+                - cell "Madrid" [ref=f2e493]
+                - cell "0" [ref=f2e497]
+                - cell "3" [ref=f2e499]
+                - cell "11 may 2026" [ref=f2e501]
+                - cell [ref=f2e503]
+              - row [ref=f2e504]:
+                - cell [ref=f2e505]:
+                  - checkbox "Seleccionar" [ref=f2e506] [cursor=pointer]
+                - cell [ref=f2e507]:
+                  - generic [ref=f2e508]:
+                    - generic [ref=f2e510]:
+                      - generic [aria-hidden] [ref=f2e511]: RP
+                      - link "Reformas Prado" [ref=f2e512] [cursor=pointer]:
+                        - /url: ./record/?id=6
+                    - button "Vista previa" [ref=f2e513] [cursor=pointer]
+                - cell [ref=f2e517]:
+                  - link "reformasprado.com" [ref=f2e518] [cursor=pointer]:
+                    - /url: https://reformasprado.com
+                - cell [ref=f2e523]:
+                  - link "+52 81 5110 5110" [ref=f2e524] [cursor=pointer]:
+                    - /url: tel:+528151105110
+                - cell "Fernando L." [ref=f2e528]:
+                  - generic [ref=f2e529]:
+                    - generic [aria-hidden] [ref=f2e530]: FL
+                    - generic [ref=f2e531]: Fernando L.
+                - cell "Fabricación de vidrio" [ref=f2e535]
+                - cell "Sevilla" [ref=f2e539]
+                - cell "0" [ref=f2e543]
+                - cell "3" [ref=f2e545]
+                - cell "26 abr 2026" [ref=f2e547]
+                - cell [ref=f2e549]
+              - row [ref=f2e550]:
+                - cell [ref=f2e551]:
+                  - checkbox "Seleccionar" [ref=f2e552] [cursor=pointer]
+                - cell [ref=f2e553]:
+                  - generic [ref=f2e554]:
+                    - generic [ref=f2e556]:
+                      - generic [aria-hidden] [ref=f2e557]: HS
+                      - link "Hogar Sol S.L." [ref=f2e558] [cursor=pointer]:
+                        - /url: ./record/?id=7
+                    - button "Vista previa" [ref=f2e559] [cursor=pointer]
+                - cell [ref=f2e563]:
+                  - link "hogarsolsl.com" [ref=f2e564] [cursor=pointer]:
+                    - /url: https://hogarsolsl.com
+                - cell [ref=f2e569]:
+                  - link "+34 648 453 795" [ref=f2e570] [cursor=pointer]:
+                    - /url: tel:+34648453795
+                - cell "Diego G." [ref=f2e574]:
+                  - generic [ref=f2e575]:
+                    - generic [aria-hidden] [ref=f2e576]: DG
+                    - generic [ref=f2e577]: Diego G.
+                - cell "Construcción" [ref=f2e581]
+                - cell "Ciudad de México" [ref=f2e585]
+                - cell "24" [ref=f2e589]
+                - cell "3" [ref=f2e591]
+                - cell "11 abr 2026" [ref=f2e593]
+                - cell [ref=f2e595]
+              - row [ref=f2e596]:
+                - cell [ref=f2e597]:
+                  - checkbox "Seleccionar" [ref=f2e598] [cursor=pointer]
+                - cell [ref=f2e599]:
+                  - generic [ref=f2e600]:
+                    - generic [ref=f2e602]:
+                      - generic [aria-hidden] [ref=f2e603]: OP
+                      - link "Obras Pacífico" [ref=f2e604] [cursor=pointer]:
+                        - /url: ./record/?id=8
+                    - button "Vista previa" [ref=f2e605] [cursor=pointer]
+                - cell [ref=f2e609]:
+                  - link "obraspacifico.com" [ref=f2e610] [cursor=pointer]:
+                    - /url: https://obraspacifico.com
+                - cell [ref=f2e615]:
+                  - link "+57 1 150 7243" [ref=f2e616] [cursor=pointer]:
+                    - /url: tel:+5711507243
+                - cell "Sin asignar" [ref=f2e620]
+                - cell "Arquitectura" [ref=f2e630]
+                - cell "Miami" [ref=f2e634]
+                - cell "0" [ref=f2e638]
+                - cell "4" [ref=f2e640]
+                - cell "27 mar 2026" [ref=f2e642]
+                - cell [ref=f2e644]
+              - row [ref=f2e645]:
+                - cell [ref=f2e646]:
+                  - checkbox "Seleccionar" [ref=f2e647] [cursor=pointer]
+                - cell [ref=f2e648]:
+                  - generic [ref=f2e649]:
+                    - generic [ref=f2e651]:
+                      - generic [aria-hidden] [ref=f2e652]: IC
+                      - link "Interiores Castilla S.A. de C.V." [ref=f2e653] [cursor=pointer]:
+                        - /url: ./record/?id=9
+                    - button "Vista previa" [ref=f2e654] [cursor=pointer]
+                - cell [ref=f2e658]:
+                  - link "interiorescastillasadecv.com" [ref=f2e659] [cursor=pointer]:
+                    - /url: https://interiorescastillasadecv.com
+                - cell [ref=f2e664]:
+                  - link "+34 910 875 777" [ref=f2e665] [cursor=pointer]:
+                    - /url: tel:+34910875777
+                - cell "Sofía R." [ref=f2e669]:
+                  - generic [ref=f2e670]:
+                    - generic [aria-hidden] [ref=f2e671]: SR
+                    - generic [ref=f2e672]: Sofía R.
+                - cell "Reformas" [ref=f2e676]
+                - cell "Madrid" [ref=f2e680]
+                - cell "0" [ref=f2e684]
+                - cell "2" [ref=f2e686]
+                - cell "12 mar 2026" [ref=f2e688]
+                - cell [ref=f2e690]
+              - row [ref=f2e691]:
+                - cell [ref=f2e692]:
+                  - checkbox "Seleccionar" [ref=f2e693] [cursor=pointer]
+                - cell [ref=f2e694]:
+                  - generic [ref=f2e695]:
+                    - generic [ref=f2e697]:
+                      - generic [aria-hidden] [ref=f2e698]: FD
+                      - link "Fachadas del Sur" [ref=f2e699] [cursor=pointer]:
+                        - /url: ./record/?id=10
+                    - button "Vista previa" [ref=f2e700] [cursor=pointer]
+                - cell [ref=f2e704]:
+                  - link "fachadasdelsur.com" [ref=f2e705] [cursor=pointer]:
+                    - /url: https://fachadasdelsur.com
+                - cell [ref=f2e710]:
+                  - link "+34 601 625 175" [ref=f2e711] [cursor=pointer]:
+                    - /url: tel:+34601625175
+                - cell "Laura M." [ref=f2e715]:
+                  - generic [ref=f2e716]:
+                    - generic [aria-hidden] [ref=f2e717]: LM
+                    - generic [ref=f2e718]: Laura M.
+                - cell "Inmobiliaria" [ref=f2e722]
+                - cell "Sevilla" [ref=f2e726]
+                - cell "35" [ref=f2e730]
+                - cell "4" [ref=f2e732]
+                - cell "25 feb 2026" [ref=f2e734]
+                - cell [ref=f2e736]
+              - row [ref=f2e737]:
+                - cell [ref=f2e738]:
+                  - checkbox "Seleccionar" [ref=f2e739] [cursor=pointer]
+                - cell [ref=f2e740]:
+                  - generic [ref=f2e741]:
+                    - generic [ref=f2e743]:
+                      - generic [aria-hidden] [ref=f2e744]: AL
+                      - link "Aluminios Luz" [ref=f2e745] [cursor=pointer]:
+                        - /url: ./record/?id=11
+                    - button "Vista previa" [ref=f2e746] [cursor=pointer]
+                - cell [ref=f2e750]:
+                  - link "aluminiosluz.com" [ref=f2e751] [cursor=pointer]:
+                    - /url: https://aluminiosluz.com
+                - cell [ref=f2e756]:
+                  - link "+52 81 1106 1106" [ref=f2e757] [cursor=pointer]:
+                    - /url: tel:+528111061106
+                - cell "Fernando L." [ref=f2e761]:
+                  - generic [ref=f2e762]:
+                    - generic [aria-hidden] [ref=f2e763]: FL
+                    - generic [ref=f2e764]: Fernando L.
+                - cell "Decoración" [ref=f2e768]
+                - cell "Ciudad de México" [ref=f2e772]
+                - cell "0" [ref=f2e776]
+                - cell "4" [ref=f2e778]
+                - cell "10 feb 2026" [ref=f2e780]
+                - cell [ref=f2e782]
+              - row [ref=f2e783]:
+                - cell [ref=f2e784]:
+                  - checkbox "Seleccionar" [ref=f2e785] [cursor=pointer]
+                - cell [ref=f2e786]:
+                  - generic [ref=f2e787]:
+                    - generic [ref=f2e789]:
+                      - generic [aria-hidden] [ref=f2e790]: ML
+                      - link "Mamparas Levante" [ref=f2e791] [cursor=pointer]:
+                        - /url: ./record/?id=12
+                    - button "Vista previa" [ref=f2e792] [cursor=pointer]
+                - cell [ref=f2e796]:
+                  - link "mamparaslevante.com" [ref=f2e797] [cursor=pointer]:
+                    - /url: https://mamparaslevante.com
+                - cell [ref=f2e802]:
+                  - link "+1 (617) 915-8231" [ref=f2e803] [cursor=pointer]:
+                    - /url: tel:+16179158231
+                - cell "Diego G." [ref=f2e807]:
+                  - generic [ref=f2e808]:
+                    - generic [aria-hidden] [ref=f2e809]: DG
+                    - generic [ref=f2e810]: Diego G.
+                - cell "Fabricación de vidrio" [ref=f2e814]
+                - cell "Miami" [ref=f2e818]
+                - cell "0" [ref=f2e822]
+                - cell "4" [ref=f2e824]
+                - cell "26 ene 2026" [ref=f2e826]
+                - cell [ref=f2e828]
+              - row [ref=f2e829]:
+                - cell [ref=f2e830]:
+                  - checkbox "Seleccionar" [ref=f2e831] [cursor=pointer]
+                - cell [ref=f2e832]:
+                  - generic [ref=f2e833]:
+                    - generic [ref=f2e835]:
+                      - generic [aria-hidden] [ref=f2e836]: CB
+                      - link "Cerramientos Bajío" [ref=f2e837] [cursor=pointer]:
+                        - /url: ./record/?id=13
+                    - button "Vista previa" [ref=f2e838] [cursor=pointer]
+                - cell [ref=f2e842]:
+                  - link "cerramientosbajio.com" [ref=f2e843] [cursor=pointer]:
+                    - /url: https://cerramientosbajio.com
+                - cell [ref=f2e848]:
+                  - link "+57 1 461 3238" [ref=f2e849] [cursor=pointer]:
+                    - /url: tel:+5714613238
+                - cell "Sin asignar" [ref=f2e853]
+                - cell "Construcción" [ref=f2e863]
+                - cell "Madrid" [ref=f2e867]
+                - cell "35" [ref=f2e871]
+                - cell "3" [ref=f2e873]
+                - cell "11 ene 2026" [ref=f2e875]
+                - cell [ref=f2e877]
+              - row [ref=f2e878]:
+                - cell [ref=f2e879]:
+                  - checkbox "Seleccionar" [ref=f2e880] [cursor=pointer]
+                - cell [ref=f2e881]:
+                  - generic [ref=f2e882]:
+                    - generic [ref=f2e884]:
+                      - generic [aria-hidden] [ref=f2e885]: GC
+                      - link "Grupo Costa S.L." [ref=f2e886] [cursor=pointer]:
+                        - /url: ./record/?id=14
+                    - button "Vista previa" [ref=f2e887] [cursor=pointer]
+                - cell [ref=f2e891]:
+                  - link "grupocostasl.com" [ref=f2e892] [cursor=pointer]:
+                    - /url: https://grupocostasl.com
+                - cell [ref=f2e897]:
+                  - link "+34 680 580 643" [ref=f2e898] [cursor=pointer]:
+                    - /url: tel:+34680580643
+                - cell "Sofía R." [ref=f2e902]:
+                  - generic [ref=f2e903]:
+                    - generic [aria-hidden] [ref=f2e904]: SR
+                    - generic [ref=f2e905]: Sofía R.
+                - cell "Arquitectura" [ref=f2e909]
+                - cell "Sevilla" [ref=f2e913]
+                - cell "0" [ref=f2e917]
+                - cell "3" [ref=f2e919]
+                - cell "27 dic 2025" [ref=f2e921]
+                - cell [ref=f2e923]
+              - row [ref=f2e924]:
+                - cell [ref=f2e925]:
+                  - checkbox "Seleccionar" [ref=f2e926] [cursor=pointer]
+                - cell [ref=f2e927]:
+                  - generic [ref=f2e928]:
+                    - generic [ref=f2e930]:
+                      - generic [aria-hidden] [ref=f2e931]: IV
+                      - link "Ingeniería Vega" [ref=f2e932] [cursor=pointer]:
+                        - /url: ./record/?id=15
+                    - button "Vista previa" [ref=f2e933] [cursor=pointer]
+                - cell [ref=f2e937]:
+                  - link "ingenieriavega.com" [ref=f2e938] [cursor=pointer]:
+                    - /url: https://ingenieriavega.com
+                - cell [ref=f2e943]:
+                  - link "+34 693 174 974" [ref=f2e944] [cursor=pointer]:
+                    - /url: tel:+34693174974
+                - cell "Laura M." [ref=f2e948]:
+                  - generic [ref=f2e949]:
+                    - generic [aria-hidden] [ref=f2e950]: LM
+                    - generic [ref=f2e951]: Laura M.
+                - cell "Reformas" [ref=f2e955]
+                - cell "Ciudad de México" [ref=f2e959]
+                - cell "0" [ref=f2e963]
+                - cell "4" [ref=f2e965]
+                - cell "12 dic 2025" [ref=f2e967]
+                - cell [ref=f2e969]
+              - row [ref=f2e970]:
+                - cell [ref=f2e971]:
+                  - checkbox "Seleccionar" [ref=f2e972] [cursor=pointer]
+                - cell [ref=f2e973]:
+                  - generic [ref=f2e974]:
+                    - generic [ref=f2e976]:
+                      - generic [aria-hidden] [ref=f2e977]: DR
+                      - link "Diseño Río" [ref=f2e978] [cursor=pointer]:
+                        - /url: ./record/?id=16
+                    - button "Vista previa" [ref=f2e979] [cursor=pointer]
+                - cell [ref=f2e983]:
+                  - link "disenorio.com" [ref=f2e984] [cursor=pointer]:
+                    - /url: https://disenorio.com
+                - cell [ref=f2e989]:
+                  - link "+34 950 853 182" [ref=f2e990] [cursor=pointer]:
+                    - /url: tel:+34950853182
+                - cell "Fernando L." [ref=f2e994]:
+                  - generic [ref=f2e995]:
+                    - generic [aria-hidden] [ref=f2e996]: FL
+                    - generic [ref=f2e997]: Fernando L.
+                - cell "Inmobiliaria" [ref=f2e1001]
+                - cell "Miami" [ref=f2e1005]
+                - cell "23" [ref=f2e1009]
+                - cell "3" [ref=f2e1011]
+                - cell "27 nov 2025" [ref=f2e1013]
+                - cell [ref=f2e1015]
+              - row [ref=f2e1016]:
+                - cell [ref=f2e1017]:
+                  - checkbox "Seleccionar" [ref=f2e1018] [cursor=pointer]
+                - cell [ref=f2e1019]:
+                  - generic [ref=f2e1020]:
+                    - generic [ref=f2e1022]:
+                      - generic [aria-hidden] [ref=f2e1023]: PC
+                      - link "Promociones Central" [ref=f2e1024] [cursor=pointer]:
+                        - /url: ./record/?id=17
+                    - button "Vista previa" [ref=f2e1025] [cursor=pointer]
+                - cell [ref=f2e1029]:
+                  - link "promocionescentral.com" [ref=f2e1030] [cursor=pointer]:
+                    - /url: https://promocionescentral.com
+                - cell [ref=f2e1035]:
+                  - link "+1 (305) 691-7081" [ref=f2e1036] [cursor=pointer]:
+                    - /url: tel:+13056917081
+                - cell "Diego G." [ref=f2e1040]:
+                  - generic [ref=f2e1041]:
+                    - generic [aria-hidden] [ref=f2e1042]: DG
+                    - generic [ref=f2e1043]: Diego G.
+                - cell "Decoración" [ref=f2e1047]
+                - cell "Madrid" [ref=f2e1051]
+                - cell "0" [ref=f2e1055]
+                - cell "2" [ref=f2e1057]
+                - cell "12 nov 2025" [ref=f2e1059]
+                - cell [ref=f2e1061]
+              - row [ref=f2e1062]:
+                - cell [ref=f2e1063]:
+                  - checkbox "Seleccionar" [ref=f2e1064] [cursor=pointer]
+                - cell [ref=f2e1065]:
+                  - generic [ref=f2e1066]:
+                    - generic [ref=f2e1068]:
+                      - generic [aria-hidden] [ref=f2e1069]: CV
+                      - link "Carpintería Valle S.A. de C.V." [ref=f2e1070] [cursor=pointer]:
+                        - /url: ./record/?id=18
+                    - button "Vista previa" [ref=f2e1071] [cursor=pointer]
+                - cell [ref=f2e1075]:
+                  - link "carpinteriavallesadecv.com" [ref=f2e1076] [cursor=pointer]:
+                    - /url: https://carpinteriavallesadecv.com
+                - cell [ref=f2e1081]:
+                  - link "+52 55 7906 7906" [ref=f2e1082] [cursor=pointer]:
+                    - /url: tel:+525579067906
+                - cell "Sin asignar" [ref=f2e1086]
+                - cell "Fabricación de vidrio" [ref=f2e1096]
+                - cell "Sevilla" [ref=f2e1100]
+                - cell "0" [ref=f2e1104]
+                - cell "4" [ref=f2e1106]
+                - cell "28 oct 2025" [ref=f2e1108]
+                - cell [ref=f2e1110]
+              - row [ref=f2e1111]:
+                - cell [ref=f2e1112]:
+                  - checkbox "Seleccionar" [ref=f2e1113] [cursor=pointer]
+                - cell [ref=f2e1114]:
+                  - generic [ref=f2e1115]:
+                    - generic [ref=f2e1117]:
+                      - generic [aria-hidden] [ref=f2e1118]: CA
+                      - link "Cristales Alba" [ref=f2e1119] [cursor=pointer]:
+                        - /url: ./record/?id=19
+                    - button "Vista previa" [ref=f2e1120] [cursor=pointer]
+                - cell [ref=f2e1124]:
+                  - link "cristalesalba.com" [ref=f2e1125] [cursor=pointer]:
+                    - /url: https://cristalesalba.com
+                - cell [ref=f2e1130]:
+                  - link "+52 81 2276 2276" [ref=f2e1131] [cursor=pointer]:
+                    - /url: tel:+528122762276
+                - cell "Sofía R." [ref=f2e1135]:
+                  - generic [ref=f2e1136]:
+                    - generic [aria-hidden] [ref=f2e1137]: SR
+                    - generic [ref=f2e1138]: Sofía R.
+                - cell "Construcción" [ref=f2e1142]
+                - cell "Ciudad de México" [ref=f2e1146]
+                - cell "35" [ref=f2e1150]
+                - cell "4" [ref=f2e1152]
+                - cell "13 oct 2025" [ref=f2e1154]
+                - cell [ref=f2e1156]
+              - row [ref=f2e1157]:
+                - cell [ref=f2e1158]:
+                  - checkbox "Seleccionar" [ref=f2e1159] [cursor=pointer]
+                - cell [ref=f2e1160]:
+                  - generic [ref=f2e1161]:
+                    - generic [ref=f2e1163]:
+                      - generic [aria-hidden] [ref=f2e1164]: VM
+                      - link "Vidrios Mar" [ref=f2e1165] [cursor=pointer]:
+                        - /url: ./record/?id=20
+                    - button "Vista previa" [ref=f2e1166] [cursor=pointer]
+                - cell [ref=f2e1170]:
+                  - link "vidriosmar.com" [ref=f2e1171] [cursor=pointer]:
+                    - /url: https://vidriosmar.com
+                - cell [ref=f2e1176]:
+                  - link "+1 (617) 152-1551" [ref=f2e1177] [cursor=pointer]:
+                    - /url: tel:+16171521551
+                - cell "Laura M." [ref=f2e1181]:
+                  - generic [ref=f2e1182]:
+                    - generic [aria-hidden] [ref=f2e1183]: LM
+                    - generic [ref=f2e1184]: Laura M.
+                - cell "Arquitectura" [ref=f2e1188]
+                - cell "Miami" [ref=f2e1192]
+                - cell "0" [ref=f2e1196]
+                - cell "4" [ref=f2e1198]
+                - cell "28 sep 2025" [ref=f2e1200]
+                - cell [ref=f2e1202]
+              - row [ref=f2e1203]:
+                - cell [ref=f2e1204]:
+                  - checkbox "Seleccionar" [ref=f2e1205] [cursor=pointer]
+                - cell [ref=f2e1206]:
+                  - generic [ref=f2e1207]:
+                    - generic [ref=f2e1209]:
+                      - generic [aria-hidden] [ref=f2e1210]: CA
+                      - link "Construcciones Atlántico S.L." [ref=f2e1211] [cursor=pointer]:
+                        - /url: ./record/?id=21
+                    - button "Vista previa" [ref=f2e1212] [cursor=pointer]
+                - cell [ref=f2e1216]:
+                  - link "construccionesatlanticosl.com" [ref=f2e1217] [cursor=pointer]:
+                    - /url: https://construccionesatlanticosl.com
+                - cell [ref=f2e1222]:
+                  - link "+34 974 779 961" [ref=f2e1223] [cursor=pointer]:
+                    - /url: tel:+34974779961
+                - cell "Fernando L." [ref=f2e1227]:
+                  - generic [ref=f2e1228]:
+                    - generic [aria-hidden] [ref=f2e1229]: FL
+                    - generic [ref=f2e1230]: Fernando L.
+                - cell "Reformas" [ref=f2e1234]
+                - cell "Madrid" [ref=f2e1238]
+                - cell "0" [ref=f2e1242]
+                - cell "2" [ref=f2e1244]
+                - cell "13 sep 2025" [ref=f2e1246]
+                - cell [ref=f2e1248]
+              - row [ref=f2e1249]:
+                - cell [ref=f2e1250]:
+                  - checkbox "Seleccionar" [ref=f2e1251] [cursor=pointer]
+                - cell [ref=f2e1252]:
+                  - generic [ref=f2e1253]:
+                    - generic [ref=f2e1255]:
+                      - generic [aria-hidden] [ref=f2e1256]: VA
+                      - link "Ventanas Andina" [ref=f2e1257] [cursor=pointer]:
+                        - /url: ./record/?id=22
+                    - button "Vista previa" [ref=f2e1258] [cursor=pointer]
+                - cell [ref=f2e1262]:
+                  - link "ventanasandina.com" [ref=f2e1263] [cursor=pointer]:
+                    - /url: https://ventanasandina.com
+                - cell [ref=f2e1268]:
+                  - link "+34 669 073 752" [ref=f2e1269] [cursor=pointer]:
+                    - /url: tel:+34669073752
+                - cell "Diego G." [ref=f2e1273]:
+                  - generic [ref=f2e1274]:
+                    - generic [aria-hidden] [ref=f2e1275]: DG
+                    - generic [ref=f2e1276]: Diego G.
+                - cell "Inmobiliaria" [ref=f2e1280]
+                - cell "Sevilla" [ref=f2e1284]
+                - cell "35" [ref=f2e1288]
+                - cell "5" [ref=f2e1290]
+                - cell "29 ago 2025" [ref=f2e1292]
+                - cell [ref=f2e1294]
+              - row [ref=f2e1295]:
+                - cell [ref=f2e1296]:
+                  - checkbox "Seleccionar" [ref=f2e1297] [cursor=pointer]
+                - cell [ref=f2e1298]:
+                  - generic [ref=f2e1299]:
+                    - generic [ref=f2e1301]:
+                      - generic [aria-hidden] [ref=f2e1302]: AN
+                      - link "Arquitectura Norte" [ref=f2e1303] [cursor=pointer]:
+                        - /url: ./record/?id=23
+                    - button "Vista previa" [ref=f2e1304] [cursor=pointer]
+                - cell [ref=f2e1308]:
+                  - link "arquitecturanorte.com" [ref=f2e1309] [cursor=pointer]:
+                    - /url: https://arquitecturanorte.com
+                - cell [ref=f2e1314]:
+                  - link "+52 55 9862 9862" [ref=f2e1315] [cursor=pointer]:
+                    - /url: tel:+525598629862
+                - cell "Sin asignar" [ref=f2e1319]
+                - cell "Decoración" [ref=f2e1329]
+                - cell "Ciudad de México" [ref=f2e1333]
+                - cell "0" [ref=f2e1337]
+                - cell "4" [ref=f2e1339]
+                - cell "14 ago 2025" [ref=f2e1341]
+                - cell [ref=f2e1343]
+              - row [ref=f2e1344]:
+                - cell [ref=f2e1345]:
+                  - checkbox "Seleccionar" [ref=f2e1346] [cursor=pointer]
+                - cell [ref=f2e1347]:
+                  - generic [ref=f2e1348]:
+                    - generic [ref=f2e1350]:
+                      - generic [aria-hidden] [ref=f2e1351]: RD
+                      - link "Reformas Delta" [ref=f2e1352] [cursor=pointer]:
+                        - /url: ./record/?id=24
+                    - button "Vista previa" [ref=f2e1353] [cursor=pointer]
+                - cell [ref=f2e1357]:
+                  - link "reformasdelta.com" [ref=f2e1358] [cursor=pointer]:
+                    - /url: https://reformasdelta.com
+                - cell [ref=f2e1363]:
+                  - link "+1 (305) 318-6899" [ref=f2e1364] [cursor=pointer]:
+                    - /url: tel:+13053186899
+                - cell "Sofía R." [ref=f2e1368]:
+                  - generic [ref=f2e1369]:
+                    - generic [aria-hidden] [ref=f2e1370]: SR
+                    - generic [ref=f2e1371]: Sofía R.
+                - cell "Fabricación de vidrio" [ref=f2e1375]
+                - cell "Miami" [ref=f2e1379]
+                - cell "0" [ref=f2e1383]
+                - cell "1" [ref=f2e1385]
+                - cell "30 jul 2025" [ref=f2e1387]
+                - cell [ref=f2e1389]
+              - row [ref=f2e1390]:
+                - cell [ref=f2e1391]:
+                  - checkbox "Seleccionar" [ref=f2e1392] [cursor=pointer]
+                - cell [ref=f2e1393]:
+                  - generic [ref=f2e1394]:
+                    - generic [ref=f2e1396]:
+                      - generic [aria-hidden] [ref=f2e1397]: HI
+                      - link "Hogar Ibérica" [ref=f2e1398] [cursor=pointer]:
+                        - /url: ./record/?id=25
+                    - button "Vista previa" [ref=f2e1399] [cursor=pointer]
+                - cell [ref=f2e1403]:
+                  - link "hogariberica.com" [ref=f2e1404] [cursor=pointer]:
+                    - /url: https://hogariberica.com
+                - cell [ref=f2e1409]:
+                  - link "+1 (617) 269-1462" [ref=f2e1410] [cursor=pointer]:
+                    - /url: tel:+16172691462
+                - cell "Laura M." [ref=f2e1414]:
+                  - generic [ref=f2e1415]:
+                    - generic [aria-hidden] [ref=f2e1416]: LM
+                    - generic [ref=f2e1417]: Laura M.
+                - cell "Construcción" [ref=f2e1421]
+                - cell "Madrid" [ref=f2e1425]
+                - cell "23" [ref=f2e1429]
+                - cell "3" [ref=f2e1431]
+                - cell "15 jul 2025" [ref=f2e1433]
+                - cell [ref=f2e1435]
+          - navigation "Paginación" [ref=f2e1437]:
+            - button "‹ Anterior" [disabled] [ref=f2e1438]
+            - generic [ref=f2e1439]:
+              - button "1" [ref=f2e1440] [cursor=pointer]
+              - button "2" [ref=f2e1441] [cursor=pointer]
+            - button "Siguiente ›" [ref=f2e1442] [cursor=pointer]
+            - button "25 por página" [ref=f2e1444] [cursor=pointer]
+        - generic [ref=f2e1446]:
+          - generic [ref=f2e1447]: 36 empresas
+          - generic [ref=f2e1448]:
+            - button "Actualizar" [ref=f2e1449] [cursor=pointer]
+            - button "Exportar" [ref=f2e1453] [cursor=pointer]
+            - generic [ref=f2e1457]:
+              - button "Deshacer cambio de columnas" [disabled] [ref=f2e1458]
+              - button "Clonar vista" [ref=f2e1462] [cursor=pointer]

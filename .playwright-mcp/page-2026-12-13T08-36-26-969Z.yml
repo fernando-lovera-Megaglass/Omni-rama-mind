@@ -1,0 +1,711 @@
+- generic [active] [ref=f3e1]:
+  - complementary [ref=f3e2]:
+    - link "Omni · Inicio" [ref=f3e3] [cursor=pointer]:
+      - /url: ../
+    - navigation "Principal" [ref=f3e5]:
+      - link "Marcadores" [ref=f3e6] [cursor=pointer]:
+        - /url: "#"
+      - link "Espacios" [ref=f3e11] [cursor=pointer]:
+        - /url: ../reports/
+      - link "CRM 2 sin leer" [ref=f3e15] [cursor=pointer]:
+        - /url: ../contacts/
+        - generic [ref=f3e17]: CRM
+        - generic "2 sin leer" [ref=f3e18]: "2"
+      - link "Marketing" [ref=f3e20] [cursor=pointer]:
+        - /url: ../marketing/email/
+      - link "Contenido" [ref=f3e24] [cursor=pointer]:
+        - /url: "#"
+      - link "Comercio" [ref=f3e28] [cursor=pointer]:
+        - /url: "#"
+      - link "Ventas" [ref=f3e32] [cursor=pointer]:
+        - /url: ../deals/
+      - link "Servicio" [ref=f3e36] [cursor=pointer]:
+        - /url: ../tickets/
+      - link "Automatizaciones" [ref=f3e40] [cursor=pointer]:
+        - /url: ../automation/
+      - link "Informes" [ref=f3e44] [cursor=pointer]:
+        - /url: ../reports/
+      - link "Gestión de datos" [ref=f3e48] [cursor=pointer]:
+        - /url: ../data/
+      - link "Biblioteca" [ref=f3e52] [cursor=pointer]:
+        - /url: ../templates/
+    - navigation "Más" [ref=f3e55]:
+      - link "Copilot" [ref=f3e57] [cursor=pointer]:
+        - /url: "#"
+      - link "Marketplace" [ref=f3e61] [cursor=pointer]:
+        - /url: "#"
+      - button "Expandir navegación" [ref=f3e64] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f3e65]: ›
+  - generic [ref=f3e66]:
+    - banner [ref=f3e67]:
+      - combobox "Buscar en Omni" [ref=f3e69]
+      - button "✦ Asistente de Omni" [ref=f3e71] [cursor=pointer]:
+        - generic [ref=f3e72]: ✦
+        - text: Asistente de Omni
+      - generic [ref=f3e73]:
+        - button "Mejorar" [ref=f3e74] [cursor=pointer]
+        - button "Crear" [ref=f3e77] [cursor=pointer]
+        - button "Llamadas" [ref=f3e79] [cursor=pointer]
+        - button "Marketplace" [ref=f3e81] [cursor=pointer]
+        - button "Notificaciones" [ref=f3e84] [cursor=pointer]:
+          - generic [ref=f3e86]: "2"
+        - button "Ayuda" [ref=f3e88] [cursor=pointer]
+        - button "Cambiar tema" [ref=f3e90] [cursor=pointer]
+        - link "Configuración" [ref=f3e92] [cursor=pointer]:
+          - /url: ../settings/
+        - button "M Megaglass" [ref=f3e96] [cursor=pointer]:
+          - generic [ref=f3e97]: M
+          - generic [ref=f3e98]: Megaglass
+    - main [ref=f3e100]:
+      - generic [ref=f3e101]:
+        - generic [ref=f3e102]:
+          - button [ref=f3e104] [cursor=pointer]:
+            - heading "Negocios" [level=1] [ref=f3e105]
+          - generic [ref=f3e107]:
+            - button "Más opciones" [ref=f3e109] [cursor=pointer]: ⋮
+            - button "Agregar negocios" [ref=f3e110] [cursor=pointer]
+        - generic [ref=f3e111]:
+          - tablist [ref=f3e112]:
+            - generic [ref=f3e113]:
+              - tab "Mis negocios" [ref=f3e114] [cursor=pointer]
+              - button "Opciones de la vista" [ref=f3e117] [cursor=pointer]
+            - generic [ref=f3e119]:
+              - tab "Todos negocios" [ref=f3e120] [cursor=pointer]
+              - button "Cerrar pestaña" [ref=f3e122] [cursor=pointer]: ×
+            - generic [ref=f3e123]:
+              - tab "Negocios en los que estoy colaborando" [ref=f3e124] [cursor=pointer]
+              - button "Cerrar pestaña" [ref=f3e126] [cursor=pointer]: ×
+            - button "Añadir vista (11/50)" [ref=f3e128] [cursor=pointer]: +
+          - link "Todas las vistas" [ref=f3e129] [cursor=pointer]:
+            - /url: "#"
+        - generic [ref=f3e130]:
+          - generic [ref=f3e131]:
+            - generic [ref=f3e132]:
+              - searchbox "Buscar" [ref=f3e135]
+              - button "Filtro" [ref=f3e136] [cursor=pointer]
+              - 'button "⇅ Ordenar por: Fecha de cierre ↑" [ref=f3e139] [cursor=pointer]'
+            - generic [ref=f3e140]:
+              - button "Todos los pipelines" [ref=f3e142] [cursor=pointer]
+              - group "Modo de vista" [ref=f3e145]:
+                - button "Vista de panel" [ref=f3e146] [cursor=pointer]
+                - button "Vista de tabla" [ref=f3e148] [cursor=pointer]
+              - button "Ver configuración" [ref=f3e151] [cursor=pointer]
+              - button "Mostrar u ocultar filtros" [ref=f3e153] [cursor=pointer]:
+                - generic [ref=f3e154]: ︿
+          - generic [ref=f3e156]:
+            - button "Propietario del negocio" [ref=f3e158] [cursor=pointer]
+            - button "Fecha de creación" [ref=f3e161] [cursor=pointer]
+            - button "Última actividad" [ref=f3e164] [cursor=pointer]
+            - button "Fecha de cierre" [ref=f3e167] [cursor=pointer]
+            - button "Etapa del negocio" [ref=f3e170] [cursor=pointer]
+            - button "Prioridad" [ref=f3e173] [cursor=pointer]
+            - button "Añadir filtro" [ref=f3e175] [cursor=pointer]: +
+            - button "Editar filtros rápidos" [ref=f3e176] [cursor=pointer]
+            - generic [ref=f3e179]:
+              - button "Filtros avanzados 0" [ref=f3e180] [cursor=pointer]:
+                - text: Filtros avanzados
+                - generic [ref=f3e182]: "0"
+              - button "Quitar filtros avanzados" [ref=f3e183] [cursor=pointer]: ×
+          - generic [ref=f3e184]:
+            - button "Anterior" [ref=f3e185] [cursor=pointer]: ‹
+            - generic [ref=f3e186]:
+              - generic [ref=f3e187]:
+                - generic [ref=f3e188]:
+                  - generic [ref=f3e189]:
+                    - generic [ref=f3e190]: Valor total de los negocios
+                    - generic [aria-hidden] [ref=f3e191]: ⓘ
+                    - generic [aria-hidden] [ref=f3e192]: ⋮
+                  - generic [ref=f3e193]: $22.21 M
+                - generic [ref=f3e194]:
+                  - generic [ref=f3e195]:
+                    - generic [ref=f3e196]: Valor ponderado de los negocios
+                    - generic [aria-hidden] [ref=f3e197]: ⓘ
+                    - generic [aria-hidden] [ref=f3e198]: ⋮
+                  - generic [ref=f3e199]: $9.32 M
+                - generic [ref=f3e200]:
+                  - generic [ref=f3e201]:
+                    - generic [ref=f3e202]: Valor de pipeline abierto
+                    - generic [aria-hidden] [ref=f3e203]: ⓘ
+                    - generic [aria-hidden] [ref=f3e204]: ⋮
+                  - generic [ref=f3e205]: $13.87 M
+                - generic [ref=f3e206]:
+                  - generic [ref=f3e207]:
+                    - generic [ref=f3e208]: Ingresos de cierre ganados
+                    - generic [aria-hidden] [ref=f3e209]: ⓘ
+                    - generic [aria-hidden] [ref=f3e210]: ⋮
+                  - generic [ref=f3e211]: $1.54 M
+                - generic [ref=f3e212]:
+                  - generic [ref=f3e213]:
+                    - generic [ref=f3e214]: Valor de los nuevos negocios
+                    - generic [aria-hidden] [ref=f3e215]: ⓘ
+                    - generic [aria-hidden] [ref=f3e216]: ⋮
+                  - generic [ref=f3e217]: $148.09 mil
+                - generic [ref=f3e218]:
+                  - generic [ref=f3e219]:
+                    - generic [ref=f3e220]: Antigüedad media de los negocios
+                    - generic [aria-hidden] [ref=f3e221]: ⓘ
+                    - generic [aria-hidden] [ref=f3e222]: ⋮
+                  - generic [ref=f3e223]: 5,7 meses
+                - generic [ref=f3e224]:
+                  - generic [ref=f3e225]:
+                    - generic [ref=f3e226]: Negocios abiertos
+                    - generic [aria-hidden] [ref=f3e227]: ⓘ
+                    - generic [aria-hidden] [ref=f3e228]: ⋮
+                  - generic [ref=f3e229]: "21"
+              - scrollbar "Desplazar las métricas" [ref=f3e230] [cursor=pointer]
+            - button "Siguiente" [ref=f3e232] [cursor=pointer]: ›
+          - table [ref=f3e234]:
+            - rowgroup [ref=f3e246]:
+              - row [ref=f3e247]:
+                - columnheader "Seleccionar todo" [ref=f3e248]:
+                  - checkbox "Seleccionar todo" [ref=f3e249] [cursor=pointer]
+                - columnheader "Nombre del negocio ⇅ Opciones de columna" [ref=f3e250]:
+                  - generic [ref=f3e251]:
+                    - button "Nombre del negocio ⇅" [ref=f3e252]:
+                      - generic [ref=f3e253]: Nombre del negocio
+                      - generic [ref=f3e254]: ⇅
+                    - button "Opciones de columna" [ref=f3e256] [cursor=pointer]: ⋮
+                    - generic "Arrastra para cambiar el ancho" [ref=f3e257]
+                - columnheader "Etapa del negocio ⇅ Opciones de columna" [ref=f3e258]:
+                  - generic [ref=f3e259]:
+                    - button "Etapa del negocio ⇅" [ref=f3e260]:
+                      - generic [ref=f3e261]: Etapa del negocio
+                      - generic [ref=f3e262]: ⇅
+                    - button "Opciones de columna" [ref=f3e264] [cursor=pointer]: ⋮
+                    - generic "Arrastra para cambiar el ancho" [ref=f3e265]
+                - columnheader "Pipeline ⇅ Opciones de columna" [ref=f3e266]:
+                  - generic [ref=f3e267]:
+                    - button "Pipeline ⇅" [ref=f3e268]:
+                      - generic [ref=f3e269]: Pipeline
+                      - generic [ref=f3e270]: ⇅
+                    - button "Opciones de columna" [ref=f3e272] [cursor=pointer]: ⋮
+                    - generic "Arrastra para cambiar el ancho" [ref=f3e273]
+                - columnheader "Categoría de previsión ⇅ Opciones de columna" [ref=f3e274]:
+                  - generic [ref=f3e275]:
+                    - button "Categoría de previsión ⇅" [ref=f3e276]:
+                      - generic [ref=f3e277]: Categoría de previsión
+                      - generic [ref=f3e278]: ⇅
+                    - button "Opciones de columna" [ref=f3e280] [cursor=pointer]: ⋮
+                    - generic "Arrastra para cambiar el ancho" [ref=f3e281]
+                - columnheader "Valor ⇅ Opciones de columna" [ref=f3e282]:
+                  - generic [ref=f3e283]:
+                    - button "Valor ⇅" [ref=f3e284]:
+                      - generic [ref=f3e285]: Valor
+                      - generic [ref=f3e286]: ⇅
+                    - button "Opciones de columna" [ref=f3e288] [cursor=pointer]: ⋮
+                    - generic "Arrastra para cambiar el ancho" [ref=f3e289]
+                - columnheader "Fecha de cierre ↑ ↕ Opciones de columna" [ref=f3e290]:
+                  - generic [ref=f3e291]:
+                    - button "Fecha de cierre ↑ ↕" [ref=f3e292]:
+                      - generic [ref=f3e293]: Fecha de cierre
+                      - generic [ref=f3e294]: ↑
+                      - text: ↕
+                    - button "Opciones de columna" [ref=f3e296] [cursor=pointer]: ⋮
+                    - generic "Arrastra para cambiar el ancho" [ref=f3e297]
+                - columnheader "Último contacto ⇅ Opciones de columna" [ref=f3e298]:
+                  - generic [ref=f3e299]:
+                    - button "Último contacto ⇅" [ref=f3e300]:
+                      - generic [ref=f3e301]: Último contacto
+                      - generic [ref=f3e302]: ⇅
+                    - button "Opciones de columna" [ref=f3e304] [cursor=pointer]: ⋮
+                    - generic "Arrastra para cambiar el ancho" [ref=f3e305]
+                - columnheader "Propietario del negocio ⇅ Opciones de columna" [ref=f3e306]:
+                  - generic [ref=f3e307]:
+                    - button "Propietario del negocio ⇅" [ref=f3e308]:
+                      - generic [ref=f3e309]: Propietario del negocio
+                      - generic [ref=f3e310]: ⇅
+                    - button "Opciones de columna" [ref=f3e312] [cursor=pointer]: ⋮
+                    - generic "Arrastra para cambiar el ancho" [ref=f3e313]
+                - columnheader "Añadir columna" [ref=f3e314]:
+                  - button "Añadir columna" [ref=f3e315] [cursor=pointer]: +
+            - rowgroup [ref=f3e316]:
+              - row [ref=f3e317]:
+                - cell [ref=f3e318]:
+                  - checkbox "Seleccionar" [ref=f3e319] [cursor=pointer]
+                - cell [ref=f3e320]:
+                  - generic [ref=f3e321]:
+                    - link "Instalación ventanas Cristales Norte" [ref=f3e323] [cursor=pointer]:
+                      - /url: ./record/?id=1
+                    - button "Vista previa" [ref=f3e324] [cursor=pointer]
+                - cell "Evalua" [ref=f3e328]
+                - cell "FUERZA DE VENTAS" [ref=f3e333]
+                - cell "Pipeline" [ref=f3e337]
+                - cell "EUR 900" [ref=f3e338]
+                - cell "28 sep 2026" [ref=f3e342]
+                - cell "6 nov 2026" [ref=f3e346]
+                - cell "Fernando L." [ref=f3e348]:
+                  - generic [ref=f3e349]:
+                    - generic [aria-hidden] [ref=f3e350]: FL
+                    - generic [ref=f3e351]: Fernando L.
+                - cell [ref=f3e355]
+              - row [ref=f3e356]:
+                - cell [ref=f3e357]:
+                  - checkbox "Seleccionar" [ref=f3e358] [cursor=pointer]
+                - cell [ref=f3e359]:
+                  - generic [ref=f3e360]:
+                    - link "Cerramiento terraza Grupo del" [ref=f3e362] [cursor=pointer]:
+                      - /url: ./record/?id=26
+                    - button "Vista previa" [ref=f3e363] [cursor=pointer]
+                - cell "OFERTA A+W" [ref=f3e367]
+                - cell "FUERZA DE VENTAS" [ref=f3e372]
+                - cell "Pipeline" [ref=f3e376]
+                - cell "$0" [ref=f3e377]
+                - cell "3 oct 2026" [ref=f3e381]
+                - cell "7 oct 2026" [ref=f3e385]
+                - cell "Fernando L." [ref=f3e387]:
+                  - generic [ref=f3e388]:
+                    - generic [aria-hidden] [ref=f3e389]: FL
+                    - generic [ref=f3e390]: Fernando L.
+                - cell [ref=f3e394]
+              - row [ref=f3e395]:
+                - cell [ref=f3e396]:
+                  - checkbox "Seleccionar" [ref=f3e397] [cursor=pointer]
+                - cell [ref=f3e398]:
+                  - generic [ref=f3e399]:
+                    - link "Mampara de baño Interiores Sierra" [ref=f3e401] [cursor=pointer]:
+                      - /url: ./record/?id=51
+                    - button "Vista previa" [ref=f3e402] [cursor=pointer]
+                - cell "Negociación con el cliente" [ref=f3e406]
+                - cell "SACA SUMINISTRO" [ref=f3e411]
+                - cell "Pipeline" [ref=f3e415]
+                - cell "$37,450" [ref=f3e416]
+                - cell "8 oct 2026" [ref=f3e420]
+                - cell "22 oct 2026" [ref=f3e424]
+                - cell "Fernando L." [ref=f3e426]:
+                  - generic [ref=f3e427]:
+                    - generic [aria-hidden] [ref=f3e428]: FL
+                    - generic [ref=f3e429]: Fernando L.
+                - cell [ref=f3e433]
+              - row [ref=f3e434]:
+                - cell [ref=f3e435]:
+                  - checkbox "Seleccionar" [ref=f3e436] [cursor=pointer]
+                - cell [ref=f3e437]:
+                  - generic [ref=f3e438]:
+                    - link "Fachada de vidrio Ventanas Andina" [ref=f3e440] [cursor=pointer]:
+                      - /url: ./record/?id=76
+                    - button "Vista previa" [ref=f3e441] [cursor=pointer]
+                - cell "ELIMINADO" [ref=f3e445]
+                - cell "SACA Instalaciones" [ref=f3e450]
+                - cell "Perdido" [ref=f3e454]
+                - cell "$55,725" [ref=f3e455]
+                - cell "13 oct 2026" [ref=f3e459]
+                - cell "6 nov 2026" [ref=f3e463]
+                - cell "Fernando L." [ref=f3e465]:
+                  - generic [ref=f3e466]:
+                    - generic [aria-hidden] [ref=f3e467]: FL
+                    - generic [ref=f3e468]: Fernando L.
+                - cell [ref=f3e472]
+              - row [ref=f3e473]:
+                - cell [ref=f3e474]:
+                  - checkbox "Seleccionar" [ref=f3e475] [cursor=pointer]
+                - cell [ref=f3e476]:
+                  - generic [ref=f3e477]:
+                    - link "Reforma oficina Promociones Central" [ref=f3e479] [cursor=pointer]:
+                      - /url: ./record/?id=101
+                    - button "Vista previa" [ref=f3e480] [cursor=pointer]
+                - cell "PERDIDO" [ref=f3e484]
+                - cell "SACA Instalaciones" [ref=f3e489]
+                - cell "Perdido" [ref=f3e493]
+                - cell "USD 74,000" [ref=f3e494]
+                - cell "18 oct 2026" [ref=f3e498]
+                - cell "7 oct 2026" [ref=f3e502]
+                - cell "Fernando L." [ref=f3e504]:
+                  - generic [ref=f3e505]:
+                    - generic [aria-hidden] [ref=f3e506]: FL
+                    - generic [ref=f3e507]: Fernando L.
+                - cell [ref=f3e511]
+              - row [ref=f3e512]:
+                - cell [ref=f3e513]:
+                  - checkbox "Seleccionar" [ref=f3e514] [cursor=pointer]
+                - cell [ref=f3e515]:
+                  - generic [ref=f3e516]:
+                    - link "Puertas correderas Mamparas Levante" [ref=f3e518] [cursor=pointer]:
+                      - /url: ./record/?id=126
+                    - button "Vista previa" [ref=f3e519] [cursor=pointer]
+                - cell "Cotización trabajada (Enviada)" [ref=f3e523]
+                - cell "Acristala obras" [ref=f3e528]
+                - cell "Pipeline" [ref=f3e532]
+                - cell "USD 92,275" [ref=f3e533]
+                - cell "23 oct 2026" [ref=f3e537]
+                - cell "22 oct 2026" [ref=f3e541]
+                - cell "Fernando L." [ref=f3e543]:
+                  - generic [ref=f3e544]:
+                    - generic [aria-hidden] [ref=f3e545]: FL
+                    - generic [ref=f3e546]: Fernando L.
+                - cell [ref=f3e550]
+              - row [ref=f3e551]:
+                - cell [ref=f3e552]:
+                  - checkbox "Seleccionar" [ref=f3e553] [cursor=pointer]
+                - cell [ref=f3e554]:
+                  - generic [ref=f3e555]:
+                    - link "Fachada de vidrio Diseño Levante" [ref=f3e557] [cursor=pointer]:
+                      - /url: ./record/?id=16
+                    - button "Vista previa" [ref=f3e558] [cursor=pointer]
+                - cell "Cita programada" [ref=f3e562]
+                - cell "Acristala Proyectos" [ref=f3e567]
+                - cell "Pipeline" [ref=f3e571]
+                - cell "USD 11,865" [ref=f3e572]
+                - cell "2 nov 2026" [ref=f3e576]
+                - cell "6 nov 2026" [ref=f3e580]
+                - cell "Fernando L." [ref=f3e582]:
+                  - generic [ref=f3e583]:
+                    - generic [aria-hidden] [ref=f3e584]: FL
+                    - generic [ref=f3e585]: Fernando L.
+                - cell [ref=f3e589]
+              - row [ref=f3e590]:
+                - cell [ref=f3e591]:
+                  - checkbox "Seleccionar" [ref=f3e592] [cursor=pointer]
+                - cell [ref=f3e593]:
+                  - generic [ref=f3e594]:
+                    - link "Reforma oficina Aluminios Sol" [ref=f3e596] [cursor=pointer]:
+                      - /url: ./record/?id=41
+                    - button "Vista previa" [ref=f3e597] [cursor=pointer]
+                - cell "Generación de factura" [ref=f3e601]
+                - cell "SACA Instalaciones" [ref=f3e606]
+                - cell "Pipeline" [ref=f3e610]
+                - cell "USD 30,140" [ref=f3e611]
+                - cell "7 nov 2026" [ref=f3e615]
+                - cell "7 oct 2026" [ref=f3e619]
+                - cell "Fernando L." [ref=f3e621]:
+                  - generic [ref=f3e622]:
+                    - generic [aria-hidden] [ref=f3e623]: FL
+                    - generic [ref=f3e624]: Fernando L.
+                - cell [ref=f3e628]
+              - row [ref=f3e629]:
+                - cell [ref=f3e630]:
+                  - checkbox "Seleccionar" [ref=f3e631] [cursor=pointer]
+                - cell [ref=f3e632]:
+                  - generic [ref=f3e633]:
+                    - link "Puertas correderas Reformas Delta" [ref=f3e635] [cursor=pointer]:
+                      - /url: ./record/?id=66
+                    - button "Vista previa" [ref=f3e636] [cursor=pointer]
+                - cell "Perdidos" [ref=f3e640]
+                - cell "Proyectos Nacionales Desarrolladores" [ref=f3e645]
+                - cell "Perdido" [ref=f3e649]
+                - cell "USD 48,415" [ref=f3e650]
+                - cell "12 nov 2026" [ref=f3e654]
+                - cell "22 oct 2026" [ref=f3e658]
+                - cell "Fernando L." [ref=f3e660]:
+                  - generic [ref=f3e661]:
+                    - generic [aria-hidden] [ref=f3e662]: FL
+                    - generic [ref=f3e663]: Fernando L.
+                - cell [ref=f3e667]
+              - row [ref=f3e668]:
+                - cell [ref=f3e669]:
+                  - checkbox "Seleccionar" [ref=f3e670] [cursor=pointer]
+                - cell [ref=f3e671]:
+                  - generic [ref=f3e672]:
+                    - link "Doble acristalamiento Cristales Alba" [ref=f3e674] [cursor=pointer]:
+                      - /url: ./record/?id=91
+                    - button "Vista previa" [ref=f3e675] [cursor=pointer]
+                - cell "Evalua" [ref=f3e679]
+                - cell "FUERZA DE VENTAS" [ref=f3e684]
+                - cell "Pipeline" [ref=f3e688]
+                - cell "EUR 0" [ref=f3e689]
+                - cell "17 nov 2026" [ref=f3e693]
+                - cell "6 nov 2026" [ref=f3e697]
+                - cell "Fernando L." [ref=f3e699]:
+                  - generic [ref=f3e700]:
+                    - generic [aria-hidden] [ref=f3e701]: FL
+                    - generic [ref=f3e702]: Fernando L.
+                - cell [ref=f3e706]
+              - row [ref=f3e707]:
+                - cell [ref=f3e708]:
+                  - checkbox "Seleccionar" [ref=f3e709] [cursor=pointer]
+                - cell [ref=f3e710]:
+                  - generic [ref=f3e711]:
+                    - link "Escaparate comercial Grupo Costa" [ref=f3e713] [cursor=pointer]:
+                      - /url: ./record/?id=116
+                    - button "Vista previa" [ref=f3e714] [cursor=pointer]
+                - cell "Proyecto Ganado por el cliente" [ref=f3e718]
+                - cell "FUERZA DE VENTAS" [ref=f3e723]
+                - cell "Pipeline" [ref=f3e727]
+                - cell "$84,965" [ref=f3e728]
+                - cell "22 nov 2026" [ref=f3e732]
+                - cell "7 oct 2026" [ref=f3e736]
+                - cell "Fernando L." [ref=f3e738]:
+                  - generic [ref=f3e739]:
+                    - generic [aria-hidden] [ref=f3e740]: FL
+                    - generic [ref=f3e741]: Fernando L.
+                - cell [ref=f3e745]
+              - row [ref=f3e746]:
+                - cell [ref=f3e747]:
+                  - checkbox "Seleccionar" [ref=f3e748] [cursor=pointer]
+                - cell [ref=f3e749]:
+                  - generic [ref=f3e750]:
+                    - link "Barandilla de cristal Interiores Castilla" [ref=f3e752] [cursor=pointer]:
+                      - /url: ./record/?id=141
+                    - button "Vista previa" [ref=f3e753] [cursor=pointer]
+                - cell "Perdidos" [ref=f3e757]
+                - cell "SACA SUMINISTRO" [ref=f3e762]
+                - cell "Perdido" [ref=f3e766]
+                - cell "USD 103,240" [ref=f3e767]
+                - cell "27 nov 2026" [ref=f3e771]
+                - cell "22 oct 2026" [ref=f3e775]
+                - cell "Fernando L." [ref=f3e777]:
+                  - generic [ref=f3e778]:
+                    - generic [aria-hidden] [ref=f3e779]: FL
+                    - generic [ref=f3e780]: Fernando L.
+                - cell [ref=f3e784]
+              - row [ref=f3e785]:
+                - cell [ref=f3e786]:
+                  - checkbox "Seleccionar" [ref=f3e787] [cursor=pointer]
+                - cell [ref=f3e788]:
+                  - generic [ref=f3e789]:
+                    - link "Puertas correderas Carpintería Costa" [ref=f3e791] [cursor=pointer]:
+                      - /url: ./record/?id=6
+                    - button "Vista previa" [ref=f3e792] [cursor=pointer]
+                - cell "Envio de muestra" [ref=f3e796]
+                - cell "Ventas Extranjero" [ref=f3e801]
+                - cell "Pipeline" [ref=f3e805]
+                - cell "USD 4,555" [ref=f3e806]
+                - cell "2 dic 2026" [ref=f3e810]
+                - cell "22 oct 2026" [ref=f3e814]
+                - cell "Fernando L." [ref=f3e816]:
+                  - generic [ref=f3e817]:
+                    - generic [aria-hidden] [ref=f3e818]: FL
+                    - generic [ref=f3e819]: Fernando L.
+                - cell [ref=f3e823]
+              - row [ref=f3e824]:
+                - cell [ref=f3e825]:
+                  - checkbox "Seleccionar" [ref=f3e826] [cursor=pointer]
+                - cell [ref=f3e827]:
+                  - generic [ref=f3e828]:
+                    - link "Doble acristalamiento Cerramientos Castilla" [ref=f3e830] [cursor=pointer]:
+                      - /url: ./record/?id=31
+                    - button "Vista previa" [ref=f3e831] [cursor=pointer]
+                - cell "Ganados" [ref=f3e835]
+                - cell "SACA SUMINISTRO" [ref=f3e840]
+                - cell "Ganado" [ref=f3e844]
+                - cell "USD 22,830" [ref=f3e845]
+                - cell "7 dic 2026" [ref=f3e849]
+                - cell "6 nov 2026" [ref=f3e853]
+                - cell "Fernando L." [ref=f3e855]:
+                  - generic [ref=f3e856]:
+                    - generic [aria-hidden] [ref=f3e857]: FL
+                    - generic [ref=f3e858]: Fernando L.
+                - cell [ref=f3e862]
+              - row [ref=f3e863]:
+                - cell [ref=f3e864]:
+                  - checkbox "Seleccionar" [ref=f3e865] [cursor=pointer]
+                - cell [ref=f3e866]:
+                  - generic [ref=f3e867]:
+                    - link "Escaparate comercial Obras Monterrey" [ref=f3e869] [cursor=pointer]:
+                      - /url: ./record/?id=56
+                    - button "Vista previa" [ref=f3e870] [cursor=pointer]
+                - cell "Muestras" [ref=f3e874]
+                - cell "Ventas Extranjero" [ref=f3e879]
+                - cell "Perdido" [ref=f3e883]
+                - cell "USD 41,105" [ref=f3e884]
+                - cell "12 dic 2026" [ref=f3e888]
+                - cell "7 oct 2026" [ref=f3e892]
+                - cell "Fernando L." [ref=f3e894]:
+                  - generic [ref=f3e895]:
+                    - generic [aria-hidden] [ref=f3e896]: FL
+                    - generic [ref=f3e897]: Fernando L.
+                - cell [ref=f3e901]
+              - row [ref=f3e902]:
+                - cell [ref=f3e903]:
+                  - checkbox "Seleccionar" [ref=f3e904] [cursor=pointer]
+                - cell [ref=f3e905]:
+                  - generic [ref=f3e906]:
+                    - link "Barandilla de cristal Construcciones Atlántico" [ref=f3e908] [cursor=pointer]:
+                      - /url: ./record/?id=81
+                    - button "Vista previa" [ref=f3e909] [cursor=pointer]
+                - cell "Ganado" [ref=f3e913]
+                - cell "FUERZA DE VENTAS" [ref=f3e918]
+                - cell "Ganado" [ref=f3e922]
+                - cell "USD 59,380" [ref=f3e923]
+                - cell "17 dic 2026" [ref=f3e927]
+                - cell "22 oct 2026" [ref=f3e931]
+                - cell "Fernando L." [ref=f3e933]:
+                  - generic [ref=f3e934]:
+                    - generic [aria-hidden] [ref=f3e935]: FL
+                    - generic [ref=f3e936]: Fernando L.
+                - cell [ref=f3e940]
+              - row [ref=f3e941]:
+                - cell [ref=f3e942]:
+                  - checkbox "Seleccionar" [ref=f3e943] [cursor=pointer]
+                - cell [ref=f3e944]:
+                  - generic [ref=f3e945]:
+                    - link "Lucernario Diseño Río" [ref=f3e947] [cursor=pointer]:
+                      - /url: ./record/?id=106
+                    - button "Vista previa" [ref=f3e948] [cursor=pointer]
+                - cell "Contrato enviado" [ref=f3e952]
+                - cell "Acristala Proyectos" [ref=f3e957]
+                - cell "Pipeline" [ref=f3e961]
+                - cell "EUR 77,655" [ref=f3e962]
+                - cell "22 dic 2026" [ref=f3e966]
+                - cell "6 nov 2026" [ref=f3e970]
+                - cell "Fernando L." [ref=f3e972]:
+                  - generic [ref=f3e973]:
+                    - generic [aria-hidden] [ref=f3e974]: FL
+                    - generic [ref=f3e975]: Fernando L.
+                - cell [ref=f3e979]
+              - row [ref=f3e980]:
+                - cell [ref=f3e981]:
+                  - checkbox "Seleccionar" [ref=f3e982] [cursor=pointer]
+                - cell [ref=f3e983]:
+                  - generic [ref=f3e984]:
+                    - link "Muro cortina Aluminios Luz" [ref=f3e986] [cursor=pointer]:
+                      - /url: ./record/?id=131
+                    - button "Vista previa" [ref=f3e987] [cursor=pointer]
+                - cell "Fabricación Vidrio" [ref=f3e991]
+                - cell "SACA Instalaciones" [ref=f3e996]
+                - cell "Pipeline" [ref=f3e1000]
+                - cell "EUR 95,930" [ref=f3e1001]
+                - cell "27 dic 2026" [ref=f3e1005]
+                - cell "7 oct 2026" [ref=f3e1009]
+                - cell "Fernando L." [ref=f3e1011]:
+                  - generic [ref=f3e1012]:
+                    - generic [aria-hidden] [ref=f3e1013]: FL
+                    - generic [ref=f3e1014]: Fernando L.
+                - cell [ref=f3e1018]
+              - row [ref=f3e1019]:
+                - cell [ref=f3e1020]:
+                  - checkbox "Seleccionar" [ref=f3e1021] [cursor=pointer]
+                - cell [ref=f3e1022]:
+                  - generic [ref=f3e1023]:
+                    - link "Barandilla de cristal Ingeniería Luz" [ref=f3e1025] [cursor=pointer]:
+                      - /url: ./record/?id=21
+                    - button "Vista previa" [ref=f3e1026] [cursor=pointer]
+                - cell "Re - cotizacion" [ref=f3e1030]
+                - cell "Proyectos Nacionales Desarrolladores" [ref=f3e1035]
+                - cell "Pipeline" [ref=f3e1039]
+                - cell "USD 15,520" [ref=f3e1040]
+                - cell "6 ene 2027" [ref=f3e1044]
+                - cell "22 oct 2026" [ref=f3e1048]
+                - cell "Fernando L." [ref=f3e1050]:
+                  - generic [ref=f3e1051]:
+                    - generic [aria-hidden] [ref=f3e1052]: FL
+                    - generic [ref=f3e1053]: Fernando L.
+                - cell [ref=f3e1057]
+              - row [ref=f3e1058]:
+                - cell [ref=f3e1059]:
+                  - checkbox "Seleccionar" [ref=f3e1060] [cursor=pointer]
+                - cell [ref=f3e1061]:
+                  - generic [ref=f3e1062]:
+                    - link "Lucernario Fachadas Prado" [ref=f3e1064] [cursor=pointer]:
+                      - /url: ./record/?id=46
+                    - button "Vista previa" [ref=f3e1065] [cursor=pointer]
+                - cell "Envio de Cotizacion" [ref=f3e1069]
+                - cell "JFC Cargo Destino" [ref=f3e1074]
+                - cell "Pipeline" [ref=f3e1078]
+                - cell "USD 33,795" [ref=f3e1079]
+                - cell "11 ene 2027" [ref=f3e1083]
+                - cell "6 nov 2026" [ref=f3e1087]
+                - cell "Fernando L." [ref=f3e1089]:
+                  - generic [ref=f3e1090]:
+                    - generic [aria-hidden] [ref=f3e1091]: FL
+                    - generic [ref=f3e1092]: Fernando L.
+                - cell [ref=f3e1096]
+              - row [ref=f3e1097]:
+                - cell [ref=f3e1098]:
+                  - checkbox "Seleccionar" [ref=f3e1099] [cursor=pointer]
+                - cell [ref=f3e1100]:
+                  - generic [ref=f3e1101]:
+                    - link "Muro cortina Arquitectura Norte" [ref=f3e1103] [cursor=pointer]:
+                      - /url: ./record/?id=71
+                    - button "Vista previa" [ref=f3e1104] [cursor=pointer]
+                - cell "Generacion de contrato y factura" [ref=f3e1108]
+                - cell "SACA SUMINISTRO" [ref=f3e1113]
+                - cell "Pipeline" [ref=f3e1117]
+                - cell "USD 52,070" [ref=f3e1118]
+                - cell "16 ene 2027" [ref=f3e1122]
+                - cell "7 oct 2026" [ref=f3e1126]
+                - cell "Fernando L." [ref=f3e1128]:
+                  - generic [ref=f3e1129]:
+                    - generic [aria-hidden] [ref=f3e1130]: FL
+                    - generic [ref=f3e1131]: Fernando L.
+                - cell [ref=f3e1135]
+              - row [ref=f3e1136]:
+                - cell [ref=f3e1137]:
+                  - checkbox "Seleccionar" [ref=f3e1138] [cursor=pointer]
+                - cell [ref=f3e1139]:
+                  - generic [ref=f3e1140]:
+                    - link "Vidrio templado a medida Carpintería Valle" [ref=f3e1142] [cursor=pointer]:
+                      - /url: ./record/?id=96
+                    - button "Vista previa" [ref=f3e1143] [cursor=pointer]
+                - cell "Proyecto ganado por el cliente" [ref=f3e1147]
+                - cell "Ventas Extranjero" [ref=f3e1152]
+                - cell "Pipeline" [ref=f3e1156]
+                - cell "EUR 70,345" [ref=f3e1157]
+                - cell "21 ene 2027" [ref=f3e1161]
+                - cell "22 oct 2026" [ref=f3e1165]
+                - cell "Fernando L." [ref=f3e1167]:
+                  - generic [ref=f3e1168]:
+                    - generic [aria-hidden] [ref=f3e1169]: FL
+                    - generic [ref=f3e1170]: Fernando L.
+                - cell [ref=f3e1174]
+              - row [ref=f3e1175]:
+                - cell [ref=f3e1176]:
+                  - checkbox "Seleccionar" [ref=f3e1177] [cursor=pointer]
+                - cell [ref=f3e1178]:
+                  - generic [ref=f3e1179]:
+                    - link "Instalación ventanas Cerramientos Bajío" [ref=f3e1181] [cursor=pointer]:
+                      - /url: ./record/?id=121
+                    - button "Vista previa" [ref=f3e1182] [cursor=pointer]
+                - cell "Perdidos" [ref=f3e1186]
+                - cell "SACA SUMINISTRO" [ref=f3e1191]
+                - cell "Perdido" [ref=f3e1195]
+                - cell "USD 88,620" [ref=f3e1196]
+                - cell "26 ene 2027" [ref=f3e1200]
+                - cell "6 nov 2026" [ref=f3e1204]
+                - cell "Fernando L." [ref=f3e1206]:
+                  - generic [ref=f3e1207]:
+                    - generic [aria-hidden] [ref=f3e1208]: FL
+                    - generic [ref=f3e1209]: Fernando L.
+                - cell [ref=f3e1213]
+              - row [ref=f3e1214]:
+                - cell [ref=f3e1215]:
+                  - checkbox "Seleccionar" [ref=f3e1216] [cursor=pointer]
+                - cell [ref=f3e1217]:
+                  - generic [ref=f3e1218]:
+                    - link "Cerramiento terraza Obras Pacífico" [ref=f3e1220] [cursor=pointer]:
+                      - /url: ./record/?id=146
+                    - button "Vista previa" [ref=f3e1221] [cursor=pointer]
+                - cell "Envio de orden de compra" [ref=f3e1225]
+                - cell "Ventas Extranjero" [ref=f3e1230]
+                - cell "Pipeline" [ref=f3e1234]
+                - cell "$106,895" [ref=f3e1235]
+                - cell "31 ene 2027" [ref=f3e1239]
+                - cell "7 oct 2026" [ref=f3e1243]
+                - cell "Fernando L." [ref=f3e1245]:
+                  - generic [ref=f3e1246]:
+                    - generic [aria-hidden] [ref=f3e1247]: FL
+                    - generic [ref=f3e1248]: Fernando L.
+                - cell [ref=f3e1252]
+              - row [ref=f3e1253]:
+                - cell [ref=f3e1254]:
+                  - checkbox "Seleccionar" [ref=f3e1255] [cursor=pointer]
+                - cell [ref=f3e1256]:
+                  - generic [ref=f3e1257]:
+                    - link "Muro cortina Promociones Bajío" [ref=f3e1259] [cursor=pointer]:
+                      - /url: ./record/?id=11
+                    - button "Vista previa" [ref=f3e1260] [cursor=pointer]
+                - cell "Cobranza" [ref=f3e1264]
+                - cell "SACA Instalaciones" [ref=f3e1269]
+                - cell "Pipeline" [ref=f3e1273]
+                - cell "USD 8,210" [ref=f3e1274]
+                - cell "5 feb 2027" [ref=f3e1278]
+                - cell "7 oct 2026" [ref=f3e1282]
+                - cell "Fernando L." [ref=f3e1284]:
+                  - generic [ref=f3e1285]:
+                    - generic [aria-hidden] [ref=f3e1286]: FL
+                    - generic [ref=f3e1287]: Fernando L.
+                - cell [ref=f3e1291]
+          - navigation "Paginación" [ref=f3e1293]:
+            - button "‹ Anterior" [disabled] [ref=f3e1294]
+            - generic [ref=f3e1295]:
+              - button "1" [ref=f3e1296] [cursor=pointer]
+              - button "2" [ref=f3e1297] [cursor=pointer]
+            - button "Siguiente ›" [ref=f3e1298] [cursor=pointer]
+            - button "25 por página" [ref=f3e1300] [cursor=pointer]
+        - generic [ref=f3e1302]:
+          - generic [ref=f3e1303]: 30 negocios
+          - generic [ref=f3e1304]:
+            - button "Actualizar" [ref=f3e1305] [cursor=pointer]
+            - button "Exportar" [ref=f3e1309] [cursor=pointer]
+            - generic [ref=f3e1313]:
+              - button "Deshacer cambio de columnas" [disabled] [ref=f3e1314]
+              - button "Clonar vista" [ref=f3e1318] [cursor=pointer]
