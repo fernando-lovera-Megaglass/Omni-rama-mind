@@ -21188,6 +21188,217 @@ td[data-key="deal_tags"] .dtag {
 .enr__editor { min-height: 150px; padding: 12px; border: 1px solid var(--c-border); border-radius: 4px; line-height: 1.6; background: var(--c-white); overflow-wrap: anywhere; }
 .enr__editor:focus { outline: 2px solid #00a4bd; outline-offset: 2px; }
 
+/* ---------- Selector de fecha (calendario del sistema; pedido del usuario 14-dic-2026; DESIGN.md §2) ----------
+   src/date-picker.js: el <input type="date" | "datetime-local"> nativo queda oculto dentro de .dpick como fuente de
+   verdad (.dpick__native, como .osel__native) y delante van el campo de texto .dpick__input (fecha en el formato del
+   sistema; hereda las clases del nativo: .field, .cellpop__input, .advc…) y el botón del calendario .dpick__btn. El
+   calendario .dpick__pop es un panel fijo anclado bajo el campo (fixed-anchor.js): cabecera ‹ mes de año ›, fila de
+   días lu–do, cuadrícula de 7 × 6 días de 32px (mes anterior / siguiente en --c-muted), día elegido con fondo --c-link,
+   hoy con el borde --c-link, cursor del teclado con el contorno de foco, pie «Hoy» / «Borrar» (.link-btn) y, con
+   hora, la fila «Hora» bajo la cuadrícula. Solo tokens. */
+.dpick {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  gap: var(--sp-4);
+  width: 100%;
+  min-width: 0;
+}
+
+.dpick__native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* El icono del calendario del navegador (parte interna del <input type="date">) vuelve a recibir el puntero cuando
+   el nativo está :hover o :focus — y una <label> que envuelve el campo lo pone en :hover al pasar sobre el botón
+   propio, que ocupa justo su sitio. Sin esa parte, el nativo oculto nunca intercepta el clic. */
+.dpick__native::-webkit-calendar-picker-indicator {
+  display: none;
+  pointer-events: none;
+}
+
+.dpick > .dpick__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+}
+
+.dpick__btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  padding: 0;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  background: var(--c-white);
+  color: var(--c-muted);
+  cursor: pointer;
+}
+
+.dpick__btn svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.dpick__btn:hover,
+.dpick.is-open .dpick__btn {
+  background: var(--c-head);
+  color: var(--c-link);
+}
+
+.dpick__btn:focus-visible {
+  outline: 2px solid var(--c-link);
+  outline-offset: 1px;
+}
+
+.dpick.is-disabled .dpick__btn {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.dpick__pop {
+  position: fixed;
+  z-index: 320; /* sobre el editor de celda (120), los cajones (150), los paneles (160) y los modales (170) */
+  width: 280px;
+  padding: var(--sp-16);
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+  color: var(--c-text);
+}
+
+.dpick__pop[hidden] {
+  display: none;
+}
+
+.dpick__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-8);
+  margin-bottom: var(--sp-8);
+}
+
+.dpick__title {
+  flex: 1;
+  text-align: center;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.dpick__nav {
+  flex: none;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--c-muted);
+  cursor: pointer;
+}
+
+.dpick__nav:hover {
+  background: var(--c-head);
+  color: var(--c-link);
+}
+
+.dpick__nav svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.dpick__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 32px);
+  gap: var(--sp-4);
+  justify-content: center;
+}
+
+.dpick__wd {
+  height: 24px;
+  line-height: 24px;
+  text-align: center;
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}
+
+.dpick__day {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--c-text);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+
+.dpick__day:hover {
+  background: var(--c-row-hover);
+}
+
+.dpick__day.is-out {
+  color: var(--c-muted);
+}
+
+.dpick__day.is-today {
+  box-shadow: inset 0 0 0 1px var(--c-link);
+  font-weight: 600;
+}
+
+.dpick__day.is-focus {
+  outline: 2px solid var(--c-link);
+  outline-offset: 1px;
+}
+
+.dpick__day.is-selected,
+.dpick__day.is-selected:hover {
+  background: var(--c-link);
+  color: var(--c-white);
+  font-weight: 600;
+}
+
+.dpick__time {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+  margin-top: var(--sp-8);
+  padding-top: var(--sp-8);
+  border-top: 1px solid var(--c-border);
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}
+
+.dpick__time input {
+  flex: 1;
+  height: 32px;
+  padding: 0 var(--sp-8);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  color: var(--c-text);
+  background: var(--c-white);
+}
+
+.dpick__foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--sp-8);
+  padding-top: var(--sp-8);
+  border-top: 1px solid var(--c-border);
+}
+
 /* ---------- Editor de propiedad (Configuración › Propiedades; pedido del usuario 9-dic-2026; DESIGN.md §2) ----------
    Página dentro del panel de Ajustes: cabecera (título de página + nombre interno + uso), formulario .peditor.pmanage con
    tres secciones y el gestor de opciones .popts (pestañas Activas / Archivadas, buscador, «+ Agregar opción», tabla

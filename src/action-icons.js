@@ -71,6 +71,9 @@ export const ACT_ICONS = {
   // circular en vez del glifo ︿ / ﹀, que seguía las métricas de la fuente.
   'chevron-up': ico('<path d="M6 15l6-6 6 6"/>'),
   'chevron-down': ico('<path d="M6 9l6 6 6-6"/>'),
+  // ‹ › del calendario del sistema (src/date-picker.js, 14-dic-2026): mes anterior / siguiente.
+  'chevron-left': ico('<path d="M15 6l-6 6 6 6"/>'),
+  'chevron-right': ico('<path d="M9 6l6 6-6 6"/>'),
   system: ico('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8"/>'),
 };
 

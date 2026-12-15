@@ -50,6 +50,7 @@ import { workflows } from './workflows-data.js';
 import { enroll as enrollInWorkflow, activeRun as activeWorkflowRun, whenText as workflowWhenText } from './workflow-engine.js';
 import { ownerHtml, companyAvatarHtml } from './owner.js';
 import { enhanceOwnerSelects } from './owner-select.js';
+import { enhanceDatePickers } from './date-picker.js';
 import { enhancePhoneInputs, focusPhoneInput, displayPhone, phoneHref } from './phone.js';
 import { KIND_NAMES, ACARD_DEFAULT, acardKey, acardSettings as sharedAcardSettings, propsOf, kindLabel, kindValue as sharedKindValue, kindSortValue, hasPrimary, withAssocLabels, primaryFirst, assocLabelOf, assocLabelHtml } from './assoc-card.js';
 import { sendSms, hasTwilio } from './twilio.js';
@@ -2666,8 +2667,9 @@ if (!rec) {
       enhanceOwnerSelects(row);
       enhancePhoneInputs(row);
       if (type === 'deals' && key === 'pipeline') wirePipelineEditor(row.querySelector('.props__form'));
+      enhanceDatePickers(row); // the system calendar (src/date-picker.js) in place of the browser's date picker
       const input = row.querySelector('[data-edit]');
-      if (!focusPhoneInput(row)) (row.querySelector('.osel__btn') || input).focus();
+      if (!focusPhoneInput(row)) (row.querySelector('.osel__btn') || row.querySelector('.dpick__input') || input).focus();
       if (input.select && input.type === 'text') input.select();
       return;
     }
@@ -2835,10 +2837,12 @@ if (!rec) {
   mount.addEventListener('focusout', (e) => {
     const form = e.target.closest('.props__form');
     if (!form) return;
-    if (e.relatedTarget && form.contains(e.relatedTarget)) return;
+    // The system calendar lives outside the form (src/date-picker.js): typing its time keeps the field in edition.
+    const inside = (el) => Boolean(el && (form.contains(el) || (el.closest && el.closest('.dpick__pop'))));
+    if (inside(e.relatedTarget)) return;
     setTimeout(() => {
       if (!form.isConnected) return;
-      if (document.activeElement && form.contains(document.activeElement)) return;
+      if (inside(document.activeElement)) return;
       commitEdit(form);
     }, 0);
   });

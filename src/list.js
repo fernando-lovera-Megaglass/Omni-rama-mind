@@ -15,6 +15,7 @@ import { isFollowing, toggleFollow } from './follows.js';
 // column editor (full property catalog), advanced filters, CSV export/import, create drawer.
 import { wireMenus, closeMenus, toast, linkHtml, wireLinkTooltips, recordToastAction } from './shell.js';
 import { anchorFixedPanel } from './fixed-anchor.js';
+import { enhanceDatePickers } from './date-picker.js';
 import { ACT_ICONS } from './action-icons.js';
 import { enhancePropertySelect, propertyIconHtml } from './property-select.js';
 import { ownerHtml, companyAvatarHtml } from './owner.js';
@@ -2113,12 +2114,14 @@ export function mountList(cfg) {
     $('cellpop-body').innerHTML = body;
     enhanceOwnerSelects(pop);
     enhancePhoneInputs(pop);
+    enhanceDatePickers(pop); // the system calendar (src/date-picker.js) in place of the browser's date picker
     $('cellpop-save').disabled = true;
     cell.initial = currentValue();
     // The fixed popover follows its cell on scroll / resize and closes if the cell leaves the view (src/fixed-anchor.js).
     cell.release = anchorFixedPanel({ anchor: td, within: $('table-wrap'), place: () => placePopover(td), close: closeCellEditor, alive: () => cell && cell.td === td && !pop.hidden });
     wireMenus(pop);
-    const first = pop.querySelector('#cp-phone, .osel__btn, #cp-value');
+    // The hidden native date input (.dpick__native, #cp-value) precedes the visible text in the DOM: ask for it last.
+    const first = pop.querySelector('#cp-phone, .osel__btn, .dpick__input') || pop.querySelector('#cp-value');
     if (first) {
       first.focus();
       if (first.select) first.select();
