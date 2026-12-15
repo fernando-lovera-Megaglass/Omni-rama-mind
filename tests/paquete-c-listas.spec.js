@@ -93,29 +93,48 @@ test.describe('Paquete C — listas', () => {
     expect(g.folded).not.toContain(name);
   });
 
-  test('3) las columnas por defecto de las 5 listas caben sin scroll; el scroll queda para las columnas añadidas', async ({ page }) => {
+  // Pedido del usuario (15-dic-2026, user-listas-scroll-x): las columnas conservan su ancho legible y, si no caben, la
+  // tabla se desplaza en horizontal (como antes del Paquete C); si caben, no hay barra.
+  test('3) las columnas conservan su ancho y la tabla se desplaza en horizontal cuando no caben; sin barra cuando caben', async ({ page }) => {
+    const NATURAL_FIRST = 280;
     for (const type of LISTS) {
       await openList(page, type);
       const g = await tableGeo(page);
-      expect(g.table, type).toBeLessThanOrEqual(g.wrap + 1);
-      expect(g.scroll, type).toBe(false);
-      expect(g.overflowing, type).toBe(false);
-      expect(g.lastThInside, type).toBe(true);
+      expect(g.cols[0], `${type}: la primera columna conserva su ancho`).toBe(NATURAL_FIRST);
+      for (const w of g.cols) expect(w, `${type}: ancho legible`).toBeGreaterThanOrEqual(160);
+      expect(g.table, `${type}: la tabla es más ancha que su contenedor`).toBeGreaterThan(g.wrap);
+      expect(g.scroll, type).toBe(true);
+      expect(g.overflowing, type).toBe(true);
       expect(g.titles, type).toBe(true);
-      for (const w of g.cols) expect(w, `${type}: ancho mínimo`).toBeGreaterThanOrEqual(80);
+      // el contenedor se desplaza de verdad: la cabecera de la tabla viaja con sus columnas y la de página no se mueve
+      const s = await page.evaluate(() => {
+        const wrap = document.querySelector('#table-wrap');
+        const th = document.querySelector('#table thead th[data-key]');
+        const before = { th: th.getBoundingClientRect().left, top: document.querySelector('.topbar').getBoundingClientRect().top, kpis: (document.querySelector('#kpis') || { getBoundingClientRect: () => ({ top: null }) }).getBoundingClientRect().top };
+        wrap.scrollLeft = 300;
+        return { overflowX: getComputedStyle(wrap).overflowX, scrollLeft: wrap.scrollLeft, thMoved: Math.round(before.th - th.getBoundingClientRect().left), topbarSame: before.top === document.querySelector('.topbar').getBoundingClientRect().top, kpisSame: before.kpis === (document.querySelector('#kpis') || { getBoundingClientRect: () => ({ top: null }) }).getBoundingClientRect().top, scrolledClass: wrap.classList.contains('is-scrolled') };
+      });
+      expect(s.overflowX, type).toBe('auto');
+      expect(s.scrollLeft, type).toBe(300);
+      expect(s.thMoved, type).toBe(300);
+      expect(s.topbarSame, type).toBe(true);
+      expect(s.kpisSame, type).toBe(true);
     }
-    // columnas añadidas desde «Editar columnas»: anchos naturales y desplazamiento con las columnas fijas
+    // con pocas columnas (quitadas desde «Editar columnas») la tabla cabe y no hay barra
     await openList(page, 'contacts');
     await openColumnsEditor(page);
-    const before = await page.locator('#col-groups .colopt input:checked').count();
-    const options = page.locator('#col-groups .colgrp.is-open .colopt:has(input:not(:checked))');
-    for (let i = 0; i < 6; i += 1) await options.first().click(); // cada opcion marcada deja el conjunto de las no marcadas
-    expect(await page.locator('#col-groups .colopt input:checked').count()).toBe(before + 6);
+    const selected = page.locator('#col-selected li.colsel');
+    const before = await selected.count();
+    for (let i = 0; i < 4; i += 1) await selected.last().locator('[data-remove]').click(); // × de la última columna seleccionada
+    await expect(selected).toHaveCount(before - 4);
     await page.locator('#columns-apply').click();
     await expect(page.locator('#columns-drawer')).not.toHaveClass(/is-open/);
     const g = await tableGeo(page);
-    expect(g.overflowing).toBe(true);
-    expect(g.cols[0]).toBe(280);
+    expect(g.cols.length).toBe(before - 4);
+    expect(g.table).toBeLessThanOrEqual(g.wrap + 1);
+    expect(g.scroll).toBe(false);
+    expect(g.overflowing).toBe(false);
+    expect(g.cols[0]).toBe(NATURAL_FIRST);
   });
 
   test('4) Escape cierra los cajones y diálogos de la lista; un selector abierto dentro se cierra primero', async ({ page }) => {

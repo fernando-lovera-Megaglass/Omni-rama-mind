@@ -3715,6 +3715,13 @@
       "closedAt": "2026-12-15T19:11:05.593Z",
       "closedBy": "kimi",
       "closeNote": "Aprobada por el usuario 15-dic 13:10 (aprobación conjunta de las 5 rondas)."
+    },
+    {
+      "id": "user-listas-scroll-x",
+      "lane": "user",
+      "status": "review",
+      "createdAt": "2026-12-15T19:17:03.246Z",
+      "instruction": "LISTAS: RECUPERAR EL DESPLAZAMIENTO HORIZONTAL DE LA TABLA (ronda user-listas-scroll-x, pedido del usuario 15-dic-2026; corrige parte de lo hecho en el Paquete C, commit 9a96d65). El usuario reporta: «la barra horizontal de contactos, empresas, negocios y tickets ya no se mueve; antes podía ver toda la tabla de manera completa, ahora ya no hay barra».\n\nCambio: en las 5 listas (Contactos, Empresas, Negocios, Tickets y Tareas), cuando las columnas visibles superen el ancho disponible, la tabla NO debe comprimirlas con puntos suspensivos para forzar el ajuste: las columnas conservan un ancho mínimo legible (el contenido se lee completo o con recorte razonable solo en textos muy largos) y el contenedor de la tabla permite desplazamiento horizontal (overflow-x: auto) con barra visible al hacer scroll, igual que antes del Paquete C. Si las columnas caben, no hay barra (no forzar scroll innecesario). Mantener intactos los demás aciertos del Paquete C: barra de vistas en una fila, Escape en diálogos, kanban de columnas fijas y topbar sin apilar. La tira de métricas sigue sin scroll propio (régimen de la tira, commits 6b876fd y 41dc55f). La cabecera de la tabla y la primera columna (checkbox/nombre) deben comportarse con sentido al hacer scroll horizontal (cabecera fija vertical como ya esté; no romper el sticky del encabezado de página).\n\nRégimen vigente: estilo propio Omni según app/DESIGN.md — documenta el patrón de tabla con scroll horizontal en DESIGN.md; un solo commit; actualiza tests/paquete-c-listas.spec.js (el punto de tabla que ahora cambia) y añade la verificación del scroll; evidencia antes/después en docs/evidencia/user-listas-scroll-x/; no despliegues nada a producción."
     }
   ]
 }

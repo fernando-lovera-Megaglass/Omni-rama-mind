@@ -41,7 +41,12 @@ const popInfo = (page) => page.evaluate(() => {
 // Columnas × filas de una cuadrícula de botones (por sus posiciones).
 const gridShape = (pop, sel) => pop.locator(sel).evaluateAll((els) => ({ cols: new Set(els.map((e) => Math.round(e.getBoundingClientRect().left))).size, rows: new Set(els.map((e) => Math.round(e.getBoundingClientRect().top))).size }));
 // El calendario queda bajo su ancla (4px) o, si no cabe debajo, encima de ella; alineado a su borde izquierdo.
-const anchoredTo = async (pop, anchor) => { const p = await rect(pop); const a = await rect(anchor); return { ok: p.y === a.bottom + 4 || p.bottom === a.y - 4, left: p.x === a.x, w: p.w }; };
+const anchoredTo = async (pop, anchor) => {
+  const p = await rect(pop); const a = await rect(anchor);
+  const vw = await pop.evaluate(() => window.innerWidth);
+  const expectedLeft = Math.max(8, Math.min(a.x, vw - p.w - 8)); // alineado al ancla o, si no cabe, al borde de la ventana
+  return { ok: p.y === a.bottom + 4 || p.bottom === a.y - 4, left: p.x === expectedLeft, w: p.w };
+};
 
 test.describe('Calendario del sistema', () => {
   test('celda de fecha de la lista: el calendario se abre directo bajo la celda y guarda al elegir, con Hoy, Borrar, Esc y clic fuera', async ({ page }) => {

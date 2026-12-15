@@ -253,39 +253,18 @@ export function mountList(cfg) {
     return DEFAULT_W;
   }
   const widthOf = (key, i) => state.widths[key] || naturalWidth(key, i);
-  // Minimum width per column type (Paquete C, hallazgo 3): a column shrinks proportionally down to 55 % of its natural
-  // width (never under MIN_W) before the table scrolls; the cell keeps the ellipsis and the full value in its title.
-  const FIT_MIN_RATIO = 0.55;
-  const minWidthOf = (key, i) => Math.max(MIN_W, Math.round(naturalWidth(key, i) * FIT_MIN_RATIO));
   const FIXED_W = 48 + 44; // checkbox column + «+» column
-  // The widths the table shows: when the columns don't fill the area the last one takes the spare room; when they
-  // exceed it, they shrink in proportion down to their minimums so the default columns fit at 1440 and 1280 without
-  // an invisible horizontal scroll. Only when even the minimums don't fit (columns the person added) do the natural
-  // widths stay and the table scrolls (with the sticky columns of .is-overflowing).
+  // The widths the table shows (pedido del usuario, 15-dic-2026, user-listas-scroll-x: vuelve el desplazamiento
+  // horizontal que el Paquete C había cambiado por un ajuste con elipsis): every column keeps its natural, readable
+  // width; when they don't fill the area the last one takes the spare room (no scroll), and when they exceed it the
+  // table is wider than its container and .table-wrap scrolls sideways (overflow-x: auto, with the sticky columns of
+  // .is-overflowing). Columns are never squeezed to force a fit.
   function fittedWidths(keys, avail) {
     const natural = keys.map((k, i) => widthOf(k, i));
     const total = natural.reduce((s, w) => s + w, 0);
     const room = avail - FIXED_W;
     if (room >= total) return natural.map((w, i) => (i === keys.length - 1 ? w + (room - total) : w));
-    const mins = keys.map((k, i) => minWidthOf(k, i));
-    if (mins.reduce((s, w) => s + w, 0) > room) return natural; // no cabe ni al mínimo: ancho natural y scroll
-    const widths = natural.slice();
-    const clamped = new Set();
-    for (let pass = 0; pass < keys.length; pass += 1) {
-      const fixed = [...clamped].reduce((s, i) => s + mins[i], 0);
-      const flex = natural.reduce((s, w, i) => (clamped.has(i) ? s : s + w), 0);
-      const factor = (room - fixed) / flex;
-      let changed = false;
-      natural.forEach((w, i) => {
-        if (clamped.has(i)) return;
-        const next = Math.floor(w * factor);
-        if (next < mins[i]) { clamped.add(i); widths[i] = mins[i]; changed = true; } else widths[i] = next;
-      });
-      if (!changed) break;
-    }
-    const spare = room - widths.reduce((s, w) => s + w, 0);
-    if (spare > 0) widths[keys.length - 1] += spare; // the rounding remainder goes to the last column
-    return widths;
+    return natural;
   }
   function fitColumns() {
     const wrapEl = $('table-wrap');
