@@ -154,10 +154,10 @@ test.describe('Tickets — homogeneización (ficha)', () => {
     // 1) + 3) Lápiz del título: «edit» a 15px; sigue pidiendo el nombre nuevo.
     const title = page.locator('h1#rec-name .pencil');
     expect(await box(title.locator('svg'))).toMatchObject({ w: 15, h: 15, opacity: 0.85 });
-    let asked = '';
-    page.once('dialog', (d) => { asked = d.message(); d.dismiss(); });
-    await title.click();
-    await expect.poll(() => asked).toBe('Nuevo nombre');
+    await title.click(); // abre el formulario en línea del nombre (Paquete B, 14-dic-2026: ya no es window.prompt)
+    await expect(page.locator('h1#rec-name form.rename input').first()).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('h1#rec-name form.rename')).toHaveCount(0);
     expect(await box(page.locator('#rec-props .props__edit').first().locator('svg'))).toMatchObject({ w: 13, h: 13, opacity: 0.85 });
 
     // 1) + 3) Filas Pipeline y Estado del ticket: su lápiz lleva «edit» a 13px y sigue abriendo el selector (pipelines
@@ -192,7 +192,7 @@ test.describe('Tickets — homogeneización (ficha)', () => {
         const r = el.getBoundingClientRect(); const cs = getComputedStyle(el);
         const label = el.querySelector('.muted').getBoundingClientRect();
         const value = el.querySelector('.assoc-card__value').getBoundingClientRect();
-        const a = el.querySelector('.assoc-card__value > a').getBoundingClientRect();
+        const a = el.querySelector('.assoc-card__value > :is(a, .assoc-card__val)').getBoundingClientRect();
         const c = el.querySelector('.copy').getBoundingClientRect();
         const inner = r.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
         const gap = parseFloat(cs.columnGap) || 0;
@@ -213,7 +213,7 @@ test.describe('Tickets — homogeneización (ficha)', () => {
     await expect(page.locator('.toast, .toasts').filter({ hasText: 'Copiado' }).first()).toBeVisible();
 
     // 1) + 2) + 3) Resumen: «Regenerar» 22×22 con «refresh» a 13px y sigue regenerando; «Configurar» 32 con el engranaje a 16px.
-    const regen = page.locator('.icon-btn--xs[data-act="summarize"]');
+    const regen = page.locator('#ai-summary .icon-btn--xs[data-act="summarize"]');
     await regen.scrollIntoViewIfNeeded();
     expect(await box(regen)).toMatchObject({ w: 22, h: 22 });
     expect(await box(regen.locator('svg'))).toMatchObject({ w: 13, h: 13, opacity: 0.85 });

@@ -68,6 +68,8 @@ const type = document.body.dataset.type;
 const HOMOGENEOUS = ['contacts', 'companies', 'deals', 'tickets', 'tasks'].includes(type);
 // Icono «Modificar» (DESIGN.md §3, aprobado 25-nov-2026) donde iba el carácter ✎.
 const PEN = HOMOGENEOUS ? ACT_ICONS.edit : '✎';
+// The title line of the header: the name (text node, renderHeader() fills it) + the pencil that renames it in line.
+const H1_INNER = () => `Registro <button class="pencil" type="button" data-act="rename" aria-label="Editar nombre">${PEN}</button>`;
 // Copiar, regenerar y engranaje (DESIGN.md §3, sin caracteres como icono): Empresas desde el 2-dic-2026, Negocios desde
 // el 8-dic-2026, Tickets y Tareas desde el 9-dic-2026; el engranaje es el icono del sistema .ico--gear, el mismo de
 // «Ver configuración» y «Personalizar la tarjeta».
@@ -271,7 +273,7 @@ mount.innerHTML = `
         <div class="record__identity">
           <span class="avatar avatar--lg avatar--soft" id="rec-avatar">··</span>
           <div class="record__who">
-            <h1 id="rec-name">Registro <button class="pencil" type="button" data-act="rename" aria-label="Editar nombre">${PEN}</button></h1>
+            <h1 id="rec-name">${H1_INNER()}</h1>
             <p class="record__sub" id="rec-sub"></p>
             <p class="record__mail" id="rec-mail"></p>
             <p class="record__mail" id="rec-phone"></p>
@@ -282,7 +284,7 @@ mount.innerHTML = `
 
       <div class="card">
         <div class="card__head card__head--about">
-          <button class="card__toggle" type="button" data-toggle="about"><span class="chev">⌄</span> <span id="about-title">Acerca de este objeto</span></button>
+          <button class="card__toggle" type="button" data-toggle="about"><span class="chev">⌄</span> <span id="about-title"></span></button>
           <span class="card__tools">
             <div class="menu">
               <button class="link-btn link-btn--dark" type="button" aria-haspopup="true" aria-expanded="false">Acciones <span class="caret"></span></button>
@@ -423,7 +425,9 @@ const quickOrder = () => {
 };
 const MORE_ITEMS = [
   ['sequence', ACT_ICONS.sequence, 'Inscribir en una secuencia'],
-  ['linkedin', ACT_ICONS.linkedin, 'Interactuar en LinkedIn', ['Ver perfil de LinkedIn', 'Enviar solicitud de conexión', 'Enviar InMail']],
+  // Solo lo que de verdad ocurre (Paquete B, hallazgo 10): abrir el perfil. Un mensaje de LinkedIn se registra a mano
+  // desde «Registrar actividad › Mensaje de LinkedIn»; sin la integración no se envía nada desde aquí.
+  ['linkedin', ACT_ICONS.linkedin, 'Ver perfil de LinkedIn'],
   ['log', ACT_ICONS.log, 'Registrar actividad', ['Llamada', 'Correo', 'Reunión', 'Mensaje de LinkedIn', 'Mensaje de WhatsApp', 'SMS']],
   ['whatsapp', ACT_ICONS.whatsapp, 'Enviar mensaje de WhatsApp'],
   ['sms', ACT_ICONS.sms, 'Enviar SMS'],
@@ -585,9 +589,16 @@ function currentFields() {
   const keys = saved && Array.isArray(saved.keys) && saved.keys.length ? saved.keys : defaultCardKeys();
   return [...new Set(keys)].map(fieldFor).filter(Boolean);
 }
+// «Acerca de este contacto / esta empresa / este negocio / este ticket» (Paquete B, hallazgo 7): artículo y objeto
+// correctos en el título por defecto; los dos títulos antiguos guardados («Acerca de este objeto», «Información clave»)
+// cuentan como «sin título propio» y muestran el nuevo valor por defecto.
+const ABOUT_TITLES = { contacts: 'Acerca de este contacto', companies: 'Acerca de esta empresa', deals: 'Acerca de este negocio', tickets: 'Acerca de este ticket', tasks: 'Acerca de esta tarea' };
+const LEGACY_ABOUT_TITLES = new Set(['Acerca de este objeto', 'Información clave']);
+const defaultCardTitle = () => ABOUT_TITLES[type] || 'Acerca de este registro';
 function cardTitle() {
   const saved = loadCard();
-  return (saved && saved.title) || (type === 'companies' ? 'Información clave' : 'Acerca de este objeto');
+  const t = saved && typeof saved.title === 'string' ? saved.title.trim() : '';
+  return t && !LEGACY_ABOUT_TITLES.has(t) ? t : defaultCardTitle();
 }
 
 let cardDraft = null;
@@ -714,14 +725,17 @@ function renderHeader() {
   const av = $('rec-avatar');
   if (type === 'companies') av.outerHTML = companyAvatarHtml(rec, 'lg').replace('<span ', '<span id="rec-avatar" ');
   else { av.textContent = initials(cfg.title(rec)); av.style.background = colorFor(rec.id); }
+  if ($('rec-name').querySelector('.rename')) $('rec-name').innerHTML = H1_INNER(); // a re-render closes an open rename
   $('rec-name').firstChild.textContent = `${cfg.title(rec)} `;
   $('rec-sub').textContent = cfg.subtitle(rec);
   const mail = cfg.mail(rec);
   const copyBtn = (v) => `<button class="copy" type="button" data-copy="${esc(v)}" aria-label="Copiar ${esc(v)}" title="Copiar">${GLYPH.copy}</button>`;
-  $('rec-mail').innerHTML = mail ? `<a href="${mail.includes('@') ? `mailto:${esc(mail)}` : `https://${esc(mail.replace(/^https?:\/\//, ''))}`}" ${mail.includes('@') ? '' : 'target="_blank" rel="noopener"'}>${esc(mail)}</a> ${copyBtn(mail)} <span class="ext">↗</span>` : '';
+  // The e-mail / domain is one indivisible token: never broken mid-word; if it doesn't fit it ends in an ellipsis and
+  // the full value stays in the title and in the copy button (Paquete B, hallazgo 4).
+  $('rec-mail').innerHTML = mail ? `<a href="${mail.includes('@') ? `mailto:${esc(mail)}` : `https://${esc(mail.replace(/^https?:\/\//, ''))}`}" ${mail.includes('@') ? '' : 'target="_blank" rel="noopener"'} title="${esc(mail)}">${esc(mail)}</a> ${copyBtn(mail)} <span class="ext">↗</span>` : '';
   // Phone with its own copy button (the original's company header shows domain and phone side by side).
   const phone = displayPhone(rec.phone || rec.mobilephone || '');
-  if ($('rec-phone')) $('rec-phone').innerHTML = phone ? `<a href="${esc(phoneHref(phone))}">${esc(phone)}</a> ${copyBtn(phone)}` : '';
+  if ($('rec-phone')) $('rec-phone').innerHTML = phone ? `<a href="${esc(phoneHref(phone))}" title="${esc(phone)}">${esc(phone)}</a> ${copyBtn(phone)}` : '';
   $('follow-item').textContent = isFollowing() ? 'Dejar de seguir' : 'Seguir';
   if ($('rec-highlights')) $('rec-highlights').innerHTML = cfg.highlights(rec).map(([k, v]) => `<div class="highlight"><span class="highlight__label">${k}</span><span class="highlight__value">${esc(v)}</span></div>`).join('');
 
@@ -731,14 +745,16 @@ function renderHeader() {
     const steps = stagesFor(rec.pipeline).filter((s) => !isClosedStage(s[0]) || s[0] === 'won');
     const idx = steps.findIndex((s) => s[0] === rec.stage);
     stagesEl.hidden = false;
+    // Every stage stays in view (Paquete B, hallazgo 5): the steps share the row, wrap to a second row when they don't
+    // fit, and a label that is still too long ends in an ellipsis with the full name in the title — never cut mid-word.
     stagesEl.innerHTML = `<div class="stages">${steps
-      .map((s, i) => `<button type="button" class="stages__step${i <= idx ? ' is-done' : ''}${s[0] === rec.stage ? ' is-current' : ''}" data-stage="${s[0]}" title="${esc(s[1])}">${esc(s[1])}</button>`)
+      .map((s, i) => `<button type="button" class="stages__step${i <= idx ? ' is-done' : ''}${s[0] === rec.stage ? ' is-current' : ''}" data-stage="${s[0]}" title="${esc(s[1])}"><span class="stages__label">${esc(s[1])}</span></button>`)
       .join('')}</div>
       <div class="stages__actions"><button class="btn btn--primary btn--sm" type="button" data-stage="won">Marcar como ganado</button><button class="btn btn--ghost btn--sm" type="button" data-stage="lost">Marcar como perdido</button></div>`;
   } else if (cfg.stages && type === 'tickets') {
     stagesEl.hidden = false;
     const statuses = ticketStatusesFor(rec.pipeline);
-    stagesEl.innerHTML = `<div class="stages">${statuses.map(([k, l, t]) => `<button type="button" class="stages__step${k === rec.status ? ' is-current is-done' : ''}${t === 'closed' ? ' stages__step--closed' : ''}" data-status="${k}" title="${t === 'closed' ? 'Estado cerrado' : 'Estado abierto'}">${esc(l)}</button>`).join('')}</div>
+    stagesEl.innerHTML = `<div class="stages">${statuses.map(([k, l, t]) => `<button type="button" class="stages__step${k === rec.status ? ' is-current is-done' : ''}${t === 'closed' ? ' stages__step--closed' : ''}" data-status="${k}" title="${esc(l)} · ${t === 'closed' ? 'Estado cerrado' : 'Estado abierto'}"><span class="stages__label">${esc(l)}</span></button>`).join('')}</div>
       <p class="muted stages__note">Pipeline «${esc(rec.pipeline || ticketPipelines()[0])}» · ${statuses.filter((s) => s[2] !== 'closed').length} estados abiertos y ${statuses.filter((s) => s[2] === 'closed').length} cerrado${statuses.filter((s) => s[2] === 'closed').length === 1 ? '' : 's'}</p>`;
   } else if (type === 'tasks') {
     stagesEl.hidden = false;
@@ -796,12 +812,12 @@ function renderLead() {
   $('lead-box').innerHTML = `
     <div class="lead">
       <span class="tag tag--none">Principal</span>
-      <a class="lead__name" href="#">${esc(cfg.title(rec))} ${new Date(rec.created).getFullYear()}-${String(new Date(rec.created).getMonth() + 1).padStart(2, '0')}</a>
+      <span class="lead__name">${esc(cfg.title(rec))} ${new Date(rec.created).getFullYear()}-${String(new Date(rec.created).getMonth() + 1).padStart(2, '0')}</span>
       <div class="lead__row"><span>Responsable:</span><strong>${ownerHtml(rec.owner, 'xs')}</strong></div>
       <div class="lead__row"><span>Tipo de lead:</span>
         <select class="lead__select" data-lead="lead_type" aria-label="Tipo de lead">${['Nueva empresa', 'Venta adicional', 'Venta cruzada', 'Renovación'].map((o) => `<option ${(rec.lead_type || 'Nueva empresa') === o ? 'selected' : ''}>${o}</option>`).join('')}</select></div>
       <div class="lead__row"><span>Etapa:</span>
-        <select class="lead__select" data-lead="lead_stage" aria-label="Etapa del lead">${stages.map((o) => `<option ${stage === o ? 'selected' : ''}>${o}</option>`).join('')}</select> <span class="muted">(Lead pipeline)</span></div>
+        <select class="lead__select" data-lead="lead_stage" aria-label="Etapa del lead">${stages.map((o) => `<option ${stage === o ? 'selected' : ''}>${o}</option>`).join('')}</select></div>
       <div class="lead__row"><span>Creado el ${formatDate(rec.created)}</span></div>
       <div class="lead__bar">${stages.map((_, i) => `<span class="${i <= idx ? 'is-done' : ''}"></span>`).join('')}</div>
     </div>`;
@@ -837,6 +853,19 @@ function applyCardFilters(list, kind, filters) {
   }));
 }
 const internalNameDefault = (kind) => `${(KIND_META[kind] || { p: kind }).p} Tarjeta de asociación (${cfg.label})`;
+// A value of an association card (Paquete B, hallazgos 2 y 9): an e-mail opens mailto:, a phone tel:, a domain or web
+// address https:// in a new tab (linkHtml of shell.js, the same links as the «Acerca de» card: one line with an
+// ellipsis and the full value in the tooltip); every other value (amount, date, stage…) is plain text, never a link.
+const LINK_KINDS = { email: 'email', phone: 'phone', url: 'url' };
+const LINK_KEYS = { email: 'email', domain: 'url', website: 'url', phone: 'phone', mobilephone: 'phone' };
+function assocValueHtml(kind, key, r) {
+  const raw = r[key];
+  const shown = kindValue(kind, key, r);
+  const p = propsOf(kind)[key];
+  const linkKind = (p && LINK_KINDS[p.kind]) || LINK_KEYS[key] || '';
+  if (linkKind && raw !== undefined && raw !== null && String(raw).trim() !== '') return linkHtml(linkKind, raw);
+  return `<span class="assoc-card__val">${esc(shown)}</span>`;
+}
 function assocCard(title, rows, kind) {
   const s = acardSettings(kind);
   const ui = acardUi[kind] || (acardUi[kind] = { q: '', showSearch: false, filter: 'all', sortKey: null, sortDir: null });
@@ -897,7 +926,7 @@ function assocCard(title, rows, kind) {
             <div class="assoc-card__head">${head(r)}<button class="link-btn assoc-card__unlink" type="button" data-assoc-rm="${r.id}" data-kind="${kind}" title="Desasociar" aria-label="Desasociar ${esc(r.name)}">Desasociar</button></div>
             ${lines.map((k) => (kind === 'deals' && k === 'stage'
               ? `<div class="assoc-card__row"><span class="muted">${esc(kindLabel(kind, k))}:</span> <select class="acard-stage" data-deal-stage="${r.id}" aria-label="Etapa de ${esc(r.name)}">${stagesFor(r.pipeline).map((s) => `<option value="${esc(s[0])}" ${s[0] === r.stage ? 'selected' : ''}>${esc(s[1])}</option>`).join('')}</select></div>`
-              : `<div class="assoc-card__row"><span class="muted">${esc(kindLabel(kind, k))}:</span> ${valueWithCopy(`<a href="#">${esc(kindValue(kind, k, r))}</a>`, kindValue(kind, k, r))}</div>`)).join('')}
+              : `<div class="assoc-card__row"><span class="muted">${esc(kindLabel(kind, k))}:</span> ${valueWithCopy(assocValueHtml(kind, k, r), kindValue(kind, k, r))}</div>`)).join('')}
             ${assocLabelHtml(kind, r, s, cfg.singular)}
           </div>`,
             )
@@ -1227,7 +1256,9 @@ function rightCardHtml(cardId) {
       + ended.map((e) => `<p class="muted" data-seq-ended="${esc(e.id)}"><strong>${esc(sequenceById(e.sequenceId)?.name || 'Secuencia')}</strong> · ${esc(SEQ_STATUS[e.status] || e.status)}${e.extra && e.extra.reason ? `: ${esc(e.extra.reason)}` : ''} · ${esc(formatDate(e.updatedAt))}</p>`).join('') + '</div>';
   }
   if (cardId === 'summary') {
-    return `<div class="card"><button class="card__toggle" type="button" data-toggle="aisum"><span class="chev">⌄</span> ${esc(label)}</button><span class="ai-badge ai-badge--corner">Datos del registro</span><div class="ai-box" id="ai-right"></div></div>`;
+    // Same shape as its sister card of the middle column (Paquete B, hallazgo 1): the full title, «Datos del
+    // registro» in muted text beside it, and the summary itself (renderRight() fills #ai-right after painting).
+    return `<div class="card"><div class="card__head"><button class="card__toggle" type="button" data-toggle="aisum"><span class="chev">⌄</span> ${esc(label)}</button><span class="card__tools"><span class="muted">Datos del registro</span></span></div><div class="ai-box" id="ai-right"></div></div>`;
   }
   if (cardId === 'lead') {
     return `<div class="card" id="lead-card"><div class="card__head"><button class="card__toggle" type="button" data-toggle="lead"><span class="chev">⌄</span> ${esc(label)}</button><button class="link-btn" type="button" data-act="add-lead">+Agregar</button></div><div id="lead-box"></div></div>`;
@@ -1250,8 +1281,9 @@ function rightCardHtml(cardId) {
       ${files.length ? `<ul class="files">${files.map((f) => `<li><span class="files__ico">📎</span><button class="files__name" type="button" data-file-open="${esc(f.id)}" title="Abrir ${esc(f.name)}">${esc(f.name)}</button><span class="muted">${esc(formatSize(f.size))} · ${esc(formatDate(f.when))}</span>${on ? `<button class="icon-btn" type="button" data-file-rm="${esc(f.id)}" aria-label="Eliminar ${esc(f.name)}">×</button>` : ''}</li>`).join('')}</ul>` : `<p class="muted">${on ? 'Ve los archivos adjuntos a este registro. Sube uno con “+ Subir”.' : esc(why)}</p>`}</div>`;
   }
   if (cardId === 'playbooks') {
-    const guides = ['Llamada de descubrimiento', 'Presentación de cotización', 'Gestión de objeciones de precio'];
-    return `<div class="card"><button class="card__toggle" type="button" data-toggle="guides"><span class="chev">⌄</span> ${esc(label)}</button><ul class="guides">${guides.map((g) => `<li><span class="guides__ico">📘</span><span>${esc(g)}</span><button class="link-btn" type="button" data-guide="${esc(g)}">Abrir</button></li>`).join('')}</ul></div>`;
+    // No playbooks module exists yet (Paquete B, hallazgo 3): the card is honest about it (no invented guides, no
+    // «Abrir»), and it is no longer part of the default layout — only of layouts that still include it.
+    return `<div class="card"><div class="card__head"><button class="card__toggle" type="button" data-toggle="guides"><span class="chev">⌄</span> ${esc(label)}</button></div><p class="muted" data-pane="guides">No hay guías creadas todavía. Cuando el equipo cree guías prácticas aparecerán aquí.</p></div>`;
   }
   return ''; // a card this page cannot render is skipped, never painted empty (as the original)
 }
@@ -1274,6 +1306,7 @@ function renderRight() {
   }
   addGrips($('rec-right'));
   renderLead();
+  if ($('ai-right')) renderAi(); // the right column is (re)painted after the summary: fill its copy now
 }
 // Grip de arrastre estilo HubSpot: aparece al pasar el cursor sobre la tarjeta y
 // permite reordenarla dentro de su columna/sección; el orden se guarda en el layout.
@@ -1906,11 +1939,9 @@ function runMore(kind, sub) {
       openEnrollDialog({ contact: rec, onEnrolled: () => renderTimeline() });
       break;
     case 'linkedin':
-      if (sub === 'Ver perfil de LinkedIn') window.open(`https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(name)}`, '_blank', 'noopener');
-      else {
-        addEvent({ type: 'note', when: Date.now(), who: 'Tú', text: `LinkedIn: ${sub || 'interacción'} registrada para ${name}.` });
-        toast(`${sub || 'Interacción'} registrada`);
-      }
+      // Only the honest action: open LinkedIn's people search with the name (no simulated connection requests or
+      // InMails; a LinkedIn message is logged from «Registrar actividad › Mensaje de LinkedIn»).
+      window.open(`https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(name)}`, '_blank', 'noopener');
       break;
     case 'log': {
       const map = { Llamada: ['call'], Correo: ['email'], Reunión: ['meeting'], 'Mensaje de LinkedIn': ['message', 'LinkedIn'], 'Mensaje de WhatsApp': ['message', 'WhatsApp'], SMS: ['message', 'SMS'] };
@@ -2095,6 +2126,47 @@ async function save(key, value, label) {
   if (queueBar) queueBar.refresh();
   toast('Guardado');
 }
+
+// ---------- Renombrar en línea (Paquete B, hallazgo 6) ----------
+// The pencil turns the title into a form in place: Nombre + Apellidos for a contact, one name field otherwise;
+// Enter / «Guardar» saves through the same path as the property editor, Escape / «Cancelar» restores the title.
+function openRename() {
+  const h1 = $('rec-name');
+  if (h1.querySelector('.rename')) { h1.querySelector('.rename input').focus(); return; }
+  const fields = type === 'contacts'
+    ? [['first', 'Nombre', rec.first || ''], ['last', 'Apellidos', rec.last || '']]
+    : [['name', 'Nombre', cfg.title(rec)]];
+  h1.innerHTML = `<form class="rename" novalidate aria-label="Cambiar el nombre">${fields.map(([k, l, v]) => `<input class="rename__input" type="text" name="${k}" value="${esc(v)}" aria-label="${l}" placeholder="${l}" maxlength="120" autocomplete="off" />`).join('')}<span class="rename__btns"><button class="btn btn--primary btn--sm" type="submit">Guardar</button><button class="btn btn--ghost btn--sm" type="button" data-rename-cancel>Cancelar</button></span></form>`;
+  const first = h1.querySelector('input');
+  first.focus();
+  first.select();
+}
+function closeRename() {
+  const h1 = $('rec-name');
+  if (!h1.querySelector('.rename')) return;
+  h1.innerHTML = H1_INNER();
+  renderHeader();
+}
+function commitRename(form) {
+  const value = (k) => (form.elements[k] ? form.elements[k].value.trim() : '');
+  if (type === 'contacts') {
+    const first = value('first');
+    const last = value('last');
+    if (!first && !last) { toast('Escribe el nombre o los apellidos'); form.querySelector('input').focus(); return; }
+    closeRename();
+    if (first !== (rec.first || '')) setField(type, rec.id, 'first', first);
+    if (last !== (rec.last || '')) setField(type, rec.id, 'last', last);
+    save('name', [first, last].filter(Boolean).join(' '), 'Nombre');
+    return;
+  }
+  const name = value('name');
+  if (!name) { toast('Escribe un nombre'); form.querySelector('input').focus(); return; }
+  closeRename();
+  if (name !== cfg.title(rec)) save('name', name, 'Nombre');
+}
+$('rec-name').addEventListener('submit', (e) => { const f = e.target.closest('.rename'); if (!f) return; e.preventDefault(); commitRename(f); });
+$('rec-name').addEventListener('keydown', (e) => { if (e.key === 'Escape' && e.target.closest('.rename')) { e.preventDefault(); e.stopPropagation(); closeRename(); } });
+$('rec-name').addEventListener('click', (e) => { if (e.target.closest('[data-rename-cancel]')) closeRename(); });
 
 // ---------- Acciones menu ----------
 // ---------- Fusionar, as the original: pick the duplicate (search), compare side by side, choose the kept values ----------
@@ -2298,18 +2370,9 @@ function runAction(act, data = {}) {
       toast(`Datos de ${name} exportados a CSV`);
       break;
     }
-    case 'rename': {
-      const next = window.prompt('Nuevo nombre', name);
-      if (next && next.trim()) {
-        if (type === 'contacts') {
-          const [first, ...rest] = next.trim().split(' ');
-          setField(type, rec.id, 'first', first);
-          setField(type, rec.id, 'last', rest.join(' '));
-        }
-        save('name', next.trim(), 'Nombre');
-      }
+    case 'rename':
+      openRename();
       break;
-    }
     case 'customize':
       // Pedido del usuario (28-nov-2026): «Personalizar» abre la lista de vistas del objeto (la predeterminada y las
       // de equipo, Configuración › Objetos › Personalización de registros); desde ahí se edita la vista elegida.
@@ -2401,7 +2464,7 @@ $('rec-modal').addEventListener('click', async (e) => {
   } else if (what === 'task-save') {
     saveTaskForm();
   } else if (what === 'card-save') {
-    cardDraft.title = $('card-title').value.trim() || 'Acerca de este objeto';
+    cardDraft.title = $('card-title').value.trim() || defaultCardTitle();
     const global = Boolean($('card-global') && $('card-global').checked);
     const card = { title: cardDraft.title, keys: cardDraft.keys };
     saveJson(CARD_KEY, card);
@@ -2702,11 +2765,6 @@ if (!rec) {
     if (fop) { openAttachment(fop.dataset.fileOpen); return; }
     const frm = e.target.closest('[data-file-rm]');
     if (frm) { deleteAttachment(frm.dataset.fileRm); return; }
-    const guide = e.target.closest('[data-guide]');
-    if (guide) {
-      toast(`Guía "${guide.dataset.guide}": 1) Prepara el contexto · 2) Haz las preguntas clave · 3) Registra el resultado.`);
-      return;
-    }
     const evLink = e.target.closest('[data-ev-link]');
     if (evLink) {
       e.preventDefault();

@@ -8870,12 +8870,6 @@ textarea.cellpop__input {
   font-weight: 600;
 }
 
-.ai-badge--corner {
-  position: absolute;
-  top: var(--sp-16);
-  right: var(--sp-20);
-}
-
 .record__right .card,
 .record__left .card {
   position: relative;
@@ -9130,6 +9124,46 @@ textarea.cellpop__input {
 
 .lead__name {
   font-size: 15px;
+  font-weight: 600; /* texto, no enlace: es el propio registro (Paquete B, hallazgo 2) */
+}
+
+/* Renombrar en línea (Paquete B, hallazgo 6, 14-dic-2026): el título se vuelve un formulario en su sitio — Nombre y
+   Apellidos (contactos) o un solo campo — con Guardar / Cancelar de 32px (DESIGN.md §2 «Botón pequeño»). */
+.record__identity h1 .rename {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-8);
+  min-width: 0;
+  font-size: var(--fs-sm); /* los campos y los botones no heredan el tamaño del título */
+  line-height: 20px;
+  font-weight: 400;
+}
+
+.rename__input {
+  flex: 1 1 140px;
+  min-width: 0;
+  height: 32px;
+  padding: 0 var(--sp-10);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  color: var(--c-text);
+  background: var(--c-white);
+}
+
+.rename__input:focus {
+  outline: 2px solid var(--c-link);
+  outline-offset: 1px;
+}
+
+.rename__btns {
+  display: inline-flex;
+  gap: var(--sp-8);
+  flex: none;
 }
 
 .lead__row {
@@ -14101,14 +14135,20 @@ button.files__name:hover { text-decoration: underline; }
   gap: var(--sp-8);
 }
 
+/* Barra de etapas / estados de la ficha (Paquete B, hallazgo 5, 14-dic-2026): todas las etapas a la vista, sin
+   desplazamiento invisible. Los pasos se reparten la fila y pasan a una segunda fila cuando no caben; una etiqueta que
+   aun así no cabe termina en puntos suspensivos con el nombre completo en title. Nunca se corta a media palabra. */
 .stages {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--sp-4);
-  overflow-x: auto;
+  overflow: hidden;
 }
 
 .stages__step {
-  flex: 1 0 auto;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
   height: 36px;
   padding: 0 var(--sp-16);
   border: 0;
@@ -14117,6 +14157,13 @@ button.files__name:hover { text-decoration: underline; }
   font-size: var(--fs-xs);
   font-weight: 600;
   clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%);
+  white-space: nowrap;
+}
+
+.stages__label {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
@@ -21247,11 +21294,34 @@ td[data-key="deal_tags"] .dtag {
   min-width: 0;
 }
 
-.record__mail,
-.record__mail a,
+/* Paquete B, hallazgo 4 (14-dic-2026): el correo / dominio / teléfono de la cabecera es un token indivisible: nunca se
+   parte letra a letra ni a media palabra; si no cabe termina en puntos suspensivos (el valor completo queda en title y
+   en el botón de copiar). El subtítulo (cargo, empresa) envuelve por palabras. */
+.record__mail {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+
+.record__mail a {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.record__mail .copy,
+.record__mail .ext {
+  flex: none;
+}
+
 .record__sub {
-  overflow-wrap: anywhere;
-  word-break: break-word;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 /* The value cell is a flex row (value + pencil): the wrapping goes on the value itself, never on the row — a
@@ -21341,6 +21411,24 @@ td[data-key="deal_tags"] .dtag {
   flex: 1 1 auto;
   min-width: 0;
   overflow-wrap: anywhere;
+}
+
+/* Valores de la tarjeta de asociación (Paquete B, hallazgos 2 y 9): los enlaces reales (correo, teléfono, dominio:
+   .cell-link de shell.js) van en una línea con puntos suspensivos y el valor completo en el tooltip; los valores sin
+   destino (.assoc-card__val: importe, fecha, etapa…) son texto plano y envuelven dentro de su espacio. */
+.assoc-card__row > .assoc-card__val,
+.assoc-card__value > .assoc-card__val {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.assoc-card__row > .cell-link,
+.assoc-card__value > .cell-link {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .assoc-card__head .assoc-card__unlink {

@@ -1,12 +1,13 @@
 // Record page layout: which cards sit in each column, in which sections and tabs.
 // Shared by the record page (renders it) and the layout editor (edits it).
 
+// `a`: the demonstrative that agrees with the object («Acerca de este contacto / esta empresa», Paquete B hallazgo 7).
 const TYPE_META = {
-  contacts: { s: 'Contacto', p: 'Contactos' },
-  companies: { s: 'Empresa', p: 'Empresas' },
-  deals: { s: 'Negocio', p: 'Negocios' },
-  tickets: { s: 'Ticket', p: 'Tickets' },
-  tasks: { s: 'Tarea', p: 'Tareas' },
+  contacts: { s: 'Contacto', p: 'Contactos', a: 'este' },
+  companies: { s: 'Empresa', p: 'Empresas', a: 'esta' },
+  deals: { s: 'Negocio', p: 'Negocios', a: 'este' },
+  tickets: { s: 'Ticket', p: 'Tickets', a: 'este' },
+  tasks: { s: 'Tarea', p: 'Tareas', a: 'esta' },
 };
 
 // Every record shows its tasks card (bulk «Crear tareas» and the task form tie tasks to any of the four objects).
@@ -21,7 +22,7 @@ export const ASSOC_KINDS = {
 export function cardCatalog(type) {
   const m = TYPE_META[type] || TYPE_META.contacts;
   const cards = {
-    about: { label: `Acerca de este objeto ${m.s}`, desc: `Acerca de este objeto ${m.s.toLowerCase()} - 1`, zone: 'left' },
+    about: { label: `Acerca de ${m.a} ${m.s.toLowerCase()}`, desc: `Acerca de ${m.a} ${m.s.toLowerCase()} (valor predeterminado)`, zone: 'left' },
     // Nombres y descripciones en español, con el nombre real de cada tarjeta tal como la pinta la ficha
     // (pedido del usuario, 28-nov-2026: nada en inglés ni cortado en el editor).
     insights: { label: `Resumen de ${m.p.toLowerCase()}`, desc: 'Resumen del registro a partir de sus propiedades y su cronología (valor predeterminado)', zone: 'middle' },
@@ -34,7 +35,8 @@ export function cardCatalog(type) {
     duplicates: { label: 'Registros duplicados', desc: 'Posibles duplicados del registro (valor predeterminado)', zone: 'middle' },
     summary: { label: 'Resumen de registros', desc: 'Resumen de registros (valor predeterminado)', zone: 'right' },
     attachments: { label: 'Archivos adjuntos', desc: 'Archivos adjuntos (valor predeterminado)', zone: 'right' },
-    playbooks: { label: 'Guías prácticas', desc: 'Guías prácticas (valor predeterminado)', zone: 'right' },
+    // No playbooks exist yet (Paquete B, hallazgo 3): the card is offered but not preinstalled, and it says so.
+    playbooks: { label: 'Guías prácticas', desc: 'Guías prácticas del equipo (todavía no hay guías creadas)', zone: 'right' },
   };
   if (type === 'contacts') cards.lead = { label: 'Seguimiento de etapa de lead', desc: 'Seguimiento de etapa de lead (valor predeterminado)', zone: 'right' };
   if (type === 'contacts') cards.sequences = { label: 'Secuencias', desc: 'Inscripciones activas y terminadas del contacto', zone: 'right' };
@@ -239,7 +241,7 @@ export function defaultLayout(type) {
   if (type === 'companies') right.push('parent', 'subsidiaries');
   (ASSOC_KINDS[type] || []).forEach((k) => right.push(`assoc-${k}`));
   if (type === 'deals') right.push('lineitems');
-  right.push('attachments', 'playbooks');
+  right.push('attachments'); // «Guías prácticas» ya no viene preinstalada (Paquete B, hallazgo 3)
   if (type === 'contacts') right.push('sequences');
   return {
     name: 'Vista predeterminada',

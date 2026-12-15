@@ -122,10 +122,10 @@ test.describe('Contactos — homogeneización (ficha)', () => {
     // 4) Lápiz del título: icono «edit» en un botón --sm (glifo de 15px desde el 30-nov-2026); sigue abriendo la edición del nombre.
     const title = page.locator('h1#rec-name .pencil');
     expect(await box(title.locator('svg'))).toMatchObject({ w: 15, h: 15, opacity: 0.85 });
-    let asked = '';
-    page.once('dialog', (d) => { asked = d.message(); d.dismiss(); }); // «Nuevo nombre» (window.prompt)
-    await title.click();
-    await expect.poll(() => asked).toBe('Nuevo nombre');
+    await title.click(); // abre el formulario en línea del nombre (Paquete B, 14-dic-2026: ya no es window.prompt)
+    await expect(page.locator('h1#rec-name form.rename input').first()).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('h1#rec-name form.rename')).toHaveCount(0);
 
     // 4) Lápiz de propiedad: icono a 13px, visible al pasar el ratón, abre el editor en línea.
     const row = page.locator('#rec-props .props__row[data-key="phone"]');
