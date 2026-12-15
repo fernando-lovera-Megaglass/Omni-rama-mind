@@ -1,5 +1,13 @@
 # Progreso — Omni CRM
 
+## 2026-12-15 · Avisos automáticos de negocios y «Contacto sin trabajar» (hecho por Orlando Genaro Flores)
+
+- Sale de los manuales en PDF (Beereaders p.8 y p.19; 365 Multiservices p.7). No copia pantallas: usa la campana de avisos que Omni ya tiene.
+- `src/deal-alerts.js`: tres avisos a la campana del propietario: «Oportunidad sin actividad» (cierra en ≤30 días, sin actividad en 15 y nada programado), «Fecha de cierre atrasada» (abierto y la fecha pasó hace ≥1 día) y «Revisar contacto o empresa asociados». Una revisión al día por navegador (`src/shell.js`). Cada situación avisa una sola vez. Máximo 10 por revisión más un resumen con el resto. Se apagan con `crm:notif.deal_alerts = false`.
+- `src/data.js`: `contactIsUnworked` calcula «Sin trabajar» (`hs_is_unworked`): Sí cuando no hay propietario o no hay actividad de contacto desde la asignación más reciente. Al cambiar el propietario de un contacto se guarda `hubspot_owner_assigneddate` en `extra`, como las fechas del ciclo de vida, sin migración. `linkedIdsOf` ahora se exporta.
+- Prueba nueva `scripts/smoke-avisos-negocios.mjs`. Verificado en el navegador: 10 avisos más el resumen en la campana, sin errores en consola. Evidencia en `docs/evidencia/reglas-manuales/despues-avisos-negocios-1440.png`.
+- Pendiente: el manual también avisa al líder del equipo. Omni no sabe quién es el líder de cada equipo, así que por ahora solo avisa al propietario.
+
 ## 2026-12-15 · Cotizaciones reales de EasyGlass en el correo (hecho por Orlando Genaro Flores)
 
 - B4 del análisis de los manuales: el menú «Cotizaciones» del correo mostraba cotizaciones inventadas (#1042, #1039). **Decisión del usuario: traerlas de EasyGlass.**

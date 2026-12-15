@@ -284,10 +284,22 @@ export function mountShell({ root, active, sub }) {
     bellPanel.dataset.wired = '1';
     bellPanel.addEventListener('click', (e) => { if (e.target.closest('[data-notif="read-all"]')) { e.stopPropagation(); markAllRead(); refreshBell(root); } });
     document.addEventListener('crm:notifications', () => refreshBell(root));
+    runDealAlertsDaily();
   }
   wireGlobalSearch(root);
   wireAccount(root);
   wireUpdates();
+}
+
+// Avisos automáticos de negocios (src/deal-alerts.js): una revisión al día por navegador, al abrir una página con
+// la campana. Se carga aparte para no hacer más pesada la barra superior. Hecho por Orlando Genaro Flores.
+const DEAL_ALERTS_KEY = 'crm:deal-alerts:day';
+function runDealAlertsDaily() {
+  const day = new Date().toDateString();
+  try { if (localStorage.getItem(DEAL_ALERTS_KEY) === day) return; } catch { return; }
+  import('./deal-alerts.js')
+    .then((m) => { if (!m.alertsOwner()) return; m.runDealAlerts(); localStorage.setItem(DEAL_ALERTS_KEY, day); })
+    .catch((e) => console.error('[avisos de negocios]', e));
 }
 
 // «Novedades de Omni» (menú Ayuda): el contador del icono «?» y del ítem cuenta las novedades de src/updates.js que

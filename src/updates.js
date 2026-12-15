@@ -9,6 +9,13 @@
 //   by:    quién lo hizo
 export const UPDATES = [
   {
+    id: '2026-12-15-avisos-negocios',
+    date: '2026-12-15',
+    title: 'Avisos automáticos de tus negocios y «Contacto sin trabajar»',
+    text: 'Una vez al día, la campana te avisa de tus negocios que cierran en menos de 30 días sin actividad en 15 días ni nada programado, de los que tienen la fecha de cierre atrasada y de los que no tienen contacto o empresa asociados. Además, la propiedad «Sin trabajar» de los contactos ya se calcula: es «Sí» si el contacto no tiene propietario o no se le ha llamado, escrito ni visitado desde que se le asignó.',
+    by: 'Orlando Genaro Flores',
+  },
+  {
     id: '2026-12-15-cotizaciones-easyglass',
     date: '2026-12-15',
     title: 'Cotizaciones reales de EasyGlass en el correo',

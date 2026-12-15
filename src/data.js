@@ -1250,7 +1250,7 @@ export const trashPurgedAt = () => Number(localStorage.getItem(PURGED_AT_KEY) ||
 // "Gestionar duplicados": merges `otherIds` into `keepId`. Empty fields of the kept record are filled from
 // the others, everything associated to the others now points to it, and the others go to the trash.
 // Properties the merge never copies between records (identity, dates the app maintains, associations handled below).
-export const MERGE_SKIP = new Set(['id', 'created', 'deletedAt', 'lastActivity', 'lastActivityType', 'company', 'companyId', 'parentCompanyId']);
+export const MERGE_SKIP = new Set(['id', 'created', 'deletedAt', 'lastActivity', 'lastActivityType', 'company', 'companyId', 'parentCompanyId', 'hs_is_unworked', 'hubspot_owner_assigneddate']);
 const mergeEmpty = (v) => v === undefined || v === null || v === '' || v === 'Sin asignar';
 // A catalogue value that is only the sample decoration of augment() (never stored) counts as empty for a merge:
 // it must not be offered as a "conflict" nor protect a gap from a real value of the duplicate.
@@ -1714,6 +1714,9 @@ function afterSet(type, id, field, value, opts = {}, previousValue) {
       setField(type, id, `hs_lifecyclestage_${stageId}_date`, new Date().toISOString());
     }
   }
+  // «Contacto sin trabajar» cuenta desde la asignación más reciente del propietario (manual Beereaders p.8): se
+  // guarda la fecha en extra (o en local), como las fechas del ciclo de vida. Hecho por Orlando Genaro Flores.
+  if (type === 'contacts' && field === 'owner' && previousValue !== value) setField(type, id, 'hubspot_owner_assigneddate', new Date().toISOString());
   // A new owner (contact, company, deal, ticket or task) gets «Se te ha asignado…» in the bell, unless it is the
   // person making the change, «Sin asignar» or the same owner saved again (Ajustes › Notificaciones › Registro asignado).
   if (field === 'owner' && previousValue !== value && ownerNotifyEnabled(type)) { try { const r = findIn(type, id); if (r) notifyAssigned({ type, id, name: r.name || `${r.first || ''} ${r.last || ''}`.trim(), owner: value, previousOwner: previousValue }); } catch (e) { console.error('[notificaciones] asignación', e); } }
@@ -1883,7 +1886,19 @@ function activityCounts(recordType) {
 }
 function withActivityCounts(r, counts) {
   const c = counts.get(Number(r.id)) || { all: 0, contacted: 0, lastContacted: '' };
-  return { ...r, num_notes: c.all, num_contacted_notes: c.contacted, notes_last_contacted: r.notes_last_contacted || c.lastContacted || '' };
+  const out = { ...r, num_notes: c.all, num_contacted_notes: c.contacted, notes_last_contacted: r.notes_last_contacted || c.lastContacted || '' };
+  out.hs_is_unworked = contactIsUnworked(out) ? 'Sí' : 'No';
+  return out;
+}
+// «Contacto sin trabajar» (manuales Beereaders p.8 y 365 p.7): Sí cuando no tiene propietario, o cuando no hay
+// actividad de ventas (la que mueve «Último contacto»: llamada, correo, reunión…) desde que se le asignó su
+// propietario más reciente (sin esa fecha, desde que se creó). Hecho por Orlando Genaro Flores (15-dic-2026).
+export function contactIsUnworked(r) {
+  if (!r || !r.owner || r.owner === 'Sin asignar') return true;
+  const last = Date.parse(r.notes_last_contacted || '');
+  if (!Number.isFinite(last)) return true;
+  const since = Date.parse(r.hubspot_owner_assigneddate || r.created || '');
+  return Number.isFinite(since) && last < since;
 }
 
 // ---------- sample values for every catalog property ----------
@@ -2263,7 +2278,7 @@ export const ownerNotifyEnabled = (type) => type === 'tasks' || objectSettings(`
 // el ticket `r` no puede quedar sin asociaciones ('' = permitido). `drop` = la asociación que se va a quitar
 // ({ kind: 'contacts' | 'companies', id }). Hecho por Orlando Genaro Flores (15-dic-2026).
 export const assocRequired = (type) => (type === 'deals' || type === 'tickets') && objectSettings(`crm:settings:obj-${type}`).assocReq === true;
-const linkedIdsOf = (r, kind) => {
+export const linkedIdsOf = (r, kind) => {
   const ids = new Set((r[`assoc_${kind}`] || []).map(Number).filter(Boolean));
   const fk = Number(kind === 'contacts' ? r.contactId : r.companyId);
   if (fk) ids.add(fk);
