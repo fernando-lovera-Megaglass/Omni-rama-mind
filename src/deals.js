@@ -1,5 +1,5 @@
 import { ACT_ICONS } from './action-icons.js';
-import { dealForecastLabel, objectSettings } from './data.js';
+import { dealForecastLabel, objectSettings, accessibleDealPipelines } from './data.js';
 import { boot } from './page.js';
 import { mountList, tag, link } from './list.js';
 import { ownerHtml, ownerAvatarHtml } from './owner.js';
@@ -70,7 +70,7 @@ const pendingTasks = (r) => allTasks().filter((t) => t.status !== 'done' && (Num
 // The card's foot shows the owner's avatar (same colour as everywhere else) with the name as tooltip.
 const ownerAvatar = (name) => ownerAvatarHtml(name, 'xs', { titled: true });
 // The board shows one pipeline at a time: the selected one or the default pipeline.
-const boardPipeline = (st) => st.pipeline || defs[0].name;
+const boardPipeline = (st) => st.pipeline || accessibleDealPipelines()[0] || defs[0].name;
 
 // Deal card of the board: title, value, dates, owner, "Importante" tag with the days in stage, last activity.
 function dealCard(r, ctx) {
@@ -129,7 +129,7 @@ const list = mountList({
   rows: allDeals,
   defaultSort: { key: 'closeDate', dir: 1 },
   // Pipeline selector in the toolbar (top right): filters the list; the board always shows one pipeline.
-  pipeline: { key: 'pipeline', label: 'Pipeline', options: dealPipelines, manageHref: '../settings/#obj-deals:pipelines', boardDefault: () => defs[0].name },
+  pipeline: { key: 'pipeline', label: 'Pipeline', options: accessibleDealPipelines, manageHref: '../settings/#obj-deals:pipelines', boardDefault: () => accessibleDealPipelines()[0] || defs[0].name }, // solo los pipelines a los que la persona tiene acceso
   // Summary tiles above the table, computed over the filtered deals.
   summary: (rows) => {
     const open = rows.filter(isOpen);
@@ -163,7 +163,7 @@ const list = mountList({
     stage: allDealStages().map(([k, l]) => [k, l]),
     priority: PRIORITIES.map(([k, l]) => [k, l]),
     owner: OWNERS.map((o) => [o, o]),
-    pipeline: dealPipelines().map((p) => [p, p]),
+    pipeline: accessibleDealPipelines().map((p) => [p, p]),
     type: [['Nuevo negocio', 'Nuevo negocio'], ['Negocio existente', 'Negocio existente']],
   },
   bulk: { actions: ['assign', 'edit', 'delete', 'tasks', 'workflow', 'segment', 'export'] },
@@ -213,7 +213,7 @@ const list = mountList({
   ],
   createFields: [
     { name: 'name', label: 'Nombre del negocio', required: true },
-    { name: 'pipeline', label: 'Pipeline', type: 'select', options: dealPipelines().map((p) => [p, p]) },
+    { name: 'pipeline', label: 'Pipeline', type: 'select', options: accessibleDealPipelines().map((p) => [p, p]) },
     { name: 'stage', label: 'Etapa del negocio', type: 'select', options: allDealStages().map(([k, l]) => [k, l]) },
     { name: 'amount', label: 'Importe', type: 'number' },
     { name: 'deal_currency_code', label: 'Moneda', type: 'select', options: currencyOptions.map(([c, l]) => [c, c === HOME ? `${l} (moneda de la empresa)` : l]) },
@@ -224,7 +224,7 @@ const list = mountList({
     { name: 'type', label: 'Tipo de negocio', type: 'select', options: [['Nuevo negocio', 'Nuevo negocio'], ['Negocio existente', 'Negocio existente']] },
   ],
   normalize: (d) => {
-    const pipeline = d.pipeline || dealPipelines()[0];
+    const pipeline = d.pipeline || accessibleDealPipelines()[0];
     const stages = stagesFor(pipeline);
     return {
       ...d,

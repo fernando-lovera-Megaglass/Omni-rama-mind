@@ -1,4 +1,4 @@
-import { validatePropertyValues, assocRequiredRefusal } from './data.js';
+import { validatePropertyValues, assocRequiredRefusal, accessibleDealPipelines } from './data.js';
 // "Crear negocio" as in the original: a slide-over panel on the right of the Negocios list with the fields in
 // the original's order (Nombre del negocio, Pipeline, Etapa del negocio, Valor with its currency, Fecha de
 // cierre, Propietario, Descripción de la oferta, Fecha de creación), the association sections (Contactos with
@@ -35,7 +35,7 @@ export function findAssociable(kind, q, chosenIds = [], limit = 6) {
 
 export function mountCreateDeal({ root = document.getElementById('list-root') || document.body, list = null, onCreated = null } = {}) {
   const HOME = homeCurrency();
-  const pipelines = dealPipelines();
+  const pipelines = accessibleDealPipelines(); // solo los pipelines a los que la persona tiene acceso
   const labels = assocLabels();
   const el = document.createElement('div');
   el.className = 'slideover';
