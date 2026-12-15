@@ -3587,20 +3587,24 @@
     },
     {
       "id": "user-collapse-filtros-chevron",
-      "status": "review",
+      "status": "done",
       "title": "Botón mostrar/ocultar filtros: chevron del catálogo centrado (adiós glifo ︿)",
       "instruction": "Pedido del usuario (14-dic-2026, captura de Negocios): la flecha del botón circular «Mostrar u ocultar filtros» (.icon-btn--round #collapse-btn, src/list.js líneas ~497 y ~1374) no se ve centrada. Causa: es el glifo de texto «︿» / «﹀» (listado en DESIGN.md como glifo pendiente de sustituir por una tarea aparte), que se dibuja con las métricas de la fuente y queda descentrado ópticamente dentro del círculo. Cambios: 1) Añadir al catálogo src/action-icons.js los iconos «chevron-up» y «chevron-down» (24×24, fill none, trazo 1.8, extremos redondos, como el resto; si ya existe un chevron en el catálogo, usar ese). 2) El botón de colapsar filtros usa esos iconos SVG centrados en el círculo (16px, --c-muted como los demás icon-btn; el estado abierto/cerrado cambia entre chevron-up y chevron-down en lugar de ︿/﹀). 3) Barrido: si el mismo par ︿/﹀ (o su equivalente textual) se usa en otros botones circulares del sistema (colapsar paneles, secciones, etc.), aplicar el mismo cambio para que no quede ningún ︿/﹀ como icono. 4) Actualizar DESIGN.md: sacar «︿» (mostrar u ocultar filtros) de la lista de glifos pendientes y anotar que mostrar/ocultar filtros usa los chevrons del catálogo; el resto de pendientes (⋯ ↑ ↓ ⇅ + ↗ ⋮ ✦) se quedan como están. Verificar con la suite de Playwright y dejar evidencia en docs/evidencia/user-collapse-filtros-chevron/ (captura del botón en ambos estados, 1440 y 1280, claro y oscuro, con zoom para ver el centrado).",
       "queuedAt": "2026-12-14T23:21:42.115Z",
       "queuedBy": "kimi",
-      "buildingAt": "2026-12-14T23:21:42.116Z"
+      "buildingAt": "2026-12-14T23:21:42.116Z",
+      "closedAt": "2026-12-15T00:01:02.142Z",
+      "closedBy": "kimi",
+      "closeNote": "Aprobada por el usuario 14-dic 17:55. Chevron SVG centrado (0,0 px) en ambos estados; bases de las 5 listas regeneradas (1440/1280)."
     },
     {
       "id": "user-calendario-propio",
-      "status": "queued",
+      "status": "building",
       "title": "Selector de fecha con calendario propio del sistema (como el de la captura)",
       "instruction": "Pedido del usuario (14-dic-2026, captura del calendario desplegado en una celda): «la manera en que aparecen los calendarios — quiero que aparezcan y se vean así». La referencia es un calendario desplegable anclado al campo: cabecera con ‹ mes y año en español › (ej. «febrero de 2025»), fila de días de semana en español (lu ma mi ju vi sá do), cuadrícula del mes con los días del mes anterior/siguiente atenuados, día seleccionado marcado con el color de enlace, día de hoy distinguible, y pie con botones «Hoy» (rellena la fecha de hoy) y «Borrar» (limpia el campo). Hoy Omni usa el <input type=\"date\"> nativo del navegador en los editores de celda, filtros, ficha y formularios. Construir UN componente de calendario del sistema (ej. src/date-picker.js + .dpick en app.css): 1) Estructura como la referencia pero con el estilo de Omni (tokens: --c-border, --c-link, --c-tag-new, --r-md, sombra del sistema 0 8px 28px rgba(0,0,0,.16); días de 32px, círculo o --r-sm en el día elegido; cabecera 14px/600). 2) Se abre anclado bajo el campo con el mismo anclaje de fixed-anchor.js (se recoloca con scroll/resize y se cierra si el campo sale de la vista; Esc y clic fuera cierran), como los demás menús del sistema. 3) Navegación por meses con ‹ ›, y por teclado (flechas entre días, Enter elige, Esc cierra); el campo de texto sigue aceptando fecha escrita y se sincroniza con el calendario. 4) Reemplaza al selector nativo en TODOS los puntos donde se elige fecha: editor de celda de las listas (.cellpop), campos de fecha de la ficha, condiciones de filtros (fechas exactas y rangos), formularios de creación; variantes con hora (datetime) conservan su parte de hora bajo el calendario. 5) Nueva entrada en DESIGN.md describiendo el componente (estructura, medidas, colores, comportamiento, anclaje) para que sea el único calendario del sistema; el formato de fecha mostrada sigue las reglas vigentes. Verificar con la suite de Playwright y dejar evidencia en docs/evidencia/user-calendario-propio/ (calendario abierto en celda de lista, ficha y filtros; 1440 y 1280; claro y oscuro; navegación de meses, Hoy y Borrar).",
       "queuedAt": "2026-12-14T23:24:58.786Z",
-      "queuedBy": "kimi"
+      "queuedBy": "kimi",
+      "startedAt": "2026-12-14T23:51:55.819Z"
     }
   ]
 }
