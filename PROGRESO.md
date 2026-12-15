@@ -1,5 +1,12 @@
 # Progreso — Omni CRM
 
+## 2026-12-15 · Ajustes de Configuración › Objetos sin efecto con sesión de Supabase (hecho por Orlando Genaro Flores)
+
+- Hallado al comparar Omni con `especificacion-empresas-crm.md` §2: con sesión, Configuración guarda `crm:settings:obj-<tipo>` en `account_settings` (`src/settings-store.js`), pero la regla de empresa automática del contacto, la de empresa del ticket, el modo de color de etapas del tablero de negocios y los ajustes de las listas (vista por defecto, métricas, contador del tablero) los leían de `localStorage`, donde nunca se escriben con sesión: apagar un interruptor no surtía efecto en producción.
+- `src/data.js`: nuevo `objectSettings(key)` (con sesión, los ajustes leídos al iniciar de `account_settings`; en modo local, `localStorage` como antes); `companyAutoEnabled` y `ticketAutoCompanyEnabled` lo usan. `src/list.js` (`objSettingsOf`) y `src/deals.js` (`colorMode`) también.
+- Prueba nueva `scripts/smoke-object-settings-live.mjs` (sin red: data.js real con un cliente falso en memoria): modo local intacto; con sesión, lo que guarda Configuración manda en contactos, tickets y listas, y una copia vieja de `localStorage` ya no lo pisa. Falla con el código anterior y pasa con el arreglo. `vite build` OK y smokes relacionados en verde.
+- Sin cambios de UI ni de base de datos. Solo código local; nada desplegado.
+
 ## 2026-11-22 (sesión 6) · Workflows, fase 1: pase de fidelidad visual de la lista, el editor y «Crear workflow» (la lógica real es la fase 2, gap-backend-workflows-motor-real)
 
 - Sin captura del HubSpot real de esta sección en `exploracion-hubspot/` (solo listas, fichas, tableros, tareas, segmentos) y sin navegador aquí, el pase sigue la enumeración de la persona y los patrones de diseño del original (barra oscura #2d3e50, lienzo punteado, tarjetas blancas con icono por tipo, chips teal, primario naranja); la comparación visual con su pestaña de HubSpot queda para la persona.

@@ -1,6 +1,6 @@
 import { associationIds, hasAssociation, isMultiAssociation } from './crm-associations.js';
 import { createPreviewActions } from './preview-actions.js';
-import { getSetting, activitiesFor, ensureActivitiesFor } from './data.js';
+import { getSetting, objectSettings, activitiesFor, ensureActivitiesFor } from './data.js';
 import { changeDealStage } from './deal-close.js';
 import { pagination, bindPagination } from './pagination.js';
 import { customFieldsHtml } from './create-contact.js';
@@ -891,8 +891,8 @@ export function mountList(cfg) {
 
   // ---------- saved views ----------
   const stdId = (key) => `std:${key}`;
-  // The object's settings of Configuración › Objetos (kept in this browser): default view, board count, metrics…
-  const objSettingsOf = () => { try { return JSON.parse(localStorage.getItem(`crm:settings:obj-${cfg.type}`)) || {}; } catch { return {}; } };
+  // The object's settings of Configuración › Objetos (account_settings when signed in): default view, board count, metrics…
+  const objSettingsOf = () => objectSettings(`crm:settings:obj-${cfg.type}`);
   const standardViews = () =>
     cfg.views.map((v) => ({ id: stdId(v.key), name: v.label, standard: true, base: v.key, share: 'all', owner: 'Sistema', updated: null }));
   const allViews = () => [...standardViews(), ...store.custom];
