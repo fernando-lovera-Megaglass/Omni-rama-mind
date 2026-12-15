@@ -1,5 +1,16 @@
 # Progreso — Omni CRM
 
+## 2026-12-15 · Reglas de los manuales que Omni guardaba sin aplicar (hecho por Orlando Genaro Flores)
+
+- Hallado al comparar Omni con los manuales `especificacion-negocios-pipelines-crm.md` §5, `especificacion-tickets-crm.md` §5 y `especificacion-empresas-crm.md`. El usuario aprobó corregir todo lo que no cambia el diseño (bloques A y B del análisis).
+- **A1 «Exigir un contacto o una empresa asociados»** (Configuración › Objetos › Negocios / Tickets) solo era una casilla. Ahora `assocRequiredRefusal` en `src/data.js` lo aplica en los paneles «Crear negocio» y «Crear ticket» y en «Desasociar» de la ficha, en los dos sentidos.
+- **A2 «Notificar al propietario al asignar un registro»** se ignoraba. Ahora `ownerNotifyEnabled(type)` lo respeta al crear y al cambiar propietario.
+- **A3 Reglas de pipeline de tickets en todos los caminos**, no solo al arrastrar en el tablero. `setField` aplica las reglas de tickets y de negocios en cualquier camino, como pide el manual («aplica en UI, API e integraciones»); `opts.ruleChecked` las salta cuando el llamador ya las revisó. Nuevo `changeTicketStatus` (`src/ticket-rules.js`) para la ficha, la celda de la tabla, el panel de vista previa y la edición masiva, con la automatización del estado. «Enviar una notificación al propietario» llega a la campana (antes solo mostraba un aviso en pantalla), en tickets y negocios. La edición masiva de pipeline / etapa / estado se niega si el pipeline tiene reglas activas (manual §5). Los flujos `edit_record` / `copy_property` reportan la negativa en vez de romperse.
+- **B1** «Impedir retroceso» ya no bloquea reabrir un negocio o ticket cerrado (excepción del manual); entre etapas abiertas sigue negando. Se ajustaron `smoke-deal-close.mjs` y `smoke-ticket-rules.mjs`, que esperaban el bloqueo anterior.
+- **B2** El dominio de la empresa se guarda limpio (`cleanCompanyDomain`: sin `https://`, `www.`, ruta ni mayúsculas) al crear y al editar.
+- Las reglas viven ahora en `src/data.js` (`ticketStatusRefusal`, `dealStageRefusal`, `pipelineHasRules`); `deal-close.js` y `ticket-rules.js` las usan con la misma API.
+- Prueba nueva `scripts/smoke-manuales-reglas.mjs`: falla con el código anterior y pasa con el arreglo. `vite build` OK. Sin CSS nuevo ni cambios de base de datos; los mensajes salen en el aviso o en el error del panel que ya existían.
+
 ## 2026-12-15 · «Novedades de Omni» en el menú Ayuda, con contador de no vistas (hecho por Orlando Genaro Flores)
 
 - Pedido del usuario: debajo de «Contactar con soporte», las actualizaciones que hacemos y quién las hizo, con aviso a cada usuario. Decisiones del usuario: solo nuestras actualizaciones (archivo del proyecto, sin tabla nueva) y aviso con el contador sobre el icono «?».
