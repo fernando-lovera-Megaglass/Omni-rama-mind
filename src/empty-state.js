@@ -25,9 +25,10 @@ export function emptyArtSvg(kind = 'records') {
   </svg>`;
 }
 // action: { label, attrs } renders a primary button with those attributes (e.g. 'data-action="create"');
-// { label, href } renders a link styled as the primary button.
+// { label, href } renders a link styled as the primary button; `cls` adds a variant (e.g. 'btn--pillx', the pill of
+// Integración de datos, 15-dic-2026).
 export function emptyStateHtml({ art = 'records', title, text = '', action = null, secondary = null, compact = false, className = '', id = '' } = {}) {
-  const button = (a, cls) => (!a ? '' : a.href ? `<a class="btn ${cls}" href="${esc(a.href)}" ${a.attrs || ''}>${esc(a.label)}</a>` : `<button class="btn ${cls}" type="button" ${a.attrs || ''}>${esc(a.label)}</button>`);
+  const button = (a, cls) => (!a ? '' : a.href ? `<a class="btn ${cls}${a.cls ? ` ${a.cls}` : ''}" href="${esc(a.href)}" ${a.attrs || ''}>${esc(a.label)}</a>` : `<button class="btn ${cls}${a.cls ? ` ${a.cls}` : ''}" type="button" ${a.attrs || ''}>${esc(a.label)}</button>`);
   return `<div class="estate${compact ? ' estate--compact' : ''}${className ? ` ${className}` : ''}"${id ? ` id="${esc(id)}"` : ''} role="status">
     <span class="estate__art" aria-hidden="true">${emptyArtSvg(art)}</span>
     <h3 class="estate__title">${esc(title)}</h3>

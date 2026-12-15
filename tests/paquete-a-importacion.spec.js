@@ -288,3 +288,69 @@ test.describe('Paquete A — Integración de datos', () => {
     await expect(page.locator('h1')).toHaveText('Transferencia inteligente');
   });
 });
+
+// Ajuste del usuario (15-dic-2026, ronda user-datahub-amplio): la página de Integración de datos aprovecha el ancho como
+// las demás (sin columna centrada de 1000px) y las píldoras de las 4 tarjetas son el mismo botón del sistema.
+test.describe('Integración de datos amplia y píldoras uniformes', () => {
+  const geo = (page) => page.evaluate(() => {
+    const r = (el) => { const b = el.getBoundingClientRect(); return { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.width), h: Math.round(b.height), bottom: Math.round(b.bottom), right: Math.round(b.right) }; };
+    const main = r(document.querySelector('main'));
+    const body = document.querySelector('.dint__body'); const bs = getComputedStyle(body); const br = r(body);
+    const cards = [...document.querySelectorAll('.dint__cards .dint__card')];
+    const btns = cards.map((c) => c.querySelector('.btn'));
+    // líneas que ocupa el texto del botón (su primer nodo de texto; el candado es un span aparte)
+    const lines = (b) => { const rg = document.createRange(); rg.selectNodeContents(b.firstChild); return rg.getClientRects().length; };
+    const content = { left: br.x + parseFloat(bs.paddingLeft), right: br.right - parseFloat(bs.paddingRight) };
+    return {
+      mainW: main.w, bodyW: br.w, bodyMax: bs.maxWidth, pad: [bs.paddingLeft, bs.paddingRight], bodyFlush: br.x === main.x && br.right === main.right,
+      cards: cards.map(r), cardsW: r(document.querySelector('.dint__cards')).w, content,
+      buttons: btns.map((b) => ({ text: b.textContent.replace(/\s+/g, ' ').trim(), primary: b.classList.contains('btn--primary'), pill: b.classList.contains('btn--pill') || b.classList.contains('btn--pillx'), ...r(b), lines: lines(b), nowrap: getComputedStyle(b).whiteSpace, inside: r(b).right <= r(b.closest('.dint__card')).right - 1 })),
+      notice: document.querySelector('.dint__notice') ? r(document.querySelector('.dint__notice')) : null,
+      monitor: r(document.querySelector('.dint__monitor')),
+      emptyBtn: (() => { const b = document.querySelector('.dint__empty .estate .btn'); return b ? { cls: b.className, h: r(b).h } : null; })(),
+    };
+  });
+
+  test('el contenido ocupa el ancho de la página, con el margen de las demás, y las 4 píldoras son iguales y van en una línea', async ({ page }) => {
+    await page.goto('/data/?from=companies');
+    await page.locator('.dint__notice').waitFor();
+    const g = await geo(page);
+    // contenedor fluido con el margen lateral del sistema (.content: --sp-32)
+    expect(g.bodyMax).toBe('none');
+    expect(g.bodyFlush).toBe(true);
+    expect(g.pad).toEqual(['32px', '32px']);
+    expect(g.bodyW).toBe(g.mainW);
+    // aviso, tarjetas y monitor a todo el ancho del contenido
+    expect(g.notice.x).toBe(g.content.left); expect(g.notice.right).toBe(g.content.right);
+    expect(g.cardsW).toBe(g.content.right - g.content.left);
+    expect(g.monitor.x).toBe(g.content.left); expect(g.monitor.right).toBe(g.content.right);
+    // 4 tarjetas en una fila, del mismo ancho y alto, separadas 24px
+    expect(g.cards.length).toBe(4);
+    expect(new Set(g.cards.map((c) => c.y)).size).toBe(1);
+    expect(new Set(g.cards.map((c) => c.w)).size).toBe(1);
+    expect(new Set(g.cards.map((c) => c.h)).size).toBe(1);
+    expect(g.cards[1].x - g.cards[0].right).toBe(24);
+    expect(g.cards[0].w).toBeGreaterThanOrEqual(260);
+    // píldoras: mismo componente de 40px, una sola línea, dentro de la tarjeta y alineadas al pie
+    expect(g.buttons.map((b) => b.text)).toEqual(['Importar datos', 'Conectar una aplicación', 'Transferir datos', 'Conocer Data Hub 🔒']);
+    for (const b of g.buttons) {
+      expect(b.h, b.text).toBe(40);
+      expect(b.lines, b.text).toBe(1); // el texto en una sola línea
+      expect(b.nowrap, b.text).toBe('nowrap');
+      expect(b.pill, b.text).toBe(true);
+      expect(b.inside, b.text).toBe(true);
+    }
+    expect(g.buttons.map((b) => b.primary)).toEqual([true, false, false, false]); // primario solo el principal
+    expect(new Set(g.buttons.map((b) => b.bottom)).size).toBe(1);
+    expect(new Set(g.buttons.map((b) => b.x - g.cards[g.buttons.indexOf(b)].x)).size).toBe(1);
+    // el botón del estado vacío del monitor: la misma píldora primaria
+    expect(g.emptyBtn).toMatchObject({ h: 40 });
+    expect(g.emptyBtn.cls).toMatch(/btn--primary/);
+    expect(g.emptyBtn.cls).toMatch(/btn--pillx/);
+    // los botones siguen haciendo lo suyo
+    await page.locator('.dint__cards [data-act="datahub"]').click();
+    await expect(page.locator('#datahub-modal')).toHaveClass(/is-open/);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.dint__cards .btn--primary')).toHaveAttribute('href', /import\/\?object=companies$/);
+  });
+});

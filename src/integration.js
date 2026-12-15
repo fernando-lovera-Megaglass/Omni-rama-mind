@@ -77,26 +77,26 @@ root.innerHTML = `
         <div class="dint__art dint__art--import" aria-hidden="true"><span></span><span></span><span></span></div>
         <h2>Importar un archivo</h2>
         <p>Importación puntual de un archivo directamente al CRM.</p>
-        <a class="btn btn--ghost btn--pillx" href="./import/${FROM && FROM_LABELS[FROM] ? `?object=${FROM}` : ''}" data-import-link>Importar datos</a>
+        <a class="btn btn--primary btn--pillx" href="./import/${FROM && FROM_LABELS[FROM] ? `?object=${FROM}` : ''}" data-import-link>Importar datos</a>
       </section>
       <section class="dint__card">
         <div class="dint__art dint__art--sync" aria-hidden="true"><span></span><span></span><span></span></div>
         <h2>Sincronizar desde aplicaciones</h2>
         <p>Trae datos de Google al CRM mediante sincronización manual.</p>
-        <button class="btn btn--ghost btn--pillx" type="button" data-act="apps">Conectar una aplicación</button>
+        <button class="btn btn--pill" type="button" data-act="apps">Conectar una aplicación</button>
       </section>
       <section class="dint__card">
         <div class="dint__art dint__art--transfer" aria-hidden="true"><span></span><span></span><span></span></div>
         <h2>Transfiere tus datos</h2>
         <p>Transfiere tus datos sin problemas con la herramienta de transferencia inteligente. <button class="link-btn" type="button" data-act="transfer-info">Más información</button></p>
-        <button class="btn btn--ghost btn--pillx" type="button" data-act="transfer">Transferir datos</button>
+        <button class="btn btn--pill" type="button" data-act="transfer">Transferir datos</button>
       </section>
       <section class="dint__card">
         <span class="tag tag--beta dint__card-tag">Beta</span>
         <div class="dint__art dint__art--hub" aria-hidden="true"><span></span><span></span><span></span></div>
         <h2>Potencia las campañas</h2>
         <p>Unifica los datos de todas las fuentes y actívalos en cualquier lugar de Omni.</p>
-        <button class="btn btn--ghost btn--pillx" type="button" data-act="datahub">Aumentar de nivel a Data Hub <span class="dint__lock" aria-hidden="true">🔒</span></button>
+        <button class="btn btn--pill" type="button" data-act="datahub">Conocer Data Hub <span class="dint__lock" aria-hidden="true">🔒</span></button>
       </section>
     </div>
 
@@ -187,7 +187,7 @@ function renderPane() {
           <thead><tr>${cols.map((k) => `<th data-key="${k}"${NUMERIC.has(k) ? ' class="dint__num"' : ''}>${esc((COLUMNS.find((c) => c[0] === k) || [k, k])[1])}</th>`).join('')}<th>Acciones</th></tr></thead>
           <tbody>${rows.length ? rows.map((r) => `<tr data-id="${r.id}">${cols.map((k) => `<td data-key="${k}"${NUMERIC.has(k) ? ' class="dint__num"' : ''}>${cellHtml(k, r)}</td>`).join('')}<td><div class="menu"><button class="btn btn--ghost btn--sm" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Acciones de ${esc(r.name)}">Acciones <span class="caret"></span></button><div class="menu__panel"><a class="menu__item" href="./import/?id=${r.id}">Ver detalle</a>${undoInfo(r.id) ? `<button class="menu__item" type="button" data-undo-import="${r.id}">Deshacer importación…</button>` : ''}</div></div></td></tr>`).join('') : `<tr><td colspan="${cols.length + 1}" class="dint__empty">${imports().length
             ? '<span class="muted">No hay importaciones que coincidan con estos filtros.</span>'
-            : emptyStateHtml({ art: 'records', compact: true, title: 'Aún no has importado datos', text: 'Las importaciones que hagas aparecerán aquí con su estado, sus recuentos y sus errores. Empieza con Importar datos.', action: { label: 'Importar datos', href: './import/' } })}</td></tr>`}</tbody>
+            : emptyStateHtml({ art: 'records', compact: true, title: 'Aún no has importado datos', text: 'Las importaciones que hagas aparecerán aquí con su estado, sus recuentos y sus errores. Empieza con Importar datos.', action: { label: 'Importar datos', href: './import/', cls: 'btn--pillx' } })}</td></tr>`}</tbody>
         </table>
       </div>
       <p class="muted dint__count">${rows.length} ${rows.length === 1 ? 'importación' : 'importaciones'}</p>`;
@@ -200,7 +200,7 @@ function renderPane() {
       ? `<p class="muted">Resultados del último lote guardado en Supabase. Consultados incluye registros sin cambios; creados y actualizados son escrituras reales en el CRM.</p><div class="table-wrap"><table class="table"><thead><tr><th>Aplicación / cuenta</th><th>Estado</th><th>Consultados</th><th>Creados</th><th>Actualizados</th><th>Último lote guardado</th><th></th></tr></thead><tbody>${list.map(a=>`<tr data-app="${esc(a.id)}"><td><strong>${esc(a.name)}</strong><br>${esc(a.email)}<p>${esc(a.description)}</p></td><td>${esc(syncStatus(a))}</td><td>${a.sync?.fetched ?? '—'}</td><td>${a.sync?.created ?? '—'}</td><td>${a.sync?.updated ?? '—'}</td><td>${a.sync?.last_sync_at ? esc(fmtWhen(a.sync.last_sync_at)) : 'Nunca'}</td><td>${syncButton(a)}</td></tr>`).join('')}</tbody></table></div>`
       : '<p class="muted dint__empty">No hay aplicaciones con permisos de sincronización. Conecta o autoriza tu cuenta de Google.</p>';
   } else {
-    pane.innerHTML = `<div class="dint__studio"><span class="tag tag--beta">Beta</span><h3>Sincronizaciones de Data Studio</h3><p class="muted">Data Studio conecta almacenes de datos externos con el CRM. Todavía no hay sincronizaciones configuradas.</p><button class="btn btn--ghost btn--pillx" type="button" data-act="datahub">Aumentar de nivel a Data Hub <span class="dint__lock" aria-hidden="true">🔒</span></button></div>`;
+    pane.innerHTML = `<div class="dint__studio"><span class="tag tag--beta">Beta</span><h3>Sincronizaciones de Data Studio</h3><p class="muted">Data Studio conecta almacenes de datos externos con el CRM. Todavía no hay sincronizaciones configuradas.</p><button class="btn btn--pill" type="button" data-act="datahub">Conocer Data Hub <span class="dint__lock" aria-hidden="true">🔒</span></button></div>`;
   }
 }
 

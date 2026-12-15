@@ -2291,16 +2291,18 @@ h1 {
   font-weight: 500;
 }
 
+/* Contenedor fluido (ajuste del usuario, 15-dic-2026): el mismo margen lateral que las demás páginas (.content:
+   --sp-24 arriba, --sp-32 a los lados), sin columna estrecha centrada; tarjetas, aviso y monitor a todo el ancho. */
 .dint__body {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: var(--sp-32) var(--sp-24) var(--sp-32);
+  max-width: none;
+  margin: 0;
+  padding: var(--sp-24) var(--sp-32) var(--sp-32);
 }
 
 .dint__cards {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--sp-16);
+  gap: var(--sp-24);
   margin-bottom: var(--sp-32);
 }
 
@@ -2308,7 +2310,7 @@ h1 {
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: var(--sp-16) var(--sp-20) var(--sp-24);
+  padding: var(--sp-24) var(--sp-20);
   background: var(--c-white);
   border: 1px solid var(--c-border);
   border-radius: var(--r-md);
@@ -2322,7 +2324,7 @@ h1 {
 
 .dint__card p {
   flex: 1;
-  margin: 0 0 var(--sp-20);
+  margin: 0 0 var(--sp-24);
   font-size: var(--fs-sm);
   line-height: 20px;
   color: var(--c-text);
@@ -2336,20 +2338,13 @@ h1 {
   text-decoration: none;
 }
 
-/* El botón de la tarjeta envuelve su texto si no cabe en la tarjeta (Paquete A, hallazgo 14): alto mínimo 36px,
-   nunca cruza el borde a 1440 ni a 1280. */
-.dint__card .btn--pillx {
+/* Píldoras uniformes en el pie de las 4 tarjetas (ajuste del usuario, 15-dic-2026): los botones píldora del sistema
+   tal cual (40px, 0 20px, una sola línea), alineados al pie porque el texto de la tarjeta estira (p { flex: 1 }) y la
+   cuadrícula iguala las alturas; primario (.btn--primary.btn--pillx) solo «Importar datos», borde (.btn--pill) los demás. */
+.dint__card .btn {
   align-self: flex-start;
   max-width: 100%;
-  height: auto;
-  min-height: 36px;
-  padding: var(--sp-8) var(--sp-20); /* el relleno lateral de .btn--pillx (DESIGN.md §2) */
-  border-color: var(--c-nav);
-  color: var(--c-text);
-  font-weight: 600;
-  line-height: 20px;
-  white-space: normal;
-  text-align: center;
+  white-space: nowrap;
 }
 
 /* Lista del modal informativo «Data Hub» (hallazgo 13). */
@@ -2385,12 +2380,6 @@ h1 {
 .dint__card.is-highlight {
   border-color: var(--c-link);
   box-shadow: 0 0 0 3px #d6f3f5;
-}
-
-.dint__card.is-highlight .btn--pillx {
-  background: var(--c-link);
-  border-color: var(--c-link);
-  color: var(--c-white);
 }
 
 .dint__lock {
@@ -2453,7 +2442,9 @@ h1 {
   font-weight: 500;
 }
 
-.dint__monitor .btn--pillx {
+/* Píldoras de la cabecera del monitor (Aplicaciones conectadas, Editar columnas); la píldora primaria del estado
+   vacío («Importar datos») es la misma de las tarjetas: 40px, fondo --c-link, texto --c-white (15-dic-2026). */
+.dint__monitor .btn--pillx:not(.btn--primary) {
   height: 36px;
   border-color: var(--c-nav);
   color: var(--c-text);
