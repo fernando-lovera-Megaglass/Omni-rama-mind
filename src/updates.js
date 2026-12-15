@@ -9,6 +9,13 @@
 //   by:    quién lo hizo
 export const UPDATES = [
   {
+    id: '2026-12-15-cotizaciones-easyglass',
+    date: '2026-12-15',
+    title: 'Cotizaciones reales de EasyGlass en el correo',
+    text: 'El menú «Cotizaciones» del correo ya no muestra ejemplos: busca en EasyGlass las cotizaciones de la empresa del destinatario y, al elegir una, pone en el correo su folio, proyecto, cliente, importe y fecha. Si EasyGlass todavía no está conectado, el menú lo avisa.',
+    by: 'Orlando Genaro Flores',
+  },
+  {
     id: '2026-12-15-acceso-pipelines-segmentos',
     date: '2026-12-15',
     title: 'El acceso a pipelines y segmentos ya se respeta',

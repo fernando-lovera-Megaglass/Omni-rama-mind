@@ -1,5 +1,13 @@
 # Progreso — Omni CRM
 
+## 2026-12-15 · Cotizaciones reales de EasyGlass en el correo (hecho por Orlando Genaro Flores)
+
+- B4 del análisis de los manuales: el menú «Cotizaciones» del correo mostraba cotizaciones inventadas (#1042, #1039). **Decisión del usuario: traerlas de EasyGlass.**
+- Función nueva `supabase/functions/easyglass-quotes`: pide sesión de Omni, lee el secreto `EASYGLASS_MCP_URL` (la dirección de EasyGlass nunca llega al navegador ni al repositorio) y busca con la herramienta `buscar_presupuestos` por texto o folio. Devuelve folio, cliente, proyecto, total, moneda, fecha y estatus. Sin el secreto responde 503 «no conectado».
+- `src/easyglass-quotes.js` (`fetchQuotes`, `quoteLabel`, `quoteHtml`) y `src/compose.js`: al abrir «Cotizaciones» se busca por la empresa del destinatario (o su nombre) y se listan «Folio — proyecto — moneda importe (estatus)». Al elegir una se inserta su resumen (folio, proyecto, cliente, importe y fecha, sin el id interno). «Insertar › Cotización» abre el mismo menú. Sin conexión dice «EasyGlass no está conectado». El panel usa la variante existente `menu__panel--right` para no salirse de la ventana del correo.
+- Prueba nueva `scripts/smoke-cotizaciones-easyglass.mjs` (falla con el código anterior y pasa con el nuevo). Verificado en el navegador a 1440px y 1280px. 0 errores en consola. Evidencia en `docs/evidencia/reglas-manuales/despues-cotizaciones-*.png`.
+- **Pendiente para que funcione en producción:** publicar la función (`supabase functions deploy easyglass-quotes`) y guardar el secreto (`supabase secrets set EASYGLASS_MCP_URL=…`).
+
 ## 2026-12-15 · Acceso a pipelines de negocios y a segmentos (hecho por Orlando Genaro Flores)
 
 - A4 del análisis de los manuales (`especificacion-negocios-pipelines-crm.md` §3 «gestionar acceso por usuarios/equipos»; `especificacion-segmentos-propiedades-crm.md` §2 pestaña `Acceso`). El acceso se guardaba pero no limitaba nada. **Decisión del usuario: aplicarlo en pantalla con la tabla de miembros de Supabase, sin migración** (quien sepa programar podría consultar los datos directamente; la validación en la base queda pendiente si se decide).
