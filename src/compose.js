@@ -15,6 +15,7 @@ import { openEnrollDialog } from './sequence-enroll.js';
 import { ready as emailsReady, activeAccounts, signatureById, PROVIDERS } from './connected-emails.js';
 import { openConnectWizard } from './connected-emails-ui.js';
 import { sendMail } from './gmail.js';
+import { fetchQuotes, quoteLabel, quoteHtml } from './easyglass-quotes.js';
 import { attachmentMetadata, formatAttachmentSize, validateAttachmentSize, encodeAttachments } from './mail-attachments.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
@@ -58,7 +59,14 @@ const seqPanelHtml = () => {
 };
 const DOCUMENTS = ['Catálogo Megaglass 2026.pdf', 'Ficha técnica vidrio templado.pdf', 'Guía de instalación.pdf'];
 const MEETINGS = ['Llamada de 15 minutos', 'Visita técnica (60 min)', 'Presentación de propuesta (30 min)'];
-const QUOTES = ['Crear cotización nueva', 'Cotización #1042 — Fachada Cristales Norte', 'Cotización #1039 — Mamparas Hogar Luz'];
+// Cotizaciones reales de EasyGlass, buscadas por la empresa (o el nombre) del destinatario al abrir el menú.
+let quoteState = { status: 'idle', quotes: [], message: '', q: '' };
+const quotePanelHtml = () => {
+  if (quoteState.status === 'loading') return '<div class="menu__note" role="status">Buscando cotizaciones en EasyGlass…</div>';
+  if (quoteState.status === 'fail') return `<div class="menu__note" role="status">${esc(quoteState.message)}</div>`;
+  if (quoteState.status === 'ok' && !quoteState.quotes.length) return `<div class="menu__note" role="status">Sin cotizaciones en EasyGlass${quoteState.q ? ` para «${esc(quoteState.q)}»` : ''}</div>`;
+  return quoteState.quotes.map((q, i) => `<button class="menu__item" type="button" data-quote="${i}">${esc(quoteLabel(q))}</button>`).join('');
+};
 
 let el = null;
 let ctx = null;
@@ -180,7 +188,7 @@ function render() {
         <div class="menu"><button type="button" aria-haspopup="true">Secuencias</button><div class="menu__panel" id="cmp-seq-panel">${seqPanelHtml()}</div></div>
         <div class="menu"><button type="button" aria-haspopup="true">Documentos</button><div class="menu__panel">${DOCUMENTS.map((d) => `<button class="menu__item" type="button" data-doc="${esc(d)}">${d}</button>`).join('')}</div></div>
         <div class="menu"><button type="button" aria-haspopup="true">Reuniones <span class="caret"></span></button><div class="menu__panel">${MEETINGS.map((m) => `<button class="menu__item" type="button" data-meet="${esc(m)}">${m}</button>`).join('')}</div></div>
-        <div class="menu"><button type="button" aria-haspopup="true">Cotizaciones <span class="caret"></span></button><div class="menu__panel">${QUOTES.map((q) => `<button class="menu__item" type="button" data-quote="${esc(q)}">${q}</button>`).join('')}</div></div>
+        <div class="menu" data-quotes-menu><button type="button" aria-haspopup="true">Cotizaciones <span class="caret"></span></button><div class="menu__panel menu__panel--right" id="cmp-quote-panel">${quotePanelHtml()}</div></div>
       </nav>
 
       <div class="compose__row">
@@ -240,7 +248,7 @@ function render() {
           <button class="menu__item" type="button" data-cm="ins-snippet">Fragmento</button>
           <button class="menu__item" type="button" data-meet="${esc(MEETINGS[0])}">Enlace de reunión</button>
           <button class="menu__item" type="button" data-doc="${esc(DOCUMENTS[0])}">Documento</button>
-          <button class="menu__item" type="button" data-quote="${esc(QUOTES[1])}">Cotización</button>
+          <button class="menu__item" type="button" data-open-quotes>Cotización</button>
           <button class="menu__item" type="button" data-cm="video">Vídeo</button>
         </div></div>
         <label class="compose__attach" title="Adjuntar archivo" aria-label="Adjuntar archivo">${ACT_ICONS.attach}<input type="file" id="cmp-file" multiple hidden /></label>
@@ -277,6 +285,8 @@ function render() {
       </footer>
     </div>`;
   wireMenus(el);
+  const quoteBtn = el.querySelector('[data-quotes-menu] > button');
+  if (quoteBtn) quoteBtn.addEventListener('click', () => { if (quoteBtn.parentElement.classList.contains('is-open')) loadQuotes(); });
   wireSeqSearch();
   wireTplSearch();
   const text = el.querySelector('#cmp-text');
@@ -292,6 +302,19 @@ function render() {
     const subj = el.querySelector('#cmp-subject');
     if (subj) trackCaret(subj);
   }
+}
+
+// Busca en EasyGlass por la empresa del destinatario (o su nombre) y pinta el panel al llegar.
+async function loadQuotes() {
+  const c = tokenContact() || {};
+  const q = String(c.company || c.name || ctx.company || ctx.to || '').trim();
+  quoteState = { status: 'loading', quotes: [], message: '', q };
+  const paint = () => { const p = el && el.querySelector('#cmp-quote-panel'); if (p) p.innerHTML = quotePanelHtml(); };
+  paint();
+  const res = await fetchQuotes({ q, limite: 10 });
+  if (quoteState.q !== q || quoteState.status !== 'loading') return;
+  quoteState = res.ok ? { status: 'ok', quotes: res.quotes, message: '', q } : { status: 'fail', quotes: [], message: res.message, q };
+  paint();
 }
 
 function insertHtml(html) {
@@ -543,7 +566,14 @@ function wire() {
     const meet = t.closest('[data-meet]');
     if (meet) { closeMenus(); insertHtml(`<p>📅 <a href="#">Reservar: ${esc(meet.dataset.meet)}</a></p>`); return; }
     const quote = t.closest('[data-quote]');
-    if (quote) { closeMenus(); insertHtml(`<p>🧾 <a href="#">${esc(quote.dataset.quote)}</a></p>`); return; }
+    if (quote) { const q = quoteState.quotes[Number(quote.dataset.quote)]; closeMenus(); if (q) insertHtml(quoteHtml(q)); return; }
+    if (t.closest('[data-open-quotes]')) {
+      e.stopPropagation();
+      closeMenus();
+      const menu = el.querySelector('[data-quotes-menu]');
+      if (menu) { menu.classList.add('is-open'); menu.querySelector(':scope > button').setAttribute('aria-expanded', 'true'); loadQuotes(); }
+      return;
+    }
     const ai = t.closest('[data-ai]');
     if (ai) {
       closeMenus();
