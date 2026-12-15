@@ -9,6 +9,7 @@ import { notifications, unreadCount, markAllRead } from './notifications.js';
 import { displayPhone, phoneHref } from './phone.js';
 import { getTheme, setTheme, resolvedTheme } from './theme.js';
 import { sectionStatus, ready as roadmapReady } from './roadmap.js';
+import { UPDATES, unseenUpdates, markUpdatesSeen, updateDate } from './updates.js';
 
 // The bell: real notifications (workflows, sequences…) with the unread count.
 const escN = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -221,11 +222,13 @@ export function mountShell({ root, active, sub }) {
         <div class="menu__panel menu__panel--right menu__panel--wide" id="notif-panel">${notifPanelHtml(root)}</div>
       </div>
       <div class="menu">
-        <button class="topbar__icon" type="button" aria-label="Ayuda" aria-haspopup="true"><span class="ico ico--help"></span></button>
+        <button class="topbar__icon" type="button" id="help-btn" aria-label="Ayuda" aria-haspopup="true"><span class="ico ico--help"></span><span class="count" hidden></span></button>
         <div class="menu__panel menu__panel--right">
           <a class="menu__item" href="#" data-soon="Base de conocimientos">Base de conocimientos</a>
           <a class="menu__item" href="#" data-soon="Comunidad">Comunidad</a>
           <a class="menu__item" href="#" data-soon="Contactar con soporte">Contactar con soporte</a>
+          <div class="menu__sep"></div>
+          <button class="menu__item" type="button" id="updates-open">Novedades de Omni<span id="updates-badge"></span></button>
         </div>
       </div>
       <button class="topbar__icon tip" type="button" id="theme-toggle" aria-label="Cambiar tema"><span class="ico ${resolvedTheme() === 'dark' ? 'ico--sun' : 'ico--moon'}"></span><span class="tip__text">${resolvedTheme() === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}</span></button>
@@ -284,6 +287,53 @@ export function mountShell({ root, active, sub }) {
   }
   wireGlobalSearch(root);
   wireAccount(root);
+  wireUpdates();
+}
+
+// «Novedades de Omni» (menú Ayuda): el contador del icono «?» y del ítem cuenta las novedades de src/updates.js que
+// esta persona aún no abrió; abrirlas muestra la lista (modal del sistema) y pone el contador en cero.
+function wireUpdates() {
+  const btn = document.getElementById('help-btn');
+  const open = document.getElementById('updates-open');
+  if (!btn || !open) return;
+  let userId = null;
+  const paint = () => {
+    const n = unseenUpdates(userId).length;
+    const count = btn.querySelector('.count');
+    count.textContent = String(n);
+    count.hidden = n === 0;
+    btn.setAttribute('aria-label', n ? `Ayuda (${n} novedades sin ver)` : 'Ayuda');
+    document.getElementById('updates-badge').innerHTML = n ? ` <span class="badge">${n}</span>` : '';
+  };
+  paint();
+  if (authEnabled()) currentUser().then((u) => { userId = u?.id || null; paint(); }).catch(() => {});
+  open.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    closeMenus();
+    const unseen = new Set(unseenUpdates(userId).map((u) => u.id));
+    openUpdates(unseen);
+    markUpdatesSeen(userId);
+    paint();
+  });
+}
+
+function openUpdates(unseen) {
+  let dlg = document.getElementById('updates-modal');
+  if (!dlg) {
+    dlg = document.createElement('div');
+    dlg.className = 'bmodal bmodal--top';
+    dlg.id = 'updates-modal';
+    dlg.innerHTML = `<div class="bmodal__scrim" data-upd="close"></div><div class="bmodal__panel" role="dialog" aria-modal="true" aria-labelledby="updates-title"><div class="bmodal__head"><h3 id="updates-title">Novedades de Omni</h3><button class="bmodal__close" type="button" data-upd="close" aria-label="Cerrar">×</button></div><div class="bmodal__body" id="updates-list"></div></div>`;
+    document.body.appendChild(dlg);
+    dlg.addEventListener('click', (e) => { if (e.target.closest('[data-upd="close"]')) dlg.classList.remove('is-open'); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && dlg.classList.contains('is-open')) dlg.classList.remove('is-open'); });
+  }
+  dlg.querySelector('#updates-list').innerHTML = UPDATES.length
+    ? UPDATES.map((u) => `<div class="notif${unseen.has(u.id) ? ' notif--unread' : ''}"><strong>${escN(u.title)}</strong><span class="notif__text">${escN(u.text)}</span><span class="notif__when">${escN(updateDate(u.date))} · Hecho por ${escN(u.by)}</span></div>`).join('')
+    : '<div class="menu__note muted">Todavía no hay novedades.</div>';
+  dlg.classList.add('is-open');
+  dlg.querySelector('.bmodal__close').focus();
 }
 
 // "En construcción" dialog for the sections this version does not include yet (nav entries with '#'),

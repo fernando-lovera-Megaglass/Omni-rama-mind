@@ -1,0 +1,44 @@
+// «Novedades de Omni» (menú Ayuda de la barra superior; pedido del usuario, 15-dic-2026).
+// Solo las actualizaciones de nuestro equipo: se agregan aquí, la más reciente PRIMERO, con cada cambio que se
+// sube. Cada una dice qué cambió, quién lo hizo y cuándo. Cada usuario ve un contador en el icono «?» con las
+// que aún no ha abierto; se ponen en cero al abrir las novedades (marca por usuario en este navegador).
+//   id:    único y estable (fecha + tema), nunca se reutiliza
+//   date:  AAAA-MM-DD
+//   title: una línea, en lenguaje de usuario
+//   text:  qué cambia para la persona que usa Omni
+//   by:    quién lo hizo
+export const UPDATES = [
+  {
+    id: '2026-12-15-novedades',
+    date: '2026-12-15',
+    title: 'Novedades de Omni en el menú de Ayuda',
+    text: 'Aquí verás cada actualización que hacemos en Omni, quién la hizo y cuándo. El número sobre el icono «?» indica cuántas no has visto.',
+    by: 'Orlando Genaro Flores',
+  },
+  {
+    id: '2026-12-15-ajustes-objetos',
+    date: '2026-12-15',
+    title: 'Los ajustes de Configuración › Objetos ya se aplican',
+    text: 'Apagar «Crear y asociar empresas con contactos», la empresa automática de los tickets, el color de etapas de negocios o la vista por defecto de las listas ahora sí tiene efecto para todo el equipo.',
+    by: 'Orlando Genaro Flores',
+  },
+];
+
+const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+export const updateDate = (iso) => {
+  const [y, m, d] = String(iso || '').split('-').map(Number);
+  return y && m && d ? `${d} ${MONTHS[m - 1]} ${y}` : '';
+};
+
+// Lo visto se guarda por usuario: la lista de ids abiertos (así una novedad agregada con fecha anterior también cuenta).
+const seenKey = (userId) => `omni:updates:seen:${userId || 'demo'}`;
+export function seenIds(userId, storage = globalThis.localStorage) {
+  try { const v = JSON.parse(storage.getItem(seenKey(userId))); return Array.isArray(v) ? v : []; } catch { return []; }
+}
+export function unseenUpdates(userId, list = UPDATES, storage = globalThis.localStorage) {
+  const seen = new Set(seenIds(userId, storage));
+  return list.filter((u) => !seen.has(u.id));
+}
+export function markUpdatesSeen(userId, list = UPDATES, storage = globalThis.localStorage) {
+  try { storage.setItem(seenKey(userId), JSON.stringify(list.map((u) => u.id))); } catch { /* Storage may be disabled or full. */ }
+}
