@@ -1,5 +1,13 @@
 # Progreso — Omni CRM
 
+## 2026-12-16 · Menú de aplicaciones en el ícono de la tienda (hecho por Orlando Genaro Flores)
+
+- Pedido del usuario con captura: el ícono de la tienda abría «Esta página aún está en construcción» («Marketplace», lugar 32 de 36). Omni no tiene tienda de aplicaciones. **Decisión del usuario: menú solo con lo que funciona.**
+- `src/shell.js`: el ícono abre un menú con «Aplicaciones conectadas» (Configuración › Integraciones, que ya funciona) y el estado de cada conexión. El estado se consulta al abrir el menú. Usa los componentes de menú existentes (`menu__item`, `menu__sep`, `menu__note`).
+- `src/settings-integrations.js`: la consulta de estado pasa a una función compartida (`providerState`). `connectionSummary` da el estado corto de Gmail y Twilio. La pantalla «Aplicaciones conectadas» funciona igual que antes.
+- Prueba nueva `scripts/smoke-menu-aplicaciones.mjs`. Verificado en el navegador a 1440 px, sin errores en consola. Evidencia: `docs/evidencia/reglas-manuales/despues-menu-aplicaciones-1440.png` (modo demo, sin Supabase) y `despues-menu-aplicaciones-con-sesion-1440.png` (estados puestos a mano para mostrar cómo se ve con sesión iniciada).
+- No se tocó el ícono de la tienda que está al pie de la barra lateral.
+
 ## 2026-12-16 · Botón «+» que abre el formulario ahí mismo y «Personaliza el formulario Crear» que funciona (hecho por Orlando Genaro Flores)
 
 - Pedido del usuario con capturas de los paneles «Crear …» y del menú «+». Decisiones del usuario: abrir el formulario sobre la pantalla actual; agregar el enlace «Editar este formulario»; y, al saber que «Personaliza el formulario Crear …» no hacía nada, **hacer que funcione**.

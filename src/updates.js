@@ -9,6 +9,13 @@
 //   by:    quién lo hizo
 export const UPDATES = [
   {
+    id: '2026-12-16-menu-aplicaciones',
+    date: '2026-12-16',
+    title: 'El ícono de la tienda abre tus aplicaciones conectadas',
+    text: 'El ícono de la tienda en la barra superior ya no abre «Esta página aún está en construcción». Ahora muestra un menú con «Aplicaciones conectadas» y el estado de tus conexiones: Gmail y Twilio, cada una como «Conectada» o «No conectada». Al pulsar cualquiera se abre Configuración › Aplicaciones conectadas, donde las conectas o desconectas.',
+    by: 'Orlando Genaro Flores',
+  },
+  {
     id: '2026-12-16-boton-crear-formularios',
     date: '2026-12-16',
     title: 'El botón «+» abre el formulario ahí mismo y los formularios «Crear» se personalizan',

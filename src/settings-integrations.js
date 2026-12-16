@@ -11,6 +11,28 @@ const providers = [
   { id: 'twilio', name: 'Twilio', description: 'Llamadas, SMS y WhatsApp con tu número de Twilio.', table: 'twilio_connections', fields: 'id,phone_number,status,last_error', logo: svg('<circle cx="16" cy="16" r="13" stroke="#f22f46" stroke-width="3"/><g fill="#f22f46"><circle cx="12" cy="12" r="3"/><circle cx="20" cy="12" r="3"/><circle cx="12" cy="20" r="3"/><circle cx="20" cy="20" r="3"/></g>') },
 ];
 export const integrationsPaneHtml = () => '<h2>Aplicaciones conectadas</h2><p class="muted">Conexiones de tu cuenta. El estado se consulta en el servidor.</p><div id="real-integrations" class="igrid" aria-live="polite"></div>';
+// The saved connections of the signed-in person for one provider (same query as the Aplicaciones conectadas pane).
+async function providerState(client, p) {
+  try {
+    if (!client) throw new Error('No hay conexión con Supabase.');
+    const { data: auth, error: authError } = await client.auth.getUser();
+    if (authError) throw authError;
+    if (!auth?.user) throw new Error('Inicia sesión para consultar tus integraciones.');
+    let query = client.from(p.table).select(p.fields).eq('user_id', auth.user.id);
+    if (p.id === 'gmail') query = query.eq('provider', 'gmail');
+    const { data, error } = await query;
+    if (error) throw error;
+    return { rows: data || [], loading: false };
+  } catch (e) { return { rows: [], loading: false, error: e.message || String(e) }; }
+}
+// Estado corto de cada conexión para el menú de aplicaciones de la barra superior (src/shell.js).
+// Hecho por: Orlando Genaro Flores.
+export async function connectionSummary(client = supabase) {
+  return Promise.all(providers.map(async (p) => {
+    const s = await providerState(client, p);
+    return { id: p.id, name: p.name, status: s.error ? '' : connectionLabel(s.rows), error: s.error || '' };
+  }));
+}
 export function connectionLabel(rows) {
   if (rows.some((r) => !['active', 'disabled'].includes(r.status))) return 'Error';
   return rows.some((r) => r.status === 'active') ? 'Conectada' : 'No conectada';
@@ -31,19 +53,7 @@ export function mountIntegrations(root, { client = supabase, connect = startConn
   }
   async function refresh() {
     const version = ++generation;
-    const next = await Promise.all(providers.map(async (p) => {
-      try {
-        if (!client) throw new Error('No hay conexión con Supabase.');
-        const { data: auth, error: authError } = await client.auth.getUser();
-        if (authError) throw authError;
-        if (!auth?.user) throw new Error('Inicia sesión para consultar tus integraciones.');
-        let query = client.from(p.table).select(p.fields).eq('user_id', auth.user.id);
-        if (p.id === 'gmail') query = query.eq('provider', 'gmail');
-        const { data, error } = await query;
-        if (error) throw error;
-        return [p.id, { rows: data || [], loading: false }];
-      } catch (e) { return [p.id, { rows: [], loading: false, error: e.message || String(e) }]; }
-    }));
+    const next = await Promise.all(providers.map(async (p) => [p.id, await providerState(client, p)]));
     if (disposed || version !== generation) return;
     states = Object.fromEntries(next);
     draw();
