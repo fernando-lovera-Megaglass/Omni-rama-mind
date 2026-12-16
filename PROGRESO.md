@@ -1,5 +1,16 @@
 # Progreso — Omni CRM
 
+## 2026-12-16 · Botón «+» que abre el formulario ahí mismo y «Personaliza el formulario Crear» que funciona (hecho por Orlando Genaro Flores)
+
+- Pedido del usuario con capturas de los paneles «Crear …» y del menú «+». Decisiones del usuario: abrir el formulario sobre la pantalla actual; agregar el enlace «Editar este formulario»; y, al saber que «Personaliza el formulario Crear …» no hacía nada, **hacer que funcione**.
+- `src/shell.js`: el menú «+» abre el panel de contacto, empresa, negocio o ticket sobre cualquier pantalla. Usa el panel que la página ya tiene (`registerQuickCreate`: listas y fichas) o lo carga al momento (`quickCreate`). Si no se puede abrir ahí, el enlace lleva a la lista con `?crear=<tipo>` y el panel se abre solo: tareas fuera de su lista (el formulario de tareas es parte de la lista) y tickets en la bandeja, que ya tiene su propio panel «desde conversación».
+- `src/list.js` y `src/record.js`: registran sus paneles para el «+». `src/list.js` aplica la personalización al formulario genérico de tareas.
+- `src/create-form-fields.js` (nuevo): por objeto, campos fijos (no se quitan), campos de siempre (se pueden ocultar) y propiedades editables del catálogo (se pueden agregar, sin repetir alias). La selección se guarda en `crm:settings:createform-<tipo>`: en `account_settings` (toda la cuenta) con sesión y en localStorage sin ella. Se aplica cada vez que se abre el panel; sin selección, el formulario queda igual que antes. La clave vieja `crm:<tipo>:createform` no la leía nadie y se deja de usar.
+- `src/settings.js`: el modal «Personaliza el formulario Crear …» lista fijos (marcados y bloqueados), los de siempre y el catálogo, con «Guardar», «Restablecer» y «Cancelar». `#obj-<tipo>:createform` abre el modal directo.
+- `src/create-contact.js`, `create-company.js`, `create-deal.js`, `create-ticket.js`: enlace «Editar este formulario ↗» (otra pestaña), contenedor de propiedades agregadas y aplicación al abrir. `src/app.css`: dos reglas sin valores nuevos (alinear el enlace a la derecha; ocultar `.field[hidden]` en los paneles).
+- Prueba nueva `scripts/smoke-formularios-crear.mjs`. Verificado en el navegador a 1440 px: «+» desde Paneles (los 4 paneles), desde la ficha de un negocio (sin paneles duplicados) y desde la bandeja (ticket → lista); contacto creado desde Paneles con una propiedad agregada guardada («Asesor de ventas»); negocio sin «Valor y moneda» y con «Metros cuadrados»; tareas sin «Repetir». Sin errores en consola. Evidencia en `docs/evidencia/reglas-manuales/despues-boton-crear-1440.png`, `despues-personaliza-formulario-1440.png` y `despues-crear-negocio-personalizado-1440.png`.
+- Corrección: en la comparación anterior dije que «Crear tarea» no tenía «Repetir»; sí lo tiene.
+
 ## 2026-12-16 · Biblioteca de productos (hecho por Orlando Genaro Flores)
 
 - Primera de las recomendaciones de la comparación con las guías de HubSpot. **Decisión del usuario: catálogo propio en Omni** (no se toma de EasyGlass, que guarda costos y no precios de venta). Usa las pantallas que ya existían: Configuración › Ventas › Productos y Objetos › Productos dejaron de decir «en construcción».

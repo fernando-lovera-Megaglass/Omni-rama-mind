@@ -10,6 +10,7 @@ import { toast, recordToastAction } from './shell.js';
 import { authEnabled, currentUser } from './auth.js';
 import { enhanceOwnerSelects, refreshOwnerSelects } from './owner-select.js';
 import { enhancePhoneInputs, refreshPhoneInputs } from './phone.js';
+import { applyCreateFields, editFormLinkHtml } from './create-form-fields.js';
 
 export const BUYING_ROLES = ['Persona que toma la decisión', 'Influenciador', 'Usuario final', 'Otro'];
 export const COUNTRIES = ['España', 'México', 'Estados Unidos', 'Colombia', 'Portugal', 'Argentina', 'Chile', 'Perú'];
@@ -89,7 +90,7 @@ function fieldHtml([name, label, kind, required]) {
 }
 // Custom properties flagged "visible" in Configuración › Propiedades are asked for after the standard fields.
 const INPUT_TYPE = { number: 'number', currency: 'number', percent: 'number', score: 'number', date: 'date', datetime: 'datetime-local', email: 'email', phone: 'tel', url: 'url' };
-function customFieldHtml(p) {
+export function customFieldHtml(p) {
   const lab = `<span>${esc(p.label)}${p.required ? ' *' : ''}</span>`;
   // Files are attached from the record and computed kinds are filled by the system: not asked for here.
   if (['file', 'calculation', 'rollup', 'sync'].includes(p.kind)) return '';
@@ -117,8 +118,10 @@ export function mountCreateContact({ root = document.getElementById('list-root')
     <aside class="slideover__panel" role="dialog" aria-modal="true" aria-labelledby="cc-title">
       <header class="slideover__head"><h2 id="cc-title">Crear contacto</h2><button class="slideover__close" type="button" data-cc="cancel" aria-label="Cerrar">×</button></header>
       <form class="slideover__body" id="cc-form" novalidate>
+        ${editFormLinkHtml('contacts')}
         ${FIELDS.map(fieldHtml).join('')}
         ${customFieldsHtml('contacts')}
+        <div data-create-extra></div>
         <section class="cc-dups" id="cc-dups" aria-live="polite"><p class="cc-dups__hint muted">${HINT}</p></section>
       </form>
       <footer class="slideover__foot">
@@ -182,6 +185,9 @@ export function mountCreateContact({ root = document.getElementById('list-root')
     // Board creation keeps its stage even when the form has no lifecycle field.
     state.lifecycle = prefill?.lifecycle || 'Lead';
     reset();
+    applyCreateFields('contacts', form, el.querySelector('[data-create-extra]'), customFieldHtml);
+    enhanceOwnerSelects(el.querySelector('[data-create-extra]'));
+    enhancePhoneInputs(el.querySelector('[data-create-extra]'));
     Object.entries(prefill || {}).forEach(([k, v]) => { if (form.elements[k] && v !== undefined && v !== null) form.elements[k].value = v; });
     refreshOwnerSelects(form);
     refreshPhoneInputs(form);

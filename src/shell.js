@@ -208,11 +208,11 @@ export function mountShell({ root, active, sub }) {
       <div class="menu">
         <button class="topbar__icon" type="button" aria-label="Crear" aria-haspopup="true"><span class="ico ico--plus"></span></button>
         <div class="menu__panel menu__panel--right">
-          <a class="menu__item" href="${root}contacts/">Crear contacto</a>
-          <a class="menu__item" href="${root}companies/">Crear empresa</a>
-          <a class="menu__item" href="${root}deals/">Crear negocio</a>
-          <a class="menu__item" href="${root}tickets/">Crear ticket</a>
-          <a class="menu__item" href="${root}tasks/">Crear tarea</a>
+          <a class="menu__item" href="${root}contacts/?crear=contacts" data-quick-create="contacts">Crear contacto</a>
+          <a class="menu__item" href="${root}companies/?crear=companies" data-quick-create="companies">Crear empresa</a>
+          <a class="menu__item" href="${root}deals/?crear=deals" data-quick-create="deals">Crear negocio</a>
+          <a class="menu__item" href="${root}tickets/?crear=tickets" data-quick-create="tickets">Crear ticket</a>
+          <a class="menu__item" href="${root}tasks/?crear=tasks" data-quick-create="tasks">Crear tarea</a>
         </div>
       </div>
       <button class="topbar__icon" type="button" aria-label="Llamadas" id="dialer-btn"><span class="ico ico--phone"></span></button>
@@ -264,6 +264,15 @@ export function mountShell({ root, active, sub }) {
     e.stopPropagation();
     closeMenus();
     openSoon(root, soon.dataset.soon || soon.textContent.trim());
+  });
+  // «+» (Crear): opens the create panel over the current page (quickCreate). Hecho por Orlando Genaro Flores.
+  topbar.addEventListener('click', (e) => {
+    const item = e.target.closest('[data-quick-create]');
+    if (!item || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (!canQuickCreate(item.dataset.quickCreate)) return; // the link opens its list with the panel open
+    e.preventDefault();
+    closeMenus();
+    quickCreate(item.dataset.quickCreate, root);
   });
   // The phone icon opens the dialer (search, keypad and recent calls).
   const dialerBtn = document.getElementById('dialer-btn');
@@ -580,6 +589,41 @@ export function wireLinkTooltips() {
   document.addEventListener('mouseout', (e) => {
     if (e.target.closest && e.target.closest('a.cell-link[data-full]')) tip.hidden = true;
   });
+}
+
+// ---------- «+» Crear: the create panels over any page ----------
+// A page that already has a create panel registers it (lists, record pages); elsewhere the panel of contacts,
+// companies, deals or tickets is loaded and mounted on demand. A type that cannot open here (tasks outside their
+// list, or a page whose own panel of that type is not registered, e.g. the inbox ticket panel) follows the
+// link: its list opens with the panel already open (?crear=<type>).
+const quickOpeners = {};
+const QUICK_PANELS = {
+  contacts: { form: 'cc-form', load: () => import('./create-contact.js').then((m) => m.mountCreateContact) },
+  companies: { form: 'cco-form', load: () => import('./create-company.js').then((m) => m.mountCreateCompany) },
+  deals: { form: 'cd-form', load: () => import('./create-deal.js').then((m) => m.mountCreateDeal) },
+  tickets: { form: 'ct-form', load: () => import('./create-ticket.js').then((m) => m.mountCreateTicket) },
+};
+export function registerQuickCreate(type, open) {
+  quickOpeners[type] = open;
+  const params = new URLSearchParams(location.search);
+  if (params.get('crear') !== type) return;
+  params.delete('crear');
+  const qs = params.toString();
+  history.replaceState(history.state, '', `${location.pathname}${qs ? `?${qs}` : ''}${location.hash}`);
+  setTimeout(() => open(), 0);
+}
+export function canQuickCreate(type) {
+  if (quickOpeners[type]) return true;
+  const p = QUICK_PANELS[type];
+  return Boolean(p && !document.getElementById(p.form));
+}
+export async function quickCreate(type, root = document.body.dataset.root || '../') {
+  if (!quickOpeners[type]) {
+    const mount = await QUICK_PANELS[type].load();
+    const panel = mount({ root: document.body, recordHref: (id) => `${root}${type}/record/?id=${encodeURIComponent(id)}` });
+    quickOpeners[type] = () => panel.open();
+  }
+  quickOpeners[type]();
 }
 
 export function recordToastAction(kind, id) {

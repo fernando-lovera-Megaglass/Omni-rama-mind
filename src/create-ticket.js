@@ -9,7 +9,8 @@
 import { addRecord, addActivity, setField, allContacts, allCompanies, allDeals, findRecord, OWNERS, PRIORITIES, TODAY, ticketPipelines, ticketStatusesFor, firstOpenTicketStatus, assocLabels, initials, validatePropertyValues, assocRequiredRefusal } from './data.js';
 import { toast, recordToastAction } from './shell.js';
 import { authEnabled, currentUser } from './auth.js';
-import { customFieldsHtml, ownerForUser } from './create-contact.js';
+import { customFieldsHtml, customFieldHtml, ownerForUser } from './create-contact.js';
+import { applyCreateFields, editFormLinkHtml } from './create-form-fields.js';
 import { findAssociable } from './create-deal.js';
 import { enhanceOwnerSelects, refreshOwnerSelects } from './owner-select.js';
 
@@ -42,6 +43,7 @@ export function mountCreateTicket({ root = document.getElementById('list-root') 
     <aside class="slideover__panel slideover__panel--wide" role="dialog" aria-modal="true" aria-labelledby="ct-title">
       <header class="slideover__head"><h2 id="ct-title">Crear ticket</h2><button class="slideover__close" type="button" data-ct="cancel" aria-label="Cerrar">×</button></header>
       <form class="slideover__body" id="ct-form" novalidate>
+        ${editFormLinkHtml('tickets')}
         <label class="field"><span>Nombre del ticket <span class="cc-req" aria-hidden="true">*</span></span><input name="name" type="text" required aria-required="true" autocomplete="off" /></label>
         <label class="field"><span>Pipeline</span><select name="pipeline">${pipelines.map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join('')}</select></label>
         <label class="field"><span>Estado del ticket</span><select name="status"></select></label>
@@ -50,6 +52,7 @@ export function mountCreateTicket({ root = document.getElementById('list-root') 
         <label class="field"><span>Prioridad</span><select name="priority">${PRIORITIES.map(([k, l]) => `<option value="${esc(k)}">${esc(l)}</option>`).join('')}</select></label>
         <label class="field"><span>Propietario del ticket</span><select name="owner">${OWNERS.map((o) => `<option value="${esc(o)}">${esc(o)}</option>`).join('')}</select></label>
         ${customFieldsHtml('tickets')}
+        <div data-create-extra></div>
         ${assocSection('contacts', 'Asociar ticket con Contactos', 'Buscar contactos')}
         ${assocSection('companies', 'Empresas', 'Buscar empresas')}
         ${assocSection('deals', 'Negocios', 'Buscar negocios')}
@@ -150,6 +153,8 @@ export function mountCreateTicket({ root = document.getElementById('list-root') 
     opening += 1;
     context = prefill || {};
     reset();
+    applyCreateFields('tickets', form, el.querySelector('[data-create-extra]'), customFieldHtml);
+    enhanceOwnerSelects(el.querySelector('[data-create-extra]'));
     const p = context;
     if (p.pipeline && pipelines.includes(p.pipeline)) form.elements.pipeline.value = p.pipeline;
     fillStatuses(p.status);
