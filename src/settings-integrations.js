@@ -25,12 +25,13 @@ async function providerState(client, p) {
     return { rows: data || [], loading: false };
   } catch (e) { return { rows: [], loading: false, error: e.message || String(e) }; }
 }
+export const appList = () => providers.map(({ id, name, description, logo }) => ({ id, name, description, logo }));
 // Estado corto de cada conexión para el menú de aplicaciones de la barra superior (src/shell.js).
 // Hecho por: Orlando Genaro Flores.
 export async function connectionSummary(client = supabase) {
   return Promise.all(providers.map(async (p) => {
     const s = await providerState(client, p);
-    return { id: p.id, name: p.name, logo: p.logo, status: s.error ? '' : connectionLabel(s.rows), error: s.error || '' };
+    return { id: p.id, name: p.name, description: p.description, logo: p.logo, status: s.error ? '' : connectionLabel(s.rows), error: s.error || '' };
   }));
 }
 // «Aplicaciones visitadas recientemente»: la última primero, por navegador. Se anota al pulsar una aplicación en

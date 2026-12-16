@@ -19084,6 +19084,25 @@ body.has-slideover {
   }
 }
 
+/* Mercado de Omni (src/marketplace.js): las tarjetas de .wfc__gallery agrupadas por sección. */
+.mkt__section {
+  margin-bottom: var(--sp-24);
+}
+
+.mkt__gallery {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1023px) {
+  .mkt__gallery {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}
+
+.mkt__gallery .wfc__card {
+  grid-template-rows: auto auto 1fr auto;
+}
+
 [data-theme="dark"] .wfc__cardicon {
   background: #4a2f12;
   color: #f3b47a;

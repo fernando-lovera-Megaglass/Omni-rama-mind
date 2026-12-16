@@ -9,6 +9,13 @@
 //   by:    quién lo hizo
 export const UPDATES = [
   {
+    id: '2026-12-16-mercado-omni',
+    date: '2026-12-16',
+    title: 'Ya puedes abrir el Mercado de Omni',
+    text: 'En el ícono de la tienda, «Mercado de Omni» abre una página con todo lo que Omni trae listo para usar: aplicaciones, plantillas de workflow, de mensaje y de correo de marketing, y secuencias preelaboradas. Tiene pestañas, buscador y los menús «Gestión» y «Crear». Al pulsar una plantilla se abre su pantalla con esa plantilla ya seleccionada.',
+    by: 'Orlando Genaro Flores',
+  },
+  {
     id: '2026-12-16-menu-aplicaciones-completo',
     date: '2026-12-16',
     title: 'Más opciones en el ícono de la tienda',

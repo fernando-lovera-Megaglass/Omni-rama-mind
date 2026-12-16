@@ -39,7 +39,7 @@ if (document.querySelector('.topbar [data-soon="Marketplace"]')) fail('el ícono
 const labels = [...panel.querySelectorAll('.menu__item:not([data-app])')].map((x) => x.textContent.trim()).join('|');
 if (labels !== 'Mercado de Omni|Aplicaciones conectadas|Descargas del mercado|Agentes agregados|Ver todo') fail(`opciones: ${labels}`);
 const hrefs = [...panel.querySelectorAll('a.menu__item')].map((x) => x.getAttribute('href')).join('|');
-if (hrefs !== '../settings/#int-connected|../settings/#account-marketplace|../settings/#int-connected') fail(`enlaces: ${hrefs}`);
+if (hrefs !== '../marketplace/|../settings/#int-connected|../settings/#account-marketplace|../settings/#int-connected') fail(`enlaces: ${hrefs}`);
 const openMenu = async () => { btn.click(); await new Promise((r) => setTimeout(r, 300)); return panel.querySelector('[data-apps-status]').textContent; };
 const first = await openMenu();
 if (!/Tus aplicaciones/.test(first) || !/Gmail/.test(first) || !/Twilio/.test(first)) fail(`sin visitas: «${first}»`);
