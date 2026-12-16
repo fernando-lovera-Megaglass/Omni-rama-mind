@@ -21242,6 +21242,38 @@ td[data-key="deal_tags"] .dtag {
   }
 }
 
+/* Pantallas de 27 pulgadas o más (pedido del usuario, 15-dic-2026, ronda user-pantallas-27; DESIGN.md §1 «Reglas por
+   ancho de ventana»): a partir de 1920px el resto de pantallas aprovecha el ancho sin estirar los campos. Por debajo
+   de 1920px nada cambia. */
+@media (min-width: 1920px) {
+  /* Configuración: la columna de formularios pasa de 580 a 720px (los campos siguen a su ancho, 100 % de la columna). */
+  .gform {
+    max-width: 720px;
+  }
+
+  /* Bandeja de entrada: el panel de contacto y acciones pasa de 300 a 400px; el hilo (cabecera, mensajes y editor)
+     crece hasta 1400px y se centra en su columna, en vez de estirarse de lado a lado. */
+  .inbox {
+    grid-template-columns: 340px minmax(0, 1fr) 400px;
+  }
+
+  .inbox__thread {
+    width: 100%;
+    max-width: 1400px;
+    justify-self: center;
+  }
+
+  /* Editor de diseño del registro: el espejo sigue a la ficha (laterales de 440px a partir de 1920px). */
+  .ledit__cols {
+    grid-template-columns: 440px minmax(560px, 1fr) 440px;
+  }
+
+  /* Asistente de importación: el cuerpo del asistente pasa de 1040 a 1200px (tarjetas, zona de carga y mapeo). */
+  .imp__body {
+    max-width: 1200px;
+  }
+}
+
 /* Portátiles chicos: el centro deja de imponer mínimo para no desbordar la ventana. */
 @media (max-width: 1023px) {
   .record {
