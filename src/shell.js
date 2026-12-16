@@ -216,7 +216,14 @@ export function mountShell({ root, active, sub }) {
         </div>
       </div>
       <button class="topbar__icon" type="button" aria-label="Llamadas" id="dialer-btn"><span class="ico ico--phone"></span></button>
-      <button class="topbar__icon" type="button" aria-label="Marketplace" data-soon="Marketplace"><span class="ico ico--marketplace"></span></button>
+      <div class="menu">
+        <button class="topbar__icon" type="button" id="apps-btn" aria-label="Aplicaciones" aria-haspopup="true"><span class="ico ico--marketplace"></span></button>
+        <div class="menu__panel menu__panel--right" id="apps-panel">
+          <a class="menu__item" href="${root}settings/#int-connected">Aplicaciones conectadas</a>
+          <div class="menu__sep"></div>
+          <div data-apps-status><div class="menu__note" role="status">Consultando conexiones…</div></div>
+        </div>
+      </div>
       <div class="menu">
         <button class="topbar__icon" type="button" id="notif-btn" data-root="${root}" aria-label="Notificaciones" aria-haspopup="true"><span class="ico ico--bell"></span><span class="count" ${unreadCount() ? '' : 'hidden'}>${unreadCount()}</span></button>
         <div class="menu__panel menu__panel--right menu__panel--wide" id="notif-panel">${notifPanelHtml(root)}</div>
@@ -255,7 +262,7 @@ export function mountShell({ root, active, sub }) {
   if (scrim) scrim.addEventListener('click', () => sidenav.classList.remove('is-open'));
 
   wireMenus();
-  // The topbar "soon" entries (Mejorar, Marketplace, help links) open the same
+  // The topbar "soon" entries (Mejorar, help links) open the same
   // "en construcción" dialog as the side navigation.
   topbar.addEventListener('click', (e) => {
     const soon = e.target.closest('[data-soon]');
@@ -273,6 +280,20 @@ export function mountShell({ root, active, sub }) {
     e.preventDefault();
     closeMenus();
     quickCreate(item.dataset.quickCreate, root);
+  });
+  // Ícono de aplicaciones: «Aplicaciones conectadas» y el estado de cada conexión, consultado al abrir el menú
+  // (src/settings-integrations.js). Solo lo que funciona; nada en construcción. Hecho por Orlando Genaro Flores.
+  const appsBtn = document.getElementById('apps-btn');
+  if (appsBtn) appsBtn.addEventListener('click', () => {
+    const box = document.querySelector('#apps-panel [data-apps-status]');
+    if (!box) return;
+    const href = `${root}settings/#int-connected`;
+    import('./settings-integrations.js').then((m) => m.connectionSummary()).then((rows) => {
+      const failed = rows.filter((r) => r.error);
+      box.innerHTML = failed.length === rows.length
+        ? `<div class="menu__note" role="status">${escN(failed[0].error)}</div>`
+        : rows.map((r) => `<a class="menu__item" href="${href}">${escN(r.name)} <span class="muted">· ${escN(r.status || 'No se pudo consultar')}</span></a>`).join('');
+    }).catch(() => { box.innerHTML = '<div class="menu__note" role="status">No se pudo consultar el estado de las conexiones.</div>'; });
   });
   // The phone icon opens the dialer (search, keypad and recent calls).
   const dialerBtn = document.getElementById('dialer-btn');
