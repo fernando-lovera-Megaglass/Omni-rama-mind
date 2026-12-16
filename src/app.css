@@ -21224,6 +21224,24 @@ td[data-key="deal_tags"] .dtag {
   }
 }
 
+/* Pantallas grandes (aprobado por el usuario, 15-dic-2026, tras un preview; 27 pulgadas o más): laterales de 440px a
+   partir de 1920px de ventana. El centro sigue flexible con su mínimo de 560px: a 1920 queda en 864px (1920 − nav 72 −
+   márgenes 64 − 2×440 − 2×20; la separación --sp-16 vale 20px en esta densidad), a 2560 en 1504px. Una lateral plegada
+   sigue midiendo 44px (ambas plegadas: la regla general de 44 / 44). Por debajo de 1920px, 340px como hasta ahora. */
+@media (min-width: 1920px) {
+  .record {
+    grid-template-columns: 440px minmax(560px, 1fr) 440px;
+  }
+
+  .record.is-left-collapsed {
+    grid-template-columns: 44px minmax(560px, 1fr) 440px;
+  }
+
+  .record.is-right-collapsed {
+    grid-template-columns: 440px minmax(560px, 1fr) 44px;
+  }
+}
+
 /* Portátiles chicos: el centro deja de imponer mínimo para no desbordar la ventana. */
 @media (max-width: 1023px) {
   .record {

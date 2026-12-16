@@ -84,7 +84,21 @@ rgba(0,0,0,.2)` (paneles laterales) · `0 16px 48px rgba(0,0,0,.3)` (modales) ·
 (1440 − nav 72 − márgenes 64 − 2×340 − 2×16), nunca por debajo de su mínimo de
 560px (cabrían desde 1408px; el corte coincide con el de las tres columnas). Por
 debajo de 1440px la derecha se apila bajo el centro y la izquierda sigue en 300px;
-una lateral plegada mide 44px.
+una lateral plegada mide 44px. Regla completa por ancho de ventana (los 4 módulos:
+contactos, empresas, negocios, tickets, y la ficha de tarea):
+
+| Ancho de ventana | `.record` (`grid-template-columns`) | Centro | Nota |
+|---|---|---|---|
+| < 1440px | `300px minmax(560px, 1fr)`, la derecha apilada bajo el centro | 768px a 1280 | como hasta ahora |
+| 1440px – 1919px | `340px minmax(560px, 1fr) 340px` | 592px a 1440 | aprobado 27-nov-2026 |
+| ≥ 1920px | `440px minmax(560px, 1fr) 440px` | 864px a 1920 · 1504px a 2560 (la separación `--sp-16` vale 20px en la densidad Grande) | **aprobado por el usuario 15-dic-2026 tras un preview (pantallas de 27 pulgadas o más), ronda user-ficha-440**; `@media (min-width: 1920px)` |
+
+Una lateral plegada mide 44px a cualquier ancho (`.is-left-collapsed` /
+`.is-right-collapsed`). Nada más depende del ancho fijo de la lateral: las tarjetas
+`.assoc-card` y los seis botones `.quick` (`flex: 1 1 0` desde 1440px) toman el ancho
+de su columna, y los valores largos (correo, dominio) aprovechan el aire sin recortarse;
+el panel de vista previa `.preview` es fijo de 410px y no usa esta cuadrícula; el editor
+de diseño `.ledit__cols` conserva su espejo de 340px (otra decisión).
 
 ### Escala por tamaño de pantalla (aprobada por el usuario, 27-nov-2026)
 La interfaz escala entera según el ancho de la ventana, moviendo **solo tokens** en
