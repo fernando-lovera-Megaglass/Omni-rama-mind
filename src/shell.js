@@ -219,7 +219,7 @@ export function mountShell({ root, active, sub }) {
       <div class="menu">
         <button class="topbar__icon" type="button" id="apps-btn" aria-label="Aplicaciones" aria-haspopup="true"><span class="ico ico--marketplace"></span></button>
         <div class="menu__panel menu__panel--right" id="apps-panel">
-          <button class="menu__item" type="button" data-soon="Mercado de Omni">Mercado de Omni</button>
+          <a class="menu__item" href="${root}marketplace/">Mercado de Omni</a>
           <div class="menu__sep"></div>
           <a class="menu__item" href="${root}settings/#int-connected">Aplicaciones conectadas</a>
           <a class="menu__item" href="${root}settings/#account-marketplace">Descargas del mercado</a>
@@ -286,8 +286,8 @@ export function mountShell({ root, active, sub }) {
     closeMenus();
     quickCreate(item.dataset.quickCreate, root);
   });
-  // Ícono de aplicaciones: las opciones del menú pedidas por el usuario (16-dic-2026). «Mercado de Omni» y «Agentes
-  // agregados» abren el aviso de en construcción. Las aplicaciones visitadas van primero, con su estado consultado
+  // Ícono de aplicaciones: las opciones del menú pedidas por el usuario (16-dic-2026). «Mercado de Omni» abre su página
+  // (src/marketplace.js); «Agentes agregados», el aviso de en construcción. Las aplicaciones visitadas van primero, con su estado consultado
   // al abrir; sin visitas todavía se listan todas como «Tus aplicaciones». Hecho por Orlando Genaro Flores.
   const appsBtn = document.getElementById('apps-btn');
   const appsBox = document.querySelector('#apps-panel [data-apps-status]');

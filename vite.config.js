@@ -27,6 +27,7 @@ const pages = {
   'marketing-email': 'marketing/email/index.html',
   templates: 'templates/index.html',
   snippets: 'snippets/index.html',
+  marketplace: 'marketplace/index.html',
   sequences: 'sequences/index.html',
   'sequences-create': 'sequences/create/index.html',
   automation: 'automation/index.html',

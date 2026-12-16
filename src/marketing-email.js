@@ -22,7 +22,7 @@ const state = {
   estado: params.get('estado') || 'all',
   folder: '', tipo: '', by: '', q: '',
   sort: { key: 'updatedAt', dir: -1 },
-  pendingTipo: 'normal', tplCat: '', tplQ: '',
+  pendingTipo: 'normal', tplCat: '', tplQ: (TEMPLATES.find((t) => t.id === params.get('plantilla')) || {}).nombre || '', // «plantilla»: enlace del Mercado de Omni
   addTab: 'modules', editing: null, saveTimer: null, saveStatus: '',
 };
 window.addEventListener('storage', () => {

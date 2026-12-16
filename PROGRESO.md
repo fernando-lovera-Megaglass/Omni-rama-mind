@@ -1,5 +1,14 @@
 # Progreso — Omni CRM
 
+## 2026-12-16 · Mercado de Omni (hecho por Orlando Genaro Flores)
+
+- Pedido del usuario con captura del mercado de HubSpot: qué se abre al elegir «Mercado de Omni» en el ícono de la tienda. Antes abría el aviso de en construcción.
+- `marketplace/index.html` y `src/marketplace.js` (nuevos): pestañas Inicio, Aplicaciones, Workflows, Plantillas y Secuencias (`#pestaña` en la dirección), buscador sin distinguir acentos y menús «Gestión» y «Crear». Solo muestra lo que Omni ya trae: Gmail, Twilio y EasyGlass, 4 plantillas de workflow, 5 de mensaje, 6 de correo de marketing y 7 secuencias. Sin cifras de uso, porque Omni no las mide.
+- Enlaces directos nuevos: `automation/create/?mode=template&template=<clave>`, `templates/?biblioteca=<id>` y `marketing/email/?view=templates&plantilla=<id>`. `sequences/create/?template=<clave>` ya existía.
+- `src/shell.js`: «Mercado de Omni» es un enlace. `src/settings-integrations.js`: `appList`. `src/app.css`: reglas `.mkt__*` sobre los componentes existentes (`.wfc__card`, `.tabs`, `.search--pill`), solo con tokens.
+- **No incluido:** «Agentes de Breeze» y «Solutions Partners» (Omni no tiene nada equivalente) ni el video de portada. El ícono de la tienda al pie de la barra lateral sigue abriendo el aviso de en construcción: falta la decisión del usuario.
+- Prueba nueva `scripts/smoke-mercado.mjs`. Verificado en el navegador a 1440 y 1280 px, sin errores en consola (modo demo: el estado de Gmail y Twilio sale «Estado no disponible»). Evidencia: `docs/evidencia/reglas-manuales/despues-mercado-omni-1440.png` y `-1280.png`.
+
 ## 2026-12-16 · Menú completo en el ícono de la tienda (hecho por Orlando Genaro Flores)
 
 - El usuario vio el menú corto y pidió, con captura, todas las opciones marcadas. Reemplaza la decisión anterior de mostrar solo lo que funciona.

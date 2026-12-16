@@ -25,7 +25,7 @@ const GROUP_CLASS = { 'Comunicación': 'com', CRM: 'crm', Flujo: 'flow', Tareas:
 const state = {
   mode: MODES.some((m) => m[0] === params.get('mode')) ? params.get('mode') : 'blank',
   objectType: OBJECT_LABEL[params.get('object')] ? params.get('object') : 'contacts',
-  name: '', folder: '', templateKey: '', templateFilter: '', prompt: '', draft: null,
+  name: '', folder: '', templateKey: TEMPLATES.some((t) => t.key === params.get('template')) ? params.get('template') : '', templateFilter: '', prompt: '', draft: null,
 };
 const defaultName = () => `Workflow sin título ${new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })}`;
 const template = () => TEMPLATES.find((t) => t.key === state.templateKey) || null;
