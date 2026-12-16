@@ -9,6 +9,13 @@
 //   by:    quién lo hizo
 export const UPDATES = [
   {
+    id: '2026-12-16-biblioteca-productos',
+    date: '2026-12-16',
+    title: 'Biblioteca de productos',
+    text: 'En Configuración › Productos (también en Objetos › Productos) ya puedes crear, editar y eliminar los productos que vendes, con su clave, precio unitario, moneda y descripción. Al agregar un elemento de pedido a un negocio, el campo «Producto» te ofrece esa lista y, al elegir uno, el precio se llena solo en la moneda del negocio; lo puedes cambiar.',
+    by: 'Orlando Genaro Flores',
+  },
+  {
     id: '2026-12-15-avisos-negocios',
     date: '2026-12-15',
     title: 'Avisos automáticos de tus negocios y «Contacto sin trabajar»',

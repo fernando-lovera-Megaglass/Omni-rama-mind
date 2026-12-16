@@ -29,6 +29,7 @@ import { ready as inboxSettingsReady } from './inbox-settings.js';
 import { dealTagsPaneHtml, pipelineTagsHtml, mountDealTags } from './deal-tags-ui.js';
 import { ticketTagsPaneHtml, ticketPipelineTagsHtml, mountTicketTags } from './ticket-tags-ui.js';
 import { ready as ticketTagsReady } from './ticket-tags.js';
+import { ready as productsReady, products, productById, productsLive, createProduct, updateProduct, deleteProduct, validateProduct } from './products-data.js';
 import { TICKET_PIPE_RULES, TICKET_PIPE_AUTOS, TICKET_REQUIRED_PROPS } from './ticket-rules.js';
 import { tagsForPipeline, ready as dealTagsReady } from './deal-tags.js';
 import { twilioPaneHtml, mountTwilioPane, twilioReady } from './twilio-ui.js';
@@ -246,6 +247,7 @@ emailsReady.then(() => { if (state.section === 'prefs-general' && state.generalT
 twilioReady.then(() => { if (state.section === 'tools-calling' || (state.section === 'prefs-general' && state.generalTab === 'llamadas')) render(); });
 inboxSettingsReady.then(() => { if (state.section.startsWith('ib-')) render(); });
 dealTagsReady.then(() => { if (state.section === 'data-objects' && state.objectsObject === 'deals' && state.objectsTab === 'pipelines') render(); });
+productsReady.then(() => { if (state.section === 'sl-products' || (state.section === 'data-objects' && state.objectsObject === 'products')) render(); });
 ticketTagsReady.then(() => { if (state.section === 'data-objects' && state.objectsObject === 'tickets' && state.objectsTab === 'pipelines') render(); });
 function tabLlamadas() {
   const s = setting('general-llamadas', { record: true, voicemail: false });
@@ -1487,7 +1489,25 @@ function paneObjects() {
     ${simple ? '' : `<div class="otabs"><div class="otabs__tabs">${tabs.map(([k, l]) => `<button type="button" class="${state.objectsTab === k ? 'is-active' : ''}" data-objects-tab="${k}">${l}</button>`).join('')}</div><a class="otabs__ext" href="../${type}/">Ver ${m.p} en el modelo de datos ↗</a></div>`}
     <div class="obody">${body}</div>`;
 }
-const paneProducts = () => constructionPane('Productos');
+// Biblioteca de productos (src/products-data.js): la tabla del catálogo y el formulario para crear o editar uno.
+// Los elementos de pedido de los negocios eligen de esta lista. Hecho por: Orlando Genaro Flores.
+Object.assign(state, { prodEdit: null });
+function paneProducts() {
+  const list = products();
+  const editing = state.prodEdit ? productById(state.prodEdit) : null;
+  if (state.prodEdit && !editing) state.prodEdit = null;
+  const p = editing || { name: '', sku: '', price: '', currency: homeCurrency(), description: '' };
+  const note = productsLive() ? '' : (authEnabled() ? ' <span class="muted">Se guardan en este navegador hasta aplicar la migración supabase/products.sql.</span>' : '');
+  return `<h2>Productos</h2><p class="muted">Bienes y servicios que vendes, con su precio unitario. Al agregar un elemento de pedido a un negocio se eligen de esta lista y el precio se llena solo (se puede cambiar).${note}</p>
+    ${list.length ? simpleTable(['Producto', 'Clave', 'Precio', 'Descripción', ''], list.map((x) => [`<strong>${esc(x.name)}</strong>`, esc(x.sku) || '<span class="muted">—</span>', esc(formatMoney(x.price, x.currency)), esc(x.description) || '<span class="muted">—</span>', `<button class="link-btn" type="button" data-product-edit="${esc(x.id)}">Editar</button> <button class="link-btn" type="button" data-product-rm="${esc(x.id)}">Eliminar</button>`])) : '<p class="muted">Todavía no hay productos. Crea el primero con el formulario de abajo.</p>'}
+    <h3>${editing ? `Editar «${esc(editing.name)}»` : 'Nuevo producto'}</h3>
+    <form class="sform" data-save="product"${editing ? ` data-product-id="${esc(editing.id)}"` : ''}>
+      <div class="sform__row"><label class="field"><span>Nombre</span><input name="name" required maxlength="120" value="${esc(p.name)}" placeholder="Por ejemplo: Cristal templado 6 mm" /></label><label class="field"><span>Clave</span><input name="sku" maxlength="40" value="${esc(p.sku)}" /></label></div>
+      <div class="sform__row"><label class="field"><span>Precio unitario</span><input name="price" type="number" min="0" step="0.01" required value="${esc(p.price)}" /></label><label class="field"><span>Moneda</span><select name="currency">${CURRENCY_CODES.map((c) => `<option value="${c}" ${p.currency === c ? 'selected' : ''}>${c} · ${CURRENCY_DEFS[c].name}</option>`).join('')}</select></label></div>
+      <div class="sform__row"><label class="field"><span>Descripción</span><input name="description" maxlength="200" value="${esc(p.description)}" /></label></div>
+      <div class="sform__btns">${editing ? '<button class="btn btn--ghost" type="button" data-product-cancel>Cancelar</button>' : ''}<button class="btn btn--primary" type="submit">${editing ? 'Guardar cambios' : 'Crear producto'}</button></div>
+    </form>`;
+}
 const paneCustomObjects = () => constructionPane('Objetos personalizados');
 function paneImport() {
   const log = exportsLog();
@@ -1775,6 +1795,13 @@ root.addEventListener('submit', (e) => {
     render();
     toast('Tarjetas del tablero guardadas');
   }
+  else if (what === 'product') {
+    const id = form.dataset.productId || null;
+    const problem = validateProduct(d, id);
+    if (problem) { toast(problem); return; }
+    if (id) { updateProduct(id, d); state.prodEdit = null; toast('Producto guardado'); } else { createProduct(d); toast(`Producto «${d.name.trim()}» creado`); }
+    render();
+  }
   else if (what === 'label') { const labels = assocLabels(); if (!labels.includes(d.label.trim())) labels.push(d.label.trim()); save(ASSOC_LABELS_KEY, labels); render(); toast('Etiqueta añadida'); }
   else if (what.startsWith('general-')) { save(`crm:settings:${what}`, { ...setting(what, {}), ...d }); toast('Preferencias guardadas'); }
 });
@@ -2027,6 +2054,18 @@ root.addEventListener('click', (e) => {
     if (!archive) { apply(); return; }
     // manual de propiedades: las que están en uso en segmentos o workflows no se pueden quitar
     propertyDependencies(type, k).then((uses) => { if (uses.length) toast(propertyInUseMessage(type, k, uses)); else apply(); }, () => apply());
+    return;
+  }
+  const pbtn = e.target.closest('[data-product-edit], [data-product-cancel], [data-product-rm]');
+  if (pbtn) {
+    if (pbtn.dataset.productEdit !== undefined) { state.prodEdit = pbtn.dataset.productEdit; render(); const i = root.querySelector('form[data-save="product"] input[name="name"]'); if (i) i.focus(); return; }
+    if (pbtn.dataset.productCancel !== undefined) { state.prodEdit = null; render(); return; }
+    const x = productById(pbtn.dataset.productRm);
+    if (!x || !window.confirm(`¿Eliminar el producto «${x.name}»? Los negocios que ya lo tienen conservan sus elementos de pedido.`)) return;
+    deleteProduct(x.id);
+    if (state.prodEdit === x.id) state.prodEdit = null;
+    toast('Producto eliminado');
+    render();
     return;
   }
   const pgrm = e.target.closest('[data-propgroup-rm]');

@@ -8,6 +8,7 @@ import { validatePropertyValues, assocRequiredRefusal, accessibleDealPipelines }
 // and deal_line_items for the lines.
 import { addRecord, setField, addActivity, addLineItems, allContacts, allCompanies, allDeals, OWNERS, TODAY, strip, dealPipelines, stagesFor, assocLabels, CURRENCY_DEFS, CURRENCY_CODES, homeCurrency, formatMoney, initials } from './data.js';
 import { toast, recordToastAction } from './shell.js';
+import { productByName, priceIn, productsDatalistHtml, PRODUCTS_DATALIST } from './products-data.js';
 import { authEnabled, currentUser } from './auth.js';
 import { customFieldsHtml, ownerForUser } from './create-contact.js';
 import { enhanceOwnerSelects, refreshOwnerSelects } from './owner-select.js';
@@ -164,13 +165,13 @@ export function mountCreateDeal({ root = document.getElementById('list-root') ||
     const c = currency();
     box.innerHTML = `<table class="cd-items"><thead><tr><th>Producto</th><th>Cantidad</th><th>Precio</th><th class="cd-items__amount">Importe</th><th></th></tr></thead><tbody>${state.items.map((x, i) => `
           <tr data-i="${i}">
-            <td><input type="text" data-item="name" data-i="${i}" value="${esc(x.name)}" placeholder="Nombre del producto" aria-label="Producto" /></td>
+            <td><input type="text" data-item="name" data-i="${i}" value="${esc(x.name)}" placeholder="Nombre del producto" aria-label="Producto" list="${PRODUCTS_DATALIST}" autocomplete="off" /></td>
             <td><input type="number" min="0" step="1" data-item="quantity" data-i="${i}" value="${esc(x.quantity)}" aria-label="Cantidad" /></td>
             <td><input type="number" min="0" step="0.01" data-item="price" data-i="${i}" value="${esc(x.price)}" aria-label="Precio" /></td>
             <td class="cd-items__amount" data-item-amount="${i}">${esc(formatMoney(itemAmount(x), c))}</td>
             <td><button class="icon-btn icon-btn--round icon-btn--sm" type="button" data-cd="remove-item" data-i="${i}" aria-label="Quitar elemento">×</button></td>
           </tr>`).join('')}</tbody>
-          <tfoot><tr><td colspan="3">Total de elementos de pedido</td><td class="cd-items__amount" id="cd-items-total">${esc(formatMoney(state.items.reduce((s, x) => s + itemAmount(x), 0), c))}</td><td></td></tr></tfoot></table>`;
+          <tfoot><tr><td colspan="3">Total de elementos de pedido</td><td class="cd-items__amount" id="cd-items-total">${esc(formatMoney(state.items.reduce((s, x) => s + itemAmount(x), 0), c))}</td><td></td></tr></tfoot></table>${productsDatalistHtml()}`;
   };
   const refreshAmounts = () => {
     const c = currency();
@@ -289,7 +290,16 @@ export function mountCreateDeal({ root = document.getElementById('list-root') ||
   form.addEventListener('input', (e) => {
     const t = e.target;
     if (t.dataset.cdSearch) { renderResults(t.dataset.cdSearch); return; }
-    if (t.dataset.item) { const x = state.items[Number(t.dataset.i)]; if (x) { x[t.dataset.item] = t.value; refreshAmounts(); } return; }
+    if (t.dataset.item) {
+      const x = state.items[Number(t.dataset.i)];
+      if (!x) return;
+      x[t.dataset.item] = t.value;
+      // A name picked from the product library fills its price in the deal's currency (it can be changed).
+      const prod = t.dataset.item === 'name' ? productByName(t.value) : null;
+      if (prod) { x.price = priceIn(prod, currency()); const pi = el.querySelector(`[data-item="price"][data-i="${t.dataset.i}"]`); if (pi) pi.value = x.price; }
+      refreshAmounts();
+      return;
+    }
     update();
   });
   form.addEventListener('change', (e) => {

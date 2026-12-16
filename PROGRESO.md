@@ -1,5 +1,15 @@
 # Progreso — Omni CRM
 
+## 2026-12-16 · Biblioteca de productos (hecho por Orlando Genaro Flores)
+
+- Primera de las recomendaciones de la comparación con las guías de HubSpot. **Decisión del usuario: catálogo propio en Omni** (no se toma de EasyGlass, que guarda costos y no precios de venta). Usa las pantallas que ya existían: Configuración › Ventas › Productos y Objetos › Productos dejaron de decir «en construcción».
+- `supabase/products.sql` (nueva, **pendiente de aplicar**: no hay token de administración en esta máquina). Tabla `products` (nombre, clave, precio, moneda, descripción) con la política «team access» de `rls_team.sql`. Solo crea; no borra nada. Mientras no se aplique, en producción los productos se guardan en el navegador y la pantalla lo avisa.
+- `src/products-data.js` (nuevo): el catálogo con Supabase o localStorage. Valida nombre, precio y nombres repetidos. Convierte el precio a la moneda del negocio (`priceIn`) con los tipos de cambio de la cuenta. Solo el modo demo trae productos [Prueba]; una cuenta real empieza vacía.
+- `src/settings.js`: tabla de productos con «Editar» y «Eliminar», y formulario «Nuevo producto». Usa los componentes que ya tiene Configuración (`mini-table`, `sform`, `field`).
+- `src/create-deal.js` y `src/record.js`: el campo «Producto» de los elementos de pedido ofrece el catálogo (lista del navegador, `<datalist>`). Al elegir un producto se llena su precio; se puede cambiar. Escribir un nombre libre sigue funcionando.
+- Prueba nueva `scripts/smoke-productos.mjs`. Verificado en el navegador a 1440 y 1280 px: crear, rechazar duplicado, editar, eliminar, elegir en «Crear negocio» (MXN 950) y en la ficha (USD 25 → EUR 23). Sin errores en consola. Evidencia en `docs/evidencia/reglas-manuales/despues-productos-*.png`.
+- Hallazgo previo, no corregido (no se pidió): en la ficha del negocio, la tabla «Elementos de pedido» es más ancha que su tarjeta y corta la columna «Importe». Pasa también sin este cambio.
+
 ## 2026-12-15 · Avisos automáticos de negocios y «Contacto sin trabajar» (hecho por Orlando Genaro Flores)
 
 - Sale de los manuales en PDF (Beereaders p.8 y p.19; 365 Multiservices p.7). No copia pantallas: usa la campana de avisos que Omni ya tiene.
