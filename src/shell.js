@@ -219,9 +219,14 @@ export function mountShell({ root, active, sub }) {
       <div class="menu">
         <button class="topbar__icon" type="button" id="apps-btn" aria-label="Aplicaciones" aria-haspopup="true"><span class="ico ico--marketplace"></span></button>
         <div class="menu__panel menu__panel--right" id="apps-panel">
+          <button class="menu__item" type="button" data-soon="Mercado de Omni">Mercado de Omni</button>
+          <div class="menu__sep"></div>
           <a class="menu__item" href="${root}settings/#int-connected">Aplicaciones conectadas</a>
+          <a class="menu__item" href="${root}settings/#account-marketplace">Descargas del mercado</a>
+          <button class="menu__item" type="button" data-soon="Agentes agregados">Agentes agregados</button>
           <div class="menu__sep"></div>
           <div data-apps-status><div class="menu__note" role="status">Consultando conexiones…</div></div>
+          <a class="menu__item" href="${root}settings/#int-connected"><strong>Ver todo</strong></a>
         </div>
       </div>
       <div class="menu">
@@ -281,20 +286,27 @@ export function mountShell({ root, active, sub }) {
     closeMenus();
     quickCreate(item.dataset.quickCreate, root);
   });
-  // Ícono de aplicaciones: «Aplicaciones conectadas» y el estado de cada conexión, consultado al abrir el menú
-  // (src/settings-integrations.js). Solo lo que funciona; nada en construcción. Hecho por Orlando Genaro Flores.
+  // Ícono de aplicaciones: las opciones del menú pedidas por el usuario (16-dic-2026). «Mercado de Omni» y «Agentes
+  // agregados» abren el aviso de en construcción. Las aplicaciones visitadas van primero, con su estado consultado
+  // al abrir; sin visitas todavía se listan todas como «Tus aplicaciones». Hecho por Orlando Genaro Flores.
   const appsBtn = document.getElementById('apps-btn');
-  if (appsBtn) appsBtn.addEventListener('click', () => {
-    const box = document.querySelector('#apps-panel [data-apps-status]');
-    if (!box) return;
-    const href = `${root}settings/#int-connected`;
-    import('./settings-integrations.js').then((m) => m.connectionSummary()).then((rows) => {
-      const failed = rows.filter((r) => r.error);
-      box.innerHTML = failed.length === rows.length
-        ? `<div class="menu__note" role="status">${escN(failed[0].error)}</div>`
-        : rows.map((r) => `<a class="menu__item" href="${href}">${escN(r.name)} <span class="muted">· ${escN(r.status || 'No se pudo consultar')}</span></a>`).join('');
-    }).catch(() => { box.innerHTML = '<div class="menu__note" role="status">No se pudo consultar el estado de las conexiones.</div>'; });
-  });
+  const appsBox = document.querySelector('#apps-panel [data-apps-status]');
+  if (appsBtn && appsBox) {
+    let apps = null; // loaded on open, so a visit is saved before the link leaves the page
+    appsBtn.addEventListener('click', () => {
+      import('./settings-integrations.js').then(async (m) => {
+        apps = m;
+        const rows = await m.connectionSummary();
+        const recent = m.recentApps();
+        const shown = recent.length ? recent.map((id) => rows.find((r) => r.id === id)).filter(Boolean) : rows;
+        appsBox.innerHTML = `<div class="menu__note"><strong>${recent.length ? 'Aplicaciones visitadas recientemente' : 'Tus aplicaciones'}</strong></div>${shown.map((r) => `<a class="menu__item" href="${root}settings/#int-connected" data-app="${escN(r.id)}" title="${escN(r.error)}"><span class="menu__ico">${r.logo}</span>${escN(r.name)} <span class="muted">· ${escN(r.status || 'Estado no disponible')}</span></a>`).join('')}`;
+      }).catch(() => { appsBox.innerHTML = '<div class="menu__note" role="status">No se pudo consultar el estado de las conexiones.</div>'; });
+    });
+    appsBox.addEventListener('click', (e) => {
+      const app = e.target.closest('[data-app]');
+      if (app && apps) apps.recordAppVisit(app.dataset.app);
+    });
+  }
   // The phone icon opens the dialer (search, keypad and recent calls).
   const dialerBtn = document.getElementById('dialer-btn');
   if (dialerBtn) dialerBtn.addEventListener('click', () => { closeMenus(); import('./call.js').then((m) => m.openDialer()).catch(() => {}); });

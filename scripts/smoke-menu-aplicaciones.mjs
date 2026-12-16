@@ -1,5 +1,5 @@
 // Prueba del menú de aplicaciones de la barra superior (ícono de la tienda): «Aplicaciones conectadas» y el
-// estado de cada conexión, sin opciones en construcción. Hecho por Orlando Genaro Flores (16-dic-2026).
+// estado de cada conexión, más las opciones pedidas por el usuario. Hecho por Orlando Genaro Flores (16-dic-2026).
 // Run: node scripts/smoke-menu-aplicaciones.mjs
 import { JSDOM } from 'jsdom';
 import { fileURLToPath } from 'node:url';
@@ -30,18 +30,28 @@ const out = await I.connectionSummary(fake({}, null));
 if (!out.every((r) => /Inicia sesión/.test(r.error))) fail('sin sesión lo dice');
 log('estado: Gmail conectada, Twilio no conectada; con fallo «Error»; sin sesión avisa');
 
-// 2) La barra superior: menú con enlace a la pantalla que sí funciona, sin «en construcción».
+// 2) La barra superior: las opciones del menú, sus enlaces y las aplicaciones visitadas.
 shell.mountShell({ root: '../', active: 'crm' });
 const btn = document.getElementById('apps-btn');
 const panel = document.getElementById('apps-panel');
 if (!btn || !panel) fail('el ícono tiene su menú');
 if (document.querySelector('.topbar [data-soon="Marketplace"]')) fail('el ícono ya no abre «en construcción»');
-const link = panel.querySelector('a.menu__item');
-if (link.textContent !== 'Aplicaciones conectadas' || link.getAttribute('href') !== '../settings/#int-connected') fail(`enlace: ${link.outerHTML}`);
-btn.click();
-await new Promise((r) => setTimeout(r, 300));
-const status = panel.querySelector('[data-apps-status]').textContent;
-if (!status || /Consultando/.test(status)) fail(`el estado se consulta al abrir: «${status}»`);
-log(`menú: «Aplicaciones conectadas» → Configuración; estado al abrir: «${status.trim()}»`);
+const labels = [...panel.querySelectorAll('.menu__item:not([data-app])')].map((x) => x.textContent.trim()).join('|');
+if (labels !== 'Mercado de Omni|Aplicaciones conectadas|Descargas del mercado|Agentes agregados|Ver todo') fail(`opciones: ${labels}`);
+const hrefs = [...panel.querySelectorAll('a.menu__item')].map((x) => x.getAttribute('href')).join('|');
+if (hrefs !== '../settings/#int-connected|../settings/#account-marketplace|../settings/#int-connected') fail(`enlaces: ${hrefs}`);
+const openMenu = async () => { btn.click(); await new Promise((r) => setTimeout(r, 300)); return panel.querySelector('[data-apps-status]').textContent; };
+const first = await openMenu();
+if (!/Tus aplicaciones/.test(first) || !/Gmail/.test(first) || !/Twilio/.test(first)) fail(`sin visitas: «${first}»`);
+panel.querySelector('[data-app="twilio"]').click();
+if (mem['crm:apps:recent'] !== '["twilio"]') fail('la visita se guarda al momento, antes de cambiar de página');
+I.recordAppVisit('gmail'); I.recordAppVisit('twilio'); I.recordAppVisit('gmail'); I.recordAppVisit('otra');
+if (I.recentApps().join() !== 'gmail,twilio') fail(`recientes: ${I.recentApps()}`);
+mem['crm:apps:recent'] = '["twilio"]';
+const second = await openMenu();
+if (!/Aplicaciones visitadas recientemente/.test(second) || !/Twilio/.test(second) || /Gmail/.test(second)) fail(`con visitas: «${second}»`);
+panel.querySelector('[data-soon="Agentes agregados"]').click();
+if (!/Agentes agregados/.test(document.getElementById('soon')?.textContent || '')) fail('aviso en construcción');
+log(`menú: ${labels}; recientes y aviso en construcción`);
 log('OK');
 process.exit(0);

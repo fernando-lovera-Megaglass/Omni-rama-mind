@@ -9,6 +9,13 @@
 //   by:    quién lo hizo
 export const UPDATES = [
   {
+    id: '2026-12-16-menu-aplicaciones-completo',
+    date: '2026-12-16',
+    title: 'Más opciones en el ícono de la tienda',
+    text: 'El menú del ícono de la tienda ahora trae «Mercado de Omni», «Aplicaciones conectadas», «Descargas del mercado», «Agentes agregados», las aplicaciones que visitaste recientemente con su estado y «Ver todo». «Mercado de Omni», «Descargas del mercado» y «Agentes agregados» todavía están en construcción.',
+    by: 'Orlando Genaro Flores',
+  },
+  {
     id: '2026-12-16-menu-aplicaciones',
     date: '2026-12-16',
     title: 'El ícono de la tienda abre tus aplicaciones conectadas',
