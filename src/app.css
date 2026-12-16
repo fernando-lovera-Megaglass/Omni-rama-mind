@@ -676,8 +676,9 @@ h1 {
   font-size: 13px;
 }
 
-/* a profile photo (src/avatars.js): same circle as the initials, the picture covering it */
-.avatar--img {
+/* a profile photo (src/avatars.js): same circle as the initials, the picture covering it. Two classes so a later
+   `background` shorthand (.avatar--soft, the top bar chip) cannot reset the size and position of the photo. */
+.avatar.avatar--img {
   background-color: var(--c-head);
   background-size: cover;
   background-position: center;

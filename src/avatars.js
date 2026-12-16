@@ -129,15 +129,51 @@ export const imageExists = (url) => new Promise((resolve) => {
   img.src = url;
 });
 
-// ---------- the team's photos (profiles.avatar_url), loaded once per page ----------
-export async function loadAvatars({ owners = [] } = {}) {
-  if (!client || typeof client.from !== 'function') return map;
+// ---------- the photos at page load: the team's (profiles.avatar_url) and the signed-in person's own ----------
+// The owner names this browser knows (Configuración › Usuarios y equipos), to key the person's photo by them too.
+const storedOwners = () => { try { return (JSON.parse(localStorage.getItem('crm:users')) || []).map((u) => u && u.name).filter(Boolean); } catch { return []; } };
+// The Perfil page's record of the person (crm:profile: name, e-mail and the photo its circle shows): user_settings
+// with a session (src/settings-store.js keeps it there), localStorage in demo mode. Null when it could not be read.
+const localProfile = () => { try { return JSON.parse(localStorage.getItem('crm:profile')) || {}; } catch { return {}; } };
+async function storedProfile(u) {
+  if (!client || typeof client.from !== 'function') return null;
   try {
-    const { data, error } = await client.from('profiles').select('id,email,name,avatar_url');
-    if (error || !Array.isArray(data)) return map;
-    data.forEach((r) => { if (r && r.avatar_url) [].concat(keysForPerson({ id: r.id, email: r.email, name: r.name || '', owners })).forEach((k) => { map[k] = r.avatar_url; }); });
-    persist();
-  } catch { /* table or policy missing: local photos only */ }
+    const { data, error } = await client.from('user_settings').select('value').eq('user_id', u.id).eq('key', 'crm:profile').limit(1);
+    if (error) return null;
+    return (Array.isArray(data) && data[0] && data[0].value) || {};
+  } catch { return null; }
+}
+const put = (keys, url) => keys.reduce((n, k) => (map[k] === url ? n : ((map[k] = url), n + 1)), 0);
+// Fills the registry once per page. The team's photos come from profiles.avatar_url. The signed-in person's own
+// photo (pedido del usuario, 15-dic-2026, user-avatar-topbar) comes from wherever it was kept — profiles.avatar_url
+// (Supabase Storage) or the Perfil page's record (crm:profile.avatar: user_settings with a session, localStorage in
+// demo mode) — and goes under ME_KEY and every key the person is known by (id, e-mail, full name, owner name), so
+// the top bar, the owner menus, the assignments and the teams agree with the Perfil page on any browser; a photo
+// removed elsewhere clears the local copy too. In demo mode this is synchronous (nothing to fetch), so the first
+// paint already has the photo; with a session the `crm:avatar` event refreshes what was painted meanwhile.
+export async function loadAvatars({ owners = [] } = {}) {
+  const auth = authEnabled();
+  const u = auth ? await currentUser().catch(() => null) : null;
+  let changed = 0;
+  let rows = null;
+  if (client && typeof client.from === 'function') {
+    try {
+      const { data, error } = await client.from('profiles').select('id,email,name,avatar_url');
+      if (!error && Array.isArray(data)) rows = data;
+    } catch { /* table or policy missing: local photos only */ }
+    (rows || []).forEach((r) => { if (r && r.avatar_url) changed += put(keysForPerson({ id: r.id, email: r.email, name: r.name || '', owners }), r.avatar_url); });
+  }
+  const mine = (u && (rows || []).find((r) => r && r.id === u.id)) || null;
+  const prof = !auth ? localProfile() : (u ? await storedProfile(u) : null);
+  if (prof || mine) {
+    const own = (mine && mine.avatar_url) || (prof && prof.avatar) || '';
+    const meta = (u && u.user_metadata) || {};
+    const first = (prof && prof.first) || '';
+    const keys = [ME_KEY, ...keysForPerson({ id: u && u.id, email: (u && u.email) || (prof && prof.email) || '', first, last: (prof && prof.last) || '', name: first ? '' : (meta.name || meta.full_name || (mine && mine.name) || ''), owners: owners.length ? owners : storedOwners() })];
+    if (own) changed += put(keys, own);
+    else if (map[ME_KEY]) { const old = map[ME_KEY]; keys.forEach((k) => { if (map[k] === old) { delete map[k]; changed += 1; } }); }
+  }
+  if (changed) { persist(); emit({ url: map[ME_KEY] || '', keys: [] }); }
   return map;
 }
 // A slow network must never delay the pages: the registry is ready after the fetch or after 1.5 s.

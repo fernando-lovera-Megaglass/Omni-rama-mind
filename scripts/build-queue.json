@@ -3725,6 +3725,13 @@
       "closedAt": "2026-12-15T22:40:26.436Z",
       "closedBy": "kimi",
       "closeNote": "Aprobada por el usuario 15-dic 16:39. Scroll horizontal verificado en vivo (1662>1142, mueve). Bases de las 5 listas regeneradas."
+    },
+    {
+      "id": "user-avatar-topbar",
+      "lane": "user",
+      "status": "review",
+      "createdAt": "2026-12-15T23:45:11.394Z",
+      "instruction": "LA FOTO DE PERFIL SE VE EN LA BARRA SUPERIOR Y EN TODOS LOS AVATARES (ronda user-avatar-topbar, pedido del usuario 15-dic-2026 con captura anotada). En Configuración › General › Perfil ya se puede subir una imagen de perfil y se ve en el círculo de esa página, pero la esquina superior derecha de la barra superior (el chip de cuenta con el correo) sigue mostrando la INICIAL. La propia interfaz lo promete: «Se recorta en círculo y se ve en toda la cuenta: menús de propietario, asignaciones, equipos y la barra superior».\n\nCambio: dondequiera que hoy se muestra el avatar del usuario actual como inicial (barra superior / chip de cuenta, y en su caso menú de cuenta, menús de propietario, asignaciones y equipos), si el usuario tiene foto de perfil subida debe mostrarse la FOTO recortada en círculo (mismo tamaño y anillo que la inicial actual); sin foto, se conserva la inicial con su color. Verifica dónde persiste la foto (perfil de Supabase / account_settings / almacenamiento local en modo demo) y reutiliza esa misma fuente en todos los puntos; que la foto se actualice en caliente al subirla o quitarla (sin recargar). En modo demo debe funcionar igual (persistencia local).\n\nRégimen vigente: estilo propio Omni según app/DESIGN.md; un solo commit; pruebas Playwright propias nuevas en tests/ (subir foto → se ve en la barra superior; quitarla → vuelve la inicial); evidencia antes/después en docs/evidencia/user-avatar-topbar/; no despliegues nada a producción (ya hay un proceso de despliegue aparte)."
     }
   ]
 }
