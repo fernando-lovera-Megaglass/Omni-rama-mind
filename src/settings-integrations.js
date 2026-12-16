@@ -30,8 +30,18 @@ async function providerState(client, p) {
 export async function connectionSummary(client = supabase) {
   return Promise.all(providers.map(async (p) => {
     const s = await providerState(client, p);
-    return { id: p.id, name: p.name, status: s.error ? '' : connectionLabel(s.rows), error: s.error || '' };
+    return { id: p.id, name: p.name, logo: p.logo, status: s.error ? '' : connectionLabel(s.rows), error: s.error || '' };
   }));
+}
+// «Aplicaciones visitadas recientemente»: la última primero, por navegador. Se anota al pulsar una aplicación en
+// el menú o al conectarla, configurarla o desconectarla en «Aplicaciones conectadas».
+const RECENT_KEY = 'crm:apps:recent';
+export function recentApps() {
+  try { const v = JSON.parse(localStorage.getItem(RECENT_KEY)); return Array.isArray(v) ? v.filter((id) => providers.some((p) => p.id === id)) : []; } catch { return []; }
+}
+export function recordAppVisit(id) {
+  if (!providers.some((p) => p.id === id)) return;
+  try { localStorage.setItem(RECENT_KEY, JSON.stringify([id, ...recentApps().filter((x) => x !== id)])); } catch { /* Storage may be disabled. */ }
 }
 export function connectionLabel(rows) {
   if (rows.some((r) => !['active', 'disabled'].includes(r.status))) return 'Error';
@@ -64,6 +74,7 @@ export function mountIntegrations(root, { client = supabase, connect = startConn
     if (button.hasAttribute('data-refresh')) { await refresh(); return; }
     const provider = button.dataset.connect || button.dataset.disconnect;
     if (!provider) return;
+    recordAppVisit(provider);
     busy = true; message = ''; draw();
     try {
       if (button.dataset.disconnect) {

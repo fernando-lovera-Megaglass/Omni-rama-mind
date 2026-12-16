@@ -1,5 +1,12 @@
 # Progreso — Omni CRM
 
+## 2026-12-16 · Menú completo en el ícono de la tienda (hecho por Orlando Genaro Flores)
+
+- El usuario vio el menú corto y pidió, con captura, todas las opciones marcadas. Reemplaza la decisión anterior de mostrar solo lo que funciona.
+- `src/shell.js`: «Mercado de Omni», «Aplicaciones conectadas», «Descargas del mercado», «Agentes agregados», «Aplicaciones visitadas recientemente» y «Ver todo». Funcionan «Aplicaciones conectadas», las visitadas y «Ver todo». **En construcción:** «Mercado de Omni» y «Agentes agregados» (aviso) y «Descargas del mercado» (su pantalla de Configuración).
+- `src/settings-integrations.js`: `recordAppVisit` y `recentApps` guardan las visitas por navegador (`crm:apps:recent`). Sin visitas, el menú lista Gmail y Twilio como «Tus aplicaciones».
+- `scripts/smoke-menu-aplicaciones.mjs` actualizada. Verificado en el navegador a 1440 y 1280 px, sin errores en consola. Evidencia: `docs/evidencia/reglas-manuales/despues-menu-aplicaciones-completo-1440.png` y `-1280.png`.
+
 ## 2026-12-16 · Menú de aplicaciones en el ícono de la tienda (hecho por Orlando Genaro Flores)
 
 - Pedido del usuario con captura: el ícono de la tienda abría «Esta página aún está en construcción» («Marketplace», lugar 32 de 36). Omni no tiene tienda de aplicaciones. **Decisión del usuario: menú solo con lo que funciona.**
