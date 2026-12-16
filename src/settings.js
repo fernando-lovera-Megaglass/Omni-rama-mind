@@ -29,6 +29,7 @@ import { ready as inboxSettingsReady } from './inbox-settings.js';
 import { dealTagsPaneHtml, pipelineTagsHtml, mountDealTags } from './deal-tags-ui.js';
 import { ticketTagsPaneHtml, ticketPipelineTagsHtml, mountTicketTags } from './ticket-tags-ui.js';
 import { ready as ticketTagsReady } from './ticket-tags.js';
+import { createFormChoices, createFormKey } from './create-form-fields.js';
 import { ready as productsReady, products, productById, productsLive, createProduct, updateProduct, deleteProduct, validateProduct } from './products-data.js';
 import { TICKET_PIPE_RULES, TICKET_PIPE_AUTOS, TICKET_REQUIRED_PROPS } from './ticket-rules.js';
 import { tagsForPipeline, ready as dealTagsReady } from './deal-tags.js';
@@ -121,6 +122,8 @@ function setSection(id) {
   if (m && OBJECT_PAGES.some((o) => o[0] === m[1])) {
     state.objectsObject = m[1];
     state.objectsTab = m[2] || 'config';
+    // "#obj-contacts:createform" (enlace «Editar este formulario ↗» de los paneles Crear) abre además el modal.
+    if (m[2] === 'createform') { state.objectsTab = 'config'; state.pendingCreateForm = m[1]; }
     id = 'data-objects';
   }
   // "#prefs-general:llamadas" opens General on that tab.
@@ -1464,6 +1467,17 @@ function objectAssocHtml(type) {
     ${simpleTable(['Objeto', 'Tipo de asociación', 'Etiquetas disponibles'], others.map(([, l]) => [`<strong>${l}</strong>`, 'Muchos a muchos', String(labels.length)]))}
     <h3>Etiquetas de asociación</h3><p class="muted">Se usan al asociar registros entre sí (por ejemplo, "Facturación").</p><ul class="chips-list">${labels.map((l, i) => `<li><span class="chip">${esc(l)} ${i > 1 ? `<button class="chip__x" type="button" data-label-rm="${i}" aria-label="Quitar">×</button>` : ''}</span></li>`).join('')}</ul><form class="sform sform--inline" data-save="label"><input class="cellpop__input cellpop__input--sm" name="label" placeholder="Nueva etiqueta" required /><button class="btn btn--primary" type="submit">Añadir</button></form>`;
 }
+// «Personaliza el formulario Crear …»: los campos fijos (marcados, sin poder quitarse), los de siempre y las
+// propiedades del catálogo que se pueden agregar. Se guarda para toda la cuenta y el panel «Crear …» lo aplica al
+// abrirse (src/create-form-fields.js). Hecho por: Orlando Genaro Flores.
+function openCreateFormModal(type) {
+  const m = OBJ_META[type];
+  const choices = createFormChoices(type);
+  if (!m || !choices.length) return;
+  openModal(`Formulario "Crear ${m.s}"`, `<p class="muted">Marca los campos que aparecen al crear un ${m.s.toLowerCase()}. Los campos fijos no se pueden quitar. El cambio es para toda la cuenta y se ve la próxima vez que se abre el formulario.</p><form id="cf-form" class="ocardgrid ocardgrid--modal">${choices.map(([k, l, on, locked]) => `<label class="ocheck ocheck--sm"><input type="checkbox" name="k" value="${esc(k)}" ${on ? 'checked' : ''} ${locked ? 'disabled data-locked title="Campo fijo"' : ''} /><span>${esc(l)}</span></label>`).join('')}</form>`, `<button class="btn btn--primary" type="button" id="cf-save">Guardar</button><button class="btn btn--ghost" type="button" id="cf-reset">Restablecer</button><button class="btn btn--ghost" type="button" data-close>Cancelar</button>`);
+  document.getElementById('cf-save').onclick = () => { const keys = [...document.querySelectorAll('#cf-form input:checked:not([data-locked])')].map((i) => i.value); save(createFormKey(type), { fields: keys }); closeModal(); toast(`Formulario "Crear ${m.s}" guardado`); };
+  document.getElementById('cf-reset').onclick = () => { save(createFormKey(type), { fields: null }); closeModal(); toast(`Formulario "Crear ${m.s}" restablecido`); };
+}
 function paneObjects() {
   const type = state.objectsObject;
   const m = OBJ_META[type];
@@ -1611,6 +1625,7 @@ function render() {
   const integrationsRoot = root.querySelector("#real-integrations");
   if (integrationsRoot) unmountIntegrations = mountIntegrations(integrationsRoot);
   wireMenus(root);
+  if (state.pendingCreateForm && state.section === 'data-objects') { const t = state.pendingCreateForm; state.pendingCreateForm = null; setTimeout(() => openCreateFormModal(t), 0); }
   // Shared pagers (src/pagination.js): users, properties and record views keep their page/size in `state`.
   for (const slot of root.querySelectorAll('[data-pager]')) {
     bindPagination(slot, ({ page, size }) => {
@@ -2210,13 +2225,7 @@ root.addEventListener('click', (e) => {
   else if (a === 'new-recordview') promptModal('Crear vista de equipo', [['name', 'Nombre de la vista'], ['teams', 'Asignar al equipo', 'select', teams().map((t) => t.name)]], 'Crear', (d) => { const type = act.dataset.type; const list = recordViews(type); const name = d.name.trim(); if (!name) return; if (list.some((v) => v.name.toLowerCase() === name.toLowerCase())) { toast('Ya existe una vista con ese nombre'); return; } list.push({ name, teams: d.teams ? [d.teams] : [], updated: new Date().toISOString(), by: 'Fernando Lovera Colin' }); saveRecordViews(type, list); toast(`Vista "${name}" creada`); location.href = `../layout/?type=${type}${viewsKind() === 'preview' ? '&preview=1' : ''}&view=${encodeURIComponent(name)}&from=settings`; });
   else if (a === 'rv-delete-sel') { const type = act.dataset.type; const list = recordViews(type).filter((v) => !state.rvSel.has(v.name)); saveRecordViews(type, list); state.rvSel = new Set(); render(); toast('Vistas eliminadas'); }
   else if (a === 'rv-clear-sel') { state.rvSel = new Set(); render(); }
-  else if (a === 'customize-create') {
-    const type = act.dataset.type;
-    const saved = load(`crm:${type}:createform`, null);
-    const list = propertyList(type).slice(0, 36);
-    openModal(`Formulario "Crear ${OBJ_META[type].s}"`, `<p class="muted">Marca los campos que aparecen al crear un ${OBJ_META[type].s.toLowerCase()}.</p><form id="cf-form" class="ocardgrid ocardgrid--modal">${list.map((p, i) => `<label class="ocheck ocheck--sm"><input type="checkbox" name="k" value="${esc(p.key)}" ${saved ? (saved.includes(p.key) ? 'checked' : '') : i < 8 ? 'checked' : ''} /><span>${esc(p.label)}</span></label>`).join('')}</form>`, `<button class="btn btn--primary" type="button" id="cf-save">Guardar</button><button class="btn btn--ghost" type="button" data-close>Cancelar</button>`);
-    document.getElementById('cf-save').onclick = () => { const keys = [...document.querySelectorAll('#cf-form input:checked')].map((i) => i.value); save(`crm:${type}:createform`, keys); closeModal(); toast(`Formulario guardado con ${keys.length} campos`); };
-  }
+  else if (a === 'customize-create') openCreateFormModal(act.dataset.type);
   else if (a === 'new-pipeline') openPipelinePanel('new');
   else if (a === 'avatar-pick') { const f = document.getElementById('avatar-file'); if (f) f.click(); }
   else if (a === 'avatar-rm') { removeAvatar({ user: authUser, keys: myAvatarKeys() }).then(() => { const p = profile(); delete p.avatar; save('crm:profile', p); render(); toast('Imagen de perfil quitada'); }); }

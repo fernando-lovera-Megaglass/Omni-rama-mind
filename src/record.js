@@ -29,7 +29,7 @@ import { mountActivityComments } from './activity-comments.js';
 // lead stage, associations).
 import { mountSubtasks } from './subtasks.js';
 import { boot } from './page.js';
-import { toast, wireMenus, closeMenus, linkHtml, wireLinkTooltips, recordToastAction } from './shell.js';
+import { toast, wireMenus, closeMenus, linkHtml, wireLinkTooltips, recordToastAction, registerQuickCreate } from './shell.js';
 import {
   findRecord, setField, deleteRecords, addRecord, allContacts, allCompanies, allDeals, allTickets, allTasks, ALL,
   STATUSES, LIFECYCLES, SOURCES, OWNERS, TICKET_STATUSES, PRIORITIES, TASK_TYPES, TASK_STATUSES, RECUR_OPTIONS,
@@ -1933,6 +1933,9 @@ function addHistory(key, from, to, label) {
 const refreshAfterCreation = () => { renderAssoc(); renderTimeline(); };
 const recordCreateDeal = mountCreateDeal({ root: document.body, onCreated: refreshAfterCreation });
 const recordCreateTicket = mountCreateTicket({ root: document.body, onCreated: refreshAfterCreation });
+// The topbar «+» reuses these two panels on a record page (src/shell.js quickCreate).
+registerQuickCreate('deals', () => recordCreateDeal.open());
+registerQuickCreate('tickets', () => recordCreateTicket.open());
 function recordAssociationPrefill() {
   const contactId = type === 'contacts' ? rec.id : rec.contactId || '';
   const contact = contactId ? findRecord('contacts', contactId) : null;

@@ -9,6 +9,13 @@
 //   by:    quién lo hizo
 export const UPDATES = [
   {
+    id: '2026-12-16-boton-crear-formularios',
+    date: '2026-12-16',
+    title: 'El botón «+» abre el formulario ahí mismo y los formularios «Crear» se personalizan',
+    text: 'Desde el «+» de la barra superior, «Crear contacto», «Crear empresa», «Crear negocio» y «Crear ticket» abren el formulario encima de la pantalla en la que estás, sin salir de ella. «Crear tarea» te lleva a Tareas con el formulario ya abierto. Cada formulario tiene arriba «Editar este formulario ↗», que abre Configuración › Objetos › «Personaliza el formulario». Ahí ya puedes quitar campos o agregar propiedades, y el cambio vale para toda la cuenta. Antes esa opción guardaba los campos marcados pero no cambiaba nada.',
+    by: 'Orlando Genaro Flores',
+  },
+  {
     id: '2026-12-16-biblioteca-productos',
     date: '2026-12-16',
     title: 'Biblioteca de productos',

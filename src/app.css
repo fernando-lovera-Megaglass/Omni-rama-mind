@@ -15067,6 +15067,16 @@ a.is-done {
   gap: var(--sp-10);
 }
 
+/* «Editar este formulario ↗» arriba a la derecha de los paneles «Crear …», y los campos que la persona quitó
+   en «Personaliza el formulario» (src/create-form-fields.js). Sin valores nuevos. Orlando Genaro Flores. */
+.slideover__edit {
+  align-self: flex-end;
+}
+.slideover__body .field[hidden],
+.drawer__body .field[hidden] {
+  display: none;
+}
+
 .slideover__foot {
   display: flex;
   align-items: center;

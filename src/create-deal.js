@@ -10,7 +10,8 @@ import { addRecord, setField, addActivity, addLineItems, allContacts, allCompani
 import { toast, recordToastAction } from './shell.js';
 import { productByName, priceIn, productsDatalistHtml, PRODUCTS_DATALIST } from './products-data.js';
 import { authEnabled, currentUser } from './auth.js';
-import { customFieldsHtml, ownerForUser } from './create-contact.js';
+import { customFieldsHtml, customFieldHtml, ownerForUser } from './create-contact.js';
+import { applyCreateFields, editFormLinkHtml } from './create-form-fields.js';
 import { enhanceOwnerSelects, refreshOwnerSelects } from './owner-select.js';
 
 // Prefix shown in the amount field (the original shows "MX$" for the Mexican peso).
@@ -57,6 +58,7 @@ export function mountCreateDeal({ root = document.getElementById('list-root') ||
     <aside class="slideover__panel slideover__panel--wide" role="dialog" aria-modal="true" aria-labelledby="cd-title">
       <header class="slideover__head"><h2 id="cd-title">Crear negocio</h2><button class="slideover__close" type="button" data-cd="cancel" aria-label="Cerrar">×</button></header>
       <form class="slideover__body" id="cd-form" novalidate>
+        ${editFormLinkHtml('deals')}
         <label class="field"><span>Nombre del negocio <span class="cc-req" aria-hidden="true">*</span></span><input name="name" type="text" required aria-required="true" autocomplete="off" /></label>
         <label class="field"><span>Pipeline</span><select name="pipeline">${pipelines.map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join('')}</select></label>
         <label class="field"><span>Etapa del negocio</span><select name="stage"></select></label>
@@ -72,6 +74,7 @@ export function mountCreateDeal({ root = document.getElementById('list-root') ||
         <label class="field"><span>Descripción de la oferta</span><textarea name="description" rows="3"></textarea></label>
         <label class="field"><span>Fecha de creación</span><input name="created" type="date" /></label>
         ${customFieldsHtml('deals')}
+        <div data-create-extra></div>
         ${assocSection('contacts', 'Asociar negocio con Contactos', 'Buscar contactos')}
         ${assocSection('companies', 'Empresas', 'Buscar empresas')}
         <section class="cd-section" data-kind="items">
@@ -198,6 +201,8 @@ export function mountCreateDeal({ root = document.getElementById('list-root') ||
   };
   function open(prefill) {
     reset();
+    applyCreateFields('deals', form, el.querySelector('[data-create-extra]'), customFieldHtml);
+    enhanceOwnerSelects(el.querySelector('[data-create-extra]'));
     const p = prefill || {};
     if (p.pipeline && pipelines.includes(p.pipeline)) form.elements.pipeline.value = p.pipeline;
     fillStages(p.stage);
