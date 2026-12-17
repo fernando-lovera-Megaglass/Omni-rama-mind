@@ -10,7 +10,7 @@ const dom = new JSDOM(
     <div class="menu"><button type="button"><h1 id="dash-name"></h1></button><div class="menu__panel" id="dash-menu"><button data-dash="ventas">Ventas</button><button data-dash="marketing">Marketing</button><button data-dash="servicio">Servicio</button></div></div>
     <p id="dash-sub"></p>
     <div class="menu"><button id="range-btn" type="button"></button><div class="menu__panel" id="range-menu"><button data-range="7">7</button><button data-range="30">30</button><button data-range="90">90</button><button data-range="365">365</button></div></div>
-    <div id="kpis"></div><div id="grid"></div></main><div id="scrim"></div></body>`,
+    <div id="dash-filters" hidden></div><div id="kpis"></div><div id="grid"></div></main><div id="scrim"></div></body>`,
   { url: 'http://localhost/reports/' },
 );
 const mem = {};

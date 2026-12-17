@@ -47,5 +47,5 @@ assert.equal(document.querySelectorAll('[data-dash]:not([hidden])').length,1);
 click('[data-action="delete-dashboard"]'); document.querySelector('dialog form').dispatchEvent(new dom.window.Event('submit',{cancelable:true}));
 assert.equal(createDashboardStore().get('ventas'),undefined);
 const isolated = createDashboardStore({getItem:()=>null,setItem:()=>{}});
-isolated.remove('ventas'); isolated.remove('marketing'); assert.throws(()=>isolated.remove('servicio'));
+isolated.remove('ventas'); isolated.remove('marketing'); isolated.remove('ventas-extranjero'); assert.throws(()=>isolated.remove('servicio'));
 console.log('OK: selector URL, crear, restaurar, ocultar persistente, clonar, compartir, pins por panel y rango.');

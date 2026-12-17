@@ -1,5 +1,15 @@
 # Progreso — Omni CRM
 
+## 2026-12-17 · Panel «Ventas Extranjero» con filtros avanzados (hecho por Orlando Genaro Flores)
+
+- Pedido del usuario con 8 capturas del panel de HubSpot: las mismas gráficas y los mismos filtros avanzados, con la información de Omni.
+- `src/sales-dashboard.js` (nuevo): las 9 tarjetas y sus cálculos. `src/dashboard-filters.js` (nuevo): barra de filtros rápidos, panel «Filtros avanzados» (frecuencia, año fiscal, propietario, pipeline y condiciones con el editor de las listas) y formulario «Metas».
+- `src/dashboards.js`: el panel se agrega una sola vez a cada navegador; si alguien lo borra, no vuelve. `src/reports.js`, `reports/index.html`, `src/app.css` (`.dashf*`, `.viz-*`).
+- **Reglas de los datos:** «cerrado» usa la fecha de cierre de los negocios ganados. Las cotizaciones son negocios creados con Folio Easy Glass. Una actividad firmada «Tú» se cuenta al propietario del registro. Pipeline y condiciones solo aplican a las gráficas de negocios. Las llamadas de Twilio que no se registraron como actividad no se cuentan, porque son privadas de cada usuario.
+- Las metas se guardan para toda la cuenta (`crm:settings:sales-goals`). El panel y sus filtros se guardan por navegador.
+- **Hallazgo sin corregir:** `TODAY` en `src/data.js` está fijo en 7-nov-2026, también en producción. Este panel usa la fecha real, pero los otros paneles y las condiciones de fecha relativa («este mes») siguen con la fecha fija. Falta la decisión del usuario.
+- Pruebas: `scripts/smoke-panel-ventas-extranjero.mjs` (nueva); `smoke-dashboards` y `smoke-reports` actualizadas por el panel y el contenedor nuevos. Verificado en el navegador a 1440 y 1280 px y en tema oscuro, sin errores en consola, con datos de demostración. Evidencia: `docs/evidencia/reglas-manuales/despues-panel-ventas-extranjero-1440.png`, `-1280.png` y `despues-filtros-avanzados-panel-1440.png`.
+
 ## 2026-12-16 · Mercado de Omni (hecho por Orlando Genaro Flores)
 
 - Pedido del usuario con captura del mercado de HubSpot: qué se abre al elegir «Mercado de Omni» en el ícono de la tienda. Antes abría el aviso de en construcción.
