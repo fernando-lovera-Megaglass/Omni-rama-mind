@@ -22574,6 +22574,7 @@ body:is([data-type="companies"], [data-type="deals"], [data-type="tickets"], [da
 
 /* Línea acumulada: el eje, la trama y los puntos son HTML, para que el texto no se deforme con el ancho. */
 .viz-line {
+  container-type: inline-size;
   display: grid;
   grid-template-columns: 72px minmax(0, 1fr);
   font-size: var(--fs-xs);
@@ -22634,6 +22635,16 @@ body:is([data-type="companies"], [data-type="deals"], [data-type="tickets"], [da
   stroke-linejoin: round;
 }
 
+.viz-line polygon {
+  fill: var(--c-row-hover);
+}
+
+@container (max-width: 1180px) {
+  .viz-line__x .is-extra {
+    display: none;
+  }
+}
+
 .viz-line polyline.is-current {
   stroke: var(--c-link);
 }
@@ -22660,6 +22671,18 @@ body:is([data-type="companies"], [data-type="deals"], [data-type="tickets"], [da
   background: var(--c-text);
 }
 
+.viz-dot.is-active {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--c-text);
+  opacity: 1;
+  visibility: hidden;
+}
+
+.viz-hit:hover .is-active {
+  visibility: visible;
+}
+
 .viz-today {
   position: absolute;
   top: 0;
@@ -22669,14 +22692,14 @@ body:is([data-type="companies"], [data-type="deals"], [data-type="tickets"], [da
 
 .viz-today span {
   position: absolute;
-  bottom: 100%;
+  top: 0;
   left: 0;
   padding: 0 var(--sp-8);
   border-radius: var(--r-sm);
   background: var(--c-text);
   color: var(--c-white);
   font-weight: 600;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
 }
 
 .viz-hit {
@@ -22803,13 +22826,34 @@ body:is([data-type="companies"], [data-type="deals"], [data-type="tickets"], [da
   z-index: 200;
   display: flex;
   flex-direction: column;
-  padding: var(--sp-8) var(--sp-10);
+  gap: var(--sp-8);
+  min-width: 260px;
+  padding-bottom: var(--sp-10);
   border: 1px solid var(--c-border);
   border-radius: var(--r-sm);
+  overflow: hidden;
   background: var(--c-white);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
   font-size: var(--fs-xs);
   pointer-events: none;
+}
+
+.viz-tip strong {
+  padding: var(--sp-8) var(--sp-10);
+  background: var(--c-row-hover);
+}
+
+.viz-tip > span {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+  padding: 0 var(--sp-10);
+}
+
+.viz-tip b {
+  margin-left: auto;
+  padding-left: var(--sp-16);
+  white-space: nowrap;
 }
 
 .viz-tip[hidden] {

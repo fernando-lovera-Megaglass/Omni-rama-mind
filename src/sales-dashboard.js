@@ -254,26 +254,29 @@ export function ticksFor(max, count = 6, room = 1, whole = false) {
 const at = (v, top) => `${Math.round((v / top) * 1e4) / 100}%`;
 
 function lineHtml(r) {
-  const ticks = ticksFor(Math.max(...r.rows.flatMap((x) => [x.current, x.previous, x.goal]), 0));
+  const ticks = ticksFor(Math.max(...r.rows.flatMap((x) => [x.current, x.previous, x.goal]), 0), 7);
   const top = ticks[ticks.length - 1];
   const n = r.rows.length;
   const x = (i) => (((i + 0.5) / n) * 100).toFixed(2);
   const y = (v) => (100 - (v / top) * 100).toFixed(2);
-  const step = Math.max(1, Math.ceil(n / 12));
+  const step = Math.max(1, Math.ceil(n / 16)); // un mes: una fecha cada 2 días
+  const crowded = n / step > 12; // en pantallas angostas se oculta una fecha sí y una no (CSS)
   const points = (key) => r.rows.map((p, i) => [x(i), p[key]]).filter(([, v]) => v !== null);
   const line = (key) => { const pts = points(key); return pts.length ? `<polyline class="is-${key}" points="${pts.map(([px, v]) => `${px},${y(v)}`).join(' ')}" vector-effect="non-scaling-stroke"/>` : ''; };
   const dots = (key) => points(key).map(([px, v]) => `<span class="viz-dot is-${key}" style="left:${px}%;top:${y(v)}%"></span>`).join('');
+  const area = () => { const pts = points('previous'); return pts.length ? `<polygon class="is-previous" points="${pts[0][0]},100 ${pts.map(([px, v]) => `${px},${y(v)}`).join(' ')} ${pts[pts.length - 1][0]},100"/>` : ''; };
+  const rings = (p) => ['previous', 'current', 'goal'].filter((key) => p[key] !== null).map((key) => `<span class="viz-dot is-${key} is-active" style="left:50%;top:${y(p[key])}%"></span>`).join('');
   const value = (v) => (v === null ? '—' : money(v));
   return `<div class="viz-line" role="img" aria-label="Valor cerrado acumulado, meta y año anterior. Las cifras están en «Ver datos».">
     <div class="viz-line__y">${ticks.map((t) => `<span style="top:${y(t)}%">${esc(moneyAxis(t))}</span>`).join('')}</div>
     <div class="viz-line__plot">
       ${ticks.map((t) => `<span class="viz-grid" style="top:${y(t)}%"></span>`).join('')}
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${line('previous')}${line('goal')}${line('current')}</svg>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${area()}${line('previous')}${line('goal')}${line('current')}</svg>
       ${r.todayIndex < 0 ? '' : `<span class="viz-today" style="left:${x(r.todayIndex)}%"><span>Hoy</span></span>`}
       ${dots('previous')}${dots('goal')}${dots('current')}
-      ${r.rows.map((p, i) => `<span class="viz-hit" style="left:${((i / n) * 100).toFixed(2)}%;width:${(100 / n).toFixed(2)}%" ${tip(p.label, [[value(p.current), 'Valor cerrado'], ...(r.goal ? [[value(p.goal), 'Meta de ingresos']] : []), [value(p.previous), 'El año pasado']])}></span>`).join('')}
+      ${r.rows.map((p, i) => `<span class="viz-hit" style="left:${((i / n) * 100).toFixed(2)}%;width:${(100 / n).toFixed(2)}%" ${tip(p.label, [[value(p.previous), 'El año pasado', GRAY, 'soft'], [value(p.current), 'Valor cerrado', SERIES[0]], ...(r.goal ? [[value(p.goal), 'Meta de ingresos', INK]] : [])])}>${rings(p)}</span>`).join('')}
     </div>
-    <div class="viz-line__x">${r.rows.map((p, i) => (i % step ? '' : `<span style="left:${x(i)}%">${esc(p.label)}</span>`)).join('')}</div>
+    <div class="viz-line__x">${r.rows.map((p, i) => (i % step ? '' : `<span${crowded && (i / step) % 2 ? ' class="is-extra"' : ''} style="left:${x(i)}%">${esc(p.label)}</span>`)).join('')}</div>
   </div>`;
 }
 

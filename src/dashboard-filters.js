@@ -183,11 +183,19 @@ export function mountVizTips(root) {
     const { title, rows } = JSON.parse(el.dataset.vizTip);
     const strong = document.createElement('strong');
     strong.textContent = title;
-    box.replaceChildren(strong, ...rows.map(([value, label]) => {
+    box.replaceChildren(strong, ...rows.map(([value, label, color, mod]) => {
       const row = document.createElement('span');
+      const name = document.createElement('span');
       const b = document.createElement('b');
+      name.textContent = label;
       b.textContent = value;
-      row.append(b, ` ${label}`);
+      if (color) {
+        const key = document.createElement('i');
+        key.className = `viz-key${mod ? ` viz-key--${mod}` : ''}`;
+        key.style.setProperty('--k', color);
+        row.append(key);
+      }
+      row.append(name, b);
       return row;
     }));
     box.hidden = false;
