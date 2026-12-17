@@ -2782,6 +2782,8 @@ export function getSetting(key) {
   const hit = settingsMap && settingsMap.get(key);
   return hit ? hit.value : null;
 }
+// Las claves guardadas que empiezan así (los paneles compartidos, uno por ajuste); en modo demo, las de localStorage.
+export const settingKeys = (prefix) => (settingsMap ? [...settingsMap.keys()] : Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i))).filter((k) => k.startsWith(prefix));
 export const settingScope = (key) => ((settingsMap && settingsMap.get(key)) || {}).scope || null;
 // scope: 'user' (default when signed in) or 'global' (the whole account).
 export function setSetting(key, value, { scope } = {}) {

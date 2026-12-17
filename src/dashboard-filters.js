@@ -119,7 +119,7 @@ export function mountDashboardFilters({ bar, get, save }) {
 
   // ---------- metas ----------
   function openGoals() {
-    const s = readFilters(get());
+    const s = readFilters(get() || {});
     const list = pipelines();
     open(`${head('Metas mensuales')}<form class="drawer__body" id="dash-goals" novalidate></form>
       <div class="drawer__foot"><button class="btn btn--primary" type="submit" form="dash-goals">Guardar</button><button class="btn btn--ghost" type="button" data-dash-close>Cancelar</button></div>`, 'Metas mensuales');
@@ -151,7 +151,7 @@ export function mountDashboardFilters({ bar, get, save }) {
     if (inputs.some((i) => (i.validity && i.validity.badInput) || Number(i.value) < 0)) { form.querySelector('[role="alert"]').textContent = 'Escribe importes de cero en adelante.'; return; }
     saveSalesGoals(form.elements.pipeline.value, { team: form.elements.team.value, owners: Object.fromEntries([...form.querySelectorAll('[data-goal-owner]')].map((i) => [i.dataset.goalOwner, i.value])) });
     close();
-    change({});
+    if (get()) change({});
     toast('Metas guardadas');
   });
   drawer.addEventListener('click', (e) => {
@@ -168,7 +168,7 @@ export function mountDashboardFilters({ bar, get, save }) {
     if (b) openFilters(b.dataset.dashOpen);
     else if (e.target.closest('[data-dash-goals]')) openGoals();
   });
-  return { render };
+  return { render, openGoals };
 }
 
 // ---------- globo con las cifras al pasar el ratón o con el teclado ----------

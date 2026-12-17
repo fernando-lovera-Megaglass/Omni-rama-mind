@@ -1,5 +1,16 @@
 # Progreso — Omni CRM
 
+## 2026-12-17 · «Mis informes» y «Crear panel» (hecho por Orlando Genaro Flores)
+
+- Pedido del usuario con 5 capturas de HubSpot: la lista de informes, el menú «Crear», las plantillas de panel, el formulario de acceso y el menú lateral. Antes «Paneles» e «Informes» abrían la misma pantalla.
+- `reports/list/` (`src/reports-list.js`): informes predeterminados (23) y personalizados, y los paneles; pestañas, buscador, filtros, orden, lista o tarjetas, favoritos, etiquetas, vistas guardadas, acciones por fila y exportar.
+- `reports/create/` (`src/dashboard-create.js`, `src/panel-form.js`): panel desde cero o con una de 11 plantillas, todas con informes que Omni ya calcula.
+- `src/report-catalog.js`: catálogo, plantillas, acceso y uso. `src/dashboards.js`: los paneles con acceso se guardan en `account_settings` (`crm:settings:dashboard:<id>`), uno por ajuste; los de antes siguen en cada navegador hasta que se editen con «Editar nombre y acceso».
+- `src/reports.js`: paneles con informes de cualquier área e informe suelto (`?informe=`). Enlaces nuevos: `?crear=informe` y `?metas=1`. Menú lateral: «Informes» y «Metas» (antes «Objetivos», sin pantalla).
+- **Límites:** el acceso lo aplica la pantalla, no la base de datos (igual que pipelines y segmentos). Los informes personalizados son privados; a un panel compartido va una copia de su configuración. Las visitas se cuentan desde esta versión.
+- **No incluido:** «Crear informe con IA»: Omni no tiene conectado ningún servicio de IA.
+- Sin cambios en la base de datos. Prueba nueva `scripts/smoke-mis-informes.mjs`. Verificado en el navegador a 1440 y 1280 px y en tema oscuro, sin errores en consola, en modo demo. Evidencia: `docs/evidencia/reglas-manuales/despues-mis-informes-1440.png`, `-1280.png`, `despues-crear-panel-1440.png` y `-1280.png`.
+
 ## 2026-12-17 · Panel «Ventas Extranjero» con filtros avanzados (hecho por Orlando Genaro Flores)
 
 - Pedido del usuario con 8 capturas del panel de HubSpot: las mismas gráficas y los mismos filtros avanzados, con la información de Omni.
