@@ -14,7 +14,9 @@ export function mountReportBuilder({ root, dashboard, store = createReportStore(
   const safeChart = (c, period) => { try { return reportChart(c, period); } catch { return '<p>Configuración no compatible.</p>'; } };
   const isPinned = r => panelContext ? panelContext().pins.includes(r.id) : r.pinned;
   function renderPins() {
-    pinned.innerHTML = reports.filter(isPinned).map(r => `<section class="card card--report"><h2>${esc(r.name)}</h2><p class="muted">Informe personalizado · ${esc(panelContext?.().label || "Todos los registros cargados")}</p>${safeChart(r.config, panelContext?.().period)}<button class="btn btn--ghost" data-pin="${esc(r.id)}">Quitar del panel</button></section>`).join('');
+    const ctx = panelContext?.();
+    const shared = (ctx?.pinned || []).filter(p => ctx.pins.includes(p.id) && !reports.some(r => r.id === p.id));
+    pinned.innerHTML = [...reports.filter(isPinned), ...shared].map(r => `<section class="card card--report"><h2>${esc(r.name)}</h2><p class="muted">Informe personalizado · ${esc(panelContext?.().label || "Todos los registros cargados")}</p>${safeChart(r.config, panelContext?.().period)}${ctx?.canEdit === false ? '' : `<button class="btn btn--ghost" data-pin="${esc(r.id)}">Quitar del panel</button>`}</section>`).join('');
   }
   function renderList() {
     const list = host.querySelector('[data-list]'); if (!list) return;
@@ -27,7 +29,7 @@ export function mountReportBuilder({ root, dashboard, store = createReportStore(
         <div class="menu custom-library-row__menu"><button class="link-btn" type="button" aria-haspopup="true" aria-expanded="false">Acciones <span class="caret"></span></button><div class="menu__panel menu__panel--right">
           <button class="menu__item" type="button" data-duplicate="${esc(r.id)}">Duplicar</button>
           <button class="menu__item" type="button" data-rename="${esc(r.id)}">Renombrar</button>
-          <button class="menu__item" type="button" data-pin="${esc(r.id)}">${isPinned(r) ? 'Quitar del panel' : 'Anclar a este panel'}</button>
+          ${panelContext?.().canEdit === false ? '' : `<button class="menu__item" type="button" data-pin="${esc(r.id)}">${isPinned(r) ? 'Quitar del panel' : 'Anclar a este panel'}</button>`}
           <div class="menu__sep"></div>
           <button class="menu__item menu__item--danger" type="button" data-delete="${esc(r.id)}">Eliminar</button>
         </div></div>
@@ -113,7 +115,7 @@ export function mountReportBuilder({ root, dashboard, store = createReportStore(
     }
     if (button.dataset.pin) {
       const report = reports.find(r => r.id === button.dataset.pin); button.disabled = true;
-      try { if (togglePin) togglePin(report.id); else { await store.pin(report.id, !report.pinned); report.pinned = !report.pinned; } library(); renderPins(); }
+      try { if (togglePin) togglePin(button.dataset.pin, report); else { await store.pin(report.id, !report.pinned); report.pinned = !report.pinned; } library(); renderPins(); }
       catch (error) { host.hidden = false; library(); status(`No se pudo actualizar el panel: ${error.message}`); }
     }
   }
@@ -121,5 +123,5 @@ export function mountReportBuilder({ root, dashboard, store = createReportStore(
   document.querySelector('[data-action="add-report"]')?.addEventListener('click', () => { host.hidden = false; refresh(); });
   document.querySelector('[data-action="report-library"]')?.addEventListener('click', () => { host.hidden = false; refresh(); host.scrollIntoView?.({ behavior: 'smooth' }); });
   const ready = refresh();
-  return { ready, open: () => { host.hidden = false; library(); }, renderPins };
+  return { ready, open: () => { host.hidden = false; library(); }, renderPins, find: id => reports.find(r => r.id === id), create: () => ready.then(() => { host.hidden = false; builder(); host.scrollIntoView?.(); }) };
 }

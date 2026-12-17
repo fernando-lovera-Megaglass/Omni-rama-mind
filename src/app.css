@@ -22810,7 +22810,7 @@ body:is([data-type="companies"], [data-type="deals"], [data-type="tickets"], [da
   box-shadow: 0 0 0 1px var(--c-white);
 }
 
-.page-head__actions .menu[hidden] {
+.page-head__actions [hidden] {
   display: none;
 }
 
@@ -22910,4 +22910,340 @@ body:is([data-type="companies"], [data-type="deals"], [data-type="tickets"], [da
 .viz-feed__ico svg {
   width: 18px;
   height: 18px;
+}
+
+/* ---------- Informes: lista y «Crear panel» (src/reports-list.js, src/dashboard-create.js; 17-dic-2026) ---------- */
+.rp,
+.rp__create {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: var(--sp-24);
+}
+
+@media (max-width: 1360px) {
+  .rp {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+}
+
+.rp:has(> [hidden]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.rp__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-16);
+  min-width: 0;
+  padding-right: var(--sp-16);
+  border-right: 1px solid var(--c-border);
+}
+
+.rp__side[hidden] {
+  display: none;
+}
+
+.rp__side .search {
+  width: 100%;
+}
+
+.rp__title,
+.rp__sidehead,
+.rp__name,
+.rp__tabs,
+.rp__filters,
+.rp__bulk {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+}
+
+.rp__title .page-title {
+  margin: 0;
+}
+
+.rp__sidehead {
+  justify-content: space-between;
+}
+
+.rp__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 40px;
+  padding: 0 var(--sp-10);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--c-text);
+  font: inherit;
+}
+
+.rp__nav:hover,
+.rp__nav.is-active {
+  background: var(--c-soft);
+}
+
+.rp__nav.is-active {
+  font-weight: 600;
+}
+
+.rp__link {
+  display: block;
+  padding: var(--sp-4) var(--sp-10);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rp__suite summary {
+  padding: var(--sp-8) 0;
+  cursor: pointer;
+}
+
+.rp__main {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.rp__tabs {
+  gap: var(--sp-16);
+  margin-bottom: var(--sp-16);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.rp__tabs .tabs {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  overflow-x: auto;
+}
+
+.rp__tabs .tabs__tab,
+.rp__tabs > .link-btn,
+.rp__tabs > .menu {
+  flex: none;
+}
+
+.rp__filters {
+  flex-wrap: wrap;
+  margin-bottom: var(--sp-16);
+}
+
+.rp__filters .funnel__select {
+  max-width: 180px;
+}
+
+.rp__tools {
+  margin-left: auto;
+}
+
+.rp__tool svg {
+  width: 18px;
+  height: 18px;
+}
+
+.rp__tool[aria-pressed="true"] {
+  border-color: var(--c-border);
+  background: var(--c-soft);
+  color: var(--c-text);
+}
+
+.rp__tool:disabled {
+  opacity: 0.5;
+}
+
+.rp__bulk {
+  gap: var(--sp-16);
+  margin-bottom: var(--sp-16);
+}
+
+.rp__table th .link-btn {
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.rp__table th,
+.rp__table td {
+  padding: var(--sp-8) var(--sp-10);
+  white-space: normal;
+}
+
+.rp__table {
+  table-layout: fixed;
+  min-width: 0;
+  background: var(--c-white);
+}
+
+.rp__table td .link-btn {
+  text-align: left;
+}
+
+.rp__table .table__check,
+.rp__starcol {
+  width: 44px;
+}
+
+.rp__table th:nth-child(4) {
+  width: 84px;
+}
+
+.rp__table th:nth-child(n + 5) {
+  width: 108px;
+}
+
+.rp__table th:last-child {
+  width: 124px;
+}
+
+.rp__table td {
+  overflow-wrap: anywhere;
+}
+
+.rp__name a:not(.menu__item) {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+}
+
+/* Sin sitio para el nombre y «Acciones» en la misma línea, el botón baja y el nombre se lee completo. */
+@container (max-width: 960px) {
+  .rp__table .table__check,
+  .rp__starcol {
+    width: 36px;
+  }
+
+  .rp__table th:nth-child(4) {
+    width: 78px;
+  }
+
+  .rp__table th:nth-child(n + 5) {
+    width: 96px;
+  }
+
+  .rp__table .rp__name {
+    flex-wrap: wrap;
+  }
+
+  .rp__table .rp__name > a {
+    flex-basis: calc(100% - 24px);
+  }
+}
+
+.rp__star.is-on {
+  color: var(--c-warn);
+}
+
+.rp__last small {
+  display: block;
+}
+
+.rp__main .table-wrap {
+  overflow: visible;
+}
+
+.rp__cards {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.rp__cards .wfc__card {
+  grid-template-rows: auto 1fr auto;
+  min-width: 0;
+  cursor: default;
+}
+
+.rp__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-8);
+}
+
+.rp__tags .tag {
+  border: 0;
+  font-family: inherit;
+}
+
+.rp__bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: var(--topbar-h);
+  padding: 0 var(--sp-16);
+  background: var(--c-nav);
+}
+
+.rp__bar .btn {
+  justify-self: start;
+}
+
+.rp__bar h1 {
+  margin: 0;
+  color: #fff;
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+
+.rp__create {
+  padding: var(--sp-24);
+}
+
+.rp__create .rp__side {
+  min-height: calc(100vh - var(--topbar-h) - 2 * var(--sp-24));
+}
+
+.rp__create .rp__side p {
+  margin: 0;
+}
+
+.rp__blank {
+  width: 100%;
+}
+
+.rp__templates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-16);
+}
+
+.rp__template {
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: var(--sp-24);
+  align-items: start;
+}
+
+.rp__templatetext {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+}
+
+.rp__thumb {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-4);
+  padding: var(--sp-8);
+  border-radius: var(--r-sm);
+  background: var(--c-soft);
+}
+
+.rp__thumb svg {
+  width: 100%;
+  padding: var(--sp-4);
+  background: var(--c-white);
+  color: var(--c-link);
+}
+
+.rp__thumb svg:nth-child(2) {
+  color: #ff7a59;
+}
+
+.rp__thumb svg:nth-child(3) {
+  color: #6a78d1;
+}
+
+.rp__thumb svg:nth-child(4) {
+  color: #f2547d;
 }

@@ -4,6 +4,8 @@ import { resolve } from 'node:path';
 const pages = {
   main: 'index.html',
   reports: 'reports/index.html',
+  'reports-list': 'reports/list/index.html',
+  'reports-create': 'reports/create/index.html',
   contacts: 'contacts/index.html',
   'contacts-record': 'contacts/record/index.html',
   companies: 'companies/index.html',

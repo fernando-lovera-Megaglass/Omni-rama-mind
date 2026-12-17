@@ -9,6 +9,13 @@
 //   by:    quién lo hizo
 export const UPDATES = [
   {
+    id: '2026-12-17-mis-informes',
+    date: '2026-12-17',
+    title: 'Nueva pantalla «Informes» y paneles a partir de una plantilla',
+    text: 'Informes › Informes abre la lista de todos tus informes y paneles: buscas, filtras, marcas favoritos, pones etiquetas, guardas vistas y ves cuántas veces se abrió cada uno. Con «Crear» › «Crear panel» empiezas desde cero o eliges una de 11 plantillas, y decides quién puede ver o editar el panel. Los paneles nuevos se guardan en la cuenta, así que tu equipo los ve desde cualquier computadora. «Metas» también está en el menú de Informes.',
+    by: 'Orlando Genaro Flores',
+  },
+  {
     id: '2026-12-17-panel-ventas-extranjero',
     date: '2026-12-17',
     title: 'Nuevo panel «Ventas Extranjero» con filtros avanzados y metas',

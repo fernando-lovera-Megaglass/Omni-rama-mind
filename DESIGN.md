@@ -437,6 +437,10 @@ acumulada, leyenda, ayuda al pasar el cursor, «Ver datos») y `.dashf*` (barra 
 existentes. Orden fijo de colores de serie: `--c-link`, `#ff7a59`, `#6a78d1`, `#f2547d`, `#0091ae`, `#425b76` (los que
 ya usaban los informes); el año anterior va en `--c-muted` al 50 %. Toda gráfica lleva leyenda y tabla «Ver datos».
 
+**Informes y «Crear panel»** (17-dic-2026, pedido del usuario): clases `.rp__*` sobre los componentes existentes
+(`.table`, `.tabs`, `.drawer`, `.radio`, `.wfc__card`, `.funnel__select`, `.pager`), solo con los tokens existentes. Lateral
+«Examinar» de 260px (220px hasta 1360px de ancho). Con menos de 960px para la tabla, «Acciones» baja debajo del nombre.
+
 ## 6. Reglas de uso
 
 0. **Teléfonos: un solo formato en toda la app** (aprobado por el usuario,

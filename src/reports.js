@@ -10,6 +10,7 @@ import { salesTeamCards } from './sales-dashboard.js';
 import { mountDashboardFilters, mountVizTips, readFilters } from './dashboard-filters.js';
 import { ACT_ICONS } from './action-icons.js';
 import { bindPagination } from './pagination.js';
+import { CARDS, accessLabel, canEditPanel, canViewPanel, cardsOf, newAccess, panelFrom, recordVisit, sharedPanels, withCard } from './report-catalog.js';
 import { funnelFigures, funnelHtml, funnelSelectHtml } from './funnel.js';
 import {
   allContacts, allCompanies, allDeals, allTickets, allTasks, allActivities,
@@ -18,24 +19,34 @@ import {
 
 mountShell({ root: '../', active: 'reports' });
 
-export const dashboards = createDashboardStore();
-const requested = new URL(window.location.href).searchParams.get('dash');
-const state = { dash: dashboards.get(requested)?.id || dashboards.list()[0].id, range: 30 };
+export const dashboards = createDashboardStore(localStorage, { shared: sharedPanels, canView: canViewPanel, canEdit: canEditPanel });
+const params = new URL(window.location.href).searchParams;
+const requested = params.get('dash');
+const state = { dash: dashboards.get(requested)?.id || dashboards.list()[0].id, range: 30, report: null };
+// «?informe=…» (lista de Informes): un solo informe, predeterminado o personalizado, sin guardar nada en los paneles.
+const asked = params.get('informe');
+if (asked) state.report = { ...panelFrom(), id: 'informe', name: CARDS[asked]?.name || 'Informe', cards: CARDS[asked] ? [asked] : [], pins: CARDS[asked] ? [] : [asked], custom: !CARDS[asked] };
+const canEdit = () => !state.report && dashboards.canEdit(state.dash);
+const savePanel = (patch) => { if (state.report) Object.assign(state.report, patch); else dashboards.update(state.dash, patch); };
 let builder;
 let availableCards = [];
 // «Ventas Extranjero»: la página y el orden de su tabla de tareas.
 const teamView = { page: 1, size: 5, sort: { key: 'due', dir: 1 } };
-const isTeam = () => current().template === 'equipo';
-const current = () => dashboards.get(state.dash);
+const current = () => state.report || dashboards.get(state.dash);
+const keysNow = () => cardsOf(current());
+const isTeam = () => current().template === 'equipo' || (current().template === 'libre' && keysNow().some((k) => k.startsWith('equipo:')));
+// El rango de fechas de la cabecera: lo usan todos los informes menos los de ventas del equipo, que tienen sus filtros.
+const usesRange = () => (current().template === 'libre' ? !state.report?.custom && (Boolean(current().kpis) || current().pins.length > 0 || keysNow().some((k) => !k.startsWith('equipo:'))) : current().template !== 'equipo');
 function selectDashboard(id) {
   document.getElementById('restore-reports')?.remove();
   state.dash = id;
-  const url = new URL(window.location.href); url.searchParams.set('dash', id);
+  state.report = null;
+  const url = new URL(window.location.href); url.searchParams.set('dash', id); url.searchParams.delete('informe');
   window.history.replaceState(null, '', url);
   render();
 }
 function renderSelector() {
-  document.getElementById('dash-menu').innerHTML = `<input type="search" aria-label="Buscar paneles" placeholder="Buscar paneles" data-dash-search><div data-dash-list>${dashboards.list().map(d => `<button class="menu__item" data-dash="${esc(d.id)}">${esc(d.name)}</button>`).join('')}</div><button class="menu__item" data-action="create-dashboard">Crear panel</button><button class="menu__item" data-action="rename-dashboard">Renombrar panel</button><button class="menu__item" data-action="delete-dashboard" ${dashboards.list().length === 1 ? 'disabled' : ''}>Eliminar panel</button>`;
+  document.getElementById('dash-menu').innerHTML = `<input type="search" aria-label="Buscar paneles" placeholder="Buscar paneles" data-dash-search><div data-dash-list>${dashboards.list().map(d => `<button class="menu__item" data-dash="${esc(d.id)}">${esc(d.name)}</button>`).join('')}</div><button class="menu__item" data-action="create-dashboard">Crear panel</button>${canEdit() ? `<button class="menu__item" data-action="rename-dashboard">Renombrar panel</button><button class="menu__item" data-action="delete-dashboard" ${dashboards.list().length === 1 ? 'disabled' : ''}>Eliminar panel</button>` : ''}`;
 }
 const RANGE_LABELS = { 7: 'Últimos 7 días', 30: 'Últimos 30 días', 90: 'Últimos 90 días', 365: 'Este año' };
 const MONTHS = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
@@ -295,22 +306,20 @@ export function serviceFigures(range) {
 const bar = (bk) => bk.list.map((b) => b.label);
 const titles = (bk) => bk.list.map((b) => b.title);
 
-function render() {
-  document.getElementById('dash-name').textContent = current().name;
-  document.getElementById('dash-sub').textContent = `${current().shared ? 'Compartido · Guardado en este navegador' : 'Privado · Guardado en este navegador'} · ${RANGE_LABELS[state.range]}`;
-  document.getElementById('range-btn').innerHTML = `${RANGE_LABELS[state.range]} <span class="caret"></span>`;
-
-  let kpis;
+const subtitle = () => {
+  const d = current();
+  const own = `${d.shared ? 'Compartido' : 'Privado'} · Guardado en este navegador`;
+  const period = isTeam() ? readFilters(d.filters).period?.label : '';
+  return [d.access ? accessLabel(d) : own, usesRange() ? RANGE_LABELS[state.range] : '', period].filter(Boolean).join(' · ');
+};
+// Las tarjetas y las cifras de una plantilla; un panel «libre» toma las suyas de varias.
+function cardsFor(template) {
+  let kpis = '';
   let cards;
-  document.getElementById('range-btn').parentElement.hidden = isTeam(); // ese panel tiene su propio filtro de periodo
-  document.getElementById('kpis').hidden = isTeam();
-
-  if (isTeam()) {
+  if (template === 'equipo') {
     const f = readFilters(current().filters);
-    document.getElementById('dash-sub').textContent = `${current().shared ? 'Compartido' : 'Privado'} · Guardado en este navegador${f.period ? ` · ${f.period.label}` : ''}`;
-    kpis = '';
     cards = salesTeamCards(f, teamView).map((c) => card(`${c.title} <span class="viz-info" title="${esc(c.info)}" role="img" aria-label="${esc(c.info)}">${ACT_ICONS.info}</span>`, c.body, c.wide));
-  } else if (current().template === 'ventas') {
+  } else if (template === 'ventas') {
     const f = salesFigures(state.range);
     kpis = kpiHtml([
       ['Negocios creados', fmt(f.created.length), delta(f.created.length, f.createdPrev.length), `Periodo anterior: ${fmt(f.createdPrev.length)}`],
@@ -327,7 +336,7 @@ function render() {
       // Snapshot of one pipeline (the one chosen on the card, the default pipeline at first); it ignores the range.
       (() => { const fn = funnelFigures(current().funnelPipeline); return card('Embudo de ventas', funnelHtml(fn), true, 'foto actual del pipeline', funnelSelectHtml(fn)); })(),
     ];
-  } else if (current().template === 'marketing') {
+  } else if (template === 'marketing') {
     const f = marketingFigures(state.range);
     kpis = kpiHtml([
       ['Contactos nuevos', fmt(f.newContacts.length), delta(f.newContacts.length, f.newContactsPrev.length), `Periodo anterior: ${fmt(f.newContactsPrev.length)}`],
@@ -357,15 +366,32 @@ function render() {
     ];
   }
 
-  document.getElementById('kpis').innerHTML = current().showKpis === false ? '' : kpis;
-  availableCards = cards.map((html, i) => ({ key: `${current().template}:${i}`, html }));
+  return { kpis, cards: cards.map((html, i) => ({ key: `${template}:${i}`, html })) };
+}
+
+function render() {
+  const d = current();
+  const free = d.template === 'libre';
+  const made = {};
+  const part = (template) => (made[template] ??= cardsFor(template));
+  document.getElementById('dash-name').textContent = d.name;
+  document.getElementById('dash-sub').textContent = subtitle();
+  if (state.report) document.getElementById('dash-sub').innerHTML = `${state.report.custom ? 'Informe personalizado' : 'Informe predeterminado'} · <a href="list/">Volver a Informes</a>`;
+  document.getElementById('range-btn').innerHTML = `${RANGE_LABELS[state.range]} <span class="caret"></span>`;
+  document.getElementById('range-btn').parentElement.hidden = !usesRange();
+  for (const name of ['add-report', 'report-library', 'clone']) { const b = document.querySelector(`.page-head [data-action="${name}"]`); if (b) b.hidden = Boolean(state.report) || (name === 'add-report' && !canEdit()); }
+  const kpis = free ? (d.kpis ? part(d.kpis).kpis : '') : part(d.template).kpis;
+  document.getElementById('kpis').hidden = !kpis;
+  document.getElementById('kpis').innerHTML = d.showKpis === false ? '' : kpis;
+  availableCards = free ? d.cards.filter((k) => CARDS[k]).map((k) => part(k.split(':')[0]).cards.find((c) => c.key === k)) : part(d.template).cards;
   // A card the saved order does not know yet (added after the dashboard was saved) goes last.
-  const position = (key) => { const i = current().order.indexOf(key); return i < 0 ? 1e9 : i; };
+  const position = (key) => { const i = free ? d.cards.indexOf(key) : d.order.indexOf(key); return i < 0 ? 1e9 : i; };
   const ordered = [...availableCards].sort((a,b) => position(a.key) - position(b.key));
   document.getElementById('grid').innerHTML = ordered.filter(c => !current().hidden.includes(c.key)).map(c => c.html.replace('class="card card--report', `data-card-key="${c.key}" class="card card--report`)).join('');
+  if (!canEdit()) document.querySelectorAll('#grid [data-action="remove"]').forEach((b) => b.remove());
   if (!document.getElementById('grid').children.length && !current().pins.length) {
     document.getElementById('kpis').innerHTML = '';
-    document.getElementById('grid').innerHTML = '<section class="card"><h2>Tu panel está vacío</h2><p>Añade informes para empezar a seguir tus resultados.</p><button class="btn btn--primary" data-action="add-report">Añadir informe</button></section>';
+    document.getElementById('grid').innerHTML = '<section class="card"><h2>Tu panel está vacío</h2><p>Añade informes para empezar a seguir tus resultados.</p>' + (canEdit() ? '<button class="btn btn--primary" data-action="add-report">Añadir informe</button>' : '') + '</section>';
   }
   renderSelector();
   builder?.renderPins();
@@ -375,10 +401,10 @@ function render() {
   wireMenus();
 }
 const vizTips = mountVizTips(document.getElementById('grid'));
-const teamFilters = mountDashboardFilters({
+const { openGoals, ...teamFilters } = mountDashboardFilters({
   bar: document.getElementById('dash-filters'),
   get: () => (isTeam() ? current().filters || {} : null),
-  save: (patch) => { teamView.page = 1; dashboards.update(state.dash, { filters: { ...(current().filters || {}), ...patch } }); render(); },
+  save: (patch) => { teamView.page = 1; savePanel({ filters: { ...(current().filters || {}), ...patch } }); render(); },
 });
 document.getElementById('grid').addEventListener('click', (e) => {
   const b = e.target.closest('[data-viz-sort]');
@@ -407,7 +433,7 @@ document.getElementById('range-menu').addEventListener('click', (e) => {
 document.getElementById('grid').addEventListener('change', (e) => {
   const sel = e.target.closest('[data-funnel-pipeline]');
   if (!sel) return;
-  dashboards.update(state.dash, { funnelPipeline: sel.value });
+  savePanel({ funnelPipeline: sel.value });
   render();
 });
 document.getElementById('dash-menu').addEventListener('click', e => { if (e.target.matches('[data-dash-search]')) e.stopPropagation(); });
@@ -418,7 +444,7 @@ document.getElementById('dash-menu').addEventListener('input', e => {
 function dashboardDialog(action) {
   const dialog = document.createElement('dialog'); dialog.className = 'dashboard-dialog';
   const deleting = action === 'delete-dashboard';
-  dialog.innerHTML = `<form><h2>${deleting ? 'Eliminar panel' : action === 'create-dashboard' ? 'Crear panel' : 'Renombrar panel'}</h2>${deleting ? `<p>¿Eliminar «${esc(current().name)}»?</p>` : `<label class="field">Nombre<input name="name" required maxlength="120" value="${action === 'create-dashboard' ? '' : esc(current().name)}"></label><label class="field">Visibilidad<select name="shared"><option value="false">Privado</option><option value="true" ${current().shared && action !== 'create-dashboard' ? 'selected' : ''}>Compartido</option></select></label>`}<p>Los paneles se guardan en este navegador.</p><p role="alert"></p><button class="btn btn--primary" type="submit">${deleting ? 'Eliminar' : 'Guardar'}</button><button class="btn" type="button" data-cancel>Cancelar</button></form>`;
+  dialog.innerHTML = `<form><h2>${deleting ? 'Eliminar panel' : action === 'create-dashboard' ? 'Crear panel' : 'Renombrar panel'}</h2>${deleting ? `<p>¿Eliminar «${esc(current().name)}»?</p>` : `<label class="field">Nombre<input name="name" required maxlength="120" value="${action === 'create-dashboard' ? '' : esc(current().name)}"></label>${current().access && action !== 'create-dashboard' ? '' : `<label class="field">Visibilidad<select name="shared"><option value="false">Privado</option><option value="true" ${current().shared && action !== 'create-dashboard' ? 'selected' : ''}>Compartido</option></select></label>`}`}${current().access && action !== 'create-dashboard' ? '' : '<p>Este panel se guarda en este navegador. Para compartirlo con tu equipo usa Informes › Crear panel.</p>'}<p role="alert"></p><button class="btn btn--primary" type="submit">${deleting ? 'Eliminar' : 'Guardar'}</button><button class="btn" type="button" data-cancel>Cancelar</button></form>`;
   document.body.append(dialog);
   dialog.querySelector('[data-cancel]').onclick = () => dialog.close();
   dialog.addEventListener('close', () => dialog.remove());
@@ -428,7 +454,7 @@ function dashboardDialog(action) {
       const form = e.target;
       if (deleting) { dashboards.remove(state.dash); selectDashboard(dashboards.list()[0].id); }
       else if (action === 'create-dashboard') selectDashboard(dashboards.create(form.elements.name.value, form.elements.shared.value === 'true', undefined).id);
-      else { if (!form.elements.name.value.trim()) throw new Error('Escribe un nombre.'); dashboards.update(state.dash, { name: form.elements.name.value.trim(), shared: form.elements.shared.value === 'true' }); render(); }
+      else { if (!form.elements.name.value.trim()) throw new Error('Escribe un nombre.'); dashboards.update(state.dash, { name: form.elements.name.value.trim(), ...(form.elements.shared ? { shared: form.elements.shared.value === 'true' } : {}) }); render(); }
       dialog.close();
     } catch (error) { dialog.querySelector('[role=alert]').textContent = error.message; }
   };
@@ -439,7 +465,13 @@ function showAddReports() {
   document.getElementById('restore-reports')?.remove();
   const host = document.createElement('section'); host.id = 'restore-reports'; host.className = 'card';
   host.innerHTML = '<h2>Informes del panel</h2>';
-  for (const c of availableCards.filter(c => current().hidden.includes(c.key))) {
+  // Un panel «libre» acepta cualquier informe predeterminado, de todas las áreas.
+  if (current().template === 'libre') for (const [key, c] of Object.entries(CARDS).filter(([k]) => !current().cards.includes(k))) {
+    const button = document.createElement('button'); button.className = 'btn btn--ghost'; button.textContent = `Añadir ${c.name}`;
+    button.onclick = () => { savePanel(withCard(current(), key)); render(); showAddReports(); };
+    host.append(button);
+  }
+  else for (const c of availableCards.filter(c => current().hidden.includes(c.key))) {
     const doc = document.createElement('div'); doc.innerHTML = c.html;
     const button = document.createElement('button'); button.className = 'btn btn--ghost'; button.textContent = `Añadir ${doc.querySelector('h2').textContent}`;
     button.onclick = () => { dashboards.update(state.dash, { hidden: current().hidden.filter(k => k !== c.key) }); render(); showAddReports(); };
@@ -455,9 +487,9 @@ document.addEventListener('click', async e => {
     const action = el.dataset.action;
     if (action.endsWith('-dashboard')) dashboardDialog(action);
     else if (action === 'add-report') showAddReports();
-    else if (action === 'remove') { const key = el.closest('[data-card-key]').dataset.cardKey; dashboards.update(state.dash, { hidden: [...new Set([...current().hidden, key])] }); render(); toast('Informe quitado del panel'); }
-    else if (action === 'share') { const url = new URL(window.location.href); url.searchParams.set('dash', state.dash); await navigator.clipboard.writeText(url.href); toast('Enlace copiado'); }
-    else if (action === 'clone') { const d = current(); selectDashboard(dashboards.create(`Copia de ${d.name}`, d.shared, d).id); toast('Panel clonado'); }
+    else if (action === 'remove') { const key = el.closest('[data-card-key]').dataset.cardKey; savePanel(current().template === 'libre' ? { cards: current().cards.filter(k => k !== key) } : { hidden: [...new Set([...current().hidden, key])] }); render(); toast('Informe quitado del panel'); }
+    else if (action === 'share') { const url = new URL(window.location.href); if (!state.report) url.searchParams.set('dash', state.dash); await navigator.clipboard.writeText(url.href); toast('Enlace copiado'); }
+    else if (action === 'clone') { const d = current(); selectDashboard(dashboards.create(`Copia de ${d.name}`, d.shared, d.access ? { ...d, access: newAccess(d.access.mode, { teams: d.access.teams || [], emails: d.access.emails || [], users: d.access.users || [] }) } : d).id); toast('Panel clonado'); }
     else if (action === 'fullscreen') await el.closest('.card--report').requestFullscreen();
   } catch (error) { toast(`No se pudo completar la acción: ${error.message}`); }
 });
@@ -465,7 +497,19 @@ wireMenus();
 render();
 export { state, render };
 export const customReports = builder = mountReportBuilder({ root: document.querySelector('main'), dashboard: document.getElementById('grid'), wireMenus, closeMenus,
-  panelContext: () => ({ ...current(), period: period(state.range), label: RANGE_LABELS[state.range] }),
+  panelContext: () => ({ ...current(), canEdit: canEdit(), ...(state.report ? { period: undefined, label: 'Todos los registros cargados' } : { period: period(state.range), label: RANGE_LABELS[state.range] }) }),
   migratePins: reports => dashboards.migratePins(reports),
-  togglePin: id => { const d = current(); dashboards.update(d.id, { pins: d.pins.includes(id) ? d.pins.filter(p => p !== id) : [...d.pins, id] }); render(); },
+  // En un panel compartido va también una copia del informe: los personalizados son privados de quien los crea.
+  togglePin: (id, report) => { const d = current(); const on = !d.pins.includes(id); const pinned = (d.pinned || []).filter(p => p.id !== id); savePanel({ pins: on ? [...d.pins, id] : d.pins.filter(p => p !== id), ...(d.access ? { pinned: on ? [...pinned, { id, name: report.name, config: report.config }] : pinned } : {}) }); render(); },
 });
+builder.ready.then(() => {
+  if (!state.report?.custom) return;
+  const report = builder.find(asked);
+  if (report) { state.report.name = report.name; recordVisit(asked); } else { state.report.pins = []; state.report.name = 'Informe no disponible'; toast('No se encontró ese informe o es privado de otra persona'); }
+  render();
+});
+if (state.report && !state.report.custom) recordVisit(asked);
+if (!state.report) recordVisit(`panel:${state.dash}`);
+if (requested && requested !== state.dash) toast('No se encontró ese panel o no tienes acceso');
+if (params.get('metas')) openGoals();
+if (params.get('crear') === 'informe') builder.create();
