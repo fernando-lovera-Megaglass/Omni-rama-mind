@@ -6,6 +6,10 @@ import { createDashboardStore } from './dashboards.js';
 import { escapeHtml as esc } from './custom-reports.js';
 import { mountReportBuilder } from './report-builder.js';
 import { ownerHtml } from './owner.js';
+import { salesTeamCards } from './sales-dashboard.js';
+import { mountDashboardFilters, mountVizTips, readFilters } from './dashboard-filters.js';
+import { ACT_ICONS } from './action-icons.js';
+import { bindPagination } from './pagination.js';
 import { funnelFigures, funnelHtml, funnelSelectHtml } from './funnel.js';
 import {
   allContacts, allCompanies, allDeals, allTickets, allTasks, allActivities,
@@ -19,6 +23,9 @@ const requested = new URL(window.location.href).searchParams.get('dash');
 const state = { dash: dashboards.get(requested)?.id || dashboards.list()[0].id, range: 30 };
 let builder;
 let availableCards = [];
+// «Ventas Extranjero»: la página y el orden de su tabla de tareas.
+const teamView = { page: 1, size: 5, sort: { key: 'due', dir: 1 } };
+const isTeam = () => current().template === 'equipo';
 const current = () => dashboards.get(state.dash);
 function selectDashboard(id) {
   document.getElementById('restore-reports')?.remove();
@@ -295,8 +302,15 @@ function render() {
 
   let kpis;
   let cards;
+  document.getElementById('range-btn').parentElement.hidden = isTeam(); // ese panel tiene su propio filtro de periodo
+  document.getElementById('kpis').hidden = isTeam();
 
-  if (current().template === 'ventas') {
+  if (isTeam()) {
+    const f = readFilters(current().filters);
+    document.getElementById('dash-sub').textContent = `${current().shared ? 'Compartido' : 'Privado'} · Guardado en este navegador${f.period ? ` · ${f.period.label}` : ''}`;
+    kpis = '';
+    cards = salesTeamCards(f, teamView).map((c) => card(`${c.title} <span class="viz-info" title="${esc(c.info)}" role="img" aria-label="${esc(c.info)}">${ACT_ICONS.info}</span>`, c.body, c.wide));
+  } else if (current().template === 'ventas') {
     const f = salesFigures(state.range);
     kpis = kpiHtml([
       ['Negocios creados', fmt(f.created.length), delta(f.created.length, f.createdPrev.length), `Periodo anterior: ${fmt(f.createdPrev.length)}`],
@@ -355,8 +369,25 @@ function render() {
   }
   renderSelector();
   builder?.renderPins();
+  teamFilters.render();
+  vizTips.hide();
+  if (isTeam()) bindPagination(document.getElementById('grid'), ({ page, size }) => { teamView.page = page; if (size) teamView.size = size; render(); });
   wireMenus();
 }
+const vizTips = mountVizTips(document.getElementById('grid'));
+const teamFilters = mountDashboardFilters({
+  bar: document.getElementById('dash-filters'),
+  get: () => (isTeam() ? current().filters || {} : null),
+  save: (patch) => { teamView.page = 1; dashboards.update(state.dash, { filters: { ...(current().filters || {}), ...patch } }); render(); },
+});
+document.getElementById('grid').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-viz-sort]');
+  if (!b) return;
+  const key = b.dataset.vizSort;
+  teamView.sort = { key, dir: teamView.sort.key === key ? -teamView.sort.dir : 1 };
+  teamView.page = 1;
+  render();
+});
 
 document.getElementById('dash-menu').addEventListener('click', (e) => {
   const b = e.target.closest('[data-dash]');

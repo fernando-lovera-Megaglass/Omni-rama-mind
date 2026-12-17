@@ -9,6 +9,13 @@
 //   by:    quién lo hizo
 export const UPDATES = [
   {
+    id: '2026-12-17-panel-ventas-extranjero',
+    date: '2026-12-17',
+    title: 'Nuevo panel «Ventas Extranjero» con filtros avanzados y metas',
+    text: 'En Informes › Paneles hay un panel nuevo con 9 gráficas hechas con los datos de Omni: negocios cerrados contra la meta, cierre por vendedor, previsión del pipeline, logro de cuotas, resultados de llamadas, esfuerzo por vendedor, tareas pendientes, actividad del equipo y cotizaciones creadas. Arriba filtras por propietario y pipeline; en «Filtros avanzados» eliges la frecuencia, el año fiscal y las condiciones que quieras. Con «Metas» capturas la meta mensual del equipo y de cada vendedor.',
+    by: 'Orlando Genaro Flores',
+  },
+  {
     id: '2026-12-16-mercado-omni',
     date: '2026-12-16',
     title: 'Ya puedes abrir el Mercado de Omni',

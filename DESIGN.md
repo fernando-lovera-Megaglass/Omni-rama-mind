@@ -432,6 +432,11 @@ definición oficial y la meta de la migración por módulos:
   «↗» (enlace externo), «⋮» (menú de columna y acciones de actividad), «✦» (asistente). «Mostrar u ocultar
   filtros» ya no usa «︿ / ﹀»: lleva los chevrons `chevron-up` / `chevron-down` del catálogo (14-dic-2026).
 
+**Gráficas del panel «Ventas Extranjero»** (17-dic-2026, pedido del usuario): clases `.viz-*` (barras, línea
+acumulada, leyenda, ayuda al pasar el cursor, «Ver datos») y `.dashf*` (barra y panel de filtros), solo con los tokens
+existentes. Orden fijo de colores de serie: `--c-link`, `#ff7a59`, `#6a78d1`, `#f2547d`, `#0091ae`, `#425b76` (los que
+ya usaban los informes); el año anterior va en `--c-muted` al 50 %. Toda gráfica lleva leyenda y tabla «Ver datos».
+
 ## 6. Reglas de uso
 
 0. **Teléfonos: un solo formato en toda la app** (aprobado por el usuario,

@@ -22421,3 +22421,493 @@ body:is([data-type="companies"], [data-type="deals"], [data-type="tickets"], [da
 .assoc-row .osel__opt .muted {
   font-size: var(--fs-xs);
 }
+
+/* ---------- Panel «Ventas Extranjero» (src/sales-dashboard.js, src/dashboard-filters.js; 17-dic-2026) ---------- */
+.dashf {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-16);
+  margin-bottom: var(--sp-16);
+  padding-bottom: var(--sp-16);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.dashf[hidden] {
+  display: none;
+}
+
+.dashf .ico--filter {
+  margin-right: var(--sp-4);
+}
+
+.dashf__goals {
+  margin-left: auto;
+}
+
+.dashf__quick,
+.dashf__check {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+}
+
+.dashf__tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-16);
+}
+
+.dashf__tab > *,
+.dashf__row .field,
+.dashf__dates .field {
+  margin: 0;
+}
+
+.dashf__tab > .field,
+.dashf__row,
+.dashf__dates,
+#dash-conditions {
+  width: 100%;
+}
+
+#dash-conditions:empty {
+  display: none;
+}
+
+.dashf__row,
+.dashf__dates {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--sp-16);
+}
+
+.dashf__row .field,
+.dashf__dates .field {
+  flex: 1;
+}
+
+.dashf__row .link-btn {
+  height: 40px;
+}
+
+.viz-info svg {
+  width: 16px;
+  height: 16px;
+  color: var(--c-muted);
+  vertical-align: middle;
+}
+
+.viz-chips,
+.viz-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-8);
+  margin: 0 0 var(--sp-10);
+  padding: 0;
+  list-style: none;
+}
+
+.viz-legend {
+  column-gap: var(--sp-16);
+  font-size: var(--fs-xs);
+}
+
+.viz-legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+}
+
+.viz-key {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--k);
+}
+
+.viz-key--soft,
+.viz-seg.is-soft,
+.viz-dot.is-previous,
+.viz-line .is-previous {
+  opacity: 0.5;
+}
+
+.viz-key--dash {
+  width: 20px;
+  height: 0;
+  border-top: 2px dashed var(--k);
+  border-radius: 0;
+  background: none;
+}
+
+.viz-key--mark {
+  width: 2px;
+  height: 16px;
+  border-radius: 0;
+}
+
+.viz-axis,
+.viz-note {
+  margin: 0 0 var(--sp-8);
+  font-size: var(--fs-xs);
+}
+
+.viz-axis--end {
+  margin: var(--sp-4) 0 var(--sp-10);
+  text-align: center;
+}
+
+.viz-empty {
+  margin: 0;
+  padding: var(--sp-32) var(--sp-16);
+  text-align: center;
+}
+
+.viz-data summary {
+  width: fit-content;
+  color: var(--c-link);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Línea acumulada: el eje, la trama y los puntos son HTML, para que el texto no se deforme con el ancho. */
+.viz-line {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  font-size: var(--fs-xs);
+}
+
+.viz-line__plot {
+  position: relative;
+  height: 320px;
+  margin-top: var(--sp-20);
+  border-bottom: 1px solid var(--c-text);
+}
+
+.viz-line__y {
+  position: relative;
+  margin-top: var(--sp-20);
+}
+
+.viz-line__y span {
+  position: absolute;
+  right: var(--sp-10);
+  transform: translateY(-50%);
+  white-space: nowrap;
+}
+
+.viz-line__x {
+  position: relative;
+  grid-column: 2;
+  height: 28px;
+}
+
+.viz-line__x span,
+.viz-bars__x span {
+  position: absolute;
+  top: var(--sp-8);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.viz-grid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--c-border);
+}
+
+.viz-line svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.viz-line polyline {
+  fill: none;
+  stroke: var(--c-muted);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.viz-line polygon {
+  fill: var(--c-row-hover);
+}
+
+@container (max-width: 1180px) {
+  .viz-line__x .is-extra {
+    display: none;
+  }
+}
+
+.viz-line polyline.is-current {
+  stroke: var(--c-link);
+}
+
+.viz-line polyline.is-goal {
+  stroke: var(--c-text);
+  stroke-dasharray: 4 4;
+}
+
+.viz-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c-muted);
+  transform: translate(-50%, -50%);
+}
+
+.viz-dot.is-current {
+  background: var(--c-link);
+}
+
+.viz-dot.is-goal {
+  background: var(--c-text);
+}
+
+.viz-dot.is-active {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--c-text);
+  opacity: 1;
+  visibility: hidden;
+}
+
+.viz-hit:hover .is-active {
+  visibility: visible;
+}
+
+.viz-today {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 2px solid var(--c-text);
+}
+
+.viz-today span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0 var(--sp-8);
+  border-radius: var(--r-sm);
+  background: var(--c-text);
+  color: var(--c-white);
+  font-weight: 600;
+  transform: translate(-50%, -50%);
+}
+
+.viz-hit {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.viz-hit:hover::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  border-left: 1px solid var(--c-muted);
+}
+
+/* Barras horizontales por persona: la cuadrícula comparte la columna derecha de las filas. */
+.viz-bars {
+  --viz-name: 220px;
+  position: relative;
+  padding-bottom: 28px;
+  font-size: var(--fs-xs);
+}
+
+.card--report:not(.card--wide) .viz-bars {
+  --viz-name: 140px;
+}
+
+.viz-bars__grid,
+.viz-bars__x {
+  position: absolute;
+  left: var(--viz-name);
+  right: var(--sp-24);
+}
+
+.viz-bars__grid {
+  top: 0;
+  bottom: 28px;
+}
+
+.viz-bars__grid span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--c-border);
+}
+
+.viz-bars__grid span:first-child {
+  border-color: var(--c-text);
+}
+
+.viz-bars__x {
+  bottom: 0;
+  height: 28px;
+}
+
+.viz-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--viz-name) minmax(0, 1fr);
+  align-items: center;
+  padding: var(--sp-8) var(--sp-24) var(--sp-8) 0;
+}
+
+.viz-row:hover .viz-seg,
+.viz-row:focus-visible .viz-seg {
+  filter: brightness(1.1);
+}
+
+.viz-row__name {
+  display: flex;
+  flex-direction: column;
+  padding-right: var(--sp-10);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.viz-row__plot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.viz-bar {
+  display: flex;
+  align-items: center;
+  height: 20px;
+}
+
+.viz-seg {
+  flex: none;
+  height: 100%;
+  background: var(--k);
+  box-shadow: inset -2px 0 0 var(--c-white);
+}
+
+.viz-bar__value {
+  padding-left: var(--sp-8);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.viz-goal {
+  position: absolute;
+  top: calc(-1 * var(--sp-8));
+  bottom: calc(-1 * var(--sp-8));
+  border-left: 2px solid var(--c-text);
+  box-shadow: 0 0 0 1px var(--c-white);
+}
+
+.page-head__actions .menu[hidden] {
+  display: none;
+}
+
+.card--report .mini-table th .link-btn {
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-transform: inherit;
+}
+
+.viz-tip {
+  position: fixed;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+  min-width: 260px;
+  padding-bottom: var(--sp-10);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  background: var(--c-white);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  font-size: var(--fs-xs);
+  pointer-events: none;
+}
+
+.viz-tip strong {
+  padding: var(--sp-8) var(--sp-10);
+  background: var(--c-row-hover);
+}
+
+.viz-tip > span {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+  padding: 0 var(--sp-10);
+}
+
+.viz-tip b {
+  margin-left: auto;
+  padding-left: var(--sp-16);
+  white-space: nowrap;
+}
+
+.viz-tip[hidden] {
+  display: none;
+}
+
+.table-wrap--tasks .mini-table th,
+.table-wrap--tasks .mini-table td {
+  white-space: normal;
+}
+
+.viz-task {
+  overflow-wrap: anywhere;
+}
+
+.viz-feed {
+  max-height: 420px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.viz-feed li > * {
+  display: flex;
+  gap: var(--sp-16);
+  padding: var(--sp-16) var(--sp-8);
+  border-top: 1px solid var(--c-border);
+  color: var(--c-text);
+  font-weight: 400;
+}
+
+.viz-feed a:hover {
+  background: var(--c-row-hover);
+}
+
+.viz-feed__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.viz-feed__ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  color: var(--c-muted);
+}
+
+.viz-feed__ico svg {
+  width: 18px;
+  height: 18px;
+}
