@@ -4,6 +4,7 @@
 import { boot } from './page.js';
 import './filter-chip.js';
 import { toast, wireMenus, closeMenus } from './shell.js';
+import { pagination, bindPagination } from './pagination.js';
 import { ownerHtml } from './owner.js';
 import { formatDate, relativeTimeFine, download } from './data.js';
 import { ready, emails, emailById, countsByEstado, folders, createEmail, updateEmail, cloneEmail, archiveEmail, deleteEmail, recipientOptions, recipientsOf, excludedRecipientsOf, destinatariosFromValue, destinatariosValue, checklist, sendEmail, sendTest, analytics, ESTADOS, TIPOS, ME } from './marketing-data.js';
@@ -17,10 +18,10 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const state = {
-  view: ['manage', 'analyze', 'templates', 'editor', 'review'].includes(params.get('view')) ? params.get('view') : 'manage',
+  view: ['manage', 'library', 'analyze', 'health', 'templates', 'editor', 'review'].includes(params.get('view')) ? params.get('view') : 'manage',
   id: params.get('id') || null,
   estado: params.get('estado') || 'all',
-  folder: '', tipo: '', by: '', q: '',
+  folder: '', tipo: '', by: '', q: '', since: '', vid: 'all', quick: new Set(), sel: new Set(), page: 1, size: 25,
   sort: { key: 'updatedAt', dir: -1 },
   pendingTipo: 'normal', tplCat: '', tplQ: (TEMPLATES.find((t) => t.id === params.get('plantilla')) || {}).nombre || '', // «plantilla»: enlace del Mercado de Omni
   addTab: 'modules', editing: null, saveTimer: null, saveStatus: '',
@@ -29,7 +30,7 @@ window.addEventListener('storage', () => {
   if (state.view === 'review') renderReview();
 });
 const pct = (n) => `${Number(n).toLocaleString('es-ES', { maximumFractionDigits: 1 })} %`;
-const syncUrl = () => { const u = new URLSearchParams(); u.set('view', state.view); if (state.id && ['editor', 'review'].includes(state.view)) u.set('id', state.id); if (state.view === 'manage' && state.estado !== 'all') u.set('estado', state.estado); history.replaceState(null, '', `?${u}`); };
+const syncUrl = () => { const u = new URLSearchParams(); u.set('view', state.view); if (state.id && ['editor', 'review'].includes(state.view)) u.set('id', state.id); if (state.view === 'manage' && state.vid !== 'all') u.set(STD_VIEWS.some((v) => v.id === state.vid) ? 'estado' : 'vista', state.vid); history.replaceState(null, '', `?${u}`); };
 
 // ---------- shared modal ----------
 function modal(title, body, foot, { wide = false } = {}) {
@@ -51,45 +52,131 @@ function modal(title, body, foot, { wide = false } = {}) {
 function closeModal() { const m = $('mk-modal'); if (m) { m.classList.remove('is-open'); m.setAttribute('aria-hidden', 'true'); } }
 
 // ---------- Administrar ----------
+// Como la pantalla de HubSpot (captura del usuario, 18-dic-2026), con el estilo de Omni: «N correos de marketing» y
+// «Herramientas de correo» arriba; pestañas Administrar · Plantillas · Analizar · Estado; vistas como pestañas
+// («+ Agregar vista», «Todas las vistas», «Carpetas»); filtro «Tipo de correo», filtros rápidos y avanzados; buscador
+// con «Acciones» en lote; casillas, un punto de color por estado y paginación. Hecho por: Orlando Genaro Flores.
 const ESTADO_TABS = [['all', 'Todos'], ['borrador', 'Borradores'], ['programado', 'Programado'], ['enviado', 'Enviados'], ['archivado', 'Archivados']];
 const COLS = [['nombre', 'Nombre del correo'], ['entregados', 'Entregado'], ['tasaApertura', 'Tasa de apertura'], ['tasaClics', 'Tasa de clics'], ['updatedAt', 'Última actualización'], ['updatedBy', 'Última actualización por'], ['fechaPublicacion', 'Fecha de publicación/envío']];
+const VIEWS_KEY = 'crm:marketing-email:views';
+const VIEW_LIMIT = 50;
+const STD_VIEWS = ESTADO_TABS.map(([k, l]) => ({ id: k, name: l, estado: k, standard: true }));
+const FILTER_KEYS = ['estado', 'tipo', 'folder', 'by', 'q'];
+function viewStore() {
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem(VIEWS_KEY)); } catch { s = null; }
+  const custom = Array.isArray(s && s.custom) ? s.custom : [];
+  const known = new Set([...STD_VIEWS.map((v) => v.id), ...custom.map((v) => v.id)]);
+  const open = (Array.isArray(s && s.open) ? s.open : STD_VIEWS.map((v) => v.id)).filter((id) => known.has(id));
+  return { custom, open: open.length ? open : ['all'] };
+}
+const saveViewStore = (s) => localStorage.setItem(VIEWS_KEY, JSON.stringify(s));
+const allViews = () => [...STD_VIEWS, ...viewStore().custom];
+const viewById = (id) => allViews().find((v) => v.id === id) || null;
+const filtersOf = (v) => ({ estado: v.estado || 'all', tipo: v.tipo || '', folder: v.folder || '', by: v.by || '', q: v.q || '' });
+// Elige la vista (la abre como pestaña si no lo estaba) y aplica sus filtros; no pinta.
+function setView(id) {
+  const v = viewById(id) || STD_VIEWS[0];
+  const s = viewStore();
+  if (!s.open.includes(v.id)) { s.open.push(v.id); saveViewStore(s); }
+  state.vid = v.id;
+  Object.assign(state, filtersOf(v));
+  state.quick = new Set([state.folder && 'folder', state.by && 'by'].filter(Boolean));
+  state.page = 1;
+  state.sel.clear();
+}
+const viewDirty = () => { const v = viewById(state.vid); if (!v) return false; const f = filtersOf(v); return FILTER_KEYS.some((k) => (state[k] || '') !== (f[k] || '')); };
 function visibleEmails() {
   const q = state.q.trim().toLowerCase();
-  const list = emails().filter((e) => (state.estado === 'all' || e.estado === state.estado) && (!state.folder || e.carpeta === state.folder) && (!state.tipo || e.tipo === state.tipo) && (!state.by || e.updatedBy === state.by) && (!q || `${e.nombre} ${e.asunto}`.toLowerCase().includes(q)));
+  const list = emails().filter((e) => (state.estado === 'all' || e.estado === state.estado) && (!state.folder || e.carpeta === state.folder) && (!state.tipo || e.tipo === state.tipo) && (!state.by || e.updatedBy === state.by) && (!state.since || new Date(e.updatedAt).getTime() >= new Date(`${state.since}T00:00:00`).getTime()) && (!q || `${e.nombre} ${e.asunto}`.toLowerCase().includes(q)));
   const k = state.sort.key;
   const val = (e) => (['updatedAt', 'fechaPublicacion'].includes(k) ? new Date(e[k] || 0).getTime() : e[k]);
   return list.sort((a, b) => { const av = val(a); const bv = val(b); if (typeof av === 'number' && typeof bv === 'number') return (av - bv) * state.sort.dir; return String(av ?? '').localeCompare(String(bv ?? ''), 'es') * state.sort.dir; });
 }
-function renderManage() {
-  const counts = countsByEstado();
-  const list = visibleEmails();
-  const people = [...new Set(emails().map((e) => e.updatedBy).filter(Boolean))].sort();
-  root.innerHTML = `
-    <div class="page-head"><h1 class="page-title">Correo de marketing</h1><div class="page-head__actions"><button class="btn btn--primary btn--pillx" type="button" data-mk="create">Crear correo</button></div></div>
-    <div class="mk-tabs" role="tablist"><button class="mk-tab${state.view === 'manage' ? ' is-active' : ''}" type="button" data-view="manage">Administrar</button><button class="mk-tab${state.view === 'analyze' ? ' is-active' : ''}" type="button" data-view="analyze">Analizar</button></div>
-    ${state.view === 'analyze' ? renderAnalyze() : `
-    <div class="mk-estados" role="tablist">${ESTADO_TABS.map(([k, l]) => `<button class="mk-estado${state.estado === k ? ' is-active' : ''}" type="button" data-estado="${k}">${l} <span class="mk-estado__n">${counts[k] || 0}</span></button>`).join('')}</div>
-    <div class="mk-toolbar">
-      <div class="search search--sm"><span class="ico ico--search" aria-hidden="true"></span><input type="search" id="mk-q" value="${esc(state.q)}" placeholder="Buscar correos" aria-label="Buscar correos" /></div>
-      <filter-chip id="mk-folder" aria-label="Carpeta"><template><option value="">Todas las carpetas</option>${folders().map((f) => `<option value="${esc(f)}" ${state.folder === f ? 'selected' : ''}>${esc(f)}</option>`).join('')}</template></filter-chip>
-      <filter-chip id="mk-tipo" aria-label="Tipo"><template><option value="">Todos los tipos</option>${Object.entries(TIPOS).map(([k, l]) => `<option value="${k}" ${state.tipo === k ? 'selected' : ''}>${l}</option>`).join('')}</template></filter-chip>
-      <filter-chip id="mk-by" aria-label="Actualizado por" owner><template><option value="">Cualquiera</option>${people.map((p) => `<option value="${esc(p)}" ${state.by === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</template></filter-chip>
-      ${state.folder || state.tipo || state.by || state.q ? '<button class="link-btn" type="button" data-mk="clear-filters">Borrar filtros</button>' : ''}
+const PAGE_TABS = [['manage', 'Administrar'], ['library', 'Plantillas'], ['analyze', 'Analizar'], ['health', 'Estado']];
+function viewsBarHtml() {
+  const s = viewStore();
+  const total = STD_VIEWS.length + s.custom.length;
+  const tabs = s.open.map(viewById).filter(Boolean).map((v) => {
+    const on = v.id === state.vid;
+    return `<div class="views__tabwrap${on ? ' is-active' : ''}"><button class="views__tab mk-vtab${on ? ' is-active' : ''}" role="tab" type="button" data-vid="${esc(v.id)}"${v.standard ? ` data-estado="${v.id}"` : ''} title="${esc(v.name)}">${esc(v.name)}${on && viewDirty() ? '<span class="views__dot" title="Cambios sin guardar"></span>' : ''}</button>${s.open.length > 1 ? `<button class="views__close" type="button" data-close-view="${esc(v.id)}" aria-label="Cerrar pestaña ${esc(v.name)}">×</button>` : ''}</div>`;
+  }).join('');
+  const closed = allViews().filter((v) => !s.open.includes(v.id));
+  const group = (title, list) => (list.length ? `<div class="menu__title">${title}</div>${list.map((v) => `<button class="menu__item" type="button" data-vid="${esc(v.id)}">${esc(v.name)}</button>`).join('')}` : '');
+  return `<div class="views mk-views">
+    <div class="views__tabs" role="tablist">${tabs}
+      <div class="menu views__addwrap"><button class="views__add" type="button" aria-haspopup="true" aria-expanded="false">+ Agregar vista (${total}/${VIEW_LIMIT})</button><div class="menu__panel menu__panel--picker">
+        <button class="menu__item menu__item--strong" type="button" data-mk="view-create">＋ Crear nueva vista</button>
+        ${group('Vistas estándar', closed.filter((v) => v.standard))}${group('Mis vistas', closed.filter((v) => !v.standard))}
+        ${closed.length ? '' : '<p class="muted mk-pickernote">Todas las vistas ya están abiertas.</p>'}
+      </div></div>
     </div>
-    <div class="table-wrap"><table class="table mk-table"><thead><tr>${COLS.map(([k, l]) => `<th><button class="psort${state.sort.key === k ? ' is-active' : ''}" type="button" data-sort="${k}">${l} <span aria-hidden="true">${state.sort.key === k ? (state.sort.dir > 0 ? '↑' : '↓') : '⇅'}</span></button></th>`).join('')}<th></th></tr></thead>
-      <tbody id="mk-rows">${list.length ? list.map((e) => `<tr data-id="${esc(e.id)}">
-        <td><a href="#" data-mk="open" class="mk-name">${esc(e.nombre)}</a><div class="muted mk-sub"><span class="tag ${e.estado === 'enviado' ? 'tag--done' : e.estado === 'programado' ? 'tag--open' : 'tag--none'}">${ESTADOS[e.estado]}</span> ${TIPOS[e.tipo] || e.tipo}${e.carpeta ? ` · ${esc(e.carpeta)}` : ''}${e.asunto ? ` · ${esc(e.asunto)}` : ''}</div></td>
-        <td>${e.enviados ? e.entregados.toLocaleString('es-ES') : '<span class="muted">--</span>'}</td>
-        <td>${e.enviados ? pct(e.tasaApertura) : '<span class="muted">--</span>'}</td>
-        <td>${e.enviados ? pct(e.tasaClics) : '<span class="muted">--</span>'}</td>
-        <td title="${esc(formatDate(e.updatedAt))}">${esc(relativeTimeFine(e.updatedAt))}</td>
-        <td>${ownerHtml(e.updatedBy || e.createdBy)}</td>
-        <td>${e.fechaPublicacion ? `${esc(formatDate(e.fechaPublicacion))}${e.estado === 'programado' ? ' <span class="muted">(programado)</span>' : ''}` : '<span class="muted">--</span>'}</td>
-        <td class="mk-rowactions"><button class="btn btn--ghost btn--sm" type="button" data-mk="edit">Editar</button><button class="btn btn--ghost btn--sm" type="button" data-mk="clone">Clonar</button>
-          <div class="menu"><button class="btn btn--ghost btn--sm" type="button" aria-haspopup="true" aria-expanded="false">Acciones <span class="caret"></span></button><div class="menu__panel menu__panel--right"><button class="menu__item" type="button" data-mk="archive">${e.estado === 'archivado' ? 'Desarchivar' : 'Archivar'}</button><button class="menu__item" type="button" data-mk="export">Exportar</button><button class="menu__item menu__item--danger" type="button" data-mk="delete">Eliminar</button></div></div></td>
-      </tr>`).join('') : `<tr><td colspan="8" class="muted">No hay correos ${state.estado === 'all' ? '' : `en «${ESTADO_TABS.find(([k]) => k === state.estado)[1]}»`} con estos filtros.</td></tr>`}</tbody></table></div>
-    <p class="muted mk-foot">${list.length} ${list.length === 1 ? 'correo' : 'correos'}</p>`}`;
+    <a class="views__all" href="#" data-mk="all-views">Todas las vistas</a>
+    <button class="btn btn--secondary btn--sm mk-folderbtn" type="button" data-mk="folders">Carpetas</button>
+  </div>`;
+}
+function renderManage() {
+  const people = [...new Set(emails().map((e) => e.updatedBy).filter(Boolean))].sort();
+  const total = emails().length;
+  root.innerHTML = `
+    <div class="page-head"><div><h1 class="page-title">Correo de marketing</h1><p class="muted mk-count">${total} ${total === 1 ? 'correo de marketing' : 'correos de marketing'}</p></div><div class="page-head__actions">
+      <div class="menu"><button class="btn btn--secondary" type="button" aria-haspopup="true" aria-expanded="false">Herramientas de correo <span class="caret"></span></button><div class="menu__panel menu__panel--right"><a class="menu__item" href="../preferences/">Tipos de suscripción</a><button class="menu__item" type="button" data-view="library">Plantillas guardadas</button><button class="menu__item" type="button" data-view="health">Estado del envío</button></div></div>
+      <button class="btn btn--primary btn--pillx" type="button" data-mk="create">Crear correo</button></div></div>
+    <div class="mk-tabs" role="tablist">${PAGE_TABS.map(([k, l]) => `<button class="mk-tab${state.view === k ? ' is-active' : ''}" type="button" role="tab" data-view="${k}">${l}</button>`).join('')}</div>
+    ${state.view === 'analyze' ? renderAnalyze() : state.view === 'health' ? renderHealth() : state.view === 'library' ? templatesBody() : manageBody(people)}`;
   wireMenus(root);
+  bindPagination(root, ({ page, size }) => { state.page = page; if (size) state.size = size; renderManage(); });
+}
+function manageBody(people) {
+  const list = visibleEmails();
+  const pages = Math.max(1, Math.ceil(list.length / state.size));
+  state.page = Math.min(Math.max(1, state.page), pages);
+  const shown = list.slice((state.page - 1) * state.size, state.page * state.size);
+  const advanced = [state.folder, state.by, state.since].filter(Boolean).length;
+  const quickLeft = [['folder', 'Carpeta'], ['by', 'Actualizado por']].filter(([k]) => !state.quick.has(k) && !state[k]);
+  const v = viewById(state.vid);
+  const dirty = viewDirty();
+  const any = state.folder || state.tipo || state.by || state.q || state.since;
+  const allPicked = shown.length > 0 && shown.every((e) => state.sel.has(e.id));
+  const dot = (e) => `<span class="mk-dot mk-dot--${esc(e.estado)}" aria-hidden="true"></span>`;
+  return `${viewsBarHtml()}
+    <div class="panel mk-panel">
+      <div class="mk-toolbar">
+        <filter-chip id="mk-tipo" aria-label="Tipo de correo"><template><option value="">Todos los tipos</option>${Object.entries(TIPOS).map(([k, l]) => `<option value="${k}" ${state.tipo === k ? 'selected' : ''}>${l}</option>`).join('')}</template></filter-chip>
+        ${state.quick.has('folder') || state.folder ? `<filter-chip id="mk-folder" aria-label="Carpeta"><template><option value="">Todas las carpetas</option>${folders().map((f) => `<option value="${esc(f)}" ${state.folder === f ? 'selected' : ''}>${esc(f)}</option>`).join('')}</template></filter-chip>` : ''}
+        ${state.quick.has('by') || state.by ? `<filter-chip id="mk-by" aria-label="Actualizado por" owner><template><option value="">Cualquiera</option>${people.map((p) => `<option value="${esc(p)}" ${state.by === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</template></filter-chip>` : ''}
+        ${quickLeft.length ? `<div class="menu"><button class="link-btn" type="button" aria-haspopup="true" aria-expanded="false">+ Agregar filtro rápido</button><div class="menu__panel">${quickLeft.map(([k, l]) => `<button class="menu__item" type="button" data-quick="${k}">${l}</button>`).join('')}</div></div>` : ''}
+        <span class="mk-toolbar__sep" aria-hidden="true"></span>
+        <button class="link-btn" type="button" data-mk="advanced">Filtros avanzados${advanced ? ` (${advanced})` : ''}</button>
+        ${any ? '<button class="link-btn" type="button" data-mk="clear-filters">Borrar filtros</button>' : ''}
+        ${dirty ? `<span class="mk-toolbar__end"><button class="link-btn" type="button" data-mk="view-reset">Restablecer</button><button class="btn btn--secondary btn--sm" type="button" data-mk="${v && !v.standard ? 'view-save' : 'view-create'}">${v && !v.standard ? 'Guardar vista' : 'Guardar como vista nueva'}</button></span>` : ''}
+      </div>
+      <div class="mk-searchrow">
+        <div class="search search--sm"><span class="ico ico--search" aria-hidden="true"></span><input type="search" id="mk-q" value="${esc(state.q)}" placeholder="Buscar nombre del correo o asunto" aria-label="Buscar correos" /></div>
+        <span class="mk-searchrow__end">${state.sel.size ? `<span class="muted">${state.sel.size} ${state.sel.size === 1 ? 'seleccionado' : 'seleccionados'}</span>` : ''}
+          <div class="menu"><button class="btn btn--secondary btn--sm" type="button" aria-haspopup="true" aria-expanded="false" id="mk-bulk">Acciones <span class="caret"></span></button><div class="menu__panel menu__panel--right">
+            <button class="menu__item" type="button" data-mk="bulk-archive" ${state.sel.size ? '' : 'disabled'}>Archivar</button>
+            <button class="menu__item" type="button" data-mk="bulk-unarchive" ${state.sel.size ? '' : 'disabled'}>Desarchivar</button>
+            <button class="menu__item" type="button" data-mk="bulk-export" ${state.sel.size ? '' : 'disabled'}>Exportar</button>
+            <button class="menu__item menu__item--danger" type="button" data-mk="bulk-delete" ${state.sel.size ? '' : 'disabled'}>Eliminar</button>
+            ${state.sel.size ? '' : '<p class="muted mk-pickernote">Marca uno o más correos.</p>'}
+          </div></div></span>
+      </div>
+      <div class="table-wrap"><table class="table mk-table"><thead><tr><th class="table__check"><input type="checkbox" id="mk-pickall" aria-label="Seleccionar todos los de esta página" ${allPicked ? 'checked' : ''} /></th>${COLS.map(([k, l]) => `<th><button class="psort${state.sort.key === k ? ' is-active' : ''}" type="button" data-sort="${k}">${l} <span aria-hidden="true">${state.sort.key === k ? (state.sort.dir > 0 ? '↑' : '↓') : '⇅'}</span></button></th>`).join('')}<th></th></tr></thead>
+        <tbody id="mk-rows">${shown.length ? shown.map((e) => `<tr data-id="${esc(e.id)}"${state.sel.has(e.id) ? ' class="is-selected"' : ''}>
+          <td class="table__check"><input type="checkbox" data-pick="${esc(e.id)}" aria-label="Seleccionar ${esc(e.nombre)}" ${state.sel.has(e.id) ? 'checked' : ''} /></td>
+          <td>${dot(e)}<a href="#" data-mk="open" class="mk-name">${esc(e.nombre)}</a><div class="muted mk-sub">${ESTADOS[e.estado]} · ${TIPOS[e.tipo] || e.tipo}${e.carpeta ? ` · ${esc(e.carpeta)}` : ''}${e.asunto ? ` · ${esc(e.asunto)}` : ''}</div></td>
+          <td>${e.enviados ? e.entregados.toLocaleString('es-ES') : '<span class="muted">--</span>'}</td>
+          <td>${e.enviados ? pct(e.tasaApertura) : '<span class="muted">--</span>'}</td>
+          <td>${e.enviados ? pct(e.tasaClics) : '<span class="muted">--</span>'}</td>
+          <td title="${esc(formatDate(e.updatedAt))}">${esc(relativeTimeFine(e.updatedAt))}</td>
+          <td>${ownerHtml(e.updatedBy || e.createdBy)}</td>
+          <td>${e.fechaPublicacion ? `${esc(formatDate(e.fechaPublicacion))}${e.estado === 'programado' ? ' <span class="muted">(programado)</span>' : ''}` : '<span class="muted">--</span>'}</td>
+          <td class="mk-rowactions"><button class="btn btn--ghost btn--sm" type="button" data-mk="edit">Editar</button><button class="btn btn--ghost btn--sm" type="button" data-mk="clone">Clonar</button>
+            <div class="menu"><button class="btn btn--ghost btn--sm" type="button" aria-haspopup="true" aria-expanded="false">Acciones <span class="caret"></span></button><div class="menu__panel menu__panel--right"><button class="menu__item" type="button" data-mk="archive">${e.estado === 'archivado' ? 'Desarchivar' : 'Archivar'}</button><button class="menu__item" type="button" data-mk="export">Exportar</button><button class="menu__item menu__item--danger" type="button" data-mk="delete">Eliminar</button></div></div></td>
+        </tr>`).join('') : `<tr><td colspan="9" class="muted">No hay correos ${state.estado === 'all' ? '' : `en «${(ESTADO_TABS.find(([k]) => k === state.estado) || ['', ''])[1]}»`} con estos filtros.</td></tr>`}</tbody></table></div>
+    </div>
+    <div class="mk-pagerrow"><span class="muted mk-foot">${list.length} ${list.length === 1 ? 'correo' : 'correos'}</span>${pagination({ page: state.page, pages, size: state.size })}</div>`;
 }
 function renderAnalyze() {
   const a = analytics();
@@ -104,6 +191,44 @@ function renderAnalyze() {
     </div></div>
     <div class="card mk-chart"><h3 class="card__title">Aperturas por correo</h3>${a.sent.length ? `<ul class="mk-bars" id="mk-bars">${a.sent.map((e) => `<li><span class="mk-bars__label" title="${esc(e.nombre)}">${esc(e.nombre)}</span><span class="mk-bars__track"><span class="mk-bars__bar" style="width:${Math.round((e.aperturas / max) * 100)}%"></span></span><span class="mk-bars__n">${e.aperturas.toLocaleString('es-ES')} <span class="muted">(${pct(e.tasaApertura)})</span></span></li>`).join('')}</ul>` : '<p class="muted">Todavía no hay correos enviados.</p>'}</div>
   </div>`;
+}
+// «Estado»: la salud de los envíos con lo que Omni registra (entregados y rebotados por correo).
+function renderHealth() {
+  const a = analytics();
+  const rebotes = a.enviados - a.entregados;
+  const tasaRebote = a.enviados ? (rebotes / a.enviados) * 100 : 0;
+  const nivel = (t) => (t >= 95 ? ['Buena', 'tag--done'] : t >= 90 ? ['Revisar', 'tag--open'] : ['Mala', 'tag--high']);
+  const [label, cls] = a.sent.length ? nivel(a.tasaEntrega) : ['Sin envíos', 'tag--none'];
+  const card = (title, value, hint) => `<div class="kpi"><div class="kpi__head"><span class="kpi__label">${title}</span></div><div class="kpi__value">${value}</div><div class="muted">${hint}</div></div>`;
+  return `<div class="mk-analyze">
+    <div class="kpis kpis--static"><div class="kpis__track">
+      ${card('Estado del envío', `<span class="tag ${cls}">${label}</span>`, 'Buena con 95 % o más de entrega')}
+      ${card('Tasa de entrega', pct(a.tasaEntrega), `${a.entregados.toLocaleString('es-ES')} de ${a.enviados.toLocaleString('es-ES')} entregados`)}
+      ${card('Rebotes', rebotes.toLocaleString('es-ES'), 'Correos que no llegaron')}
+      ${card('Tasa de rebote', pct(tasaRebote), `${a.sent.length} ${a.sent.length === 1 ? 'envío' : 'envíos'}`)}
+    </div></div>
+    <div class="card mk-chart"><h3 class="card__title">Entrega por correo</h3>${a.sent.length ? `<div class="table-wrap"><table class="table mk-health"><thead><tr><th>Correo</th><th>Enviado</th><th>Enviados</th><th>Entregados</th><th>Rebotados</th><th>Tasa de entrega</th><th>Estado</th></tr></thead><tbody>${a.sent.map((e) => { const r = e.enviados - e.entregados; const [l, c] = nivel(e.tasaEntrega); return `<tr><td>${esc(e.nombre)}</td><td>${esc(formatDate(e.enviadoAt))}</td><td>${e.enviados.toLocaleString('es-ES')}</td><td>${e.entregados.toLocaleString('es-ES')}</td><td>${r.toLocaleString('es-ES')}</td><td>${pct(e.tasaEntrega)}</td><td><span class="tag ${c}">${l}</span></td></tr>`; }).join('')}</tbody></table></div>` : '<p class="muted">Todavía no hay correos enviados.</p>'}</div>
+  </div>`;
+}
+
+// Diálogos de «Administrar»: crear vista, todas las vistas, carpetas y filtros avanzados.
+function openViewDialog() {
+  modal('Crear vista', `<label class="field"><span>Nombre de la vista</span><input id="mk-view-name" maxlength="80" placeholder="Por ejemplo: Boletines enviados" /></label><p class="muted">La vista nueva guarda los filtros y la búsqueda que tienes ahora.</p>`, '<button class="btn btn--primary" type="button" data-mk="view-create-save">Crear</button><button class="btn btn--ghost" type="button" data-bm="close">Cancelar</button>');
+  const f = $('mk-view-name'); if (f) f.focus();
+}
+function openAllViews() {
+  const rowsHtml = allViews().map((v) => `<tr><td><a href="#" data-vid="${esc(v.id)}">${esc(v.name)}</a>${v.id === state.vid ? ' <span class="tag tag--none">Actual</span>' : ''}</td><td>${v.standard ? 'Sistema' : ownerHtml(v.createdBy || ME)}</td><td>${v.updatedAt ? esc(formatDate(v.updatedAt)) : '—'}</td><td>${v.standard ? '' : `<button class="link-btn" type="button" data-del-view="${esc(v.id)}">Eliminar</button>`}</td></tr>`).join('');
+  modal('Todas las vistas', `<div class="table-wrap"><table class="table"><thead><tr><th>Nombre</th><th>Creada por</th><th>Última actualización</th><th></th></tr></thead><tbody>${rowsHtml}</tbody></table></div>`, '<button class="btn btn--primary" type="button" data-mk="view-create">Crear vista</button><button class="btn btn--ghost" type="button" data-bm="close">Cerrar</button>', { wide: true });
+}
+function openFolders() {
+  const list = folders();
+  const n = (f) => emails().filter((e) => e.carpeta === f).length;
+  modal('Carpetas', `<div class="mk-folders"><button class="menu__item${!state.folder ? ' is-active' : ''}" type="button" data-folder-pick="">Todos los correos <span class="muted">${emails().length}</span></button>${list.map((f) => `<button class="menu__item${state.folder === f ? ' is-active' : ''}" type="button" data-folder-pick="${esc(f)}">${esc(f)} <span class="muted">${n(f)}</span></button>`).join('')}${list.length ? '' : '<p class="muted">Todavía no hay carpetas: asigna una desde el editor del correo.</p>'}</div>`, '<button class="btn btn--ghost" type="button" data-bm="close">Cerrar</button>');
+}
+function openAdvanced() {
+  const people = [...new Set(emails().map((e) => e.updatedBy).filter(Boolean))].sort();
+  const sel = (id, label, opts, cur) => `<label class="field"><span>${label}</span><select id="${id}">${opts.map(([v, l]) => `<option value="${esc(v)}" ${cur === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
+  modal('Filtros avanzados', `${sel('mk-adv-tipo', 'Tipo de correo', [['', 'Todos los tipos'], ...Object.entries(TIPOS)], state.tipo)}${sel('mk-adv-folder', 'Carpeta', [['', 'Todas las carpetas'], ...folders().map((f) => [f, f])], state.folder)}${sel('mk-adv-by', 'Actualizado por', [['', 'Cualquiera'], ...people.map((p) => [p, p])], state.by)}<label class="field"><span>Actualizado desde</span><input type="date" id="mk-adv-since" value="${esc(state.since)}" /></label>`, '<button class="btn btn--primary" type="button" data-mk="advanced-apply">Aplicar filtros</button><button class="btn btn--ghost" type="button" data-bm="close">Cancelar</button>');
 }
 
 // ---------- Crear correo: sending method ----------
@@ -122,11 +247,16 @@ function savedTemplates() {
 }
 const allTemplates = () => [...TEMPLATES, ...savedTemplates()];
 function renderTemplates() {
+  root.innerHTML = `
+    <div class="page-head"><div><button class="link-btn" type="button" data-mk="back">← Volver a Correo</button><h1 class="page-title">Seleccionar plantilla</h1></div><div class="page-head__actions"><button class="btn btn--ghost" type="button" data-mk="blank">Empezar de cero</button></div></div>
+    ${templatesBody()}`;
+}
+// La galería de plantillas: al crear un correo y en la pestaña «Plantillas».
+function templatesBody() {
   const q = state.tplQ.trim().toLowerCase();
   const list = allTemplates().filter((t) => (!state.tplCat || t.categoria === state.tplCat) && (!q || `${t.nombre} ${t.descripcion}`.toLowerCase().includes(q)));
   const thumb = (t) => `<div class="mk-tpl__thumb">${t.header ? `<div class="mk-tpl__thumbbar" style="background:${BRAND.primary}">MEGAGLASS</div>` : ''}${(t.modules ? t.modules() : []).slice(0, 4).map((m) => `<div class="mk-tpl__line mk-tpl__line--${m.type}"></div>`).join('')}</div>`;
-  root.innerHTML = `
-    <div class="page-head"><div><button class="link-btn" type="button" data-mk="back">← Volver a Correo</button><h1 class="page-title">Seleccionar plantilla</h1></div><div class="page-head__actions"><button class="btn btn--ghost" type="button" data-mk="blank">Empezar de cero</button></div></div>
+  return `
     <div class="mk-tpl">
       <aside class="mk-tpl__cats"><button class="mk-tpl__cat${!state.tplCat ? ' is-active' : ''}" type="button" data-cat="">Todas las plantillas</button>${TEMPLATE_CATEGORIES.map((c) => `<button class="mk-tpl__cat${state.tplCat === c ? ' is-active' : ''}" type="button" data-cat="${esc(c)}">${esc(c)} <span class="muted">${allTemplates().filter((t) => t.categoria === c).length}</span></button>`).join('')}</aside>
       <section class="mk-tpl__main">
@@ -261,7 +391,7 @@ function renderReview() {
       <button class="link-btn" type="button" data-mk="back-editor">← Volver al editor</button>
       <h1>Revisar y enviar</h1>
       <p class="muted">${esc(e.nombre)}</p>
-      <ul class="mk-check">${items.map((c) => `<li class="mk-check__item${c.ok ? ' is-ok' : ' is-bad'}"><span class="mk-check__ico" aria-hidden="true">${c.ok ? '✓' : '!'}</span><div><strong>${esc(c.label)}</strong><div class="muted">${esc(c.detail)}</div></div></li>`).join('')}</ul>
+      <ul class="table__check">${items.map((c) => `<li class="mk-check__item${c.ok ? ' is-ok' : ' is-bad'}"><span class="mk-check__ico" aria-hidden="true">${c.ok ? '✓' : '!'}</span><div><strong>${esc(c.label)}</strong><div class="muted">${esc(c.detail)}</div></div></li>`).join('')}</ul>
       <p>${excludedRecipientsOf(e).length} contactos no recibirán este correo por estar dados de baja</p>
       <div class="card mk-send">
         <h3 class="card__title">Envío</h3>
@@ -293,11 +423,19 @@ root.addEventListener('click', (e) => {
   const sortBtn = e.target.closest('[data-sort]');
   if (sortBtn) { const k = sortBtn.dataset.sort; state.sort = { key: k, dir: state.sort.key === k ? -state.sort.dir : (k === 'nombre' || k === 'updatedBy' ? 1 : -1) }; renderManage(); return; }
   const viewTab = e.target.closest('[data-view]');
-  if (viewTab) { state.view = viewTab.dataset.view; syncUrl(); renderManage(); return; }
-  const estado = e.target.closest('[data-estado]');
-  if (estado) { state.estado = estado.dataset.estado; syncUrl(); renderManage(); return; }
+  if (viewTab) { closeMenus(); state.view = viewTab.dataset.view; if (state.view === 'library') { state.tplCat = ''; state.tplQ = ''; } syncUrl(); renderManage(); return; }
+  const closeView = e.target.closest('[data-close-view]');
+  if (closeView) { const s = viewStore(); s.open = s.open.filter((id) => id !== closeView.dataset.closeView); saveViewStore(s); if (state.vid === closeView.dataset.closeView) setView(s.open[0]); syncUrl(); renderManage(); return; }
+  const vtab = e.target.closest('[data-vid]');
+  if (vtab) { e.preventDefault(); closeMenus(); closeModal(); setView(vtab.dataset.vid); syncUrl(); renderManage(); return; }
+  const quick = e.target.closest('[data-quick]');
+  if (quick) { closeMenus(); state.quick.add(quick.dataset.quick); renderManage(); const chip = $(`mk-${quick.dataset.quick}`); const btn = chip && chip.querySelector('.qchip'); if (btn) btn.click(); return; }
+  const folderPick = e.target.closest('[data-folder-pick]');
+  if (folderPick) { state.folder = folderPick.dataset.folderPick; if (state.folder) state.quick.add('folder'); state.page = 1; closeModal(); renderManage(); return; }
+  const delView = e.target.closest('[data-del-view]');
+  if (delView) { const id = delView.dataset.delView; const v = viewById(id); if (v && window.confirm(`¿Eliminar la vista «${v.name}»?`)) { const s = viewStore(); s.custom = s.custom.filter((x) => x.id !== id); s.open = s.open.filter((x) => x !== id); saveViewStore(s); if (state.vid === id) setView(s.open[0] || 'all'); renderManage(); openAllViews(); toast('Vista eliminada'); } return; }
   const cat = e.target.closest('[data-cat]');
-  if (cat) { state.tplCat = cat.dataset.cat; renderTemplates(); return; }
+  if (cat) { state.tplCat = cat.dataset.cat; if (state.view === 'library') renderManage(); else renderTemplates(); return; }
   const addTab = e.target.closest('[data-addtab]');
   if (addTab) { state.addTab = addTab.dataset.addtab; renderEditor(); return; }
   const mod = e.target.closest('.mk-mod');
@@ -316,7 +454,7 @@ root.addEventListener('click', (e) => {
   if (a === 'create') openCreate();
   else if (a === 'method-continue') { const picked = document.querySelector('#mk-modal input[name="tipo"]:checked'); state.pendingTipo = picked ? picked.value : 'normal'; closeModal(); state.tplCat = ''; state.tplQ = ''; go('templates'); }
   else if (a === 'blank') useTemplate('blank');
-  else if (a === 'tpl-use') useTemplate(act.closest('[data-tpl]').dataset.tpl);
+  else if (a === 'tpl-use') { if (state.view === 'library') state.pendingTipo = 'normal'; useTemplate(act.closest('[data-tpl]').dataset.tpl); }
   else if (a === 'tpl-preview') { const t = allTemplates().find((x) => x.id === act.closest('[data-tpl]').dataset.tpl); previewHtml(renderEmailHtml({ nombre: t.nombre, asunto: t.nombre, plantilla: t.header ? t.id : 'plain', contenido: t.modules() }), t.nombre); }
   else if (a === 'back') { if (state.view === 'editor') saveNow(); state.id = null; go('manage'); }
   else if (a === 'back-editor') go('editor');
@@ -325,7 +463,32 @@ root.addEventListener('click', (e) => {
   else if (a === 'archive') { const was = emailById(rowId).estado; closeMenus(); archiveEmail(rowId, was !== 'archivado'); toast(was !== 'archivado' ? 'Correo archivado' : 'Correo desarchivado'); renderManage(); }
   else if (a === 'delete') { closeMenus(); const em = emailById(rowId); if (window.confirm(`¿Eliminar «${em.nombre}»? Esta acción no se puede deshacer.`)) { deleteEmail(rowId); toast('Correo eliminado'); renderManage(); } }
   else if (a === 'export') { closeMenus(); const em = emailById(rowId); const cols = ['nombre', 'asunto', 'estado', 'tipo', 'enviados', 'entregados', 'aperturas', 'clics', 'tasaEntrega', 'tasaApertura', 'tasaClics', 'enviadoAt', 'updatedAt', 'updatedBy']; download(`correo-${em.id}.csv`, `${cols.join(';')}\n${cols.map((k) => `"${String(em[k] ?? '').replace(/"/g, '""')}"`).join(';')}`); toast('Exportado a CSV'); }
-  else if (a === 'clear-filters') { state.folder = ''; state.tipo = ''; state.by = ''; state.q = ''; renderManage(); }
+  else if (a === 'clear-filters') { state.folder = ''; state.tipo = ''; state.by = ''; state.q = ''; state.since = ''; state.page = 1; renderManage(); }
+  else if (a === 'view-reset') { setView(state.vid); renderManage(); }
+  else if (a === 'view-create') { closeMenus(); openViewDialog(); }
+  else if (a === 'view-create-save') {
+    const name = $('mk-view-name').value.trim();
+    if (!name) { toast('Escribe el nombre de la vista.'); return; }
+    const s = viewStore();
+    if (STD_VIEWS.length + s.custom.length >= VIEW_LIMIT) { toast(`Puedes tener hasta ${VIEW_LIMIT} vistas.`); return; }
+    const v = { id: `v-${Date.now().toString(36)}`, name, ...FILTER_KEYS.reduce((o, k) => ({ ...o, [k]: state[k] || (k === 'estado' ? 'all' : '') }), {}), createdBy: ME, updatedAt: new Date().toISOString() };
+    s.custom.push(v); s.open.push(v.id); saveViewStore(s);
+    closeModal(); setView(v.id); syncUrl(); renderManage(); toast(`Vista «${name}» creada`);
+  }
+  else if (a === 'view-save') { const s = viewStore(); const v = s.custom.find((x) => x.id === state.vid); if (v) { FILTER_KEYS.forEach((k) => { v[k] = state[k] || (k === 'estado' ? 'all' : ''); }); v.updatedAt = new Date().toISOString(); saveViewStore(s); renderManage(); toast(`Vista «${v.name}» guardada`); } }
+  else if (a === 'all-views') { e.preventDefault(); openAllViews(); }
+  else if (a === 'folders') openFolders();
+  else if (a === 'advanced') openAdvanced();
+  else if (a === 'advanced-apply') { state.folder = $('mk-adv-folder').value; state.tipo = $('mk-adv-tipo').value; state.by = $('mk-adv-by').value; state.since = $('mk-adv-since').value; if (state.folder) state.quick.add('folder'); if (state.by) state.quick.add('by'); state.page = 1; closeModal(); renderManage(); }
+  else if (a.startsWith('bulk-')) {
+    closeMenus();
+    const ids = [...state.sel].filter((id) => emailById(id));
+    if (!ids.length) { toast('Marca uno o más correos.'); return; }
+    if (a === 'bulk-archive' || a === 'bulk-unarchive') { const on = a === 'bulk-archive'; let n = 0; ids.forEach((id) => { const em = emailById(id); if ((em.estado === 'archivado') !== on) { archiveEmail(id, on); n += 1; } }); toast(`${n} ${n === 1 ? 'correo' : 'correos'} ${on ? (n === 1 ? 'archivado' : 'archivados') : (n === 1 ? 'desarchivado' : 'desarchivados')}`); }
+    else if (a === 'bulk-export') { const cols = ['nombre', 'asunto', 'estado', 'tipo', 'enviados', 'entregados', 'aperturas', 'clics', 'tasaEntrega', 'tasaApertura', 'tasaClics', 'enviadoAt', 'updatedAt', 'updatedBy']; download('correos-de-marketing.csv', `${cols.join(';')}\n${ids.map((id) => { const em = emailById(id); return cols.map((k) => `"${String(em[k] ?? '').replace(/"/g, '""')}"`).join(';'); }).join('\n')}`); toast(`${ids.length} ${ids.length === 1 ? 'correo exportado' : 'correos exportados'} a CSV`); return; }
+    else if (a === 'bulk-delete') { if (!window.confirm(`¿Eliminar ${ids.length} ${ids.length === 1 ? 'correo' : 'correos'}? Esta acción no se puede deshacer.`)) return; ids.forEach((id) => deleteEmail(id)); toast(`${ids.length} ${ids.length === 1 ? 'correo eliminado' : 'correos eliminados'}`); }
+    state.sel.clear(); renderManage();
+  }
   else if (a === 'save') { saveNow(); toast('Correo guardado'); }
   else if (a === 'preview') openPreview();
   else if (a === 'review') { saveNow(); go('review'); }
@@ -338,14 +501,16 @@ root.addEventListener('click', (e) => {
     if (!sent) { toast('Revisa la lista: falta algo para enviar'); renderReview(); return; }
     toast(sent.estado === 'programado' ? `Correo programado para ${formatDate(sent.programadoPara)}` : `Correo enviado a ${sent.enviados} ${sent.enviados === 1 ? 'contacto' : 'contactos'}`);
     state.id = null;
-    state.estado = sent.estado;
+    setView(sent.estado);
     go('manage');
   }
 });
 root.addEventListener('change', (e) => {
-  if (e.target.id === 'mk-folder') { state.folder = e.target.value; renderManage(); }
-  else if (e.target.id === 'mk-tipo') { state.tipo = e.target.value; renderManage(); }
-  else if (e.target.id === 'mk-by') { state.by = e.target.value; renderManage(); }
+  if (e.target.id === 'mk-folder') { state.folder = e.target.value; state.page = 1; renderManage(); }
+  else if (e.target.id === 'mk-tipo') { state.tipo = e.target.value; state.page = 1; renderManage(); }
+  else if (e.target.id === 'mk-by') { state.by = e.target.value; state.page = 1; renderManage(); }
+  else if (e.target.dataset.pick) { if (e.target.checked) state.sel.add(e.target.dataset.pick); else state.sel.delete(e.target.dataset.pick); renderManage(); }
+  else if (e.target.id === 'mk-pickall') { const list = visibleEmails().slice((state.page - 1) * state.size, state.page * state.size); list.forEach((x) => (e.target.checked ? state.sel.add(x.id) : state.sel.delete(x.id))); renderManage(); }
   else if (['mk-to', 'mk-from-name', 'mk-from-email', 'mk-subject', 'mk-name'].includes(e.target.id)) saveNow();
   else if (e.target.name === 'when') { const w = $('mk-when'); w.disabled = e.target.value !== 'later'; const btn = document.querySelector('[data-mk="send"]'); if (btn) btn.textContent = e.target.value === 'later' ? 'Programar' : 'Enviar ahora'; if (!w.disabled && !w.value) { const d = new Date(Date.now() + 3600000); w.value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}T${String(d.getHours()).padStart(2, '0')}:00`; } }
   else if (e.target.dataset.prop !== undefined) applyProp(e.target);
@@ -363,8 +528,8 @@ function applyProp(input) {
   const s = $('mk-savestatus'); if (s) s.textContent = state.saveStatus;
 }
 root.addEventListener('input', (e) => {
-  if (e.target.id === 'mk-q') { state.q = e.target.value; renderManage(); const q = $('mk-q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
-  else if (e.target.id === 'tpl-q') { state.tplQ = e.target.value; renderTemplates(); const q = $('tpl-q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
+  if (e.target.id === 'mk-q') { state.q = e.target.value; state.page = 1; renderManage(); const q = $('mk-q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
+  else if (e.target.id === 'tpl-q') { state.tplQ = e.target.value; if (state.view === 'library') renderManage(); else renderTemplates(); const q = $('tpl-q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
   else if (['mk-to', 'mk-from-name', 'mk-from-email', 'mk-subject', 'mk-name'].includes(e.target.id)) scheduleSave();
   else if (e.target.dataset.prop !== undefined) applyProp(e.target);
 });
@@ -399,6 +564,8 @@ root.addEventListener('drop', (e) => {
   else if (data.startsWith('section:')) insertModules(SECTIONS.find((s) => s.id === data.slice(8)).build(), index);
   else if (data.startsWith('move:')) moveModule(data.slice(5), index);
 });
+// La vista de la dirección (?estado= o ?vista=), o «Todos».
+setView(viewById(params.get('vista')) ? params.get('vista') : (STD_VIEWS.some((v) => v.id === params.get('estado')) ? params.get('estado') : 'all'));
 render();
 
 export { state, render };

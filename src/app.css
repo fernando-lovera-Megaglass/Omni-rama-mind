@@ -23565,3 +23565,124 @@ body:is([data-type="companies"], [data-type="deals"], [data-type="tickets"], [da
   width: 16px;
   height: 16px;
 }
+
+/* ---------- Correo de marketing › Administrar, como HubSpot (captura del usuario, 18-dic-2026) ----------
+   Vistas como pestañas (las de Contactos), un panel con filtros, buscador con «Acciones», casillas, un punto por
+   estado y paginación. Hecho por: Orlando Genaro Flores. */
+.mk-count {
+  margin: var(--sp-4) 0 0;
+}
+
+.mk-views {
+  margin-top: var(--sp-8);
+}
+
+.mk-views .views__all {
+  margin-left: auto;
+}
+
+.mk-folderbtn {
+  flex: none;
+  margin-bottom: var(--sp-8);
+}
+
+.mk-panel .mk-toolbar {
+  margin: 0;
+  padding: var(--sp-16);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.mk-toolbar__sep {
+  align-self: stretch;
+  width: 1px;
+  background: var(--c-border);
+}
+
+.mk-toolbar__end {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-8);
+  margin-left: auto;
+}
+
+.mk-searchrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-16);
+  padding: var(--sp-10) var(--sp-16);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.mk-searchrow .search {
+  flex: 0 1 400px;
+}
+
+.mk-searchrow__end {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-10);
+}
+
+.mk-panel .table-wrap {
+  border: 0;
+  border-radius: 0;
+}
+
+.mk-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: var(--sp-8);
+  border-radius: 50%;
+  background: var(--c-muted);
+  vertical-align: middle;
+}
+
+.mk-dot--programado {
+  background: var(--c-warn);
+}
+
+.mk-dot--enviado {
+  background: var(--c-link);
+}
+
+.mk-dot--archivado {
+  background: var(--c-dark);
+}
+
+.mk-table .mk-sub {
+  padding-left: var(--sp-16);
+}
+
+.mk-pagerrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-16);
+  margin-top: var(--sp-8);
+}
+
+.mk-pagerrow .pager {
+  flex: 1;
+}
+
+.mk-pickernote {
+  margin: var(--sp-8) var(--sp-16);
+  font-size: var(--fs-sm);
+}
+
+.mk-folders {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.mk-folders .menu__item {
+  display: flex;
+  justify-content: space-between;
+}
+
+.mk-folders .menu__item.is-active {
+  background: var(--c-soft);
+  font-weight: 600;
+}

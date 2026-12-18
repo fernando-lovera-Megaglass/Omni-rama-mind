@@ -1,5 +1,18 @@
 # Progreso — Omni CRM
 
+## 2026-12-18 · Correo de marketing con la estructura de HubSpot (hecho por Orlando Genaro Flores)
+
+- Captura del usuario: «Correo de marketing» no se parecía a HubSpot. El usuario eligió las cuatro partes: encabezado, pestañas Plantillas y Estado, vistas como pestañas y tabla como HubSpot (con el estilo de Omni).
+- `src/marketing-email.js`:
+  - Encabezado con «N correos de marketing» y el menú «Herramientas de correo» (Tipos de suscripción, Plantillas guardadas, Estado del envío).
+  - Pestañas Administrar · Plantillas (la galería de plantillas; `templatesBody()` se comparte con «Crear correo») · Analizar · Estado (estado del envío, tasa de entrega, rebotes, tasa de rebote y tabla de entrega por correo).
+  - Vistas como pestañas con las clases de Contactos (`views__*`): las cinco estándar, vistas propias guardadas en `crm:marketing-email:views` (localStorage), «+ Agregar vista (n/50)», «Todas las vistas», cerrar pestaña, «Guardar vista» o «Guardar como vista nueva» y «Restablecer» cuando cambian los filtros, y el botón «Carpetas».
+  - Filtro «Tipo de correo», «+ Agregar filtro rápido» (Carpeta, Actualizado por) y «Filtros avanzados» (tipo, carpeta, actualizado por, actualizado desde).
+  - Buscador con «Acciones» en lote (archivar, desarchivar, exportar CSV, eliminar), casillas y casilla de página, punto de color por estado y paginación (`pagination.js`).
+- `src/app.css`: bloque `.mk-*` nuevo con tokens existentes.
+- Pruebas: `scripts/smoke-marketing-email.mjs` actualizada y ampliada (vistas, carpetas, filtros, acciones en lote, Plantillas, Estado), en verde; filter-chips, marketing-process, marketing-subscriptions y empty-states en verde. Sin errores en consola. Evidencia: `docs/evidencia/reglas-manuales/despues-correo-marketing-1280.png` y `despues-correo-marketing-estado-1440.png`.
+- La captura base de Correo de marketing cambiará: hay que actualizarla cuando el usuario apruebe el cambio.
+
 ## 2026-12-18 · «Crear vista» quedaba detrás de «Todas las vistas» (hecho por Orlando Genaro Flores)
 
 - Captura del usuario: en Contactos › Todas las vistas, «Crear vista» abría su panel detrás de esa ventana.
