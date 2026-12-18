@@ -43,7 +43,7 @@ function renderActions() {
   $('wf-actions').innerHTML = `
     <button class="btn btn--secondary" type="button" data-wa="issues">Revisar problemas de automatización <span class="wfl__badge${issueCount ? '' : ' is-zero'}">${issueCount}</span></button>
     <div class="menu"><button class="btn btn--primary" type="button" aria-haspopup="true" aria-expanded="false">Crear workflow <span class="caret"></span></button><div class="menu__panel menu__panel--right">
-      <a class="menu__item" href="create/?mode=blank">Desde cero</a>
+      <a class="menu__item" href="editor/?nuevo=1">Desde cero</a>
       <a class="menu__item" href="create/?mode=template">Desde plantilla</a>
       <a class="menu__item" href="create/?mode=ai">Con IA</a>
     </div></div>`;
@@ -251,7 +251,7 @@ page.addEventListener('click', (e) => {
   closeMenus();
   const a = wa.dataset.wa;
   if (a === 'folders') { state.foldersOpen = !state.foldersOpen; renderWorkflows(); } else if (a === 'new-folder') modal('Nueva carpeta', '<label class="field"><span>Nombre de la carpeta</span><input id="wfm-folder-name" placeholder="P. ej. Ventas" /></label>', `<button class="btn btn--primary" type="button" data-wm="create-folder">Crear</button>${cancelBtn}`);
-  else if (a === 'issues') { const list = issues(); modal('Revisar problemas de automatización', list.length ? `<p class="muted">${plural(list.length, 'workflow necesita', 'workflows necesitan')} revisión.</p><div class="tpls__lib">${list.map((x) => `<div class="tpls__libitem"><div><strong>${esc(x.workflow.name)}</strong><p>${esc(x.problems.join(' · '))}</p></div><a class="btn btn--secondary btn--sm" href="editor/?id=${esc(x.workflow.id)}">Revisar</a></div>`).join('')}</div>` : '<p class="muted">No hay problemas de automatización. Todos los workflows publicados están en orden.</p>', '<button class="btn btn--secondary" type="button" data-bm="close">Cerrar</button>', { size: 'wide' }); } else if (a === 'create') { location.href = 'create/?mode=blank'; }
+  else if (a === 'issues') { const list = issues(); modal('Revisar problemas de automatización', list.length ? `<p class="muted">${plural(list.length, 'workflow necesita', 'workflows necesitan')} revisión.</p><div class="tpls__lib">${list.map((x) => `<div class="tpls__libitem"><div><strong>${esc(x.workflow.name)}</strong><p>${esc(x.problems.join(' · '))}</p></div><a class="btn btn--secondary btn--sm" href="editor/?id=${esc(x.workflow.id)}">Revisar</a></div>`).join('')}</div>` : '<p class="muted">No hay problemas de automatización. Todos los workflows publicados están en orden.</p>', '<button class="btn btn--secondary" type="button" data-bm="close">Cerrar</button>', { size: 'wide' }); } else if (a === 'create') { location.href = 'editor/?nuevo=1'; }
   else if (a === 'add-view') modal('Agregar vista', '<p class="muted">La vista guarda los filtros actuales para volver a ellos con un clic.</p><label class="field"><span>Nombre de la vista</span><input id="wfm-view" placeholder="P. ej. Mis workflows de ventas" /></label>', `<button class="btn btn--primary" type="button" data-wm="save-view">Guardar vista</button>${cancelBtn}`);
   else if (a === 'advanced') renderAdvanced(true);
   else if (a === 'bulk-move') modal('Mover a carpeta', `<p class="muted">Mover ${plural(state.selected.size, 'workflow', 'workflows')} a:</p><label class="field"><span>Carpeta</span><select id="wfm-move">${folderOptions('')}</select></label>`, `<button class="btn btn--primary" type="button" data-wm="confirm-move" data-ids="${esc([...state.selected].join(','))}">Mover</button>${cancelBtn}`);

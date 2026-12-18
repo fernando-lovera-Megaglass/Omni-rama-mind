@@ -1,5 +1,14 @@
 # Progreso — Omni CRM
 
+## 2026-12-18 · Workflows: «Desde cero» sin página intermedia y «En una programación» (hecho por Orlando Genaro Flores)
+
+- Capturas del usuario: en HubSpot, «Desde cero» muestra primero «Desencadenantes» y no deja pasar al lienzo hasta elegir uno; Omni pasaba antes por la página de elegir el tipo. Respuestas del usuario: saltar esa página (como HubSpot) y construir «En una programación».
+- `src/automation.js`: «Desde cero» y el botón de la lista vacía van a `editor/?nuevo=1`. `src/workflow-create.js`: la pestaña «Desde cero» (y `?mode=blank`) abre el editor; Plantillas y Con IA siguen igual.
+- `src/workflow-editor.js`: con `?nuevo=1` crea el borrador (`trigger.pending`) y abre «Desencadenantes» a la izquierda con el lienzo bajo un velo (`wfe__lock`) y sin «Cerrar» hasta elegir. Tres opciones: «Se activa manualmente», «Cumple los criterios del filtro» y «En una programación»; cada una pide el tipo de objeto y «Guardar». «Valores de los datos» lista Contactos/Empresas/Negocios/Tickets y luego sus propiedades; el buscador busca en todos, sin acentos.
+- «En una programación»: una vez (fecha), diaria, semanal (día) o mensual (día del mes), con hora; luego los criterios. Se edita también en los detalles del desencadenante. `src/workflows-data.js`: `scheduleText`, `lastOccurrence`. `src/workflow-engine.js`: publicar no inscribe; `runSchedules` (en el verificador de cada minuto) inscribe en cada fecha a los que cumplen, una vez por fecha. Lo ejecuta la app abierta (el verificador del servidor `workflow-process` no inscribe por programación).
+- No se agregaron las categorías de correos/llamadas, sitios web, automatizaciones ni eventos: el motor no las ejecuta.
+- Pruebas: `scripts/smoke-desencadenantes.mjs` (reescrita), workflows, workflow-engine, workflow-process, bulk-workflow, bulk-enroll y empty-states en verde (se actualizaron los enlaces de «Desde cero» en smoke-workflows y smoke-empty-states). Sin errores en consola. Evidencia: `docs/evidencia/reglas-manuales/despues-desencadenantes-1440.png`, `-1280.png` y `despues-programacion-1440.png`.
+
 ## 2026-12-18 · Workflows: panel «Desencadenantes» primero (hecho por Orlando Genaro Flores)
 
 - Captura del usuario: en HubSpot, un workflow creado desde cero abre primero el panel «Desencadenantes» a la izquierda; en Omni no aparecía.

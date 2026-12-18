@@ -11,7 +11,7 @@ import { reportDbError } from './db-report.js';
 import { renderTokens, contextFromRecord } from './tokens.js';
 import { ready as emailsReady, activeAccounts, signatureById } from './connected-emails.js';
 import { sendMail } from './gmail.js';
-import { ready as workflowsReady, workflowById, recordsOf, recordName, recipientEmailOf, childrenOf, evaluateTrigger, conditionText, applyAction, matchingRecords, markPublished, registerRunSource, ACTION_DEFS, ENROLL_CAP, OBJECT_LABEL, ME } from './workflows-data.js';
+import { ready as workflowsReady, workflows, saveWorkflow, lastOccurrence, workflowById, recordsOf, recordName, recipientEmailOf, childrenOf, evaluateTrigger, conditionText, applyAction, matchingRecords, markPublished, registerRunSource, ACTION_DEFS, ENROLL_CAP, OBJECT_LABEL, ME } from './workflows-data.js';
 
 const DAY = 86400000;
 const HOUR = 3600000;
@@ -265,6 +265,8 @@ export async function publishWorkflow(id, { by = ME, now = Date.now() } = {}) {
   await ready;
   const w = workflowById(id);
   if (!w) return null;
+  // «En una programación»: publicar no inscribe a nadie; el verificador inscribe en cada fecha programada.
+  if (w.trigger && w.trigger.schedule) return { workflow: markPublished(id), matched: 0, enrolled: 0, capped: false, scheduled: true };
   const matched = matchingRecords(w);
   const prior = new Set(rows.filter((r) => r.workflowId === id).map((r) => String(r.recordId)));
   const candidates = matched.filter((r) => (w.trigger.reenroll || !prior.has(String(r.id))) && !activeRun(id, w.objectType, r.id)).slice(0, ENROLL_CAP);
@@ -323,8 +325,29 @@ export async function processDueRuns(now = Date.now()) {
       await advance(run, now);
       advanced += 1;
     }
-    return { due: due.length, advanced };
+    const scheduled = await runSchedules(now);
+    return { due: due.length, advanced, scheduled };
   } finally { checking = false; }
+}
+// «En una programación»: when a published workflow's scheduled moment has passed (and came after publishing) and
+// was not handled yet, the records that meet its criteria are enrolled (up to ENROLL_CAP), skipping those already
+// enrolled since that moment (another tab or user may have handled it) or still in an active run.
+// Hecho por: Orlando Genaro Flores.
+export async function runSchedules(now = Date.now()) {
+  let enrolled = 0;
+  for (const w of workflows()) {
+    const s = w.status === 'published' && w.trigger && w.trigger.schedule;
+    if (!s) continue;
+    const at = lastOccurrence(s, now);
+    if (!at || (w.publishedAt && at.getTime() < new Date(w.publishedAt).getTime())) continue;
+    if (s.lastRunAt && new Date(s.lastRunAt).getTime() >= at.getTime()) continue;
+    saveWorkflow(w.id, { trigger: { ...w.trigger, schedule: { ...s, lastRunAt: iso(at) } } });
+    const since = at.getTime();
+    const done = new Set(rows.filter((r) => r.workflowId === w.id && new Date(r.startedAt).getTime() >= since).map((r) => String(r.recordId)));
+    const candidates = matchingRecords(w).filter((r) => !done.has(String(r.id)) && !activeRun(w.id, w.objectType, r.id)).slice(0, ENROLL_CAP);
+    for (const r of candidates) { const res = await enroll(w.id, w.objectType, r, { source: 'schedule', now }); if (res && res.ok) enrolled += 1; }
+  }
+  return enrolled;
 }
 let timer = null;
 let lastCheck = null;

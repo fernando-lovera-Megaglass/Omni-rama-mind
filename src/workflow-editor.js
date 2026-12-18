@@ -1,4 +1,4 @@
-import { ACT_ICONS, ico } from './action-icons.js';
+import { ACT_ICONS, OBJECT_ICONS, ico } from './action-icons.js';
 // Workflow editor (automation/editor/?id=): one dark top bar as the original's («‹ Volver a workflows», the
 // Archivo/Editar/Configuración/Visualización/Ayuda menus, the editable name with its ACTIVADA/BORRADOR badge,
 // the autosave indicator, Prueba, Historial del rendimiento and the Publicar/Desactivar switch), the canvas
@@ -7,7 +7,7 @@ import { ACT_ICONS, ico } from './action-icons.js';
 // chips, recipient in green, a toolbar on hover), if/then branches, the Fin node and the right-hand config panel.
 import { toast, wireMenus, closeMenus } from './shell.js';
 import { OWNERS, relativeTimeFine, formatDate } from './data.js';
-import { ready, workflowById, saveWorkflow, cloneWorkflow, deleteWorkflows, unpublish, performance, simulate, matchingRecords, recordsOf, recordName, conditionProperties, propertyDef, conditionText, OPERATORS, OBJECT_TYPES, OBJECT_LABEL, OBJECT_PLURAL, ACTION_CATALOG, ACTION_DEFS, childrenOf, newAction, insertAction, removeAction, moveAction, describeAction, problemsOf, ENROLL_CAP, ME } from './workflows-data.js';
+import { ready, workflowById, saveWorkflow, createWorkflow, scheduleText, SCHEDULE_FREQS, WEEKDAYS, cloneWorkflow, deleteWorkflows, unpublish, performance, simulate, matchingRecords, recordsOf, recordName, conditionProperties, propertyDef, conditionText, OPERATORS, OBJECT_TYPES, OBJECT_LABEL, OBJECT_PLURAL, ACTION_CATALOG, ACTION_DEFS, childrenOf, newAction, insertAction, removeAction, moveAction, describeAction, problemsOf, ENROLL_CAP, ME } from './workflows-data.js';
 import { ready as engineReady, publishWorkflow, activeRunsOf, runsOf, actionHistory, cancelRun, processDueRuns, startWorkflowChecker, stepLabel, whenText, ESTADO_LABELS } from './workflow-engine.js';
 import { markersToChips, openTokenPicker, OBJECTS as TOKEN_OBJECTS } from './tokens.js';
 import { enhanceOwnerSelects } from './owner-select.js';
@@ -21,7 +21,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const uuid = () => (globalThis.crypto && typeof crypto.randomUUID === 'function' ? crypto.randomUUID() : `w-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`);
-const state = { wf: null, selected: null, panel: null, adding: null, catalogQ: '', triggerQ: '', zoom: 100, minimap: false, editingName: false, undo: [], redo: [] };
+const state = { wf: null, selected: null, panel: null, adding: null, catalogQ: '', triggerQ: '', triggerObj: '', triggerStep: null, zoom: 100, minimap: false, editingName: false, undo: [], redo: [] };
 const GROUP_CLASS = { 'Comunicación': 'com', CRM: 'crm', Flujo: 'flow', Tareas: 'task' };
 const BADGE = { published: 'ACTIVADA', off: 'RETIRADA', draft: 'BORRADOR' };
 const plural = (n, s, p) => `${n} ${n === 1 ? s : p}`;
@@ -38,9 +38,11 @@ function commit({ history = true } = {}) {
   state.lastSnapshot = snapshot();
   setSaveState('saving');
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => { saveWorkflow(state.wf.id, state.wf); setSaveState('saved'); }, 300);
+  saveTimer = setTimeout(() => { keepRunMark(); saveWorkflow(state.wf.id, state.wf); setSaveState('saved'); }, 300);
 }
-function flush() { clearTimeout(saveTimer); saveWorkflow(state.wf.id, state.wf); setSaveState('saved'); }
+function flush() { clearTimeout(saveTimer); keepRunMark(); saveWorkflow(state.wf.id, state.wf); setSaveState('saved'); }
+// The checker marks when it last ran a scheduled workflow; saving from the editor keeps that mark.
+function keepRunMark() { const cur = workflowById(state.wf.id); const mark = cur && cur.trigger && cur.trigger.schedule && cur.trigger.schedule.lastRunAt; if (mark && state.wf.trigger.schedule) state.wf.trigger.schedule.lastRunAt = mark; }
 // Icons of the card toolbars (same line style as the action icons).
 const UI = {
   hand: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 2.5"/></svg>',
@@ -92,7 +94,7 @@ function triggerHtml() {
   const selected = state.selected && state.selected.kind === 'trigger';
   return `
     <article class="wfn wfn--trigger${selected ? ' is-selected' : ''}" data-node="trigger">
-      <div class="wfn__head"><span class="wfn__ico" aria-hidden="true">${ACT_ICONS.lightning}</span><div class="wfn__text"><strong>${w.trigger && w.trigger.manual && !groups.length ? 'Se activa manualmente' : `Activar la inscripción para ${esc(OBJECT_PLURAL[w.objectType])}`}</strong><small class="muted">${w.trigger && w.trigger.manual && !groups.length ? `Los ${esc(OBJECT_PLURAL[w.objectType])} se inscriben a mano desde su ficha` : `Solo inscribir ${esc(OBJECT_PLURAL[w.objectType])} que cumplan estas condiciones`}</small></div></div>
+      <div class="wfn__head"><span class="wfn__ico" aria-hidden="true">${ACT_ICONS.lightning}</span><div class="wfn__text"><strong>${w.trigger && w.trigger.schedule ? 'En una programación' : w.trigger && w.trigger.manual && !groups.length ? 'Se activa manualmente' : `Activar la inscripción para ${esc(OBJECT_PLURAL[w.objectType])}`}</strong><small class="muted">${w.trigger && w.trigger.schedule ? `${esc(scheduleText(w.trigger.schedule))}: inscribe los ${esc(OBJECT_PLURAL[w.objectType])} que cumplan estas condiciones` : w.trigger && w.trigger.manual && !groups.length ? `Los ${esc(OBJECT_PLURAL[w.objectType])} se inscriben a mano desde su ficha` : `Solo inscribir ${esc(OBJECT_PLURAL[w.objectType])} que cumplan estas condiciones`}</small></div></div>
       <div class="wfn__body">${groups.length ? groups.map((g, i) => `${i ? '<div class="wfn__or">o</div>' : ''}<div class="wfn__group"><div class="wfn__grouph">Grupo ${i + 1}</div>${(g.conditions || []).length ? (g.conditions || []).map((c, j) => `${j ? '<div class="wfn__and">y</div>' : ''}<div class="wfn__cond">${esc(conditionText(w.objectType, c))}</div>`).join('') : '<div class="muted">Sin condiciones</div>'}</div>`).join('') : (w.trigger && w.trigger.manual ? '<div class="muted">Sin desencadenante automático: inscribe los registros desde su ficha.</div>' : '<div class="muted">Añade condiciones para decidir qué registros se inscriben.</div>')}</div>
       <div class="wfn__foot"><button type="button" data-we="trigger-clear" title="Vaciar condiciones" aria-label="Vaciar condiciones">${UI.trash}</button><button class="wfn__reenroll" type="button" data-we="reenroll" title="Reinscribir cuando vuelva a cumplir las condiciones">${w.trigger && w.trigger.reenroll ? 'Reinscripción activada' : 'Reinscripción desactivada'}</button><button class="link-btn wfn__details" type="button" data-we="select-trigger">Detalles</button></div>
     </article>`;
@@ -122,7 +124,7 @@ function render() {
           <label class="wfe__publish switchwrap"><span>${published ? 'Desactivar' : 'Publicar'}</span><input type="checkbox" class="switch" id="wfe-publish" ${published ? 'checked' : ''} /></label>
         </div>
       </header>
-      <div class="wfe__work${state.panel === 'triggers' ? ' wfe__work--left' : ''}">
+      <div class="wfe__work${state.panel === 'triggers' ? ' wfe__work--left' : ''}${locked() ? ' wfe__work--locked' : ''}"><div class="wfe__lock" aria-hidden="true"></div>
         <div class="wfe__controls"><button type="button" data-we="undo" ${state.undo.length ? '' : 'disabled'} aria-label="Deshacer" title="Deshacer">${UI.undo}</button><button type="button" data-we="redo" ${state.redo.length ? '' : 'disabled'} aria-label="Rehacer" title="Rehacer">${UI.redo}</button><span class="wfe__sep"></span><button type="button" data-we="zoom-out" aria-label="Alejar" title="Alejar">−</button><span class="wfe__zoom" id="wfe-zoom">${state.zoom} %</span><button type="button" data-we="zoom-in" aria-label="Acercar" title="Acercar">+</button><button type="button" data-we="zoom-reset" aria-label="Ajustar a la ventana" title="Ajustar a la ventana">${UI.fit}</button><span class="wfe__sep"></span><button type="button" data-we="minimap" aria-pressed="${state.minimap}" title="${state.minimap ? 'Ocultar panel de minimapa' : 'Mostrar panel de minimapa'}">${UI.map}<span>Minimapa</span></button></div>
         <div class="wfe__canvaswrap"><div class="wfe__canvas" id="wfe-canvas" style="transform: scale(${state.zoom / 100})">${triggerHtml()}${flowHtml(null, '', numbers)}<div class="wfn wfn--end" id="wfe-end">${numbers.total + 1}. Fin</div></div>${state.minimap ? `<div class="wfe__minimap" id="wfe-minimap"><strong>Minimapa</strong>${minimapRows(numbers)}</div>` : ''}</div>
         <aside class="wfe__panel" id="wfe-panel" ${state.panel ? '' : 'hidden'}>${panelHtml()}</aside>
@@ -136,7 +138,7 @@ function minimapRows(numbers) {
   return `<div class="wfe__minirow">${ACT_ICONS.lightning} Desencadenante</div>${labels.map((label) => `<div class="wfe__minirow">${esc(label)}</div>`).join('')}`;
 }
 function renderCanvas() { const numbers = numbering(); $('wfe-canvas').innerHTML = `${triggerHtml()}${flowHtml(null, '', numbers)}<div class="wfn wfn--end" id="wfe-end">${numbers.total + 1}. Fin</div>`; const mm = $('wfe-minimap'); if (mm) mm.outerHTML = `<div class="wfe__minimap" id="wfe-minimap"><strong>Minimapa</strong>${minimapRows(numbers)}</div>`; }
-function renderPanel() { const p = $('wfe-panel'); p.hidden = !state.panel; p.parentElement.classList.toggle('wfe__work--left', state.panel === 'triggers'); p.innerHTML = panelHtml(); wireMenus(p); enhanceOwnerSelects(p); }
+function renderPanel() { const p = $('wfe-panel'); p.hidden = !state.panel; p.parentElement.classList.toggle('wfe__work--left', state.panel === 'triggers'); p.parentElement.classList.toggle('wfe__work--locked', locked()); p.innerHTML = panelHtml(); wireMenus(p); enhanceOwnerSelects(p); }
 
 // ---------- panel ----------
 const propOptions = (type, value) => `<option value="">Elige una propiedad</option>${conditionProperties(type).map((p) => `<option value="${esc(p.key)}" ${p.key === value ? 'selected' : ''}>${esc(p.label)}</option>`).join('')}`;
@@ -180,23 +182,64 @@ function actionFormHtml(a) {
     default: return '';
   }
 }
-// Panel «Desencadenantes» (captura del usuario, 18-dic-2026): lo primero que se ve en un workflow nuevo, a la
-// izquierda como en HubSpot. Solo ofrece lo que el motor de Omni ejecuta: inscripción manual, criterios de filtro y
-// los valores de las propiedades del objeto. Hecho por: Orlando Genaro Flores.
+// Mientras no se elige el desencadenante de un workflow nuevo, el lienzo queda bloqueado detrás del panel.
+const locked = () => Boolean(state.wf && state.wf.trigger.pending && state.panel === 'triggers');
+const TRIGGER_TILES = [['manual', UI.hand, 'Se activa manualmente'], ['filter', UI.filter, 'Cumple los criterios del filtro'], ['schedule', ACT_ICONS.clock, 'En una programación']];
+const plainText = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const objectsLabel = (k) => OBJECT_PLURAL[k].charAt(0).toUpperCase() + OBJECT_PLURAL[k].slice(1);
+const todayIso = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+// Los campos de la programación: en el paso «En una programación» (scope step) y en los detalles del desencadenante (scope wf).
+function scheduleFieldsHtml(sc, scope) {
+  const f = (key) => `data-sched="${key}" data-sched-scope="${scope}"`;
+  return `<label class="field"><span>Frecuencia</span><select ${f('freq')}>${SCHEDULE_FREQS.map(([k, l]) => `<option value="${k}" ${sc.freq === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    ${sc.freq === 'once' ? `<label class="field"><span>Fecha</span><input type="date" ${f('date')} value="${esc(sc.date || '')}" /></label>` : ''}
+    ${sc.freq === 'weekly' ? `<label class="field"><span>Día de la semana</span><select ${f('weekday')}>${[1, 2, 3, 4, 5, 6, 0].map((d) => `<option value="${d}" ${Number(sc.weekday) === d ? 'selected' : ''}>${WEEKDAYS[d].charAt(0).toUpperCase() + WEEKDAYS[d].slice(1)}</option>`).join('')}</select></label>` : ''}
+    ${sc.freq === 'monthly' ? `<label class="field"><span>Día del mes</span><input type="number" min="1" max="31" ${f('monthday')} value="${Number(sc.monthday) || 1}" /></label>` : ''}
+    <label class="field"><span>Hora</span><input type="time" ${f('time')} value="${esc(sc.time || '09:00')}" /></label>`;
+}
+// Segundo paso de «Se activa manualmente», «Cumple los criterios del filtro» y «En una programación»: el tipo de
+// objeto (y, en la programación, cuándo) y «Guardar», como en HubSpot.
+function triggerSetupHtml(close) {
+  const st = state.triggerStep;
+  const tile = TRIGGER_TILES.find(([k]) => k === st.kind);
+  const objs = OBJECT_PLURAL[st.objectType];
+  const note = st.kind === 'manual' ? `Los ${objs} se inscriben a mano desde su ficha («Inscribir en un workflow»).` : st.kind === 'schedule' ? `En cada fecha se inscriben los ${objs} que cumplan los criterios que elijas después.` : `Se inscriben los ${objs} que cumplan los criterios que elijas después.`;
+  return `<div class="wfe__panelhead"><strong>${tile[2]}</strong>${close}</div>
+    <button class="link-btn wft__back" type="button" data-trigger-back>‹ Volver a los desencadenantes</button>
+    <label class="field"><span>Tipo de objeto</span><select id="wft-object">${OBJECT_TYPES.map(([k]) => `<option value="${k}" ${st.objectType === k ? 'selected' : ''}>${objectsLabel(k)}</option>`).join('')}</select></label>
+    ${st.kind === 'schedule' ? scheduleFieldsHtml(st.sched, 'step') : ''}
+    <p class="muted">${note}</p>
+    <button class="btn btn--primary" type="button" data-trigger-save>Guardar</button>`;
+}
+// Panel «Desencadenantes» (capturas del usuario, 18-dic-2026): lo primero que se ve en un workflow creado desde cero,
+// a la izquierda y con el lienzo bloqueado hasta elegir. Ofrece lo que el motor de Omni ejecuta: inscripción manual,
+// criterios de filtro, una programación y los valores de las propiedades de cada objeto. Hecho por: Orlando Genaro Flores.
 function triggersHtml() {
   const w = state.wf;
-  const plain = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const q = plain(state.triggerQ.trim());
-  const has = (text) => !q || plain(text).includes(q); // sin importar acentos ni mayúsculas
-  const tiles = [['manual', UI.hand, 'Se activa manualmente'], ['filter', UI.filter, 'Cumple los criterios del filtro']].filter(([, , l]) => has(l));
-  const props = conditionProperties(w.objectType).filter((p) => has(p.label));
-  return `<div class="wfe__panelhead"><strong>Desencadenantes</strong><button class="bmodal__close" type="button" data-we="panel-close" aria-label="Cerrar">×</button></div>
+  const close = w.trigger.pending ? '' : '<button class="bmodal__close" type="button" data-we="panel-close" aria-label="Cerrar">×</button>';
+  if (state.triggerStep) return triggerSetupHtml(close);
+  const q = plainText(state.triggerQ.trim());
+  const has = (text) => !q || plainText(text).includes(q); // sin importar acentos ni mayúsculas
+  const tiles = TRIGGER_TILES.filter(([, , l]) => has(l));
+  const propBtn = (k, p, withObject) => `<button class="wfe__catitem" type="button" data-trigger-prop="${esc(p.key)}" data-trigger-obj="${k}">${esc(p.label)}${withObject ? ` <small class="muted">· ${esc(objectsLabel(k))}</small>` : ''}</button>`;
+  let body = '';
+  let any = true;
+  if (q) {
+    const found = OBJECT_TYPES.flatMap(([k]) => conditionProperties(k).filter((p) => has(p.label)).map((p) => propBtn(k, p, true)));
+    any = found.length > 0;
+    body = found.join('');
+  } else if (state.triggerObj) {
+    body = `<button class="link-btn wft__back" type="button" data-trigger-objpick="">‹ Todos los objetos</button>${conditionProperties(state.triggerObj).map((p) => propBtn(state.triggerObj, p, false)).join('')}`;
+  } else {
+    body = OBJECT_TYPES.map(([k]) => `<button class="wfe__catitem" type="button" data-trigger-objpick="${k}"><span class="wfn__ico" aria-hidden="true">${OBJECT_ICONS[k] || ''}</span>${esc(objectsLabel(k))}</button>`).join('');
+  }
+  return `<div class="wfe__panelhead"><strong>Desencadenantes</strong>${close}</div>
     <h3 class="wft__title">Elige un desencadenante para iniciar este workflow</h3>
     <input class="wfe__search" id="wfe-trq" type="search" placeholder="Buscar desencadenantes y propiedades" aria-label="Buscar desencadenantes y propiedades" value="${esc(state.triggerQ)}" />
-    <div class="wft__tiles">${tiles.map(([k, icon, l]) => `<button class="wft__tile" type="button" data-trigger="${k}"><span aria-hidden="true">${icon}</span>${l}</button>`).join('')}</div>
-    ${props.length ? `<details class="wft__cat" ${q ? 'open' : ''}><summary><span class="wft__chev" aria-hidden="true">›</span><span class="wft__caticon" aria-hidden="true">${UI.data}</span><span><strong>Valores de los datos</strong><small>Cuando los datos de un ${esc(OBJECT_LABEL[w.objectType].toLowerCase())} cumplen una condición</small></span></summary>
-      <div class="wft__props">${props.map((p) => `<button class="wfe__catitem" type="button" data-trigger-prop="${esc(p.key)}">${esc(p.label)}</button>`).join('')}</div></details>` : ''}
-    ${!tiles.length && !props.length ? '<p class="muted">Ningún desencadenante coincide.</p>' : ''}
+    ${tiles.length ? `<div class="wft__tiles">${tiles.map(([k, icon, l]) => `<button class="wft__tile" type="button" data-trigger="${k}"><span aria-hidden="true">${icon}</span>${l}</button>`).join('')}</div>` : ''}
+    ${any ? `<details class="wft__cat" ${q || state.triggerObj ? 'open' : ''}><summary><span class="wft__chev" aria-hidden="true">›</span><span class="wft__caticon" aria-hidden="true">${UI.data}</span><span><strong>Valores de los datos</strong><small>Cuando los datos de un registro cumplen una condición</small></span></summary>
+      <div class="wft__props">${body}</div></details>` : ''}
+    ${!tiles.length && !any ? '<p class="muted">Ningún desencadenante coincide.</p>' : ''}
     <button class="link-btn wft__skip" type="button" data-trigger="filter">Omitir desencadenante y elegir registros elegibles</button>`;
 }
 function panelHtml() {
@@ -210,7 +253,8 @@ function panelHtml() {
     if (state.selected.kind === 'trigger') {
       return `<div class="wfe__panelhead"><strong>Desencadenante de inscripción</strong><button class="bmodal__close" type="button" data-we="panel-close" aria-label="Cerrar">×</button></div>
         <label class="field"><span>Tipo de objeto</span><select id="wfe-object">${OBJECT_TYPES.map(([k, l]) => `<option value="${k}" ${w.objectType === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
-        <p class="muted">Solo se inscribirán los ${esc(OBJECT_PLURAL[w.objectType])} que cumplan todas las condiciones de al menos un grupo.</p>
+        ${w.trigger.schedule ? `<h4 class="wft__subhead">En una programación</h4>${scheduleFieldsHtml(w.trigger.schedule, 'wf')}` : ''}
+        <p class="muted">${w.trigger.schedule ? `En cada fecha se inscribirán` : 'Solo se inscribirán'} los ${esc(OBJECT_PLURAL[w.objectType])} que cumplan todas las condiciones de al menos un grupo.</p>
         ${groupsEditorHtml(w.objectType, w.trigger.groups, 'trigger')}
         <label class="snp__check"><input type="checkbox" id="wfe-reenroll" ${w.trigger.reenroll ? 'checked' : ''} /> Reinscribir cuando vuelva a cumplir las condiciones</label>
         <p class="muted">${matchingRecords(w).length} ${esc(OBJECT_PLURAL[w.objectType])} cumplen las condiciones ahora.</p>`;
@@ -278,7 +322,7 @@ function openPublish() {
   const w = state.wf;
   const m = matchingRecords(w).length;
   const problems = problemsOf(w);
-  modal('Publicar workflow', `<p>Al publicar se inscribirán los ${esc(OBJECT_PLURAL[w.objectType])} que cumplan el desencadenante y las acciones se ejecutarán de verdad sobre esos registros.</p><p><strong>${m}</strong> ${m === 1 ? 'registro cumple' : 'registros cumplen'} las condiciones ahora${m > ENROLL_CAP ? ` (se inscribirán ${ENROLL_CAP} en esta publicación)` : ''}.</p>${problems.length ? `<div class="enr__warn"><strong>Revisa antes de publicar:</strong><ul>${problems.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>` : ''}`, `<button class="btn btn--primary" type="button" data-wm="confirm-publish">Publicar</button>${cancelBtn}`, { size: '' });
+  modal('Publicar workflow', (w.trigger.schedule ? `<p>Al publicar no se inscribe a nadie todavía: ${esc(scheduleText(w.trigger.schedule).charAt(0).toLowerCase() + scheduleText(w.trigger.schedule).slice(1))} se inscribirán los ${esc(OBJECT_PLURAL[w.objectType])} que cumplan las condiciones y las acciones se ejecutarán de verdad sobre esos registros.</p><p><strong>${m}</strong> ${m === 1 ? 'registro cumple' : 'registros cumplen'} las condiciones ahora.</p><p class="muted">La programación la ejecuta Omni mientras alguien del equipo lo tenga abierto.</p>` : `<p>Al publicar se inscribirán los ${esc(OBJECT_PLURAL[w.objectType])} que cumplan el desencadenante y las acciones se ejecutarán de verdad sobre esos registros.</p><p><strong>${m}</strong> ${m === 1 ? 'registro cumple' : 'registros cumplen'} las condiciones ahora${m > ENROLL_CAP ? ` (se inscribirán ${ENROLL_CAP} en esta publicación)` : ''}.</p>`) + `${problems.length ? `<div class="enr__warn"><strong>Revisa antes de publicar:</strong><ul>${problems.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>` : ''}`, `<button class="btn btn--primary" type="button" data-wm="confirm-publish">Publicar</button>${cancelBtn}`, { size: '' });
 }
 function openDetails() {
   const w = state.wf;
@@ -290,7 +334,7 @@ function onModalClick(e) {
   if (!b) return;
   const a = b.dataset.wm;
   if (a === 'run-test') renderTest();
-  else if (a === 'confirm-publish') { flush(); b.disabled = true; b.textContent = 'Publicando…'; publishWorkflow(state.wf.id).then((r) => { state.wf = workflowById(state.wf.id); state.lastSnapshot = snapshot(); closeModal(); render(); toast(r ? `Workflow publicado · ${plural(r.enrolled, 'registro inscrito', 'registros inscritos')}${r.capped ? ` de ${r.matched}` : ''}` : 'No se pudo publicar'); }).catch((err) => { b.disabled = false; b.textContent = 'Publicar'; toast(`No se pudo publicar: ${err.message}`); }); } else if (a === 'process-due') { b.disabled = true; processDueRuns().then((r) => { refreshHistory(); toast(r.advanced ? `${plural(r.advanced, 'inscripción avanzada', 'inscripciones avanzadas')}` : 'No hay pasos vencidos'); }).catch((err) => { b.disabled = false; toast(`No se pudieron procesar: ${err.message}`); }); } else if (a === 'cancel-run') { const r = cancelRun(b.dataset.run); refreshHistory(); toast(r ? `Inscripción de ${r.recordName} cancelada` : 'La inscripción ya había terminado'); } else if (a === 'save-details') { state.wf.name = $('wfe-d-name').value.trim() || state.wf.name; state.wf.description = $('wfe-d-desc').value; state.wf.folder = $('wfe-d-folder').value.trim(); commit(); closeModal(); render(); toast('Detalles guardados'); } else if (a === 'confirm-delete') { deleteWorkflows([state.wf.id]); closeModal(); toast('Workflow eliminado'); location.href = '../'; }
+  else if (a === 'confirm-publish') { flush(); b.disabled = true; b.textContent = 'Publicando…'; publishWorkflow(state.wf.id).then((r) => { state.wf = workflowById(state.wf.id); state.lastSnapshot = snapshot(); closeModal(); render(); toast(r && r.scheduled ? `Workflow publicado · ${scheduleText(state.wf.trigger.schedule).toLowerCase()}` : r ? `Workflow publicado · ${plural(r.enrolled, 'registro inscrito', 'registros inscritos')}${r.capped ? ` de ${r.matched}` : ''}` : 'No se pudo publicar'); }).catch((err) => { b.disabled = false; b.textContent = 'Publicar'; toast(`No se pudo publicar: ${err.message}`); }); } else if (a === 'process-due') { b.disabled = true; processDueRuns().then((r) => { refreshHistory(); toast(r.advanced ? `${plural(r.advanced, 'inscripción avanzada', 'inscripciones avanzadas')}` : 'No hay pasos vencidos'); }).catch((err) => { b.disabled = false; toast(`No se pudieron procesar: ${err.message}`); }); } else if (a === 'cancel-run') { const r = cancelRun(b.dataset.run); refreshHistory(); toast(r ? `Inscripción de ${r.recordName} cancelada` : 'La inscripción ya había terminado'); } else if (a === 'save-details') { state.wf.name = $('wfe-d-name').value.trim() || state.wf.name; state.wf.description = $('wfe-d-desc').value; state.wf.folder = $('wfe-d-folder').value.trim(); commit(); closeModal(); render(); toast('Detalles guardados'); } else if (a === 'confirm-delete') { deleteWorkflows([state.wf.id]); closeModal(); toast('Workflow eliminado'); location.href = '../'; }
 }
 
 // ---------- mutations ----------
@@ -298,8 +342,11 @@ const findGroups = (scope) => { if (scope === 'trigger') return state.wf.trigger
 const findCond = (scope, cid) => { const groups = findGroups(scope) || []; for (const g of groups) { const c = (g.conditions || []).find((x) => x.id === cid); if (c) return { g, c }; } return null; };
 // Lo que se elige en «Desencadenantes»: inscripción manual (sin condiciones) o criterios de filtro, con una primera
 // condición sobre la propiedad elegida.
-function chooseTrigger(kind, property = '') {
-  state.triggerQ = '';
+function setObjectType(type) { if (type && type !== state.wf.objectType) { state.wf.objectType = type; state.wf.trigger.groups = []; } }
+function chooseTrigger(kind, property = '', objectType = '') {
+  state.triggerQ = ''; state.triggerObj = ''; state.triggerStep = null;
+  setObjectType(objectType);
+  state.wf.trigger.pending = false; state.wf.trigger.schedule = null;
   if (kind === 'manual') {
     state.wf.trigger.groups = []; state.wf.trigger.manual = true;
     state.panel = null; state.selected = null; commit(); render();
@@ -312,9 +359,19 @@ function chooseTrigger(kind, property = '') {
   state.selected = { kind: 'trigger' }; state.panel = 'config'; state.adding = null;
   commit(); render();
 }
+// «Guardar» del segundo paso: el tipo de objeto y, en la programación, cuándo; luego los criterios.
+function saveTriggerStep() {
+  const st = state.triggerStep;
+  if (st.kind === 'schedule' && st.sched.freq === 'once' && !st.sched.date) { toast('Elige la fecha de la programación.'); return; }
+  if (st.kind !== 'schedule') { chooseTrigger(st.kind, '', st.objectType); return; }
+  chooseTrigger('filter', '', st.objectType);
+  state.wf.trigger.schedule = { freq: st.sched.freq, date: st.sched.date, weekday: Number(st.sched.weekday), monthday: Number(st.sched.monthday) || 1, time: st.sched.time || '09:00' };
+  commit(); render();
+  toast(`En una programación: ${scheduleText(state.wf.trigger.schedule).toLowerCase()}`);
+}
 // Un clic en la tarjeta de un desencadenante sin elegir (sin condiciones ni inscripción manual) abre «Desencadenantes»;
 // «Detalles» siempre abre sus detalles.
-const triggerPanel = () => (!state.wf.trigger.groups.length && !state.wf.trigger.manual ? 'triggers' : 'config');
+const triggerPanel = () => { const t = state.wf.trigger; return t.pending || (!t.groups.length && !t.manual && !t.schedule) ? 'triggers' : 'config'; };
 function openCatalog(parentId, branch, index) { state.adding = { parentId: parentId || null, branch: branch || '', index: Number(index) || 0 }; state.panel = 'catalog'; state.catalogQ = ''; state.selected = null; render(); const q = $('wfe-catq'); if (q) q.focus(); }
 function addFromCatalog(type) {
   const at = state.adding || { parentId: null, branch: '', index: childrenOf(state.wf.actions, null, '').length };
@@ -355,15 +412,24 @@ root.addEventListener('click', (e) => {
   const tokenFor = e.target.closest('[data-token-for]');
   if (tokenFor) { const key = tokenFor.dataset.tokenFor; openTokenPicker({ anchor: tokenFor, objects: TOKEN_OBJECTS, onPick: ({ marker }) => { const ta = root.querySelector(`[data-cfg="${key}"]`); if (ta) { ta.value = `${ta.value}${ta.value && !ta.value.endsWith(' ') ? ' ' : ''}${marker}`; ta.dispatchEvent(new (root.ownerDocument.defaultView.Event)('input', { bubbles: true })); } } }); return; }
   const trig = e.target.closest('[data-trigger]');
-  if (trig) { chooseTrigger(trig.dataset.trigger); return; }
+  if (trig) {
+    const kind = trig.dataset.trigger;
+    if (trig.classList.contains('wft__skip')) { chooseTrigger('filter'); return; }
+    state.triggerStep = { kind, objectType: state.wf.objectType, sched: { freq: 'daily', date: todayIso(), weekday: 1, monthday: 1, time: '09:00' } };
+    renderPanel(); return;
+  }
   const tprop = e.target.closest('[data-trigger-prop]');
-  if (tprop) { chooseTrigger('filter', tprop.dataset.triggerProp); return; }
+  if (tprop) { chooseTrigger('filter', tprop.dataset.triggerProp, tprop.dataset.triggerObj); return; }
+  const objPick = e.target.closest('[data-trigger-objpick]');
+  if (objPick) { state.triggerObj = objPick.dataset.triggerObjpick; renderPanel(); return; }
+  if (e.target.closest('[data-trigger-back]')) { state.triggerStep = null; renderPanel(); return; }
+  if (e.target.closest('[data-trigger-save]')) { saveTriggerStep(); return; }
   const node = e.target.closest('[data-node]');
   const we = e.target.closest('[data-we]');
   if (!we) { if (node && !e.target.closest('button, input, select, textarea, a')) { state.selected = node.dataset.node === 'trigger' ? { kind: 'trigger' } : { kind: 'action', id: node.dataset.node }; state.panel = node.dataset.node === 'trigger' ? triggerPanel() : 'config'; state.adding = null; render(); } return; }
   const a = we.dataset.we;
   closeMenus();
-  if (a === 'rename') { state.editingName = true; render(); } else if (a === 'save') { flush(); toast('Workflow guardado'); render(); } else if (a === 'select-trigger') { state.selected = { kind: 'trigger' }; state.panel = 'config'; state.adding = null; render(); } else if (a === 'panel-close') { state.panel = null; state.adding = null; state.selected = null; render(); } else if (a === 'trigger-clear') { state.wf.trigger.groups = []; commit(); render(); } else if (a === 'reenroll') { state.wf.trigger.reenroll = !state.wf.trigger.reenroll; commit(); render(); } else if (a === 'undo') undo();
+  if (a === 'rename') { state.editingName = true; render(); } else if (a === 'save') { flush(); toast('Workflow guardado'); render(); } else if (a === 'select-trigger') { state.selected = { kind: 'trigger' }; state.panel = 'config'; state.adding = null; render(); } else if (a === 'panel-close') { state.panel = null; state.adding = null; state.selected = null; render(); } else if (a === 'trigger-clear') { state.wf.trigger.groups = []; state.wf.trigger.manual = false; state.wf.trigger.schedule = null; commit(); render(); } else if (a === 'reenroll') { state.wf.trigger.reenroll = !state.wf.trigger.reenroll; commit(); render(); } else if (a === 'undo') undo();
   else if (a === 'redo') redo();
   else if (a === 'delete-selected') { if (state.selected && state.selected.kind === 'action') { state.wf.actions = removeAction(state.wf.actions, state.selected.id); state.selected = null; state.panel = null; commit(); render(); } } else if (a === 'zoom-in') { state.zoom = Math.min(150, state.zoom + 10); render(); } else if (a === 'zoom-out') { state.zoom = Math.max(50, state.zoom - 10); render(); } else if (a === 'zoom-reset') { state.zoom = 100; render(); } else if (a === 'minimap') { state.minimap = !state.minimap; render(); } else if (a === 'test') openTest();
   else if (a === 'history' || a === 'runs') openHistory();
@@ -389,6 +455,15 @@ root.addEventListener('input', (e) => {
 root.addEventListener('change', (e) => {
   const t = e.target;
   if (t.id === 'wfe-publish') { if (t.checked) { t.checked = false; openPublish(); } else { unpublish(state.wf.id); state.wf.status = 'off'; state.lastSnapshot = snapshot(); render(); toast('Workflow desactivado'); } return; }
+  if (t.id === 'wft-object') { state.triggerStep.objectType = t.value; renderPanel(); return; }
+  if (t.dataset.sched) {
+    const sc = t.dataset.schedScope === 'step' ? state.triggerStep.sched : state.wf.trigger.schedule;
+    if (!sc) return;
+    sc[t.dataset.sched] = ['weekday', 'monthday'].includes(t.dataset.sched) ? Number(t.value) : t.value;
+    if (t.dataset.sched === 'freq') { if (sc.freq === 'once' && !sc.date) sc.date = todayIso(); renderPanel(); }
+    if (t.dataset.schedScope === 'wf') { commit(); renderCanvas(); }
+    return;
+  }
   if (t.id === 'wfe-object') { state.wf.objectType = t.value; state.wf.trigger.groups = []; commit(); render(); return; }
   if (t.id === 'wfe-reenroll') { state.wf.trigger.reenroll = t.checked; commit(); renderCanvas(); return; }
   if (t.dataset.cfg) { const form = t.closest('[data-action-form]'); const a = state.wf.actions.find((x) => x.id === form.dataset.actionForm); if (a) { a.config[t.dataset.cfg] = t.type === 'number' ? Number(t.value) : t.value; if (['property', 'toObject', 'from'].includes(t.dataset.cfg)) { if (t.dataset.cfg === 'property') a.config.value = ''; renderPanel(); } commit(); renderCanvas(); } return; }
@@ -404,7 +479,12 @@ root.addEventListener('keydown', (e) => {
 root.addEventListener('focusout', (e) => { if (e.target.id === 'wfe-name' && state.editingName) { state.wf.name = e.target.value.trim() || state.wf.name; state.editingName = false; commit(); render(); } });
 
 // ---------- boot ----------
-const initial = workflowById(params.get('id'));
+// «Desde cero» (menú «Crear workflow»): crea el borrador aquí mismo y empieza por «Desencadenantes», como HubSpot.
+let initial = workflowById(params.get('id'));
+if (!params.get('id') && params.get('nuevo') === '1') {
+  initial = createWorkflow({ name: `Workflow sin título ${new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })}`, objectType: 'contacts', trigger: { groups: [], reenroll: false, pending: true } });
+  if (initial) history.replaceState(null, '', `?id=${encodeURIComponent(initial.id)}`);
+}
 if (!initial) {
   root.innerHTML = '<div class="wfe"><header class="wfe__bar"><a class="wfe__back" href="../"><span aria-hidden="true">‹</span> Volver a workflows</a><div class="wfe__name"><h1>Workflow no encontrado</h1></div></header><p class="tpls__empty">Ese workflow ya no existe. Vuelve a la lista para crear uno nuevo.</p></div>';
 } else {
@@ -413,6 +493,6 @@ if (!initial) {
   state.wf.trigger.groups = state.wf.trigger.groups || [];
   state.lastSnapshot = snapshot();
   // Un workflow recién creado desde cero empieza por «Desencadenantes», como en HubSpot.
-  if (params.get('nuevo') === '1' && triggerPanel() === 'triggers') { state.panel = 'triggers'; state.selected = { kind: 'trigger' }; history.replaceState(null, '', `?id=${encodeURIComponent(initial.id)}`); }
+  if (state.wf.trigger.pending || (params.get('nuevo') === '1' && triggerPanel() === 'triggers')) { state.panel = 'triggers'; state.selected = { kind: 'trigger' }; history.replaceState(null, '', `?id=${encodeURIComponent(initial.id)}`); }
   render();
 }
