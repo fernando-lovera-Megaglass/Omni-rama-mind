@@ -1,5 +1,22 @@
 # Progreso — Omni CRM
 
+## 2026-12-18 · Correo de marketing: «Estado» como HubSpot (hecho por Orlando Genaro Flores)
+
+- Capturas del usuario de la pestaña «Estado» de HubSpot. En Omni la referencia es el propio historial (decisión del usuario), no el «Punto de referencia de HubSpot».
+- `src/marketing-email.js` (`renderHealth`):
+  - Encabezado «Monitoriza el estado de tu correo». «Comparar con:» ofrece tu promedio de los 12 meses anteriores o el periodo anterior de la misma duración. Filtros de tipo de correo y periodo.
+  - «Tu calificación» (0–100, con medidor):
+    - 50 significa igual que la referencia. Cada métrica pesa lo mismo; en rebotes y bajas, menos es mejor.
+    - Etiquetas: Buena (55 o más), Estable (45–54), Necesita atención (menos de 45).
+  - Tarjetas de aperturas, clickthroughs, rebotes, cancelaciones de suscripción y correos enviados, cada una con su cambio frente a la referencia.
+  - Bloque con menú «Resumen / Métricas»: gráfica de 12 meses (la calificación, o la métrica con su referencia en línea discontinua) y tabla mensual con «Anterior / Siguiente».
+  - «Recomendaciones para ti»: reglas sobre rebotes, bajas, aperturas y clics; si no aplica ninguna, «No hay recomendaciones hoy».
+  - «Correos con alto y bajo rendimiento» y «Segmentos de contactos con rendimiento alto y bajo»: tasa de apertura al menos un 20 % por encima o por debajo de la referencia.
+  - Guía «¿Deseas construir la mejor reputación para el correo?», con buenas prácticas.
+  - `lineChart()` ahora es genérica y la usan Analizar y Estado.
+- No hay «Informes de spam» porque Omni no los registra, y «Rebotes» incluye todos los rebotes porque Omni no separa los duros.
+- Pruebas: `scripts/smoke-marketing-email.mjs` actualizada; también pasan empty-states, filter-chips y marketing-subscriptions. Sin errores en consola ni desbordes a 1440 y 1280 px. Evidencia: `docs/evidencia/reglas-manuales/despues-correo-estado-1440.png` y `-1280.png`.
+
 ## 2026-12-18 · Correo de marketing: «Analizar» como HubSpot y «Crear correo» en panel lateral (hecho por Orlando Genaro Flores)
 
 - Capturas del usuario: en HubSpot «Crear correo» es un panel lateral con tarjetas, y «Analizar» tiene tipo y periodo, tarjetas de interacción y entrega con su cambio, motivos de baja, rendimiento en el tiempo y panel de desempeño.

@@ -23946,3 +23946,233 @@ button.mk-method strong {
   text-align: center;
   font-size: var(--fs-sm);
 }
+
+/* Correo de marketing › Estado, como HubSpot (capturas del usuario, 18-dic-2026). Hecho por: Orlando Genaro Flores. */
+.mk-hl__intro {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-8);
+  text-align: center;
+  padding: var(--sp-16) var(--sp-32) 0;
+}
+
+.mk-hl__intro p {
+  max-width: 720px;
+  margin: 0;
+}
+
+.mk-hl__cmp {
+  display: flex;
+  gap: var(--sp-16);
+  text-align: left;
+}
+
+.mk-hl__summary {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) 3fr;
+}
+
+.mk-hl__score {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--sp-8);
+  padding-right: var(--sp-16);
+  border-right: 1px solid var(--c-border);
+  text-align: center;
+}
+
+.mk-hl__track,
+.mk-hl__fill {
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+.mk-hl__track {
+  stroke: var(--c-border);
+}
+
+.mk-hl__fill {
+  stroke: var(--c-link);
+}
+
+.mk-hl__tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-16);
+  padding-left: var(--sp-16);
+}
+
+.mk-hl__tile {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: var(--sp-4);
+  text-align: center;
+}
+
+.mk-hl__ref {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-4);
+  width: 100%;
+  padding: var(--sp-8);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
+}
+
+.mk-hl__detail {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) 5fr;
+  padding: 0;
+}
+
+.mk-hl__nav {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-4);
+  padding: var(--sp-16) 0;
+  border-right: 1px solid var(--c-border);
+}
+
+.mk-hl__nav h4 {
+  margin: var(--sp-8) var(--sp-16) 0;
+}
+
+.mk-hl__nav-item {
+  border: 0;
+  border-left: 2px solid transparent;
+  background: transparent;
+  color: var(--c-text);
+  padding: var(--sp-8) var(--sp-16);
+  text-align: left;
+}
+
+.mk-hl__nav-item:hover,
+.mk-hl__nav-item.is-active {
+  background: var(--c-head);
+}
+
+.mk-hl__nav-item.is-active {
+  border-left-color: var(--c-dark);
+  font-weight: 600;
+}
+
+.mk-hl__main {
+  display: grid;
+  gap: var(--sp-16);
+  min-width: 0;
+  padding: var(--sp-16) var(--sp-20);
+}
+
+.mk-hl__pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--sp-16);
+}
+
+.mk-hl__pager .link-btn:disabled {
+  color: var(--c-muted);
+  cursor: default;
+}
+
+.mk-hl__recs .card__title {
+  text-align: center;
+}
+
+.mk-hl__carousel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-16);
+}
+
+.mk-hl__rec {
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-8);
+  padding: var(--sp-16) var(--sp-20);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+}
+
+.mk-hl__rec p {
+  margin: 0;
+}
+
+.mk-hl__rec .estate__art {
+  justify-self: center;
+}
+
+.mk-hl__split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: var(--sp-16);
+}
+
+.mk-hl__split > div {
+  padding: 0 var(--sp-16);
+}
+
+.mk-hl__split > div + div {
+  border-left: 1px solid var(--c-border);
+}
+
+.mk-hl__split h4 {
+  margin: 0 0 var(--sp-8);
+}
+
+.mk-hl__empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-8);
+  padding: var(--sp-16) 0;
+  text-align: center;
+}
+
+.mk-hl__empty p {
+  margin: 0;
+}
+
+.mk-hl__list {
+  display: grid;
+  gap: var(--sp-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mk-hl__list li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-8);
+}
+
+.mk-hl__guide {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-24);
+}
+
+.mk-hl__guide p {
+  max-width: 560px;
+}
+
+.mk-hl__guide-list {
+  display: grid;
+  gap: var(--sp-10);
+  margin: 0;
+  padding-left: var(--sp-20);
+}
+
+.mk-hl__guide-list li > * {
+  display: block;
+}
+
+.mk-hl__table {
+  min-width: 0;
+}

@@ -9,6 +9,13 @@
 //   by:    quién lo hizo
 export const UPDATES = [
   {
+    id: '2026-12-18-correo-estado',
+    date: '2026-12-18',
+    title: 'Correo de marketing: «Estado» como HubSpot',
+    text: '«Estado» muestra tu calificación de 0 a 100 con un medidor y la compara con tu propio historial: el promedio de los 12 meses anteriores o el periodo anterior. Incluye aperturas, clickthroughs, rebotes, cancelaciones y correos enviados; la calificación y cada métrica mes a mes, con gráfica y tabla; recomendaciones; correos y segmentos con alto y bajo rendimiento, y una guía de buenas prácticas.',
+    by: 'Orlando Genaro Flores',
+  },
+  {
     id: '2026-12-18-correo-analizar',
     date: '2026-12-18',
     title: 'Correo de marketing: «Analizar» como HubSpot y «Crear correo» en panel lateral',
