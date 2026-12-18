@@ -1,5 +1,13 @@
 # Progreso — Omni CRM
 
+## 2026-12-18 · Suites de analíticas con su pantalla (hecho por Orlando Genaro Flores)
+
+- Captura del usuario: en HubSpot, al dar clic en «Ventas» se abre «Suite de analíticas de ventas» y el menú se divide en «Actividades y leads», «Negocios» y «Previsiones y ventas»; en Omni solo salía la lista de informes.
+- `src/report-catalog.js`: `SUITES` (título, descripción, grupos y preguntas de cada suite) y `suiteCards`. Un informe puede estar en más de una suite, como en HubSpot.
+- `src/reports-list.js`: un clic en la suite la abre (`#suite-ventas`, etc.): el menú muestra sus grupos y la pantalla muestra «Respuestas rápidas» (3, con «Ver todo»), «Lo más visto» (solo informes con visitas) e «Informes preparados» por grupo. Otro clic la cierra.
+- **No incluido:** «Sugeridos para ti (Beta)» de HubSpot sugiere con IA; Omni muestra en su lugar lo más visto. Las respuestas rápidas abren el informe que responde la pregunta, con el periodo que tenga elegido.
+- Verificado en el navegador a 1440, 1280 y 960 px y en tema oscuro, sin errores en consola; prueba `scripts/smoke-mis-informes.mjs` ampliada. Evidencia: `docs/evidencia/reglas-manuales/despues-suite-ventas-1440.png` y `-1280.png`.
+
 ## 2026-12-18 · «Mis informes» con ventana angosta (hecho por Orlando Genaro Flores)
 
 - Captura del usuario: con el navegador a media pantalla (la tabla con unos 600 px), las columnas fijas dejaban «Nombre» en 0 px; el nombre salía letra por letra y el encabezado se encimaba.

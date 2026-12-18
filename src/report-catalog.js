@@ -32,6 +32,42 @@ export const CARDS = {
   'equipo:7': { name: 'Actividad del equipo', area: 'ventas', kind: 'table', text: 'Lo más reciente: notas, llamadas, correos, reuniones y mensajes.' },
   'equipo:8': { name: 'Número de cotizaciones creadas', area: 'ventas', kind: 'rows', text: 'Negocios creados con Folio Easy Glass, por propietario.' },
 };
+// ---------- suites de analíticas ----------
+// Al abrir una suite en «Examinar», el menú se divide en grupos y la pantalla muestra «Suite de analíticas de …»
+// con respuestas rápidas, lo más visto (solo informes con visitas) y los informes preparados por grupo (captura del usuario, 18-dic-2026).
+// Un informe puede estar en más de una suite, como en HubSpot. Cada pregunta abre un informe que Omni ya calcula.
+export const SUITES = {
+  marketing: {
+    title: 'Suite de analíticas de marketing', text: 'Informes de marketing predefinidos con los contactos, leads y empresas que entran al CRM.',
+    groups: [['Contactos y leads', ['marketing:0', 'marketing:1', 'marketing:2', 'ventas:2']], ['Empresas', ['marketing:3']]],
+    questions: [['¿Cuántos contactos se han creado?', 'marketing:0'], ['¿De dónde llegan los leads?', 'marketing:1'], ['¿En qué etapa del ciclo de vida están los contactos?', 'marketing:2'], ['¿Qué sectores tienen más empresas?', 'marketing:3']],
+  },
+  ventas: {
+    title: 'Suite de analíticas de ventas', text: 'Informes de ventas predefinidos con la actividad del equipo, los negocios y la previsión.',
+    groups: [
+      ['Actividades y leads', ['ventas:4', 'equipo:4', 'equipo:5', 'equipo:6', 'equipo:7', 'ventas:2']],
+      ['Negocios', ['ventas:1', 'ventas:5', 'ventas:3', 'equipo:8']],
+      ['Previsiones y ventas', ['equipo:2', 'equipo:3', 'equipo:1', 'equipo:0']],
+    ],
+    questions: [
+      ['¿Cuántos negocios se han creado?', 'ventas:1'], ['¿Cuál es el pronóstico de los negocios abiertos?', 'equipo:2'], ['¿Qué vendedor cerró más?', 'equipo:1'],
+      ['¿Cuántas llamadas hizo cada vendedor?', 'equipo:4'], ['¿En qué etapa están los negocios abiertos?', 'ventas:5'], ['¿Cuántas cotizaciones creó cada vendedor?', 'equipo:8'],
+      ['¿Qué tareas están pendientes?', 'equipo:6'], ['¿Vamos arriba o abajo de la meta?', 'equipo:0'],
+    ],
+  },
+  servicio: {
+    title: 'Suite de analíticas de servicio al cliente', text: 'Informes de servicio predefinidos con los tickets y las tareas del equipo.',
+    groups: [['Tickets', ['servicio:0', 'servicio:1', 'servicio:2']], ['Tareas', ['servicio:3', 'equipo:6']]],
+    questions: [['¿Cuántos tickets se han creado?', 'servicio:0'], ['¿Cuántos tickets siguen abiertos?', 'servicio:1'], ['¿Cuántos tickets son de prioridad alta?', 'servicio:2']],
+  },
+  ingresos: {
+    title: 'Suite de analíticas de ingresos', text: 'Informes de ingresos predefinidos con lo cerrado, la meta y la previsión.',
+    groups: [['Ingresos cerrados', ['ventas:0', 'equipo:0', 'equipo:1']], ['Previsión y cuotas', ['equipo:2', 'equipo:3']]],
+    questions: [['¿Cuánto se ha cerrado?', 'ventas:0'], ['¿Vamos arriba o abajo de la meta?', 'equipo:0'], ['¿Quién va cumpliendo su cuota?', 'equipo:3'], ['¿Cuánto se espera cerrar?', 'equipo:2']],
+  },
+};
+export const suiteCards = (suite) => [...new Set(SUITES[suite].groups.flatMap(([, keys]) => keys))];
+
 const range = (template) => Object.keys(CARDS).filter((k) => k.startsWith(`${template}:`));
 
 // ---------- plantillas de panel ----------
