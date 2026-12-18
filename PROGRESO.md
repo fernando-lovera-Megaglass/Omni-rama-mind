@@ -1,5 +1,33 @@
 # Progreso — Omni CRM
 
+## 2026-12-18 · Correo de marketing: «Analizar» como HubSpot y «Crear correo» en panel lateral (hecho por Orlando Genaro Flores)
+
+- Capturas del usuario: en HubSpot «Crear correo» es un panel lateral con tarjetas, y «Analizar» tiene tipo y periodo, tarjetas de interacción y entrega con su cambio, motivos de baja, rendimiento en el tiempo y panel de desempeño.
+- `src/marketing-email.js`:
+  - «Crear correo» usa `openDrawer` (panel lateral) con tres tarjetas ilustradas (Normal, Automatizado, Blog); elegir una lleva a las plantillas.
+  - «Analizar» (`renderAnalyze`): tipo de correo y periodo (por defecto los últimos 30 días). «Interacción de destinatarios» muestra enviados, tasa de apertura, tasa de clics y clickthrough; «Entrega» muestra tasa de entrega, tasa de rebote y tasa de cancelación de suscripción. Ambas comparan con el periodo anterior de la misma duración (▲/▼ % del valor anterior).
+  - «Motivos de cancelación de la suscripción» usa las bajas de los contactos (`marketingOptOutAt` y `marketingOptOutReason`) en una dona.
+  - «Rendimiento a lo largo del tiempo»: dos tasas a elegir, en un solo eje de %, por día, semana o mes; guía y valores al pasar el cursor.
+  - «Panel de desempeño»: tabla de correos enviados con buscador.
+  - «Exportar gráficos» descarga un CSV; «Cómo se calcula el cambio de porcentaje» abre una explicación.
+- Colores: la paleta de Omni (`COLORS` de `src/data.js`), comprobada con el validador de paletas: separación para daltonismo correcta. El verde de la marca queda por debajo del mínimo de croma, así que la segunda línea es discontinua y hay leyenda.
+- `src/empty-state.js`: `emptyArtSvg(kind, glyphSvg)` acepta otro icono (para las tarjetas).
+- No hay «Rendimiento por tipo de dispositivo», «Tasa de respuesta» ni «Informes de spam»: Omni no los registra.
+- Pruebas: `scripts/smoke-marketing-email.mjs` actualizada (panel lateral; Analizar: tarjetas, periodo, comparación, tipo, granularidad, métricas, buscador, motivos de baja, explicación), en verde; empty-states, filter-chips y marketing-subscriptions en verde. Sin errores en consola. Evidencia: `docs/evidencia/reglas-manuales/despues-crear-correo-1440.png`, `despues-correo-analizar-1440.png` y `-1280.png`.
+
+## 2026-12-18 · Correo de marketing con la estructura de HubSpot (hecho por Orlando Genaro Flores)
+
+- Captura del usuario: «Correo de marketing» no se parecía a HubSpot. El usuario eligió las cuatro partes: encabezado, pestañas Plantillas y Estado, vistas como pestañas y tabla como HubSpot (con el estilo de Omni).
+- `src/marketing-email.js`:
+  - Encabezado con «N correos de marketing» y el menú «Herramientas de correo» (Tipos de suscripción, Plantillas guardadas, Estado del envío).
+  - Pestañas Administrar · Plantillas (la galería de plantillas; `templatesBody()` se comparte con «Crear correo») · Analizar · Estado (estado del envío, tasa de entrega, rebotes, tasa de rebote y tabla de entrega por correo).
+  - Vistas como pestañas con las clases de Contactos (`views__*`): las cinco estándar, vistas propias guardadas en `crm:marketing-email:views` (localStorage), «+ Agregar vista (n/50)», «Todas las vistas», cerrar pestaña, «Guardar vista» o «Guardar como vista nueva» y «Restablecer» cuando cambian los filtros, y el botón «Carpetas».
+  - Filtro «Tipo de correo», «+ Agregar filtro rápido» (Carpeta, Actualizado por) y «Filtros avanzados» (tipo, carpeta, actualizado por, actualizado desde).
+  - Buscador con «Acciones» en lote (archivar, desarchivar, exportar CSV, eliminar), casillas y casilla de página, punto de color por estado y paginación (`pagination.js`).
+- `src/app.css`: bloque `.mk-*` nuevo con tokens existentes.
+- Pruebas: `scripts/smoke-marketing-email.mjs` actualizada y ampliada (vistas, carpetas, filtros, acciones en lote, Plantillas, Estado), en verde; filter-chips, marketing-process, marketing-subscriptions y empty-states en verde. Sin errores en consola. Evidencia: `docs/evidencia/reglas-manuales/despues-correo-marketing-1280.png` y `despues-correo-marketing-estado-1440.png`.
+- La captura base de Correo de marketing cambiará: hay que actualizarla cuando el usuario apruebe el cambio.
+
 ## 2026-12-18 · «Crear vista» quedaba detrás de «Todas las vistas» (hecho por Orlando Genaro Flores)
 
 - Captura del usuario: en Contactos › Todas las vistas, «Crear vista» abría su panel detrás de esa ventana.

@@ -40,24 +40,31 @@ await import(resolve(here, '../src/marketing-email.js'));
 const counts = M.countsByEstado();
 log('seed:', M.emails().length, '| counts:', JSON.stringify(counts), '| nav:', [...document.querySelectorAll('#sidenav .sidenav__sub')].find((a) => text(a).startsWith('Correo'))?.getAttribute('href'));
 if (M.emails().length !== 6 || counts.enviado !== 3 || counts.borrador !== 1 || counts.programado !== 1 || counts.archivado !== 1) fail('seeded e-mails');
-const tabs = [...document.querySelectorAll('.mk-estado')].map(text);
+// Como HubSpot (18-dic-2026): «N correos de marketing», «Herramientas de correo», cuatro pestañas y las vistas como pestañas.
+if (text(document.querySelector('.mk-count')) !== '6 correos de marketing' || !document.querySelector('.page-head a[href="../preferences/"]')) fail('header: count and «Herramientas de correo»');
+if ([...document.querySelectorAll('.mk-tab')].map(text).join('|') !== 'Administrar|Plantillas|Analizar|Estado') fail('page tabs');
+const tabs = [...document.querySelectorAll('.mk-vtab')].map(text);
 log('tabs:', tabs.join(' | '));
-if (tabs.join('|') !== 'Todos 6|Borradores 1|Programado 1|Enviados 3|Archivados 1') fail('status tabs with counts');
+if (tabs.join('|') !== 'Todos|Borradores|Programado|Enviados|Archivados' || !document.querySelector('.views__add') || !document.querySelector('[data-mk="all-views"]') || !document.querySelector('[data-mk="folders"]')) fail('view tabs, «Agregar vista», «Todas las vistas», «Carpetas»');
 const heads = [...document.querySelectorAll('.mk-table thead th')].map(text).filter(Boolean).map((t) => t.replace(/\s[⇅↑↓]$/, ''));
 log('columns:', heads.join(' | '));
+if (!document.querySelector('#mk-pickall') || rows().some((r) => !r.querySelector('[data-pick]') || !r.querySelector('.mk-dot'))) fail('checkboxes and the status dot');
 if (heads.join('|') !== 'Nombre del correo|Entregado|Tasa de apertura|Tasa de clics|Última actualización|Última actualización por|Fecha de publicación/envío') fail('columns');
 click(document.querySelector('[data-estado="enviado"]'));
 const sentRow = rows().find((r) => /Boletín de noviembre/.test(text(r)));
-log('Enviados rows:', rows().length, '| boletín row:', [...sentRow.querySelectorAll('td')].slice(1, 4).map(text).join(' / '));
-if (rows().length !== 3 || text(sentRow.querySelectorAll('td')[1]) !== '407' || text(sentRow.querySelectorAll('td')[2]) !== '27,5 %' || text(sentRow.querySelectorAll('td')[3]) !== '2,2 %') fail('sent rows and rates');
+log('Enviados rows:', rows().length, '| boletín row:', [...sentRow.querySelectorAll('td')].slice(2, 5).map(text).join(' / '));
+if (rows().length !== 3 || text(sentRow.querySelectorAll('td')[2]) !== '407' || text(sentRow.querySelectorAll('td')[3]) !== '27,5 %' || text(sentRow.querySelectorAll('td')[4]) !== '2,2 %') fail('sent rows and rates');
 const actions = [...sentRow.querySelectorAll('.mk-rowactions button, .mk-rowactions .menu__item')].map(text);
 log('row actions:', actions.join(' | '));
 if (!actions.includes('Editar') || !actions.includes('Clonar') || !actions.includes('Archivar') || !actions.includes('Eliminar') || !actions.includes('Exportar')) fail('row actions');
 click(document.querySelector('[data-estado="all"]'));
-// the three filters are chips with a menu (filter-chip), like Llamadas: no native <select> in the toolbar
+// «Tipo de correo» siempre; «Carpeta» y «Actualizado por» se agregan como filtros rápidos. Son chips (filter-chip), sin <select>.
+if ([...document.querySelectorAll('.mk-toolbar filter-chip')].map((c) => c.id).join(',') !== 'mk-tipo') fail('only «Tipo de correo» at first');
+click(document.querySelector('[data-quick="folder"]'));
+click(document.querySelector('[data-quick="by"]'));
 const chipIds = [...document.querySelectorAll('.mk-toolbar filter-chip')].map((c) => c.id);
 log('toolbar filters:', chipIds.join(','), '| chip labels:', [...document.querySelectorAll('.mk-toolbar .qchip')].map(text).join(' | '));
-if (document.querySelector('.mk-toolbar select') || chipIds.join(',') !== 'mk-folder,mk-tipo,mk-by') fail('toolbar must use three filter-chip controls, no <select>');
+if (document.querySelector('.mk-toolbar select') || chipIds.join(',') !== 'mk-tipo,mk-folder,mk-by') fail('toolbar must use three filter-chip controls, no <select>');
 if (document.querySelectorAll('.mk-toolbar .qchip.is-set').length || !document.querySelector('#mk-folder .menu__panel') || !document.querySelector('#mk-by [data-value=""] .owner__name')) fail('chips start unset, have a menu panel and the people chip shows owners');
 click($('mk-tipo').querySelector('.qchip'));
 if (!$('mk-tipo').classList.contains('is-open') || $('mk-tipo').querySelector('.qchip').getAttribute('aria-expanded') !== 'true') fail('chip opens its menu');
@@ -65,12 +72,51 @@ click($('mk-tipo').querySelector('[data-value="automatizado"]'));
 const folderValues = [...$('mk-folder').querySelectorAll('[data-value]')].map((o) => o.dataset.value).filter(Boolean);
 log('tipo filter:', rows().length, '| chip:', text($('mk-tipo').querySelector('.qchip')), '| folder options:', folderValues.join(','));
 if (rows().length !== 1 || !folderValues.includes('Boletines')) fail('type and folder filters');
-if (!$('mk-tipo').querySelector('.qchip.is-set') || !/^Tipo: Automatizado/.test(text($('mk-tipo').querySelector('.qchip'))) || $('mk-tipo').classList.contains('is-open')) fail('the chip shows the active value with is-set and closes after picking');
+if (!$('mk-tipo').querySelector('.qchip.is-set') || !/^Tipo de correo: Automatizado/.test(text($('mk-tipo').querySelector('.qchip'))) || $('mk-tipo').classList.contains('is-open')) fail('the chip shows the active value with is-set and closes after picking');
 change($('mk-folder'), 'Boletines');
 if (!/^Carpeta: Boletines/.test(text($('mk-folder').querySelector('.qchip'))) || rows().length > 1 || !document.querySelector('[data-mk="clear-filters"]')) fail('folder chip filters and shows «Carpeta: Boletines»');
 change($('mk-folder'), '');
 change($('mk-tipo'), '');
 if (document.querySelectorAll('.mk-toolbar .qchip.is-set').length) fail('cleared chips drop is-set');
+// Vistas: guardar los filtros como vista nueva, «Todas las vistas», cerrar la pestaña; «Carpetas» y «Filtros avanzados».
+change($('mk-folder'), 'Boletines');
+click(document.querySelector('.mk-toolbar__end [data-mk="view-create"]'));
+$('mk-view-name').value = 'Boletines';
+click(document.querySelector('[data-mk="view-create-save"]'));
+if (text(document.querySelector('.views__tabwrap.is-active .views__tab')) !== 'Boletines' || rows().length !== 2 || !new URLSearchParams(location.search).get('vista')) fail('save the filters as a new view');
+click(document.querySelector('[data-estado="all"]'));
+if (rows().length !== 6) fail('«Todos» drops the view filters');
+click(document.querySelector('[data-mk="all-views"]'));
+if ([...document.querySelectorAll('#mk-modal tbody tr')].length !== 6) fail('«Todas las vistas» lists 5 standard + 1');
+click(document.querySelector('#mk-modal [data-vid^="v-"]'));
+if (text(document.querySelector('.views__tabwrap.is-active .views__tab')) !== 'Boletines') fail('open a view from «Todas las vistas»');
+click(document.querySelector('[data-close-view^="v-"]'));
+if (document.querySelectorAll('.views__tabwrap').length !== 5 || text(document.querySelector('.views__tabwrap.is-active .views__tab')) !== 'Todos') fail('close the view tab');
+click(document.querySelector('[data-mk="folders"]'));
+click(document.querySelector('[data-folder-pick="Boletines"]'));
+if (rows().length !== 2) fail('«Carpetas» filters by folder');
+click(document.querySelector('[data-mk="advanced"]'));
+$('mk-adv-tipo').value = 'automatizado';
+click(document.querySelector('[data-mk="advanced-apply"]'));
+if (rows().length !== 0 || !/Filtros avanzados \(1\)/.test(text(document.querySelector('[data-mk="advanced"]')))) fail('advanced filters');
+click(document.querySelector('[data-mk="clear-filters"]'));
+// Acciones en lote: marcar dos y archivar; desarchivar; la casilla de arriba marca la página.
+const two = rows().slice(0, 2).map((r) => r.dataset.id);
+two.forEach((x) => { const cb = document.querySelector(`[data-pick="${x}"]`); cb.checked = true; cb.dispatchEvent(new dom.window.Event('change', { bubbles: true })); });
+click(document.querySelector('[data-mk="bulk-archive"]'));
+if (!two.every((x) => M.emailById(x).estado === 'archivado')) fail('bulk archive');
+two.forEach((x) => { const cb = document.querySelector(`[data-pick="${x}"]`); cb.checked = true; cb.dispatchEvent(new dom.window.Event('change', { bubbles: true })); });
+click(document.querySelector('[data-mk="bulk-unarchive"]'));
+if (two.some((x) => M.emailById(x).estado === 'archivado')) fail('bulk unarchive');
+const all = $('mk-pickall'); all.checked = true; all.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+if (document.querySelectorAll('[data-pick]:checked').length !== rows().length) fail('select the whole page');
+all.checked = false; $('mk-pickall').checked = false; $('mk-pickall').dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+// Plantillas y Estado
+click(document.querySelector('[data-view="library"]'));
+if (!document.querySelectorAll('.mk-tpl__card').length) fail('«Plantillas» tab');
+click(document.querySelector('[data-view="health"]'));
+if ([...document.querySelectorAll('.kpi__label')].map(text).join('|') !== 'Estado del envío|Tasa de entrega|Rebotes|Tasa de rebote' || document.querySelectorAll('.mk-health tbody tr').length !== M.analytics().sent.length) fail('«Estado» tab');
+click(document.querySelector('[data-view="manage"]'));
 // clone + archive + delete
 const before = M.emails().length;
 click(rows()[0].querySelector('[data-mk="clone"]'));
@@ -89,10 +135,13 @@ if (M.emails().length !== before) fail('delete');
 
 // 2) Crear correo → método de envío → plantillas
 click(document.querySelector('[data-mk="create"]'));
-const methods = [...document.querySelectorAll('#mk-modal .mk-method strong')].map(text);
-log('method dialog:', text($('mk-modal-title')), '|', methods.join(' / '));
-if (text($('mk-modal-title')) !== 'Método de envío' || methods.join('/') !== 'Normal/Automatizado/Blog') fail('sending method dialog');
-click(document.querySelector('[data-mk="method-continue"]'));
+// Panel lateral «Crear correo» con tarjetas, como HubSpot (18-dic-2026): elegir una lleva a las plantillas.
+const drawer = document.querySelector('.drawer.mk-create');
+const methods = drawer ? [...drawer.querySelectorAll('.mk-method strong')].map(text) : [];
+log('create drawer:', text(drawer && drawer.querySelector('.drawer__head h2')), '|', methods.join(' / '));
+if (!drawer || text(drawer.querySelector('.drawer__head h2')) !== 'Crear correo' || methods.join('/') !== 'Normal/Automatizado/Blog' || drawer.querySelectorAll('.mk-method svg').length !== 3) fail('«Crear correo» drawer with three cards');
+click(drawer.querySelector('[data-method="normal"]'));
+if (document.querySelector('.drawer.mk-create')) fail('choosing a method closes the drawer');
 const cats = [...document.querySelectorAll('.mk-tpl__cat')].map((b) => text(b).replace(/\s\d+$/, ''));
 const cards = () => [...document.querySelectorAll('.mk-tpl__card')];
 log('templates:', text(document.querySelector('h1')), '| categories:', cats.join(', '), '| cards:', cards().length, '| blank:', Boolean(document.querySelector('[data-mk="blank"]')));
@@ -180,7 +229,7 @@ if (sent.estado !== 'enviado' || sent.enviados !== n || sent.entregados < Math.f
 const act = data.activitiesFor('contacts', someContact.id)[0];
 log('contact timeline:', act.type, '|', act.text, '|', act.who);
 if (data.activitiesFor('contacts', someContact.id).length !== actsBefore + 1 || act.type !== 'email' || act.text !== 'Correo de marketing: Boletín de prueba automatizada') fail('every recipient gets the activity');
-if (!document.querySelector('.mk-estado[data-estado="enviado"].is-active')) fail('back on the Enviados tab');
+if (!document.querySelector('.mk-vtab[data-estado="enviado"].is-active')) fail('back on the Enviados tab');
 // schedule another one
 const sched = M.createEmail({ nombre: 'Programado de prueba', asunto: 'Asunto', plantilla: 'promo' });
 const later = M.sendEmail(sched.id, { at: new Date(Date.now() + 86400000).toISOString() });
@@ -195,12 +244,41 @@ if (unsched.estado !== 'borrador' || !Array.isArray(unsched.destinatarios.ids)) 
 const bad = M.createEmail({ nombre: 'Sin asunto', asunto: '', plantilla: 'plain' });
 if (M.sendEmail(bad.id)) fail('an incomplete e-mail cannot be sent');
 
-// 5) Analizar
+// 5) Analizar, como HubSpot (18-dic-2026): tipo y periodo, interacción y entrega frente al periodo anterior, motivos
+// de baja, rendimiento en el tiempo y panel de desempeño.
 click(document.querySelector('[data-view="analyze"]'));
+const titles = [...document.querySelectorAll('.mk-an__card .card__title')].map(text);
+log('analyze cards:', titles.join(' | '));
+if (titles.join('|') !== 'Interacción de destinatarios|Entrega|Motivos de cancelación de la suscripción|Rendimiento a lo largo del tiempo|Panel de desempeño') fail('Analizar cards');
+const metricLabels = [...document.querySelectorAll('.mk-metric .kpi__label')].map(text);
+if (metricLabels.join('|') !== 'Enviados|Tasa de apertura|Tasa de clics|Tasa de clickthrough|Tasa de entrega|Tasa de rebote|Tasa de cancelación de suscripción') fail(`metrics: ${metricLabels.join('|')}`);
+const changeAn = (id, v) => { const el = $(id); el.value = v; el.dispatchEvent(new dom.window.Event('change', { bubbles: true })); };
+const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+changeAn('mk-an-from', ymd(new Date(Date.now() - 120 * 86400000)));
 const a = M.analytics();
-const kpis = [...document.querySelectorAll('.kpi')].map((k) => `${text(k.querySelector('.kpi__label'))}=${text(k.querySelector('.kpi__value'))}`);
-log('analyze:', kpis.join(' | '), '| bars:', document.querySelectorAll('#mk-bars li').length, '(3 enviados + 1 archivado enviado + el de la prueba) | totals:', a.enviados, a.tasaEntrega, a.tasaApertura, a.tasaClics);
-if (kpis.length !== 4 || !/Correos enviados=/.test(kpis[0]) || document.querySelectorAll('#mk-bars li').length !== a.sent.length || a.sent.length !== 5) fail('Analizar cards and chart');
-if (!document.querySelector('.mk-bars__bar[style*="width:100%"]')) fail('the biggest bar fills the track');
+const tableRows = document.querySelectorAll('#mk-an-table tbody tr[data-id]').length;
+const sentShown = text(document.querySelector('.mk-metric .kpi__value'));
+const expected = a.sent.filter((e) => Date.now() - new Date(e.enviadoAt).getTime() <= 120 * 86400000);
+log('analyze (120 días):', tableRows, 'correos | enviados', sentShown, '| esperado', expected.reduce((x, e) => x + e.enviados, 0));
+if (tableRows !== expected.length || sentShown !== expected.reduce((x, e) => x + e.enviados, 0).toLocaleString('es-ES')) fail('the period filters the metrics and the table');
+if (!/Comparado con \| 121 días anteriores/.test(text(document.querySelector('.mk-an__card')))) fail('compared with the previous period of the same length');
+changeAn('mk-an-tipo', 'automatizado');
+if (document.querySelectorAll('#mk-an-table tbody tr[data-id]').length !== expected.filter((e) => e.tipo === 'automatizado').length) fail('the type filters');
+changeAn('mk-an-tipo', '');
+changeAn('mk-an-gran', 'month');
+if (document.querySelectorAll('.mk-lc__col').length < 4 || document.querySelectorAll('.mk-lc__svg polyline').length !== 2) fail('two lines, one point per month');
+changeAn('mk-an-a', 'tasaEntrega');
+if ([...document.querySelectorAll('.legend--row li')].map(text).join('|') !== 'Tasa de entrega|Tasa de apertura') fail('the metric selectors change the lines');
+if (!document.querySelector('.mk-lc__tip')) fail('hover tooltip');
+input($('mk-an-q'), 'noviembre');
+if (document.querySelectorAll('#mk-an-table tbody tr[data-id]').length !== 1) fail('search in the performance panel');
+// Una baja con motivo aparece en «Motivos de cancelación de la suscripción».
+const someone = data.allContacts()[0];
+someone.marketingOptOut = 'Sí'; someone.marketingOptOutAt = new Date().toISOString(); someone.marketingOptOutReason = 'Recibo demasiados correos';
+changeAn('mk-an-gran', 'week');
+if (!/Recibo demasiados correos/.test(text(document.querySelectorAll('.mk-an__card')[2])) || !document.querySelector('.mk-an__card .donut:not(.donut--empty)')) fail('unsubscribe reasons donut');
+click(document.querySelector('[data-mk="an-how"]'));
+if (text($('mk-modal-title')) !== 'Cómo se calcula el cambio de porcentaje') fail('«Cómo se calcula…»');
+click($('mk-modal').querySelector('[data-bm="close"]'));
 log('OK');
 process.exit(0);

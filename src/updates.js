@@ -9,6 +9,20 @@
 //   by:    quién lo hizo
 export const UPDATES = [
   {
+    id: '2026-12-18-correo-analizar',
+    date: '2026-12-18',
+    title: 'Correo de marketing: «Analizar» como HubSpot y «Crear correo» en panel lateral',
+    text: '«Analizar» tiene filtro de tipo de correo y periodo, «Interacción de destinatarios» y «Entrega» comparadas con el periodo anterior, «Motivos de cancelación de la suscripción», «Rendimiento a lo largo del tiempo» (dos tasas, por día, semana o mes) y «Panel de desempeño» con buscador; «Exportar gráficos» descarga un CSV. «Crear correo» abre un panel a la derecha con tarjetas Normal, Automatizado y Blog.',
+    by: 'Orlando Genaro Flores',
+  },
+  {
+    id: '2026-12-18-correo-marketing',
+    date: '2026-12-18',
+    title: 'Correo de marketing, con la misma estructura que HubSpot',
+    text: 'Arriba, el número de correos y «Herramientas de correo». Pestañas Administrar, Plantillas, Analizar y Estado (entrega y rebotes de cada envío). Las vistas son pestañas: «+ Agregar vista», «Todas las vistas» y «Carpetas». Filtro «Tipo de correo», filtros rápidos y avanzados, buscador con «Acciones» en lote (archivar, desarchivar, exportar, eliminar), casillas, un punto de color por estado y paginación.',
+    by: 'Orlando Genaro Flores',
+  },
+  {
     id: '2026-12-18-crear-vista-al-frente',
     date: '2026-12-18',
     title: '«Crear vista» desde «Todas las vistas» ya se abre al frente',
