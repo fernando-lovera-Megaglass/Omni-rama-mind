@@ -1,5 +1,12 @@
 # Progreso — Omni CRM
 
+## 2026-12-18 · «Mis informes» con ventana angosta (hecho por Orlando Genaro Flores)
+
+- Captura del usuario: con el navegador a media pantalla (la tabla con unos 600 px), las columnas fijas dejaban «Nombre» en 0 px; el nombre salía letra por letra y el encabezado se encimaba.
+- `src/app.css`: con menos de 880 px para la tabla, la tabla conserva el ancho que tiene a 1280 (Nombre 250 px) y se desplaza de lado, como en HubSpot. A 1280 y 1440 no cambia nada (Nombre 255 y 277 px, medido).
+- `src/reports-list.js`: el menú «Acciones» de las últimas filas se abre hacia arriba cuando abajo lo cortaría la tabla.
+- Verificado en el navegador a 960, 1280 y 1440 px, sin errores en consola; pruebas mis-informes, reports y dashboards en verde. Evidencia: `docs/evidencia/reglas-manuales/despues-mis-informes-angosto-960.png`.
+
 ## 2026-12-17 · «Mis informes» y «Crear panel» (hecho por Orlando Genaro Flores)
 
 - Pedido del usuario con 5 capturas de HubSpot: la lista de informes, el menú «Crear», las plantillas de panel, el formulario de acceso y el menú lateral. Antes «Paneles» e «Informes» abrían la misma pantalla.

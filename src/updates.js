@@ -9,6 +9,13 @@
 //   by:    quién lo hizo
 export const UPDATES = [
   {
+    id: '2026-12-18-mis-informes-angosto',
+    date: '2026-12-18',
+    title: '«Mis informes» se lee bien con la ventana angosta',
+    text: 'Con el navegador a media pantalla, el nombre de cada informe salía letra por letra. Ahora la tabla se desplaza de lado y el menú «Acciones» de las últimas filas se abre completo.',
+    by: 'Orlando Genaro Flores',
+  },
+  {
     id: '2026-12-17-mis-informes',
     date: '2026-12-17',
     title: 'Nueva pantalla «Informes» y paneles a partir de una plantilla',

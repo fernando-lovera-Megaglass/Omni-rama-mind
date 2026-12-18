@@ -160,6 +160,15 @@ function renderMain() {
     ${shown.length ? pagination({ page: state.page, pages, size: state.size, sizes: [15, 25, 50] }) : ''}`;
   bindPagination(main, ({ page, size }) => { state.page = page; if (size) state.size = size; renderMain(); });
   wireMenus(root);
+  // En ventana angosta la tabla se desplaza de lado y recorta lo que sale de su caja: el menú «Acciones» de las
+  // últimas filas se abre hacia arriba cuando abajo no cabe y arriba sí.
+  main.querySelectorAll('.rp__table .menu > button').forEach((btn) => btn.addEventListener('click', () => {
+    const panel = btn.parentElement.querySelector('.menu__panel');
+    const box = btn.closest('.table-wrap').getBoundingClientRect();
+    panel.classList.remove('menu__panel--up');
+    const r = panel.getBoundingClientRect();
+    if (r.bottom > box.bottom && r.top - btn.offsetHeight - r.height > box.top) panel.classList.add('menu__panel--up');
+  }));
 }
 const render = () => { renderSide(); renderMain(); };
 
