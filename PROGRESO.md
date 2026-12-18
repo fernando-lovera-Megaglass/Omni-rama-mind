@@ -1,5 +1,14 @@
 # Progreso — Omni CRM
 
+## 2026-12-18 · Workflows: panel «Desencadenantes» primero (hecho por Orlando Genaro Flores)
+
+- Captura del usuario: en HubSpot, un workflow creado desde cero abre primero el panel «Desencadenantes» a la izquierda; en Omni no aparecía.
+- `src/workflow-create.js`: «Desde cero» abre el editor con `&nuevo=1`. `src/workflow-editor.js`: con `nuevo` y sin condiciones abre el panel «Desencadenantes» a la izquierda (`wfe__work--left`) y limpia la dirección; opciones: «Se activa manualmente», «Cumple los criterios del filtro», propiedades en «Valores de los datos» (buscador sin acentos) y «Omitir desencadenante y elegir registros elegibles». Un clic en la tarjeta vacía del desencadenante vuelve a abrir el panel; «Detalles» sigue abriendo los detalles.
+- Solo se ofrecen los desencadenantes que el motor de Omni ejecuta (no «En una programación», correo, web ni eventos).
+- `src/workflows-data.js`: un workflow manual ya no avisa «no tiene condiciones».
+- Pruebas: `scripts/smoke-desencadenantes.mjs` (nueva), workflows, workflow-engine, workflow-process, bulk-workflow y bulk-enroll en verde. Sin errores en consola. Evidencia: `docs/evidencia/reglas-manuales/despues-desencadenantes-1440.png` y `-1280.png`.
+- La captura base `workflow-editor` puede cambiar solo si se abre con `nuevo=1` (no es el caso): pendiente de confirmar al aprobar.
+
 ## 2026-12-18 · «Crear workflow»: barra encimada (hecho por Orlando Genaro Flores)
 
 - Captura del usuario: en `automation/create/` la barra oscura quedaba angosta y centrada; «Volver a workflows», «Crear workflow» y «Siguiente» se encimaban y las pestañas quedaban tapadas. Pasaba a cualquier ancho desde que se creó la página (la captura base del 22-nov ya lo muestra).

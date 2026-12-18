@@ -212,7 +212,8 @@ export function deleteView(id) { localStorage.setItem(LS.views, JSON.stringify(v
 export function problemsOf(w) {
   const p = [];
   const groups = (w.trigger && w.trigger.groups) || [];
-  if (!groups.length || groups.every((g) => !(g.conditions || []).length)) p.push('El desencadenante no tiene condiciones: ningún registro se inscribirá.');
+  // «Se activa manualmente»: sin condiciones a propósito; los registros se inscriben desde su ficha.
+  if (!(w.trigger && w.trigger.manual) && (!groups.length || groups.every((g) => !(g.conditions || []).length))) p.push('El desencadenante no tiene condiciones: ningún registro se inscribirá.');
   groups.forEach((g) => (g.conditions || []).forEach((c) => { if (!propertyDef(w.objectType, c.property)) p.push(`La condición usa una propiedad que ya no existe (${c.property}).`); if (!['known', 'unknown'].includes(c.operator) && empty(c.value)) p.push(`La condición «${conditionText(w.objectType, c)}» no tiene valor.`); }));
   if (!w.actions.length) p.push('El workflow no tiene acciones.');
   w.actions.forEach((a) => { if (a.type === 'branch' && !((a.config.groups || []).some((g) => (g.conditions || []).length))) p.push('Una rama if/then no tiene condiciones.'); if (a.type === 'goto' && !w.actions.some((x) => x.id === a.config.target)) p.push('Una acción «Ir a otra acción» apunta a una acción que no existe.'); if (a.type === 'edit_record' && !a.config.property) p.push('Una acción «Editar registro» no indica la propiedad.'); if (a.type === 'send_email' && !String(a.config.subject || '').trim()) p.push('Una acción «Enviar correo» no tiene asunto.'); });

@@ -23405,3 +23405,122 @@ body:is([data-type="companies"], [data-type="deals"], [data-type="tickets"], [da
 .gl__tplfoot .link-btn {
   white-space: nowrap;
 }
+
+/* ---------- Workflow: panel «Desencadenantes» (captura del usuario, 18-dic-2026) ---------- */
+/* Como en HubSpot, va a la izquierda del lienzo; los demás paneles del editor siguen a la derecha. */
+.wfe__work--left {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.wfe__work--left .wfe__panel {
+  grid-row: 1;
+  grid-column: 1;
+  border-right: 1px solid var(--c-border);
+  border-left: 0;
+}
+
+.wfe__work--left .wfe__canvaswrap {
+  grid-row: 1;
+  grid-column: 2;
+}
+
+.wft__title {
+  margin: var(--sp-16) 0;
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+
+.wft__tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-8);
+  margin: var(--sp-16) 0;
+}
+
+.wft__tile {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-8);
+  padding: var(--sp-16) var(--sp-8);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  background: var(--c-white);
+  color: var(--c-text);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.wft__tile:hover {
+  background: var(--c-soft);
+}
+
+.wft__tile svg,
+.wft__caticon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.wft__cat {
+  border-top: 1px solid var(--c-border);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.wft__cat summary {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-10);
+  padding: var(--sp-16) 0;
+  cursor: pointer;
+}
+
+.wft__cat summary small {
+  display: block;
+  color: var(--c-muted);
+}
+
+.wft__caticon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border: 2px solid var(--c-link);
+  border-radius: var(--r-pill);
+  color: var(--c-link);
+}
+
+.wft__props {
+  display: grid;
+  gap: var(--sp-4);
+  padding-bottom: var(--sp-16);
+}
+
+.wft__skip {
+  margin-top: var(--sp-16);
+  text-align: left;
+}
+
+.wft__cat summary::-webkit-details-marker {
+  display: none;
+}
+
+.wft__cat summary {
+  list-style: none;
+}
+
+.wft__chev {
+  color: var(--c-muted);
+  transition: transform 0.15s ease;
+}
+
+.wft__cat[open] .wft__chev {
+  transform: rotate(90deg);
+}
+
+/* Con el panel a la izquierda, los controles del lienzo (deshacer, zoom, minimapa) pasan a la derecha. */
+.wfe__work--left .wfe__controls {
+  right: 12px;
+  left: auto;
+}
