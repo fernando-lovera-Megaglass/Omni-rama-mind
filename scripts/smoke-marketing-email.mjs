@@ -115,7 +115,29 @@ all.checked = false; $('mk-pickall').checked = false; $('mk-pickall').dispatchEv
 click(document.querySelector('[data-view="library"]'));
 if (!document.querySelectorAll('.mk-tpl__card').length) fail('«Plantillas» tab');
 click(document.querySelector('[data-view="health"]'));
-if ([...document.querySelectorAll('.kpi__label')].map(text).join('|') !== 'Estado del envío|Tasa de entrega|Rebotes|Tasa de rebote' || document.querySelectorAll('.mk-health tbody tr').length !== M.analytics().sent.length) fail('«Estado» tab');
+// «Estado» como HubSpot: compara con tu propio historial (promedio de 12 meses o periodo anterior).
+if (text(document.querySelector('.mk-hl__intro h2')) !== 'Monitoriza el estado de tu correo') fail('«Estado» title');
+if ([...document.querySelectorAll('.mk-hl__tile .kpi__label')].map(text).join('|') !== 'Aperturas|Clickthroughs|Rebotes|Cancelaciones de suscripción|Correos enviados') fail(`«Estado» tiles: ${[...document.querySelectorAll('.mk-hl__tile .kpi__label')].map(text).join('|')}`);
+if (!document.querySelector('.mk-hl__gauge') || !$('mk-hl-tipo') || !$('mk-hl-from') || !$('mk-hl-to')) fail('«Estado» gauge and filters');
+if ([...document.querySelectorAll('.mk-an__card > .card__title, .mk-hl__main .card__title, .mk-hl__guide .card__title')].map(text).join('|') !== 'Calificación a lo largo del tiempo|Recomendaciones para ti|Correos con alto y bajo rendimiento|Segmentos de contactos con rendimiento alto y bajo|¿Deseas construir la mejor reputación para el correo?') fail(`«Estado» sections: ${[...document.querySelectorAll('.mk-an__card > .card__title, .mk-hl__main .card__title, .mk-hl__guide .card__title')].map(text).join('|')}`);
+if (document.querySelectorAll('#mk-hl-table tbody tr').length !== 6 || !text(document.querySelector('.mk-hl__pager')).includes('1 de 2')) fail('«Estado» monthly table');
+click(document.querySelector('[data-hl-page="1"]'));
+if (!text(document.querySelector('.mk-hl__pager')).includes('2 de 2')) fail('«Estado» pager');
+click(document.querySelector('[data-hl-metric="tasaRebote"]'));
+if (text(document.querySelector('.mk-hl__main .card__title')) !== 'Rebotes a lo largo del tiempo' || document.querySelectorAll('.mk-hl__main .legend li').length !== 2) fail('«Estado» metric nav');
+{
+  const sentAt = M.emails().filter((e) => e.enviadoAt && e.enviados > 0).map((e) => new Date(e.enviadoAt));
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const last = new Date(Math.max(...sentAt));
+  change($('mk-hl-from'), iso(new Date(last.getTime() - 20 * 86400000)));
+  if (!text(document.querySelector('.mk-hl__tile .mk-hl__ref')).includes('Tu promedio de 12 meses')) fail('«Estado» reference label');
+  const r = document.querySelector('input[name="mk-hl-cmp"][value="prev"]'); r.checked = true; r.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  if (!text(document.querySelector('.mk-hl__tile .mk-hl__ref')).includes('Periodo anterior') && !text(document.querySelector('.mk-hl__tile .mk-hl__ref')).includes('No hay suficientes datos')) fail('«Estado» compare with previous period');
+  const r2 = document.querySelector('input[name="mk-hl-cmp"][value="avg12"]'); r2.checked = true; r2.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+}
+click(document.querySelector('[data-mk="hl-guide"]'));
+if (document.querySelectorAll('#mk-modal .mk-hl__guide-list li').length !== 7) fail('«Estado» guide');
+click(document.querySelector('#mk-modal [data-bm="close"]'));
 click(document.querySelector('[data-view="manage"]'));
 // clone + archive + delete
 const before = M.emails().length;
