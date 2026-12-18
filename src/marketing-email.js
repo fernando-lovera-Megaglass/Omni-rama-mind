@@ -6,7 +6,10 @@ import './filter-chip.js';
 import { toast, wireMenus, closeMenus } from './shell.js';
 import { pagination, bindPagination } from './pagination.js';
 import { ownerHtml } from './owner.js';
-import { formatDate, relativeTimeFine, download } from './data.js';
+import { formatDate, relativeTimeFine, download, allContacts, COLORS } from './data.js';
+import { openDrawer } from './panel-form.js';
+import { emptyArtSvg } from './empty-state.js';
+import { ACT_ICONS } from './action-icons.js';
 import { ready, emails, emailById, countsByEstado, folders, createEmail, updateEmail, cloneEmail, archiveEmail, deleteEmail, recipientOptions, recipientsOf, excludedRecipientsOf, destinatariosFromValue, destinatariosValue, checklist, sendEmail, sendTest, analytics, ESTADOS, TIPOS, ME } from './marketing-data.js';
 import { MODULE_DEFS, MODULE_GROUPS, SECTIONS, TEMPLATES, TEMPLATE_CATEGORIES, newModule, cloneModules, renderEmailHtml, moduleHtml, BRAND } from './marketing-templates.js';
 
@@ -24,6 +27,7 @@ const state = {
   folder: '', tipo: '', by: '', q: '', since: '', vid: 'all', quick: new Set(), sel: new Set(), page: 1, size: 25,
   sort: { key: 'updatedAt', dir: -1 },
   pendingTipo: 'normal', tplCat: '', tplQ: (TEMPLATES.find((t) => t.id === params.get('plantilla')) || {}).nombre || '', // «plantilla»: enlace del Mercado de Omni
+  an: { tipo: '', from: (() => { const d = new Date(Date.now() - 30 * 86400000); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })(), to: (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })(), a: 'tasaClics', b: 'tasaApertura', gran: 'week', q: '' },
   addTab: 'modules', editing: null, saveTimer: null, saveStatus: '',
 };
 window.addEventListener('storage', () => {
@@ -178,19 +182,142 @@ function manageBody(people) {
     </div>
     <div class="mk-pagerrow"><span class="muted mk-foot">${list.length} ${list.length === 1 ? 'correo' : 'correos'}</span>${pagination({ page: state.page, pages, size: state.size })}</div>`;
 }
-function renderAnalyze() {
-  const a = analytics();
-  const card = (label, value, hint) => `<div class="kpi"><div class="kpi__head"><span class="kpi__label">${label}</span></div><div class="kpi__value">${value}</div><div class="muted">${hint}</div></div>`;
-  const max = Math.max(1, ...a.sent.map((e) => e.aperturas));
-  return `<div class="mk-analyze">
-    <div class="kpis kpis--static"><div class="kpis__track">
-      ${card('Correos enviados', a.enviados.toLocaleString('es-ES'), `${a.sent.length} ${a.sent.length === 1 ? 'envío' : 'envíos'}`)}
-      ${card('Tasa de entrega', pct(a.tasaEntrega), `${a.entregados.toLocaleString('es-ES')} entregados`)}
-      ${card('Tasa de apertura', pct(a.tasaApertura), `${a.aperturas.toLocaleString('es-ES')} aperturas`)}
-      ${card('Tasa de clics', pct(a.tasaClics), `${a.clics.toLocaleString('es-ES')} clics`)}
-    </div></div>
-    <div class="card mk-chart"><h3 class="card__title">Aperturas por correo</h3>${a.sent.length ? `<ul class="mk-bars" id="mk-bars">${a.sent.map((e) => `<li><span class="mk-bars__label" title="${esc(e.nombre)}">${esc(e.nombre)}</span><span class="mk-bars__track"><span class="mk-bars__bar" style="width:${Math.round((e.aperturas / max) * 100)}%"></span></span><span class="mk-bars__n">${e.aperturas.toLocaleString('es-ES')} <span class="muted">(${pct(e.tasaApertura)})</span></span></li>`).join('')}</ul>` : '<p class="muted">Todavía no hay correos enviados.</p>'}</div>
+// ---------- Analizar ----------
+// Como la pestaña de HubSpot (capturas del usuario, 18-dic-2026), con los datos que Omni registra: tipo de correo y
+// periodo; «Interacción de destinatarios» y «Entrega» comparados con el periodo anterior de la misma duración;
+// «Motivos de cancelación de la suscripción» (las bajas de los contactos, con su motivo); «Rendimiento a lo largo del
+// tiempo» (dos tasas, por día, semana o mes) y «Panel de desempeño» (los correos enviados en el periodo).
+// Hecho por: Orlando Genaro Flores.
+const DAY_MS = 86400000;
+const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const dayStart = (s) => new Date(`${s}T00:00:00`).getTime();
+const shortDate = (t) => new Date(t).toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' });
+const RATES = [['tasaApertura', 'Tasa de apertura'], ['tasaClics', 'Tasa de clics'], ['ctr', 'Tasa de clickthrough'], ['tasaEntrega', 'Tasa de entrega'], ['tasaRebote', 'Tasa de rebote'], ['tasaBaja', 'Tasa de cancelación de suscripción']];
+const GRANS = [['day', 'Diariamente'], ['week', 'Semanalmente'], ['month', 'Mensualmente']];
+const SERIES = [COLORS[0], COLORS[1]];
+function anRange() {
+  const from = dayStart(state.an.from);
+  const to = dayStart(state.an.to) + DAY_MS - 1;
+  const len = Math.max(DAY_MS, to - from + 1);
+  return { from, to, prevFrom: from - len, prevTo: from - 1, days: Math.round(len / DAY_MS) };
+}
+const ratio = (a, b) => (b ? (a / b) * 100 : 0);
+function agg(from, to) {
+  const list = emails().filter((e) => e.enviadoAt && e.enviados > 0 && (!state.an.tipo || e.tipo === state.an.tipo)).filter((e) => { const t = new Date(e.enviadoAt).getTime(); return t >= from && t <= to; });
+  const sum = (k) => list.reduce((s, e) => s + (Number(e[k]) || 0), 0);
+  const enviados = sum('enviados'); const entregados = sum('entregados'); const aperturas = sum('aperturas'); const clics = sum('clics');
+  const bajasList = allContacts().filter((c) => c.marketingOptOut === 'Sí' && c.marketingOptOutAt).filter((c) => { const t = new Date(c.marketingOptOutAt).getTime(); return t >= from && t <= to; });
+  return { list, n: list.length, enviados, entregados, aperturas, clics, rebotes: enviados - entregados, bajas: bajasList.length, bajasList,
+    tasaApertura: ratio(aperturas, entregados), tasaClics: ratio(clics, entregados), ctr: ratio(clics, aperturas), tasaEntrega: ratio(entregados, enviados), tasaRebote: ratio(enviados - entregados, enviados), tasaBaja: ratio(bajasList.length, entregados) };
+}
+// El cambio frente al periodo anterior, en % del valor anterior (como HubSpot); sin valor anterior no hay cambio.
+function deltaHtml(cur, prev) {
+  if (!prev) return '<span class="kpi__delta is-flat">--</span>';
+  const d = ((cur - prev) / prev) * 100;
+  return `<span class="kpi__delta ${d >= 0 ? 'is-up' : 'is-down'}">${d >= 0 ? '▲' : '▼'} ${pct(Math.abs(d))}</span>`;
+}
+const metric = (label, value, delta, foot = '') => `<div class="mk-metric"><span class="kpi__label">${label}</span><span class="kpi__value">${value}</span>${delta}${foot ? `<span class="muted mk-metric__foot">${foot}</span>` : ''}</div>`;
+function buckets(from, to) {
+  const out = [];
+  const g = state.an.gran;
+  let d = new Date(from);
+  if (g === 'week') { const wd = (d.getDay() + 6) % 7; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() - wd); }
+  if (g === 'month') d = new Date(d.getFullYear(), d.getMonth(), 1);
+  while (d.getTime() <= to && out.length < 400) {
+    const next = g === 'day' ? new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) : g === 'week' ? new Date(d.getFullYear(), d.getMonth(), d.getDate() + 7) : new Date(d.getFullYear(), d.getMonth() + 1, 1);
+    out.push({ start: d.getTime(), end: next.getTime() - 1 });
+    d = next;
+  }
+  return out;
+}
+// Dos tasas en un solo eje de porcentaje: línea, puntos, leyenda y, al pasar el cursor, la guía con los dos valores.
+function lineChartHtml(from, to) {
+  const bs = buckets(from, to).map((b) => ({ ...b, m: agg(Math.max(b.start, from), Math.min(b.end, to)) }));
+  const keys = [state.an.a, state.an.b];
+  const label = (k) => RATES.find(([x]) => x === k)[1];
+  const top = Math.max(10, Math.ceil(Math.max(...bs.flatMap((b) => keys.map((k) => b.m[k]))) / 10) * 10);
+  const x = (i) => (bs.length > 1 ? (i / (bs.length - 1)) * 100 : 50);
+  const y = (v) => 100 - (v / top) * 100;
+  const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => Math.round(top * f));
+  const step = Math.max(1, Math.ceil(bs.length / 6));
+  return `<div class="mk-lc">
+    <ul class="legend legend--row">${keys.map((k, i) => `<li><span class="legend__dot" style="background:${SERIES[i]}"></span>${label(k)}</li>`).join('')}</ul>
+    <div class="mk-lc__plot">
+      <div class="mk-lc__y">${ticks.map((t) => `<span style="top:${y(t)}%">${t} %</span>`).join('')}</div>
+      <div class="mk-lc__area">
+        <svg class="mk-lc__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          ${ticks.map((t) => `<line x1="0" x2="100" y1="${y(t)}" y2="${y(t)}" class="mk-lc__grid" vector-effect="non-scaling-stroke"/>`).join('')}
+          ${keys.map((k, i) => `<polyline fill="none" stroke="${SERIES[i]}" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"${i ? ' stroke-dasharray="6 4"' : ''} points="${bs.map((b, j) => `${x(j).toFixed(2)},${y(b.m[k]).toFixed(2)}`).join(' ')}"/>`).join('')}
+        </svg>
+        ${keys.map((k, i) => bs.map((b, j) => `<span class="mk-lc__pt" style="left:${x(j)}%;top:${y(b.m[k])}%;background:${SERIES[i]}"></span>`).join('')).join('')}
+        <div class="mk-lc__cols">${bs.map((b) => `<div class="mk-lc__col" tabindex="0" aria-label="${esc(shortDate(b.start))}: ${keys.map((k) => `${label(k)} ${pct(b.m[k])}`).join(', ')}"><div class="mk-lc__tip"><strong>${esc(shortDate(b.start))}</strong>${keys.map((k, i) => `<span><span class="legend__dot" style="background:${SERIES[i]}"></span>${label(k)}: ${pct(b.m[k])}</span>`).join('')}<span class="muted">${b.m.n} ${b.m.n === 1 ? 'envío' : 'envíos'}</span></div></div>`).join('')}</div>
+      </div>
+      <span aria-hidden="true"></span>
+      <div class="mk-lc__x">${bs.map((b, j) => `<span style="left:${x(j)}%">${j % step === 0 || j === bs.length - 1 ? esc(shortDate(b.start)) : ''}</span>`).join('')}</div>
+    </div>
+    <p class="muted mk-lc__caption">Fecha</p>
   </div>`;
+}
+function renderAnalyze() {
+  const r = anRange();
+  const cur = agg(r.from, r.to);
+  const prev = agg(r.prevFrom, r.prevTo);
+  const range = `<span class="tag tag--none">Desde ${shortDate(r.from)} hasta ${shortDate(r.to)}</span>`;
+  const cmp = `<span class="tag tag--none">Comparado con | ${r.days} días anteriores</span>`;
+  const reasons = [...cur.bajasList.reduce((m, c) => m.set(c.marketingOptOutReason || 'Sin motivo', (m.get(c.marketingOptOutReason || 'Sin motivo') || 0) + 1), new Map())].sort((a, b) => b[1] - a[1]);
+  let acc = 0;
+  const stops = reasons.map(([, v], i) => { const from = (acc / cur.bajas) * 360; acc += v; return `${COLORS[i % COLORS.length]} ${from}deg ${(acc / cur.bajas) * 360}deg`; }).join(', ');
+  const q = state.an.q.trim().toLowerCase();
+  const sent = cur.list.filter((e) => !q || e.nombre.toLowerCase().includes(q)).sort((a, b) => new Date(b.enviadoAt) - new Date(a.enviadoAt));
+  const sel = (id, list, value) => `<select id="${id}" class="mk-an__select">${list.map(([k, l]) => `<option value="${k}" ${value === k ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
+  return `<div class="mk-an">
+    <div class="mk-an__bar">
+      <div class="mk-an__filters">
+        <label class="field mk-an__field"><span>Tipo de correo:</span>${sel('mk-an-tipo', [['', 'Todos los correos'], ...Object.entries(TIPOS)], state.an.tipo)}</label>
+        <label class="field mk-an__field"><span>Periodo:</span><input type="date" id="mk-an-from" value="${esc(state.an.from)}" max="${esc(state.an.to)}" aria-label="Desde" /> <span class="muted">al</span> <input type="date" id="mk-an-to" value="${esc(state.an.to)}" min="${esc(state.an.from)}" aria-label="Hasta" /></label>
+      </div>
+      <div class="mk-an__end"><button class="btn btn--secondary btn--sm" type="button" data-mk="an-export">Exportar gráficos</button><button class="link-btn" type="button" data-mk="an-how">Cómo se calcula el cambio de porcentaje</button></div>
+    </div>
+    <section class="card mk-an__card"><h3 class="card__title">Interacción de destinatarios</h3><div class="mk-an__chips">${range}${cmp}</div>
+      <div class="mk-metrics">
+        ${metric('Enviados', cur.enviados.toLocaleString('es-ES'), deltaHtml(cur.enviados, prev.enviados), `Correos únicos ${cur.n}`)}
+        ${metric('Tasa de apertura', pct(cur.tasaApertura), deltaHtml(cur.tasaApertura, prev.tasaApertura), `Aperturas ${cur.aperturas.toLocaleString('es-ES')}`)}
+        ${metric('Tasa de clics', pct(cur.tasaClics), deltaHtml(cur.tasaClics, prev.tasaClics), `Clics ${cur.clics.toLocaleString('es-ES')}`)}
+        ${metric('Tasa de clickthrough', pct(cur.ctr), deltaHtml(cur.ctr, prev.ctr), 'Clics sobre aperturas')}
+      </div></section>
+    <section class="card mk-an__card"><h3 class="card__title">Entrega</h3><div class="mk-an__chips">${range}${cmp}</div>
+      <div class="mk-metrics">
+        ${metric('Tasa de entrega', pct(cur.tasaEntrega), deltaHtml(cur.tasaEntrega, prev.tasaEntrega), `Total de entregados ${cur.entregados.toLocaleString('es-ES')}`)}
+        ${metric('Tasa de rebote', pct(cur.tasaRebote), deltaHtml(cur.tasaRebote, prev.tasaRebote), `Rebotes ${cur.rebotes.toLocaleString('es-ES')}`)}
+        ${metric('Tasa de cancelación de suscripción', pct(cur.tasaBaja), deltaHtml(cur.tasaBaja, prev.tasaBaja), `Bajas ${cur.bajas}`)}
+      </div></section>
+    <section class="card mk-an__card"><h3 class="card__title">Motivos de cancelación de la suscripción</h3><div class="mk-an__chips">${range}</div>
+      ${cur.bajas ? `<div class="chart chart--donut"><div class="donut" style="background: conic-gradient(${stops})"><span class="donut__hole">${cur.bajas}</span></div><ul class="legend">${reasons.map(([l, v], i) => `<li><span class="legend__dot" style="background:${COLORS[i % COLORS.length]}"></span>${esc(l)} <strong>${v}</strong> <span class="muted">${pct(ratio(v, cur.bajas))}</span></li>`).join('')}</ul></div>` : '<div class="mk-an__empty"><div class="donut donut--empty"><span class="donut__hole"></span></div><p class="muted">No hay datos que mostrar en este periodo. Prueba a cambiar el periodo.</p></div>'}
+    </section>
+    <section class="card mk-an__card"><h3 class="card__title">Rendimiento a lo largo del tiempo</h3>
+      <div class="mk-an__controls"><span class="field mk-an__field">${sel('mk-an-a', RATES, state.an.a)} <span class="muted">y</span> ${sel('mk-an-b', RATES, state.an.b)}</span><span class="field mk-an__field">${sel('mk-an-gran', GRANS, state.an.gran)}</span></div>
+      <div class="mk-an__chips"><span class="tag tag--none">Desde ${shortDate(r.from)} hasta ${shortDate(r.to)} | ${GRANS.find(([k]) => k === state.an.gran)[1].replace('mente', '')}</span></div>
+      ${lineChartHtml(r.from, r.to)}
+    </section>
+    <section class="card mk-an__card"><h3 class="card__title">Panel de desempeño</h3>
+      <div class="mk-an__controls"><div class="mk-an__chips">${range}</div><div class="search search--sm"><span class="ico ico--search" aria-hidden="true"></span><input type="search" id="mk-an-q" value="${esc(state.an.q)}" placeholder="Buscar correos" aria-label="Buscar correos enviados" /></div></div>
+      <div class="table-wrap"><table class="table mk-an__table" id="mk-an-table"><thead><tr><th>Correo</th><th>Fecha de publicación</th><th>Enviados</th><th>Entregados</th><th>Tasa de apertura</th><th>Tasa de clics</th></tr></thead><tbody>${sent.length ? sent.map((e) => `<tr data-id="${esc(e.id)}"><td><a href="#" data-mk="open">${esc(e.nombre)}</a></td><td>${esc(shortDate(e.enviadoAt))}</td><td>${e.enviados.toLocaleString('es-ES')}</td><td>${e.entregados.toLocaleString('es-ES')}</td><td>${pct(e.tasaApertura)}</td><td>${pct(e.tasaClics)}</td></tr>`).join('') : `<tr><td colspan="6" class="muted">${q ? 'Ningún correo coincide con la búsqueda.' : 'No se enviaron correos en este periodo.'}</td></tr>`}</tbody></table></div>
+    </section>
+  </div>`;
+}
+function exportAnalyze() {
+  const r = anRange();
+  const cur = agg(r.from, r.to);
+  const prev = agg(r.prevFrom, r.prevTo);
+  const lines = [['Métrica', 'Periodo', 'Periodo anterior'].join(';')];
+  [['Enviados', 'enviados'], ['Entregados', 'entregados'], ['Aperturas', 'aperturas'], ['Clics', 'clics'], ['Rebotes', 'rebotes'], ['Bajas', 'bajas'], ...RATES].forEach(([l, k]) => {
+    const fmt = (v) => (RATES.some(([x]) => x === k) ? Number(v).toFixed(1).replace('.', ',') : v);
+    lines.push([l, fmt(cur[k]), fmt(prev[k])].join(';'));
+  });
+  lines.push('', ['Correo', 'Fecha de publicación', 'Enviados', 'Entregados', 'Aperturas', 'Clics'].join(';'));
+  cur.list.forEach((e) => lines.push([`"${e.nombre.replace(/"/g, '""')}"`, shortDate(e.enviadoAt), e.enviados, e.entregados, e.aperturas, e.clics].join(';')));
+  download(`analisis-correo-${state.an.from}-a-${state.an.to}.csv`, lines.join('\n'));
+  toast('Gráficos exportados a CSV');
 }
 // «Estado»: la salud de los envíos con lo que Omni registra (entregados y rebotados por correo).
 function renderHealth() {
@@ -232,13 +359,17 @@ function openAdvanced() {
 }
 
 // ---------- Crear correo: sending method ----------
+// «Crear correo» (captura del usuario, 18-dic-2026): un panel lateral con el método de envío en tarjetas, como
+// HubSpot; elegir una tarjeta lleva a las plantillas. Hecho por: Orlando Genaro Flores.
+const METHODS = [
+  ['normal', 'Normal', 'Enviar a una lista de contactos. Estos correos pueden enviarse de forma inmediata o programada.', ACT_ICONS.email],
+  ['automatizado', 'Automatizado', 'Enviar a través de una automatización. Estos correos pueden añadirse a workflows.', ACT_ICONS.workflow],
+  ['blog', 'Blog', 'Enviar correos electrónicos automáticos para compartir nuevas entradas de blog.', ACT_ICONS.note],
+];
 function openCreate() {
-  const opt = (k, title, desc) => `<label class="mk-method${state.pendingTipo === k ? ' is-active' : ''}"><input type="radio" name="tipo" value="${k}" ${state.pendingTipo === k ? 'checked' : ''} /><span><strong>${title}</strong><small>${desc}</small></span></label>`;
-  modal('Método de envío', `<p class="muted">¿Cómo quieres enviar este correo?</p><div class="mk-methods">
-    ${opt('normal', 'Normal', 'Envía el correo a una lista de contactos, ahora o programado.')}
-    ${opt('automatizado', 'Automatizado', 'Para usarlo en workflows: se envía cuando lo dispara una automatización.')}
-    ${opt('blog', 'Blog', 'Se envía automáticamente cuando se publica una nueva entrada del blog.')}
-  </div>`, '<button class="btn btn--primary" type="button" data-mk="method-continue">Continuar</button><button class="btn btn--ghost" type="button" data-bm="close">Cancelar</button>');
+  const d = openDrawer({ title: 'Crear correo', body: `<p class="mk-methods__label">Método de envío</p><div class="mk-methods">${METHODS.map(([k, t, desc, icon]) => `<button class="mk-method" type="button" data-method="${k}"><span class="mk-method__art" aria-hidden="true">${emptyArtSvg('records', icon)}</span><span><strong>${t}</strong><small>${desc}</small></span></button>`).join('')}</div>`, foot: '' });
+  d.el.classList.add('mk-create');
+  d.el.addEventListener('click', (e) => { const m = e.target.closest('[data-method]'); if (!m) return; state.pendingTipo = m.dataset.method; d.close(); state.tplCat = ''; state.tplQ = ''; go('templates'); });
 }
 
 // ---------- Seleccionar plantilla ----------
@@ -452,7 +583,6 @@ root.addEventListener('click', (e) => {
   const row = act.closest('tr[data-id]');
   const rowId = row ? row.dataset.id : null;
   if (a === 'create') openCreate();
-  else if (a === 'method-continue') { const picked = document.querySelector('#mk-modal input[name="tipo"]:checked'); state.pendingTipo = picked ? picked.value : 'normal'; closeModal(); state.tplCat = ''; state.tplQ = ''; go('templates'); }
   else if (a === 'blank') useTemplate('blank');
   else if (a === 'tpl-use') { if (state.view === 'library') state.pendingTipo = 'normal'; useTemplate(act.closest('[data-tpl]').dataset.tpl); }
   else if (a === 'tpl-preview') { const t = allTemplates().find((x) => x.id === act.closest('[data-tpl]').dataset.tpl); previewHtml(renderEmailHtml({ nombre: t.nombre, asunto: t.nombre, plantilla: t.header ? t.id : 'plain', contenido: t.modules() }), t.nombre); }
@@ -476,6 +606,8 @@ root.addEventListener('click', (e) => {
     closeModal(); setView(v.id); syncUrl(); renderManage(); toast(`Vista «${name}» creada`);
   }
   else if (a === 'view-save') { const s = viewStore(); const v = s.custom.find((x) => x.id === state.vid); if (v) { FILTER_KEYS.forEach((k) => { v[k] = state[k] || (k === 'estado' ? 'all' : ''); }); v.updatedAt = new Date().toISOString(); saveViewStore(s); renderManage(); toast(`Vista «${v.name}» guardada`); } }
+  else if (a === 'an-export') exportAnalyze();
+  else if (a === 'an-how') modal('Cómo se calcula el cambio de porcentaje', '<p>Cada métrica se compara con el periodo anterior de la misma duración (por ejemplo, del 18/11 al 18/12 se compara con los 31 días anteriores al 18/11).</p><p>El cambio es la diferencia entre los dos valores dividida entre el valor anterior. Si en el periodo anterior el valor fue 0, no hay cambio que mostrar y aparece «--».</p><p>Las tasas usan los correos enviados en cada periodo; las bajas, la fecha en que cada contacto se dio de baja.</p>', '<button class="btn btn--ghost" type="button" data-bm="close">Cerrar</button>');
   else if (a === 'all-views') { e.preventDefault(); openAllViews(); }
   else if (a === 'folders') openFolders();
   else if (a === 'advanced') openAdvanced();
@@ -509,6 +641,13 @@ root.addEventListener('change', (e) => {
   if (e.target.id === 'mk-folder') { state.folder = e.target.value; state.page = 1; renderManage(); }
   else if (e.target.id === 'mk-tipo') { state.tipo = e.target.value; state.page = 1; renderManage(); }
   else if (e.target.id === 'mk-by') { state.by = e.target.value; state.page = 1; renderManage(); }
+  else if (['mk-an-tipo', 'mk-an-from', 'mk-an-to', 'mk-an-a', 'mk-an-b', 'mk-an-gran'].includes(e.target.id)) {
+    const k = { 'mk-an-tipo': 'tipo', 'mk-an-from': 'from', 'mk-an-to': 'to', 'mk-an-a': 'a', 'mk-an-b': 'b', 'mk-an-gran': 'gran' }[e.target.id];
+    if ((k === 'from' || k === 'to') && !e.target.value) return;
+    state.an[k] = e.target.value;
+    if (state.an.from > state.an.to) { if (k === 'from') state.an.to = state.an.from; else state.an.from = state.an.to; }
+    renderManage();
+  }
   else if (e.target.dataset.pick) { if (e.target.checked) state.sel.add(e.target.dataset.pick); else state.sel.delete(e.target.dataset.pick); renderManage(); }
   else if (e.target.id === 'mk-pickall') { const list = visibleEmails().slice((state.page - 1) * state.size, state.page * state.size); list.forEach((x) => (e.target.checked ? state.sel.add(x.id) : state.sel.delete(x.id))); renderManage(); }
   else if (['mk-to', 'mk-from-name', 'mk-from-email', 'mk-subject', 'mk-name'].includes(e.target.id)) saveNow();
@@ -529,6 +668,7 @@ function applyProp(input) {
 }
 root.addEventListener('input', (e) => {
   if (e.target.id === 'mk-q') { state.q = e.target.value; state.page = 1; renderManage(); const q = $('mk-q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
+  else if (e.target.id === 'mk-an-q') { state.an.q = e.target.value; renderManage(); const q = $('mk-an-q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
   else if (e.target.id === 'tpl-q') { state.tplQ = e.target.value; if (state.view === 'library') renderManage(); else renderTemplates(); const q = $('tpl-q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
   else if (['mk-to', 'mk-from-name', 'mk-from-email', 'mk-subject', 'mk-name'].includes(e.target.id)) scheduleSave();
   else if (e.target.dataset.prop !== undefined) applyProp(e.target);
