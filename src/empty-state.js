@@ -14,8 +14,9 @@ const GLYPHS = {
 };
 export const EMPTY_ARTS = Object.keys(GLYPHS);
 // Two stacked cards with text lines and the accent badge; 120×96.
-export function emptyArtSvg(kind = 'records') {
-  const glyph = inner(GLYPHS[kind] || GLYPHS.records);
+// `glyphSvg` (opcional) pone otro icono de línea en la insignia (p. ej. «Crear correo», 18-dic-2026).
+export function emptyArtSvg(kind = 'records', glyphSvg = '') {
+  const glyph = inner(glyphSvg || GLYPHS[kind] || GLYPHS.records);
   return `<svg class="estate__svg" viewBox="0 0 120 96" width="120" height="96" aria-hidden="true" focusable="false">
     <rect x="24" y="10" width="74" height="58" rx="8" class="estate__card estate__card--back" />
     <rect x="12" y="24" width="74" height="60" rx="8" class="estate__card" />

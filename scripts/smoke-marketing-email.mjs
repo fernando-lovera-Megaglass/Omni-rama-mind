@@ -135,10 +135,13 @@ if (M.emails().length !== before) fail('delete');
 
 // 2) Crear correo → método de envío → plantillas
 click(document.querySelector('[data-mk="create"]'));
-const methods = [...document.querySelectorAll('#mk-modal .mk-method strong')].map(text);
-log('method dialog:', text($('mk-modal-title')), '|', methods.join(' / '));
-if (text($('mk-modal-title')) !== 'Método de envío' || methods.join('/') !== 'Normal/Automatizado/Blog') fail('sending method dialog');
-click(document.querySelector('[data-mk="method-continue"]'));
+// Panel lateral «Crear correo» con tarjetas, como HubSpot (18-dic-2026): elegir una lleva a las plantillas.
+const drawer = document.querySelector('.drawer.mk-create');
+const methods = drawer ? [...drawer.querySelectorAll('.mk-method strong')].map(text) : [];
+log('create drawer:', text(drawer && drawer.querySelector('.drawer__head h2')), '|', methods.join(' / '));
+if (!drawer || text(drawer.querySelector('.drawer__head h2')) !== 'Crear correo' || methods.join('/') !== 'Normal/Automatizado/Blog' || drawer.querySelectorAll('.mk-method svg').length !== 3) fail('«Crear correo» drawer with three cards');
+click(drawer.querySelector('[data-method="normal"]'));
+if (document.querySelector('.drawer.mk-create')) fail('choosing a method closes the drawer');
 const cats = [...document.querySelectorAll('.mk-tpl__cat')].map((b) => text(b).replace(/\s\d+$/, ''));
 const cards = () => [...document.querySelectorAll('.mk-tpl__card')];
 log('templates:', text(document.querySelector('h1')), '| categories:', cats.join(', '), '| cards:', cards().length, '| blank:', Boolean(document.querySelector('[data-mk="blank"]')));
@@ -241,12 +244,41 @@ if (unsched.estado !== 'borrador' || !Array.isArray(unsched.destinatarios.ids)) 
 const bad = M.createEmail({ nombre: 'Sin asunto', asunto: '', plantilla: 'plain' });
 if (M.sendEmail(bad.id)) fail('an incomplete e-mail cannot be sent');
 
-// 5) Analizar
+// 5) Analizar, como HubSpot (18-dic-2026): tipo y periodo, interacción y entrega frente al periodo anterior, motivos
+// de baja, rendimiento en el tiempo y panel de desempeño.
 click(document.querySelector('[data-view="analyze"]'));
+const titles = [...document.querySelectorAll('.mk-an__card .card__title')].map(text);
+log('analyze cards:', titles.join(' | '));
+if (titles.join('|') !== 'Interacción de destinatarios|Entrega|Motivos de cancelación de la suscripción|Rendimiento a lo largo del tiempo|Panel de desempeño') fail('Analizar cards');
+const metricLabels = [...document.querySelectorAll('.mk-metric .kpi__label')].map(text);
+if (metricLabels.join('|') !== 'Enviados|Tasa de apertura|Tasa de clics|Tasa de clickthrough|Tasa de entrega|Tasa de rebote|Tasa de cancelación de suscripción') fail(`metrics: ${metricLabels.join('|')}`);
+const changeAn = (id, v) => { const el = $(id); el.value = v; el.dispatchEvent(new dom.window.Event('change', { bubbles: true })); };
+const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+changeAn('mk-an-from', ymd(new Date(Date.now() - 120 * 86400000)));
 const a = M.analytics();
-const kpis = [...document.querySelectorAll('.kpi')].map((k) => `${text(k.querySelector('.kpi__label'))}=${text(k.querySelector('.kpi__value'))}`);
-log('analyze:', kpis.join(' | '), '| bars:', document.querySelectorAll('#mk-bars li').length, '(3 enviados + 1 archivado enviado + el de la prueba) | totals:', a.enviados, a.tasaEntrega, a.tasaApertura, a.tasaClics);
-if (kpis.length !== 4 || !/Correos enviados=/.test(kpis[0]) || document.querySelectorAll('#mk-bars li').length !== a.sent.length || a.sent.length !== 5) fail('Analizar cards and chart');
-if (!document.querySelector('.mk-bars__bar[style*="width:100%"]')) fail('the biggest bar fills the track');
+const tableRows = document.querySelectorAll('#mk-an-table tbody tr[data-id]').length;
+const sentShown = text(document.querySelector('.mk-metric .kpi__value'));
+const expected = a.sent.filter((e) => Date.now() - new Date(e.enviadoAt).getTime() <= 120 * 86400000);
+log('analyze (120 días):', tableRows, 'correos | enviados', sentShown, '| esperado', expected.reduce((x, e) => x + e.enviados, 0));
+if (tableRows !== expected.length || sentShown !== expected.reduce((x, e) => x + e.enviados, 0).toLocaleString('es-ES')) fail('the period filters the metrics and the table');
+if (!/Comparado con \| 121 días anteriores/.test(text(document.querySelector('.mk-an__card')))) fail('compared with the previous period of the same length');
+changeAn('mk-an-tipo', 'automatizado');
+if (document.querySelectorAll('#mk-an-table tbody tr[data-id]').length !== expected.filter((e) => e.tipo === 'automatizado').length) fail('the type filters');
+changeAn('mk-an-tipo', '');
+changeAn('mk-an-gran', 'month');
+if (document.querySelectorAll('.mk-lc__col').length < 4 || document.querySelectorAll('.mk-lc__svg polyline').length !== 2) fail('two lines, one point per month');
+changeAn('mk-an-a', 'tasaEntrega');
+if ([...document.querySelectorAll('.legend--row li')].map(text).join('|') !== 'Tasa de entrega|Tasa de apertura') fail('the metric selectors change the lines');
+if (!document.querySelector('.mk-lc__tip')) fail('hover tooltip');
+input($('mk-an-q'), 'noviembre');
+if (document.querySelectorAll('#mk-an-table tbody tr[data-id]').length !== 1) fail('search in the performance panel');
+// Una baja con motivo aparece en «Motivos de cancelación de la suscripción».
+const someone = data.allContacts()[0];
+someone.marketingOptOut = 'Sí'; someone.marketingOptOutAt = new Date().toISOString(); someone.marketingOptOutReason = 'Recibo demasiados correos';
+changeAn('mk-an-gran', 'week');
+if (!/Recibo demasiados correos/.test(text(document.querySelectorAll('.mk-an__card')[2])) || !document.querySelector('.mk-an__card .donut:not(.donut--empty)')) fail('unsubscribe reasons donut');
+click(document.querySelector('[data-mk="an-how"]'));
+if (text($('mk-modal-title')) !== 'Cómo se calcula el cambio de porcentaje') fail('«Cómo se calcula…»');
+click($('mk-modal').querySelector('[data-bm="close"]'));
 log('OK');
 process.exit(0);
