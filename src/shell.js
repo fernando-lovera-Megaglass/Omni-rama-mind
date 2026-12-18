@@ -54,7 +54,7 @@ const NAV = [
     ['Correo', 'marketing/email/'],
     ['Redes sociales', '#'],
     ['Anuncios', '#'],
-    ['Formularios', '#'],
+    ['Formularios', 'marketing/forms/'],
     ['CTA', '#'],
   ]],
   ['content', 'Contenido', '#', [
