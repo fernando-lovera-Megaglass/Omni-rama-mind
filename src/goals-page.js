@@ -3,6 +3,7 @@
 // del usuario», sus filtros y el año. Pedido del usuario con capturas de HubSpot, 18-dic-2026.
 // Hecho por: Orlando Genaro Flores.
 import { boot } from './page.js';
+import { ACT_ICONS } from './action-icons.js';
 import { wireMenus, closeMenus, toast } from './shell.js';
 import { pagination, bindPagination } from './pagination.js';
 import { dealPipelineDefs, download, formatMoney, homeCurrency } from './data.js';
@@ -12,7 +13,7 @@ import { openDrawer } from './panel-form.js';
 import { createDashboardStore } from './dashboards.js';
 import { canEditPanel, canViewPanel, myName, sharedPanels, withCard } from './report-catalog.js';
 import {
-  BREAKDOWNS, GOAL_TYPES, getGoal, isMoney, listGoals, periodsOf, progressOf, removeGoal, saveGoal, teamMonthly, typeOf, usesPipeline, yearLabel,
+  BREAKDOWNS, CATEGORIES, GOAL_TYPES, OBJECTS, TEMPLATE_INFO, getGoal, isMoney, listGoals, periodsOf, progressOf, removeGoal, saveGoal, teamMonthly, typeOf, usesPipeline, yearLabel,
 } from './goals.js';
 
 boot({ root: '../../', active: 'reports', sub: 'Metas', title: 'Metas | Omni' });
@@ -29,13 +30,15 @@ const TABS = [['summary', 'Resumen de las metas'], ['team', 'Desempeño del equi
 // «Mostrar opciones»: las columnas que se pueden ocultar en el resumen.
 const COLUMNS = [['template', 'Plantilla'], ['teams', 'Equipos'], ['monthly', 'Meta mensual'], ['progress', 'Progreso']];
 const ALL_TEAMS = 'Todo el equipo';
+// `#plantillas` abre la página «Plantillas de metas» (captura del usuario, 18-dic-2026).
 const state = {
+  view: location.hash === '#plantillas' ? 'templates' : 'list', pick: { kind: 'all', value: '' },
   tab: 'summary', q: '', filters: { template: '', goal: '', team: '', pipeline: '' }, breakdown: 'total', year: referenceDay().getFullYear(),
   page: 1, size: 25, picked: new Set(), hidden: new Set(),
 };
 
 // ---------- filas ----------
-const subtitle = (g) => `${typeOf(g.template)[1]} - ${usesPipeline(g.template) ? g.pipeline || 'Todos los pipelines' : 'Todos los pipelines'}`;
+const subtitle = (g) => (usesPipeline(g.template) ? `${typeOf(g.template)[1]} - ${g.pipeline || 'Todos los pipelines'}` : typeOf(g.template)[1]);
 const teamsOf = (g) => (g.teams.length ? g.teams : [ALL_TEAMS]);
 function goals() {
   const f = state.filters;
@@ -96,7 +99,45 @@ root.innerHTML = `<div class="page-head"><h1 class="page-title">Metas</h1>
         <button class="menu__item gl__create" type="button" data-do="from-scratch"><strong>Crear desde cero</strong><span class="muted">Crea una meta con su tipo, pipeline, equipos y la meta de cada vendedor.</span></button></div></div></div></div>
   <section class="gl" id="goals-main"></section>`;
 const main = root.querySelector('#goals-main');
+const head = root.querySelector('.page-head');
+
+// ---------- «Plantillas de metas» ----------
+const inPick = (k) => { const t = TEMPLATE_INFO[k]; return state.pick.kind === 'all' || (state.pick.kind === 'category' ? t.category : t.object) === state.pick.value; };
+function templatesHtml() {
+  const nav = (kind, value, label) => {
+    const on = state.pick.kind === kind && state.pick.value === value;
+    const n = GOAL_TYPES.filter(([k]) => kind === 'all' || (kind === 'category' ? TEMPLATE_INFO[k].category : TEMPLATE_INFO[k].object) === value).length;
+    return `<button class="rp__nav${on ? ' is-active' : ''}" type="button" data-pick-kind="${kind}" data-pick-value="${esc(value)}" ${on ? 'aria-current="true"' : ''}>${esc(label)}<span class="tag tag--none">${n}</span></button>`;
+  };
+  const group = (title, kind, list) => `<div><h2 class="card__title">${title}</h2><details class="rp__suite" open><summary>${title}</summary>${list.map((v) => nav(kind, v, v)).join('')}</details></div>`;
+  const cards = GOAL_TYPES.filter(([k]) => inPick(k)).map(([k, l, text]) => `<article class="wfc__card gl__tpl"><span class="wfc__cardicon">${ACT_ICONS[TEMPLATE_INFO[k].icon]}</span><strong>${esc(l)}</strong><p>${esc(text)}</p>
+    <span class="gl__tplfoot"><button class="btn btn--ghost btn--sm" type="button" data-define="${k}">Definir meta</button><button class="link-btn" type="button" data-details="${k}">Ver detalles</button></span></article>`).join('');
+  return `<div class="gl__tplhead"><button class="link-btn" type="button" data-do="back">‹ Volver a metas</button><h1 class="page-title">Plantillas de metas</h1></div>
+    <div class="rp__create"><aside class="rp__side" aria-label="Filtrar plantillas"><nav aria-label="Plantillas">${nav('all', '', 'Todas las plantillas')}</nav>${group('Categoría', 'category', CATEGORIES)}${group('Objeto', 'object', OBJECTS)}</aside>
+      <section class="rp__main" aria-label="Plantillas"><h2 class="card__title">${esc(state.pick.kind === 'all' ? 'Disponibles en Omni' : state.pick.value)}</h2><div class="wfc__gallery rp__cards">${cards}</div></section></div>`;
+}
+function openTemplates(on) {
+  state.view = on ? 'templates' : 'list';
+  history.replaceState(null, '', on ? '#plantillas' : location.pathname);
+  render();
+  window.scrollTo(0, 0);
+}
+const defineGoal = (k) => goalForm({ template: k, name: `${typeOf(k)[1]} ${state.year}` }, { fromTemplate: true });
+function templateDetails(k) {
+  const [, l, text, money] = typeOf(k);
+  const t = TEMPLATE_INFO[k];
+  const { el, close } = openDrawer({
+    title: l,
+    body: `<p>${esc(text)}</p><dl class="gl__facts"><dt>Categoría</dt><dd>${esc(t.category)}</dd><dt>Objeto</dt><dd>${esc(t.object)}</dd><dt>Se mide en</dt><dd>${money ? `Importe, en ${esc(homeCurrency())}` : 'Cantidad'}</dd><dt>Por pipeline</dt><dd>${usesPipeline(k) ? 'Sí' : 'No'}</dd></dl>
+      <h3 class="card__title">Cómo se calcula</h3><p>${esc(t.how)}</p><p class="muted">La meta es mensual: la del equipo y, si quieres, la de cada vendedor.</p>`,
+    foot: `<button class="btn btn--primary" type="button" data-define="${k}">Definir meta</button>${CANCEL}`,
+  });
+  el.querySelector('[data-define]').addEventListener('click', () => { close(); defineGoal(k); });
+}
+
 function render() {
+  head.hidden = state.view === 'templates';
+  if (state.view === 'templates') { main.innerHTML = templatesHtml(); return; }
   const all = listGoals();
   const list = rows();
   const pages = Math.max(1, Math.ceil(list.length / state.size));
@@ -161,6 +202,7 @@ function goalForm(goal, { fromTemplate }) {
         teams: [...f.querySelectorAll('[name="team-pick"]:checked')].map((i) => i.value), team: f.elements.team.value, fromTemplate: goal.id ? undefined : fromTemplate,
         owners: Object.fromEntries([...f.querySelectorAll('[data-goal-owner]')].map((i) => [i.dataset.goalOwner, i.value])),
       }, { by: myName() });
+      if (state.view === 'templates') { state.view = 'list'; history.replaceState(null, '', location.pathname); }
       return goal.id ? 'Meta guardada' : `Meta «${saved.name}» creada`;
     },
   });
@@ -171,19 +213,6 @@ function goalForm(goal, { fromTemplate }) {
     form.querySelector('[data-goal-fields]').innerHTML = fields(g.template);
   });
   form.elements.name.focus();
-}
-function pickTemplate() {
-  const { el, close } = openDrawer({
-    title: 'Plantillas de metas',
-    body: `<p class="muted">Elige qué quieres medir. Después escribes el nombre, el pipeline, los equipos y las metas.</p><div class="gl__templates">${GOAL_TYPES.map(([k, l, text]) => `<button class="wfc__card" type="button" data-goal-template="${k}"><strong>${esc(l)}</strong><p>${esc(text)}</p></button>`).join('')}</div>`,
-    foot: CANCEL,
-  });
-  el.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-goal-template]');
-    if (!b) return;
-    close();
-    goalForm({ template: b.dataset.goalTemplate, name: `${typeOf(b.dataset.goalTemplate)[1]} ${state.year}` }, { fromTemplate: true });
-  });
 }
 
 // ---------- acciones ----------
@@ -199,7 +228,8 @@ const exportRows = () => {
   download(`metas-${state.year}.csv`, [head, ...body].map((l) => l.map(cell).join(',')).join('\r\n'));
 };
 const actions = {
-  'from-template': pickTemplate,
+  'from-template': () => openTemplates(true),
+  back: () => openTemplates(false),
   'from-scratch': () => goalForm({ template: 'ingresos', name: '' }, { fromTemplate: false }),
   edit: (id) => { const g = getGoal(id); goalForm(g, { fromTemplate: g.fromTemplate }); },
   clone: (id) => { const g = getGoal(id); saveGoal({ ...g, id: undefined, name: `Copia de ${g.name}` }, { by: myName() }); render(); toast('Meta clonada'); },
@@ -233,6 +263,9 @@ const actions = {
 root.addEventListener('click', (e) => {
   const on = (sel) => e.target.closest(sel);
   let b;
+  if ((b = on('[data-pick-kind]'))) { state.pick = { kind: b.dataset.pickKind, value: b.dataset.pickValue }; render(); return; }
+  if ((b = on('[data-define]'))) { defineGoal(b.dataset.define); return; }
+  if ((b = on('[data-details]'))) { templateDetails(b.dataset.details); return; }
   if ((b = on('[data-tab]'))) { state.tab = b.dataset.tab; state.page = 1; state.picked.clear(); render(); return; }
   if ((b = on('[data-column]'))) { const k = b.dataset.column; if (state.hidden.has(k)) state.hidden.delete(k); else state.hidden.add(k); render(); return; }
   if ((b = on('[data-year]'))) { state.year += Number(b.dataset.year); render(); return; }
@@ -250,5 +283,7 @@ root.addEventListener('input', (e) => {
   state.q = e.target.value; state.page = 1; render();
   const box = main.querySelector('#gl-search'); box.focus(); box.setSelectionRange(box.value.length, box.value.length);
 });
+// Un enlace o «Atrás» del navegador que cambia `#plantillas` también cambia de página.
+window.addEventListener('hashchange', () => { state.view = location.hash === '#plantillas' ? 'templates' : 'list'; render(); });
 render();
 export { render, state };

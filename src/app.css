@@ -23350,14 +23350,40 @@ body:is([data-type="companies"], [data-type="deals"], [data-type="tickets"], [da
   gap: var(--sp-2);
 }
 
-.gl__templates {
-  display: grid;
-  gap: var(--sp-10);
-  margin-top: var(--sp-16);
+/* «Plantillas de metas» (página completa, captura del usuario, 18-dic-2026). */
+.gl__tplhead {
+  margin-bottom: var(--sp-24);
 }
 
-.gl__templates .wfc__card {
-  text-align: left;
+.gl__tplhead .page-title {
+  margin: var(--sp-4) 0 0;
+}
+
+/* Icono, nombre, descripción y botones: la descripción ocupa el alto sobrante y los botones quedan abajo. */
+.rp__cards .gl__tpl {
+  grid-template-rows: auto auto 1fr auto;
+}
+
+.gl__tplfoot {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-16);
+  margin-top: var(--sp-8);
+}
+
+.gl__facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--sp-8) var(--sp-16);
+  margin: var(--sp-16) 0;
+}
+
+.gl__facts dt {
+  color: var(--c-muted);
+}
+
+.gl__facts dd {
+  margin: 0;
 }
 
 /* «Desglose de progreso total» completo; los demás filtros conservan su ancho máximo. */
@@ -23369,4 +23395,13 @@ body:is([data-type="companies"], [data-type="deals"], [data-type="tickets"], [da
 .gl__table th,
 .gl__table td {
   white-space: normal;
+}
+
+/* En la página de plantillas no se muestra el encabezado de la lista de metas. */
+#goals-root > .page-head[hidden] {
+  display: none;
+}
+
+.gl__tplfoot .link-btn {
+  white-space: nowrap;
 }

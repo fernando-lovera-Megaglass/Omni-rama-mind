@@ -9,6 +9,13 @@
 //   by:    quién lo hizo
 export const UPDATES = [
   {
+    id: '2026-12-18-plantillas-metas',
+    date: '2026-12-18',
+    title: '«Plantillas de metas» en su propia página',
+    text: 'En Metas › Crear meta › «Crear a partir de plantilla» se abre la página «Plantillas de metas»: filtros por categoría y objeto, y cada plantilla con «Definir meta» y «Ver detalles». Nuevas plantillas: contactos creados y tickets creados.',
+    by: 'Orlando Genaro Flores',
+  },
+  {
     id: '2026-12-18-pantalla-metas',
     date: '2026-12-18',
     title: 'Nueva pantalla «Metas»',
