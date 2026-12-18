@@ -15,10 +15,23 @@ export const GOAL_TYPES = [
   ['negocios-ganados', 'Negocios ganados', 'Cuántos negocios se ganaron, por su fecha de cierre.', false],
   ['negocios-creados', 'Negocios creados', 'Cuántos negocios se crearon, por su fecha de creación.', false],
   ['llamadas', 'Llamadas registradas', 'Cuántas llamadas registró cada vendedor.', false],
+  ['contactos-creados', 'Contactos creados', 'Cuántos contactos nuevos entraron al CRM, por su fecha de creación.', false],
+  ['tickets-creados', 'Tickets creados', 'Cuántos tickets se abrieron, por su fecha de creación.', false],
 ];
+// La página «Plantillas de metas»: categoría, objeto, icono y cómo se mide cada plantilla.
+export const CATEGORIES = ['Servicio al cliente', 'Marketing', 'Ventas'];
+export const TEMPLATE_INFO = {
+  ingresos: { category: 'Ventas', object: 'Negocios', icon: 'deal', how: 'Suma el importe, en la moneda de la empresa, de los negocios en una etapa ganada del pipeline, según su fecha de cierre. Cada vendedor cuenta los negocios de los que es propietario.' },
+  'negocios-ganados': { category: 'Ventas', object: 'Negocios', icon: 'deal', how: 'Cuenta los negocios en una etapa ganada, según su fecha de cierre, de un pipeline o de todos.' },
+  'negocios-creados': { category: 'Ventas', object: 'Negocios', icon: 'deal', how: 'Cuenta los negocios creados, según su fecha de creación, de un pipeline o de todos.' },
+  llamadas: { category: 'Ventas', object: 'Llamadas', icon: 'call', how: 'Cuenta las llamadas registradas en Omni. Las firmadas como «Tú» cuentan para el propietario del registro.' },
+  'contactos-creados': { category: 'Marketing', object: 'Contactos', icon: 'users', how: 'Cuenta los contactos creados, según su fecha de creación. Cada vendedor cuenta los contactos de los que es propietario.' },
+  'tickets-creados': { category: 'Servicio al cliente', object: 'Tickets', icon: 'ticket', how: 'Cuenta los tickets creados, según su fecha de creación. Cada persona cuenta los tickets de los que es propietaria.' },
+};
+export const OBJECTS = [...new Set(Object.values(TEMPLATE_INFO).map((t) => t.object))];
 export const typeOf = (key) => GOAL_TYPES.find(([k]) => k === key) || GOAL_TYPES[0];
 export const isMoney = (key) => typeOf(key)[3];
-export const usesPipeline = (key) => key !== 'llamadas';
+export const usesPipeline = (key) => ['ingresos', 'negocios-ganados', 'negocios-creados'].includes(key);
 
 const clean = (v) => { const n = Number(v); return Number.isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : 0; };
 const stored = () => objectSettings(GOALS_LIST_KEY);

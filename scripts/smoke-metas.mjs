@@ -40,14 +40,32 @@ assert.equal($('.page-title').textContent, 'Metas');
 
 // Crear a partir de plantilla.
 click('[data-do="from-template"]');
-assert.equal($$('[data-goal-template]').length, G.GOAL_TYPES.length);
-click('[data-goal-template="llamadas"]');
+// La página «Plantillas de metas»: todas, por categoría y por objeto, con sus detalles.
+assert.equal(location.hash, '#plantillas');
+assert.equal($('.page-head').hidden, true);
+assert.equal($('.gl__tplhead .page-title').textContent, 'Plantillas de metas');
+assert.equal($$('.gl__tpl').length, G.GOAL_TYPES.length);
+Object.keys(G.TEMPLATE_INFO).forEach((k) => assert.ok(G.GOAL_TYPES.some(([t]) => t === k)));
+G.CATEGORIES.forEach((c) => assert.ok(Object.values(G.TEMPLATE_INFO).some((t) => t.category === c), `${c} tiene plantillas`));
+click('[data-pick-kind="category"][data-pick-value="Marketing"]');
+assert.deepEqual($$('.gl__tpl strong').map((x) => x.textContent), ['Contactos creados']);
+click('[data-pick-kind="object"][data-pick-value="Negocios"]');
+assert.equal($$('.gl__tpl').length, 3);
+click('[data-pick-kind="all"]');
+click('[data-details="tickets-creados"]');
+assert.ok($('.drawer').textContent.includes('Servicio al cliente'));
+click('.drawer [data-drawer-close]');
+click('[data-do="back"]'); assert.equal($('.page-head').hidden, false); assert.ok($('#gl-search'));
+click('[data-do="from-template"]');
+click('[data-define="llamadas"]');
 assert.equal($('.drawer [name="pipeline"]'), null, 'las llamadas no van por pipeline');
 assert.equal($('.drawer [name="name"]').value, `Llamadas registradas ${P.state.year}`);
 $('.drawer [data-goal-owner]').value = '10';
 $('.drawer [name="team-pick"]').checked = true;
 submit();
 assert.equal($('.drawer'), null);
+assert.equal($('.page-head').hidden, false, 'al crearla vuelve a la lista de metas');
+assert.equal(location.hash, '');
 const calls = G.listGoals().find((g) => g.template === 'llamadas');
 assert.ok(calls.fromTemplate);
 assert.equal(calls.teams.length, 1);

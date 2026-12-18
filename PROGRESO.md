@@ -1,5 +1,13 @@
 # Progreso — Omni CRM
 
+## 2026-12-18 · «Plantillas de metas» como página (hecho por Orlando Genaro Flores)
+
+- Captura del usuario: en HubSpot las plantillas de metas son una página («Volver a metas», filtros por categoría y objeto, tarjetas con «Definir meta» y «Ver detalles»); en Omni eran un panel lateral.
+- `src/goals-page.js`: página `reports/goals/#plantillas` (también con «Atrás» del navegador), con «Todas las plantillas», «Categoría» (Servicio al cliente, Marketing, Ventas) y «Objeto» (Negocios, Llamadas, Contactos, Tickets), cada uno con su número de plantillas; «Ver detalles» explica qué mide y cómo se calcula; «Definir meta» abre el formulario y, al crearla, vuelve a la lista.
+- `src/goals.js` y `src/sales-dashboard.js`: plantillas nuevas «Contactos creados» (Marketing) y «Tickets creados» (Servicio al cliente), por fecha de creación y propietario, para que cada categoría tenga lo que Omni puede medir.
+- **No incluido:** el aviso «Algunos nombres de plantillas han cambiado» y los botones «Aumentar de nivel» de HubSpot (son de su suscripción). La sección se llama «Disponibles en Omni».
+- Verificado en el navegador a 1440 y 1280 px, sin errores en consola; `scripts/smoke-metas.mjs` ampliada. Evidencia: `docs/evidencia/reglas-manuales/despues-plantillas-metas-1440.png` y `-1280.png`.
+
 ## 2026-12-18 · Pantalla «Metas» (hecho por Orlando Genaro Flores)
 
 - Capturas del usuario: en HubSpot, Informes › Metas abre la pantalla «Metas»; en Omni abría el panel de ventas con el formulario de metas mensuales.

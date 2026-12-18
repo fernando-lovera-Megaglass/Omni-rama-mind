@@ -4,7 +4,7 @@
 // panel (src/dashboard-filters.js) llegan ya resueltos en `f`. Pedido del usuario con capturas, 17-dic-2026.
 // Hecho por: Orlando Genaro Flores.
 import {
-  allDeals, allTasks, allActivities, findRecord, dealPipelineDefs, stagesFor, dealStageIsWon, dealStageIsClosed, dealStageProb, toHomeCurrency, homeCurrency,
+  allDeals, allTasks, allActivities, allContacts, allTickets, findRecord, dealPipelineDefs, stagesFor, dealStageIsWon, dealStageIsClosed, dealStageProb, toHomeCurrency, homeCurrency,
   formatMoney, formatMoneyShort, formatDateTime, objectSettings, setSetting, settingsLive, dbIsLive, COLORS, OWNERS, TODAY,
 } from './data.js';
 import { ownerAvatarHtml, isUnassigned } from './owner.js';
@@ -196,11 +196,15 @@ export function removeSalesGoals(pipeline) {
 }
 // Lo logrado para una meta entre `start` y `end`: el equipo entero, o un vendedor con `owner`.
 //   ingresos: importe de los negocios ganados por su fecha de cierre · negocios-creados · negocios-ganados ·
-//   llamadas: llamadas registradas (las firmadas «Tú» cuentan para el propietario del registro).
+//   llamadas: llamadas registradas (las firmadas «Tú» cuentan para el propietario del registro) ·
+//   contactos-creados · tickets-creados: por su fecha de creación y su propietario.
 export function goalActual(template, { pipeline = '', owner = '' }, start, end) {
   const p = { start, end };
   const f = { pipeline, owner, conditions: [] };
   if (template === 'llamadas') return teamActivities(p, ['call'], f).length;
+  if (template === 'contactos-creados' || template === 'tickets-creados') {
+    return (template === 'contactos-creados' ? allContacts() : allTickets()).filter((r) => within(r.created, p) && (!owner || ownerOf(r) === owner)).length;
+  }
   const deals = dealsFor(f);
   if (template === 'negocios-creados') return deals.filter((d) => within(d.created, p)).length;
   const won = deals.filter((d) => isWon(d) && within(d.closeDate, p));
