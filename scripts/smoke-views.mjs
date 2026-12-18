@@ -78,7 +78,13 @@ log('renamed tabs:', tabs());
 click(document.querySelector('[data-action="allviews"]'));
 log('all views rows:', $('allviews-rows').children.length);
 click(document.querySelector('#allviews-rows [data-av="clone"]'));
+// «Todas las vistas» se cierra: el diálogo de la vista no queda detrás (captura del usuario, 18-dic-2026).
+assert.ok(!$('allviews-drawer').classList.contains('is-open') && $('view-dialog').classList.contains('is-open'), 'Clonar desde «Todas las vistas» deja el diálogo al frente');
 submit($('view-form'));
+click(document.querySelector('[data-action="allviews"]'));
+click(document.querySelector('#allviews-drawer [data-action="view-create"]'));
+assert.ok(!$('allviews-drawer').classList.contains('is-open') && $('view-dialog').classList.contains('is-open') && $('view-dialog-title').textContent === 'Crear vista', '«Crear vista» desde «Todas las vistas» queda al frente');
+click(document.querySelector('[data-close="view-dialog"]'));
 log('after clone tabs:', document.querySelectorAll('button.views__tab').length);
 
 click(document.querySelector('[data-close-tab]'));

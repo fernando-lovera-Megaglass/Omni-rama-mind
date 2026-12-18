@@ -9,6 +9,13 @@
 //   by:    quién lo hizo
 export const UPDATES = [
   {
+    id: '2026-12-18-crear-vista-al-frente',
+    date: '2026-12-18',
+    title: '«Crear vista» desde «Todas las vistas» ya se abre al frente',
+    text: 'En Contactos, Empresas, Negocios y Tickets, «Crear vista» (y cambiar nombre, clonar o compartir) dentro de «Todas las vistas» cierra esa ventana y abre el panel al frente; antes quedaba escondido detrás.',
+    by: 'Orlando Genaro Flores',
+  },
+  {
     id: '2026-12-18-desde-cero-programacion',
     date: '2026-12-18',
     title: 'Workflows: «Desde cero» empieza por los desencadenantes y llega «En una programación»',
