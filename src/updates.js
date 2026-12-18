@@ -9,6 +9,13 @@
 //   by:    quién lo hizo
 export const UPDATES = [
   {
+    id: '2026-12-18-desencadenantes',
+    date: '2026-12-18',
+    title: 'Workflows: al crear uno desde cero se abre primero «Desencadenantes»',
+    text: 'Al crear un workflow «Desde cero», el editor abre a la izquierda el panel «Desencadenantes»: elige «Se activa manualmente», «Cumple los criterios del filtro» o una propiedad de «Valores de los datos» (el buscador no distingue acentos), u «Omitir desencadenante y elegir registros elegibles».',
+    by: 'Orlando Genaro Flores',
+  },
+  {
     id: '2026-12-18-crear-workflow-barra',
     date: '2026-12-18',
     title: '«Crear workflow»: la barra de arriba ya no se encima',

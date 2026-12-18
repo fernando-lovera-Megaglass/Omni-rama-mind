@@ -21,7 +21,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const uuid = () => (globalThis.crypto && typeof crypto.randomUUID === 'function' ? crypto.randomUUID() : `w-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`);
-const state = { wf: null, selected: null, panel: null, adding: null, catalogQ: '', zoom: 100, minimap: false, editingName: false, undo: [], redo: [] };
+const state = { wf: null, selected: null, panel: null, adding: null, catalogQ: '', triggerQ: '', zoom: 100, minimap: false, editingName: false, undo: [], redo: [] };
 const GROUP_CLASS = { 'Comunicación': 'com', CRM: 'crm', Flujo: 'flow', Tareas: 'task' };
 const BADGE = { published: 'ACTIVADA', off: 'RETIRADA', draft: 'BORRADOR' };
 const plural = (n, s, p) => `${n} ${n === 1 ? s : p}`;
@@ -43,6 +43,9 @@ function commit({ history = true } = {}) {
 function flush() { clearTimeout(saveTimer); saveWorkflow(state.wf.id, state.wf); setSaveState('saved'); }
 // Icons of the card toolbars (same line style as the action icons).
 const UI = {
+  hand: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 2.5"/></svg>',
+  filter: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M4 12h7M4 17h10"/><path d="m16 10 4 4m0-4-4 4"/></svg>',
+  data: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>',
   dup: ico('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h4"/>'),
   up: ico('<path d="M12 19V5M5 12l7-7 7 7"/>'),
   down: ico('<path d="M12 5v14M5 12l7 7 7-7"/>'),
@@ -89,8 +92,8 @@ function triggerHtml() {
   const selected = state.selected && state.selected.kind === 'trigger';
   return `
     <article class="wfn wfn--trigger${selected ? ' is-selected' : ''}" data-node="trigger">
-      <div class="wfn__head"><span class="wfn__ico" aria-hidden="true">${ACT_ICONS.lightning}</span><div class="wfn__text"><strong>Activar la inscripción para ${esc(OBJECT_PLURAL[w.objectType])}</strong><small class="muted">Solo inscribir ${esc(OBJECT_PLURAL[w.objectType])} que cumplan estas condiciones</small></div></div>
-      <div class="wfn__body">${groups.length ? groups.map((g, i) => `${i ? '<div class="wfn__or">o</div>' : ''}<div class="wfn__group"><div class="wfn__grouph">Grupo ${i + 1}</div>${(g.conditions || []).length ? (g.conditions || []).map((c, j) => `${j ? '<div class="wfn__and">y</div>' : ''}<div class="wfn__cond">${esc(conditionText(w.objectType, c))}</div>`).join('') : '<div class="muted">Sin condiciones</div>'}</div>`).join('') : '<div class="muted">Añade condiciones para decidir qué registros se inscriben.</div>'}</div>
+      <div class="wfn__head"><span class="wfn__ico" aria-hidden="true">${ACT_ICONS.lightning}</span><div class="wfn__text"><strong>${w.trigger && w.trigger.manual && !groups.length ? 'Se activa manualmente' : `Activar la inscripción para ${esc(OBJECT_PLURAL[w.objectType])}`}</strong><small class="muted">${w.trigger && w.trigger.manual && !groups.length ? `Los ${esc(OBJECT_PLURAL[w.objectType])} se inscriben a mano desde su ficha` : `Solo inscribir ${esc(OBJECT_PLURAL[w.objectType])} que cumplan estas condiciones`}</small></div></div>
+      <div class="wfn__body">${groups.length ? groups.map((g, i) => `${i ? '<div class="wfn__or">o</div>' : ''}<div class="wfn__group"><div class="wfn__grouph">Grupo ${i + 1}</div>${(g.conditions || []).length ? (g.conditions || []).map((c, j) => `${j ? '<div class="wfn__and">y</div>' : ''}<div class="wfn__cond">${esc(conditionText(w.objectType, c))}</div>`).join('') : '<div class="muted">Sin condiciones</div>'}</div>`).join('') : (w.trigger && w.trigger.manual ? '<div class="muted">Sin desencadenante automático: inscribe los registros desde su ficha.</div>' : '<div class="muted">Añade condiciones para decidir qué registros se inscriben.</div>')}</div>
       <div class="wfn__foot"><button type="button" data-we="trigger-clear" title="Vaciar condiciones" aria-label="Vaciar condiciones">${UI.trash}</button><button class="wfn__reenroll" type="button" data-we="reenroll" title="Reinscribir cuando vuelva a cumplir las condiciones">${w.trigger && w.trigger.reenroll ? 'Reinscripción activada' : 'Reinscripción desactivada'}</button><button class="link-btn wfn__details" type="button" data-we="select-trigger">Detalles</button></div>
     </article>`;
 }
@@ -119,7 +122,7 @@ function render() {
           <label class="wfe__publish switchwrap"><span>${published ? 'Desactivar' : 'Publicar'}</span><input type="checkbox" class="switch" id="wfe-publish" ${published ? 'checked' : ''} /></label>
         </div>
       </header>
-      <div class="wfe__work">
+      <div class="wfe__work${state.panel === 'triggers' ? ' wfe__work--left' : ''}">
         <div class="wfe__controls"><button type="button" data-we="undo" ${state.undo.length ? '' : 'disabled'} aria-label="Deshacer" title="Deshacer">${UI.undo}</button><button type="button" data-we="redo" ${state.redo.length ? '' : 'disabled'} aria-label="Rehacer" title="Rehacer">${UI.redo}</button><span class="wfe__sep"></span><button type="button" data-we="zoom-out" aria-label="Alejar" title="Alejar">−</button><span class="wfe__zoom" id="wfe-zoom">${state.zoom} %</span><button type="button" data-we="zoom-in" aria-label="Acercar" title="Acercar">+</button><button type="button" data-we="zoom-reset" aria-label="Ajustar a la ventana" title="Ajustar a la ventana">${UI.fit}</button><span class="wfe__sep"></span><button type="button" data-we="minimap" aria-pressed="${state.minimap}" title="${state.minimap ? 'Ocultar panel de minimapa' : 'Mostrar panel de minimapa'}">${UI.map}<span>Minimapa</span></button></div>
         <div class="wfe__canvaswrap"><div class="wfe__canvas" id="wfe-canvas" style="transform: scale(${state.zoom / 100})">${triggerHtml()}${flowHtml(null, '', numbers)}<div class="wfn wfn--end" id="wfe-end">${numbers.total + 1}. Fin</div></div>${state.minimap ? `<div class="wfe__minimap" id="wfe-minimap"><strong>Minimapa</strong>${minimapRows(numbers)}</div>` : ''}</div>
         <aside class="wfe__panel" id="wfe-panel" ${state.panel ? '' : 'hidden'}>${panelHtml()}</aside>
@@ -133,7 +136,7 @@ function minimapRows(numbers) {
   return `<div class="wfe__minirow">${ACT_ICONS.lightning} Desencadenante</div>${labels.map((label) => `<div class="wfe__minirow">${esc(label)}</div>`).join('')}`;
 }
 function renderCanvas() { const numbers = numbering(); $('wfe-canvas').innerHTML = `${triggerHtml()}${flowHtml(null, '', numbers)}<div class="wfn wfn--end" id="wfe-end">${numbers.total + 1}. Fin</div>`; const mm = $('wfe-minimap'); if (mm) mm.outerHTML = `<div class="wfe__minimap" id="wfe-minimap"><strong>Minimapa</strong>${minimapRows(numbers)}</div>`; }
-function renderPanel() { const p = $('wfe-panel'); p.hidden = !state.panel; p.innerHTML = panelHtml(); wireMenus(p); enhanceOwnerSelects(p); }
+function renderPanel() { const p = $('wfe-panel'); p.hidden = !state.panel; p.parentElement.classList.toggle('wfe__work--left', state.panel === 'triggers'); p.innerHTML = panelHtml(); wireMenus(p); enhanceOwnerSelects(p); }
 
 // ---------- panel ----------
 const propOptions = (type, value) => `<option value="">Elige una propiedad</option>${conditionProperties(type).map((p) => `<option value="${esc(p.key)}" ${p.key === value ? 'selected' : ''}>${esc(p.label)}</option>`).join('')}`;
@@ -177,8 +180,28 @@ function actionFormHtml(a) {
     default: return '';
   }
 }
+// Panel «Desencadenantes» (captura del usuario, 18-dic-2026): lo primero que se ve en un workflow nuevo, a la
+// izquierda como en HubSpot. Solo ofrece lo que el motor de Omni ejecuta: inscripción manual, criterios de filtro y
+// los valores de las propiedades del objeto. Hecho por: Orlando Genaro Flores.
+function triggersHtml() {
+  const w = state.wf;
+  const plain = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const q = plain(state.triggerQ.trim());
+  const has = (text) => !q || plain(text).includes(q); // sin importar acentos ni mayúsculas
+  const tiles = [['manual', UI.hand, 'Se activa manualmente'], ['filter', UI.filter, 'Cumple los criterios del filtro']].filter(([, , l]) => has(l));
+  const props = conditionProperties(w.objectType).filter((p) => has(p.label));
+  return `<div class="wfe__panelhead"><strong>Desencadenantes</strong><button class="bmodal__close" type="button" data-we="panel-close" aria-label="Cerrar">×</button></div>
+    <h3 class="wft__title">Elige un desencadenante para iniciar este workflow</h3>
+    <input class="wfe__search" id="wfe-trq" type="search" placeholder="Buscar desencadenantes y propiedades" aria-label="Buscar desencadenantes y propiedades" value="${esc(state.triggerQ)}" />
+    <div class="wft__tiles">${tiles.map(([k, icon, l]) => `<button class="wft__tile" type="button" data-trigger="${k}"><span aria-hidden="true">${icon}</span>${l}</button>`).join('')}</div>
+    ${props.length ? `<details class="wft__cat" ${q ? 'open' : ''}><summary><span class="wft__chev" aria-hidden="true">›</span><span class="wft__caticon" aria-hidden="true">${UI.data}</span><span><strong>Valores de los datos</strong><small>Cuando los datos de un ${esc(OBJECT_LABEL[w.objectType].toLowerCase())} cumplen una condición</small></span></summary>
+      <div class="wft__props">${props.map((p) => `<button class="wfe__catitem" type="button" data-trigger-prop="${esc(p.key)}">${esc(p.label)}</button>`).join('')}</div></details>` : ''}
+    ${!tiles.length && !props.length ? '<p class="muted">Ningún desencadenante coincide.</p>' : ''}
+    <button class="link-btn wft__skip" type="button" data-trigger="filter">Omitir desencadenante y elegir registros elegibles</button>`;
+}
 function panelHtml() {
   const w = state.wf;
+  if (state.panel === 'triggers') return triggersHtml();
   if (state.panel === 'catalog') {
     const q = state.catalogQ.trim().toLowerCase();
     return `<div class="wfe__panelhead"><strong>Elige una acción</strong><button class="bmodal__close" type="button" data-we="panel-close" aria-label="Cerrar">×</button></div><input class="wfe__search" id="wfe-catq" type="search" placeholder="Buscar acciones" aria-label="Buscar acciones" value="${esc(state.catalogQ)}" /><div class="wfe__cat">${ACTION_CATALOG.map(([g, items]) => { const list = items.filter(([, l]) => !q || l.toLowerCase().includes(q)); return list.length ? `<h4>${esc(g)}</h4>${list.map(([t, l, i]) => `<button class="wfe__catitem wfn--${GROUP_CLASS[g]}" type="button" data-cat-type="${t}"><span class="wfn__ico" aria-hidden="true">${i}</span>${esc(l)}</button>`).join('')}` : ''; }).join('') || '<p class="muted">Ninguna acción coincide.</p>'}</div>`;
@@ -273,6 +296,25 @@ function onModalClick(e) {
 // ---------- mutations ----------
 const findGroups = (scope) => { if (scope === 'trigger') return state.wf.trigger.groups; const id = scope.replace('action:', ''); const a = state.wf.actions.find((x) => x.id === id); if (!a) return null; a.config.groups = a.config.groups || []; return a.config.groups; };
 const findCond = (scope, cid) => { const groups = findGroups(scope) || []; for (const g of groups) { const c = (g.conditions || []).find((x) => x.id === cid); if (c) return { g, c }; } return null; };
+// Lo que se elige en «Desencadenantes»: inscripción manual (sin condiciones) o criterios de filtro, con una primera
+// condición sobre la propiedad elegida.
+function chooseTrigger(kind, property = '') {
+  state.triggerQ = '';
+  if (kind === 'manual') {
+    state.wf.trigger.groups = []; state.wf.trigger.manual = true;
+    state.panel = null; state.selected = null; commit(); render();
+    toast(`Se activa manualmente: inscribe los ${OBJECT_PLURAL[state.wf.objectType]} desde su ficha`);
+    return;
+  }
+  state.wf.trigger.manual = false;
+  if (!state.wf.trigger.groups.length) state.wf.trigger.groups.push({ id: uuid(), conditions: [{ id: uuid(), property, operator: property ? 'known' : 'eq', value: '' }] });
+  else if (property) state.wf.trigger.groups[0].conditions.push({ id: uuid(), property, operator: 'known', value: '' });
+  state.selected = { kind: 'trigger' }; state.panel = 'config'; state.adding = null;
+  commit(); render();
+}
+// Un clic en la tarjeta de un desencadenante sin elegir (sin condiciones ni inscripción manual) abre «Desencadenantes»;
+// «Detalles» siempre abre sus detalles.
+const triggerPanel = () => (!state.wf.trigger.groups.length && !state.wf.trigger.manual ? 'triggers' : 'config');
 function openCatalog(parentId, branch, index) { state.adding = { parentId: parentId || null, branch: branch || '', index: Number(index) || 0 }; state.panel = 'catalog'; state.catalogQ = ''; state.selected = null; render(); const q = $('wfe-catq'); if (q) q.focus(); }
 function addFromCatalog(type) {
   const at = state.adding || { parentId: null, branch: '', index: childrenOf(state.wf.actions, null, '').length };
@@ -302,7 +344,8 @@ root.addEventListener('click', (e) => {
   const del = e.target.closest('[data-act-del]');
   if (del) { state.wf.actions = removeAction(state.wf.actions, del.dataset.actDel); if (state.selected && state.selected.id === del.dataset.actDel) { state.selected = null; state.panel = null; } commit(); render(); toast('Acción eliminada'); return; }
   const grpAdd = e.target.closest('[data-grp-add]');
-  if (grpAdd) { const scope = grpAdd.closest('[data-scope]').dataset.scope; const groups = findGroups(scope); groups.push({ id: uuid(), conditions: [{ id: uuid(), property: '', operator: 'eq', value: '' }] }); commit(); renderPanel(); renderCanvas(); return; }
+  if (grpAdd) { const scope = grpAdd.closest('[data-scope]').dataset.scope; const groups = findGroups(scope); if (scope === 'trigger') state.wf.trigger.manual = false; // con condiciones deja de ser manual
+    groups.push({ id: uuid(), conditions: [{ id: uuid(), property: '', operator: 'eq', value: '' }] }); commit(); renderPanel(); renderCanvas(); return; }
   const grpDel = e.target.closest('[data-grp-del]');
   if (grpDel) { const scope = grpDel.closest('[data-scope]').dataset.scope; const groups = findGroups(scope); const i = groups.findIndex((g) => g.id === grpDel.dataset.grpDel); if (i >= 0) groups.splice(i, 1); commit(); renderPanel(); renderCanvas(); return; }
   const condAdd = e.target.closest('[data-cond-add]');
@@ -311,9 +354,13 @@ root.addEventListener('click', (e) => {
   if (condDel) { const scope = condDel.closest('[data-scope]').dataset.scope; const hit = findCond(scope, condDel.dataset.condDel); if (hit) { hit.g.conditions = hit.g.conditions.filter((c) => c.id !== hit.c.id); commit(); renderPanel(); renderCanvas(); } return; }
   const tokenFor = e.target.closest('[data-token-for]');
   if (tokenFor) { const key = tokenFor.dataset.tokenFor; openTokenPicker({ anchor: tokenFor, objects: TOKEN_OBJECTS, onPick: ({ marker }) => { const ta = root.querySelector(`[data-cfg="${key}"]`); if (ta) { ta.value = `${ta.value}${ta.value && !ta.value.endsWith(' ') ? ' ' : ''}${marker}`; ta.dispatchEvent(new (root.ownerDocument.defaultView.Event)('input', { bubbles: true })); } } }); return; }
+  const trig = e.target.closest('[data-trigger]');
+  if (trig) { chooseTrigger(trig.dataset.trigger); return; }
+  const tprop = e.target.closest('[data-trigger-prop]');
+  if (tprop) { chooseTrigger('filter', tprop.dataset.triggerProp); return; }
   const node = e.target.closest('[data-node]');
   const we = e.target.closest('[data-we]');
-  if (!we) { if (node && !e.target.closest('button, input, select, textarea, a')) { state.selected = node.dataset.node === 'trigger' ? { kind: 'trigger' } : { kind: 'action', id: node.dataset.node }; state.panel = 'config'; state.adding = null; render(); } return; }
+  if (!we) { if (node && !e.target.closest('button, input, select, textarea, a')) { state.selected = node.dataset.node === 'trigger' ? { kind: 'trigger' } : { kind: 'action', id: node.dataset.node }; state.panel = node.dataset.node === 'trigger' ? triggerPanel() : 'config'; state.adding = null; render(); } return; }
   const a = we.dataset.we;
   closeMenus();
   if (a === 'rename') { state.editingName = true; render(); } else if (a === 'save') { flush(); toast('Workflow guardado'); render(); } else if (a === 'select-trigger') { state.selected = { kind: 'trigger' }; state.panel = 'config'; state.adding = null; render(); } else if (a === 'panel-close') { state.panel = null; state.adding = null; state.selected = null; render(); } else if (a === 'trigger-clear') { state.wf.trigger.groups = []; commit(); render(); } else if (a === 'reenroll') { state.wf.trigger.reenroll = !state.wf.trigger.reenroll; commit(); render(); } else if (a === 'undo') undo();
@@ -331,6 +378,7 @@ root.addEventListener('click', (e) => {
   else if (a === 'shortcuts') modal('Atajos de teclado', `<table class="table wfe__keys"><tbody>${[['Ctrl / Cmd + Z', 'Deshacer'], ['Ctrl / Cmd + Mayús + Z', 'Rehacer'], ['Intro', 'Confirmar el nombre al renombrar'], ['Esc', 'Cancelar el nombre, cerrar un diálogo o un menú'], ['Clic en una tarjeta', 'Abrir su panel de configuración'], ['Clic en «+»', 'Elegir una acción para ese punto del flujo']].map(([k, l]) => `<tr><td><kbd>${esc(k)}</kbd></td><td>${esc(l)}</td></tr>`).join('')}</tbody></table>`, cancelBtn, { size: '' });
 });
 root.addEventListener('input', (e) => {
+  if (e.target.id === 'wfe-trq') { state.triggerQ = e.target.value; renderPanel(); const box = $('wfe-trq'); box.focus(); box.setSelectionRange(box.value.length, box.value.length); return; }
   const t = e.target;
   if (t.id === 'wfe-catq') { state.catalogQ = t.value; const panel = $('wfe-panel'); const q = t.value; panel.querySelector('.wfe__cat').outerHTML = panelHtml().replace(/^[\s\S]*?(<div class="wfe__cat">)/, '$1'); const inp = $('wfe-catq'); if (inp) { inp.value = q; inp.focus(); inp.setSelectionRange(q.length, q.length); } return; }
   if (t.id === 'wfe-name') { state.wf.name = t.value; return; }
@@ -361,6 +409,10 @@ if (!initial) {
   root.innerHTML = '<div class="wfe"><header class="wfe__bar"><a class="wfe__back" href="../"><span aria-hidden="true">‹</span> Volver a workflows</a><div class="wfe__name"><h1>Workflow no encontrado</h1></div></header><p class="tpls__empty">Ese workflow ya no existe. Vuelve a la lista para crear uno nuevo.</p></div>';
 } else {
   state.wf = initial;
+  state.wf.trigger = state.wf.trigger || { groups: [], reenroll: false };
+  state.wf.trigger.groups = state.wf.trigger.groups || [];
   state.lastSnapshot = snapshot();
+  // Un workflow recién creado desde cero empieza por «Desencadenantes», como en HubSpot.
+  if (params.get('nuevo') === '1' && triggerPanel() === 'triggers') { state.panel = 'triggers'; state.selected = { kind: 'trigger' }; history.replaceState(null, '', `?id=${encodeURIComponent(initial.id)}`); }
   render();
 }

@@ -98,7 +98,8 @@ function create() {
   else { if (!state.draft) { toast('Genera primero el borrador.'); return null; } w = createWorkflow({ ...state.draft, folder: state.folder }); }
   if (!w) { toast('No se pudo crear el workflow.'); return null; }
   toast(state.mode === 'template' ? `Workflow «${w.name}» creado desde la plantilla` : state.mode === 'ai' ? `Borrador «${w.name}» generado con IA` : `Workflow «${w.name}» creado`);
-  location.href = `../editor/?id=${w.id}`;
+  // Desde cero, el editor abre «Desencadenantes» primero; una plantilla o la IA ya traen su desencadenante.
+  location.href = `../editor/?id=${w.id}${state.mode === 'blank' ? '&nuevo=1' : ''}`;
   return w;
 }
 
