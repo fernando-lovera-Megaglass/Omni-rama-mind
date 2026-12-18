@@ -1157,6 +1157,9 @@ export function mountList(cfg) {
   // dialog for create / rename / clone / share
   let dialogMode = { kind: 'create' };
   function openViewDialog(kind, view) {
+    // Desde «Todas las vistas» (captura del usuario, 18-dic-2026): ese diálogo se cierra para que «Crear vista»
+    // (y cambiar nombre, clonar o compartir) no quede abierto detrás. Hecho por: Orlando Genaro Flores.
+    if ($('allviews-drawer').classList.contains('is-open')) closeDrawer('allviews-drawer');
     dialogMode = { kind, view };
     const form = $('view-form');
     form.reset();

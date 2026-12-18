@@ -1,5 +1,11 @@
 # Progreso — Omni CRM
 
+## 2026-12-18 · «Crear vista» quedaba detrás de «Todas las vistas» (hecho por Orlando Genaro Flores)
+
+- Captura del usuario: en Contactos › Todas las vistas, «Crear vista» abría su panel detrás de esa ventana.
+- `src/list.js` `openViewDialog`: si «Todas las vistas» está abierta, se cierra antes de abrir el panel (sirve para crear, cambiar nombre, clonar y compartir).
+- Prueba: `scripts/smoke-views.mjs` con dos comprobaciones nuevas, en verde. Sin errores en consola. Evidencia: `docs/evidencia/reglas-manuales/despues-crear-vista-1440.png`.
+
 ## 2026-12-18 · Workflows: «Desde cero» sin página intermedia y «En una programación» (hecho por Orlando Genaro Flores)
 
 - Capturas del usuario: en HubSpot, «Desde cero» muestra primero «Desencadenantes» y no deja pasar al lienzo hasta elegir uno; Omni pasaba antes por la página de elegir el tipo. Respuestas del usuario: saltar esa página (como HubSpot) y construir «En una programación».
