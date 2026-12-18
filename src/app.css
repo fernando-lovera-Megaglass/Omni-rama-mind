@@ -23299,3 +23299,74 @@ body:is([data-type="companies"], [data-type="deals"], [data-type="tickets"], [da
 .rp__thumb svg:nth-child(4) {
   color: #f2547d;
 }
+
+/* ---------- «Metas» (Informes › Metas, reports/goals/; captura del usuario, 18-dic-2026) ---------- */
+.gl__search {
+  margin-bottom: var(--sp-16);
+}
+
+.gl__tabs {
+  margin-bottom: var(--sp-16);
+}
+
+.gl__filters {
+  align-items: center;
+}
+
+.gl__year {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.gl__name {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.gl__name .link-btn {
+  font-weight: 600;
+  text-align: left;
+}
+
+.gl__table td {
+  vertical-align: middle;
+}
+
+.gl__progress {
+  display: grid;
+  gap: var(--sp-2);
+  min-width: 160px;
+}
+
+.gl__progress .gauge__bar {
+  margin: var(--sp-2) 0;
+}
+
+.gl__create {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.gl__templates {
+  display: grid;
+  gap: var(--sp-10);
+  margin-top: var(--sp-16);
+}
+
+.gl__templates .wfc__card {
+  text-align: left;
+}
+
+/* «Desglose de progreso total» completo; los demás filtros conservan su ancho máximo. */
+.gl__filters [data-breakdown] {
+  max-width: none;
+}
+
+/* Los nombres y subtítulos bajan de línea en lugar de empujar «Acciones» fuera de la pantalla a 1280. */
+.gl__table th,
+.gl__table td {
+  white-space: normal;
+}

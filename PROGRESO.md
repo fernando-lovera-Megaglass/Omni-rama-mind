@@ -1,5 +1,14 @@
 # Progreso — Omni CRM
 
+## 2026-12-18 · Pantalla «Metas» (hecho por Orlando Genaro Flores)
+
+- Capturas del usuario: en HubSpot, Informes › Metas abre la pantalla «Metas»; en Omni abría el panel de ventas con el formulario de metas mensuales.
+- `reports/goals/` (`src/goals-page.js`): «Crear metainforme», «Exportar» y «Crear meta» (a partir de plantilla o desde cero); buscador; pestañas «Resumen de las metas», «Desempeño del equipo» (por equipo asignado) y «Rendimiento del usuario» (por vendedor con meta); filtros de plantilla, nombre, desglose (total, trimestre o mes), equipos y pipelines; «Mostrar opciones» para las columnas; año con flechas; selección y eliminación en bloque; acciones Editar, Clonar y Eliminar.
+- `src/goals.js`: tipos de meta que Omni puede medir: cuota de ingresos, negocios ganados, negocios creados y llamadas registradas. Metas mensuales (equipo y vendedores) en `crm:settings:goals`. Las de ingresos siguen en `crm:settings:sales-goals` (una por pipeline) para que las gráficas «Total de negocios cerrados vs. meta» y «Logro de cuotas» usen la misma cifra; las que ya existían aparecen como «Cuota de ingresos · <pipeline>».
+- `src/sales-dashboard.js`: `goalActual` (lo logrado) y `removeSalesGoals`. `src/shell.js`: el menú «Metas» va a `reports/goals/`.
+- **Diferencias con HubSpot:** las metas son mensuales con la misma cifra cada mes; los equipos de una meta son una etiqueta (Omni no sabe qué vendedores forman cada equipo), así que «Desempeño del equipo» muestra el avance de toda la meta. «Crear metainforme» agrega a un panel los dos informes de metas de ingresos.
+- Sin cambios en la base de datos. Prueba nueva `scripts/smoke-metas.mjs`. Verificado en el navegador a 1440 y 1280 px y en tema oscuro, sin errores en consola, en modo demo. Evidencia: `docs/evidencia/reglas-manuales/despues-metas-1440.png`, `-1280.png` y `despues-metas-usuarios-1440.png`.
+
 ## 2026-12-18 · Suites de analíticas con su pantalla (hecho por Orlando Genaro Flores)
 
 - Captura del usuario: en HubSpot, al dar clic en «Ventas» se abre «Suite de analíticas de ventas» y el menú se divide en «Actividades y leads», «Negocios» y «Previsiones y ventas»; en Omni solo salía la lista de informes.
