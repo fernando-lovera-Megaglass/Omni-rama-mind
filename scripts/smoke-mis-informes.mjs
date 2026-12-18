@@ -128,6 +128,23 @@ assert.equal(C.sharedPanels.list().find((p) => p.id === 'ventas').access.teams.l
 assert.ok($('.rp__table').textContent.includes('Equipos y usuarios asignados'));
 assert.equal($$('a[href="#"], a:not([href])').filter((a) => a.closest('#reports-root')).length, 0, 'sin enlaces muertos');
 
+// Suites de analíticas: cada informe existe, el menú se divide en grupos y la pantalla es la de la suite.
+for (const [k, s] of Object.entries(C.SUITES)) {
+  s.groups.forEach(([, ids]) => ids.forEach((id) => assert.ok(C.CARDS[id], `${k}: ${id} existe`)));
+  s.questions.forEach(([, id]) => assert.ok(C.suiteCards(k).includes(id), `${k}: la pregunta abre un informe de la suite`));
+}
+click('[data-open-suite="ventas"]');
+assert.equal(location.hash, '#suite-ventas');
+assert.equal($('.rp__main .card__title').textContent, 'Suite de analíticas de ventas');
+assert.equal($('[data-suite="ventas"]').open, true);
+assert.deepEqual($$('[data-suite="ventas"] .rp__group > summary').map((x) => x.textContent), ['Actividades y leads', 'Negocios', 'Previsiones y ventas']);
+assert.equal($$('.rp__questions .chip').length, 3);
+click('[data-do="questions"]'); assert.equal($$('.rp__questions .chip').length, C.SUITES.ventas.questions.length);
+assert.equal($$('.rp__main section[aria-label] .wfc__card').length, 14, 'informes preparados de los tres grupos');
+click('[data-favorite="ventas:5"]'); assert.ok(C.isFavorite('ventas:5')); assert.ok($('.rp__main .card__title'), 'sigue en la suite');
+click('[data-open-suite="ventas"]'); assert.equal($('[data-suite="ventas"]').open, false, 'otro clic cierra la suite');
+click('[data-kind="reports"]'); assert.ok($('.rp__table'));
+
 // ---------- crear panel ----------
 const create = page('reports/create/index.html', 'reports/create/');
 document.body.innerHTML = create.window.document.body.innerHTML;

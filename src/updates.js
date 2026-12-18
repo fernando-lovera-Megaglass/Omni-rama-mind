@@ -9,6 +9,13 @@
 //   by:    quién lo hizo
 export const UPDATES = [
   {
+    id: '2026-12-18-suites-analiticas',
+    date: '2026-12-18',
+    title: 'Suites de analíticas con su propia pantalla',
+    text: 'En Informes › Examinar, al dar clic en Marketing, Ventas, Servicio al cliente o Ingresos se abre la «Suite de analíticas» con respuestas rápidas, lo más visto y los informes preparados, y el menú se divide en grupos (por ejemplo Ventas › Actividades y leads, Negocios, Previsiones y ventas).',
+    by: 'Orlando Genaro Flores',
+  },
+  {
     id: '2026-12-18-mis-informes-angosto',
     date: '2026-12-18',
     title: '«Mis informes» se lee bien con la ventana angosta',

@@ -12,7 +12,7 @@ import { download, formatDateTime } from './data.js';
 import { openDrawer, openPanelForm, readTags, tagsField, wireTags } from './panel-form.js';
 import {
   AREAS, CARDS, MAX_VIEWS, accessLabel, canEditPanel, canViewPanel, cardsOf, favorites, forget, isFavorite, metaOf, myName, newAccess,
-  saveViews, savedViews, setFavorite, setTags, sharedPanels, touch, withCard,
+  SUITES, saveViews, savedViews, setFavorite, setTags, sharedPanels, suiteCards, touch, withCard,
 } from './report-catalog.js';
 
 boot({ root: '../../', active: 'reports', sub: 'Informes', title: 'Informes | Omni' });
@@ -27,8 +27,10 @@ const reports = createReportStore();
 const TABS = [['all', 'Todos los informes'], ['custom', 'Informes personalizados'], ['favorites', 'Favoritos']];
 const AGES = [['1', 'Último día'], ['7', 'Últimos 7 días'], ['30', 'Últimos 30 días'], ['90', 'Últimos 90 días']];
 const NO_FILTERS = { panel: '', owner: '', updated: '', access: '', tag: '' };
+// `#suite-ventas` abre la «Suite de analíticas de ventas» (igual con marketing, servicio e ingresos).
+const hashSuite = () => { const k = location.hash.replace('#suite-', ''); return location.hash.startsWith('#suite-') && SUITES[k] ? k : ''; };
 const state = {
-  kind: location.hash === '#paneles' ? 'panels' : 'reports', view: 'all', filters: { ...NO_FILTERS }, q: '', layout: 'list',
+  kind: hashSuite() ? 'suite' : location.hash === '#paneles' ? 'panels' : 'reports', suite: hashSuite(), allQuestions: false, view: 'all', filters: { ...NO_FILTERS }, q: '', layout: 'list',
   page: 1, size: 15, sort: { key: '', dir: 1 }, picked: new Set(), side: true,
 };
 let custom = [];
@@ -116,7 +118,7 @@ function sideHtml() {
     <div class="search"><span class="ico ico--search" aria-hidden="true"></span><input type="search" id="rp-search" placeholder="Buscar" aria-label="Buscar informes y paneles" value="${esc(state.q)}" /></div>
     <nav aria-label="Informes y paneles">${nav('panels', 'Mis paneles', panels.list().length)}${nav('reports', 'Mis informes', custom.length + Object.keys(CARDS).length)}</nav>
     <div><h2 class="card__title">Favoritos</h2>${favRows.length ? favRows.map((r) => link(r.href, r.name)).join('') : '<p class="muted">Marca la estrella de un informe o panel para tenerlo aquí.</p>'}</div>
-    <div><h2 class="card__title">Suites de analíticas</h2>${Object.entries(AREAS).map(([k, l]) => `<details class="rp__suite" data-suite="${k}"><summary>${l}</summary>${Object.entries(CARDS).filter(([, c]) => c.area === k).map(([key, c]) => link(`../?informe=${encodeURIComponent(key)}`, c.name)).join('')}</details>`).join('')}</div>`;
+    <div><h2 class="card__title">Suites de analíticas</h2>${Object.entries(AREAS).map(([k, l]) => { const on = state.kind === 'suite' && state.suite === k; return `<details class="rp__suite" data-suite="${k}" ${on ? 'open' : ''}><summary class="${on ? 'is-active' : ''}" data-open-suite="${k}" ${on ? 'aria-current="page"' : ''}>${l}</summary>${SUITES[k].groups.map(([g, keys]) => `<details class="rp__group" data-group="${k}:${esc(g)}"><summary>${esc(g)}</summary>${keys.map((key) => link(`../?informe=${encodeURIComponent(key)}`, CARDS[key].name)).join('')}</details>`).join('')}</details>`; }).join('')}</div>`;
 }
 
 // ---------- pantalla ----------
@@ -127,9 +129,9 @@ const side = root.querySelector('#rp-side');
 const main = root.querySelector('#rp-main');
 function renderSide() {
   side.hidden = !state.side;
-  const open = [...side.querySelectorAll('details[open]')].map((d) => d.dataset.suite);
+  const open = [...side.querySelectorAll('details[open]')].map((d) => (d.dataset.group ? `[data-group="${d.dataset.group}"]` : `[data-suite="${d.dataset.suite}"]`));
   side.innerHTML = sideHtml();
-  open.forEach((k) => { side.querySelector(`[data-suite="${k}"]`).open = true; });
+  open.forEach((sel) => { const d = side.querySelector(sel); if (d) d.open = true; });
 }
 function emptyText() {
   if (loading && state.kind === 'reports') return 'Cargando informes…';
@@ -137,7 +139,25 @@ function emptyText() {
   if (state.view === 'custom') return 'Todavía no has creado informes personalizados. Usa «Crear» › «Crear informe».';
   return 'Todavía no tienes favoritos. Marca la estrella para agregarlos.';
 }
+// ---------- «Suite de analíticas de …» ----------
+const SHOWN_QUESTIONS = 3;
+function suiteHtml() {
+  const suite = SUITES[state.suite];
+  const keys = suiteCards(state.suite);
+  const rows = reportRows().filter((r) => keys.includes(r.id));
+  const byId = Object.fromEntries(rows.map((r) => [r.id, r]));
+  const questions = state.allQuestions ? suite.questions : suite.questions.slice(0, SHOWN_QUESTIONS);
+  const top = rows.filter((r) => r.visits > 0).sort((a, b) => b.visits - a.visits || keys.indexOf(a.id) - keys.indexOf(b.id)).slice(0, 4);
+  const card = (r) => `<article class="wfc__card"><div class="rp__name"><a href="${esc(r.href)}" title="${esc(r.name)}">${esc(r.name)}</a>${star(r)}</div><p>${esc(r.text)}</p><div class="wfc__cardmeta"><span class="tag tag--none">${num(r.visits)} ${r.visits === 1 ? 'visita' : 'visitas'}</span>${rowMenu(r)}</div></article>`;
+  return `<h2 class="card__title">${esc(suite.title)}</h2><p class="muted rp__lead">${esc(suite.text)}</p>
+    <section class="card rp__answers" aria-labelledby="rp-answers"><div class="card__head"><h3 class="card__title" id="rp-answers">Respuestas rápidas</h3>${suite.questions.length > SHOWN_QUESTIONS ? `<button class="link-btn" type="button" data-do="questions" aria-expanded="${state.allQuestions}">${state.allQuestions ? 'Ver menos' : `Ver todo (${suite.questions.length})`}</button>` : ''}</div>
+      <div class="rp__questions">${questions.map(([q, key]) => `<a class="chip" href="${esc(byId[key].href)}">${esc(q)}</a>`).join('')}</div></section>
+    ${top.length ? `<h3 class="card__title">Lo más visto</h3><div class="wfc__gallery rp__cards">${top.map(card).join('')}</div>` : ''}
+    <h3 class="card__title">Informes preparados</h3>
+    ${suite.groups.map(([g, ids]) => `<section aria-label="${esc(g)}"><h4 class="rp__grouptitle">${esc(g)}</h4><div class="wfc__gallery rp__cards">${ids.map((id) => card(byId[id])).join('')}</div></section>`).join('')}`;
+}
 function renderMain() {
+  if (state.kind === 'suite') { main.innerHTML = suiteHtml(); wireMenus(root); return; }
   const everything = allRows();
   const rows = visibleRows();
   const pages = Math.max(1, Math.ceil(rows.length / state.size));
@@ -210,6 +230,7 @@ async function removeReports(rows) {
 }
 const copyOf = (id) => { const { name, config } = custom.find((c) => c.id === id); return { id, name, config }; };
 const actions = {
+  questions: () => { state.allQuestions = !state.allQuestions; renderMain(); },
   link: async (r) => { await navigator.clipboard.writeText(new URL(r.href, location.href).href); toast('Enlace copiado'); },
   tags: (r) => wireTags(askForm({ title: 'Definir etiquetas', submit: 'Guardar', body: note(r) + tagsField(r.tags), onSubmit: (form) => { setTags(r.id, readTags(form)); return 'Etiquetas guardadas'; } })),
   'to-panel': (r) => {
@@ -276,6 +297,16 @@ root.addEventListener('click', async (e) => {
   const on = (sel) => e.target.closest(sel);
   let b;
   if (on('[data-side]')) { state.side = !state.side; renderSide(); return; }
+  if ((b = on('[data-open-suite]'))) {
+    // Un clic en la suite la abre (menú con sus grupos y su pantalla); otro clic en la suite abierta la cierra.
+    e.preventDefault();
+    const k = b.dataset.openSuite;
+    const wasOpen = state.kind === 'suite' && state.suite === k && b.parentElement.open;
+    if (wasOpen) { b.parentElement.open = false; return; }
+    history.replaceState(null, '', `#suite-${k}`);
+    state.kind = 'suite'; state.suite = k; state.allQuestions = false; state.picked.clear();
+    render(); return;
+  }
   if ((b = on('[data-kind]'))) { history.replaceState(null, '', b.dataset.kind === 'panels' ? '#paneles' : location.pathname); openView('all', b.dataset.kind); return; }
   if ((b = on('[data-view]'))) { closeMenus(); openView(b.dataset.view, b.dataset.viewKind); return; }
   if ((b = on('[data-favorite]'))) { setFavorite(b.dataset.favorite, !isFavorite(b.dataset.favorite)); render(); return; }

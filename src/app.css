@@ -23002,6 +23002,44 @@ body:is([data-type="companies"], [data-type="deals"], [data-type="tickets"], [da
   cursor: pointer;
 }
 
+/* Suite abierta en «Examinar» (captura del usuario, 18-dic-2026): la suite marcada como «Mis informes» y sus
+   grupos debajo, con sangría. */
+.rp__suite > summary.is-active {
+  padding-left: var(--sp-10);
+  border-radius: var(--r-sm);
+  background: var(--c-soft);
+  font-weight: 600;
+}
+
+.rp__group {
+  padding-left: var(--sp-16);
+}
+
+.rp__lead {
+  margin: 0 0 var(--sp-16);
+}
+
+.rp__questions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-8);
+}
+
+.rp__questions .chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rp__grouptitle {
+  margin: 0 0 var(--sp-8);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
 .rp__main {
   container-type: inline-size;
   min-width: 0;
