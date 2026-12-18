@@ -5,7 +5,7 @@
 // automation, generate a draft, preview it) — and a right column that previews the flow (trigger, numbered
 // steps, Fin) before anything is created. Creating goes straight to the editor.
 import { toast } from './shell.js';
-import { ACT_ICONS } from './action-icons.js';
+import { ACT_ICONS, OBJECT_ICONS } from './action-icons.js';
 import { ready, createWorkflow, folders, TEMPLATES, draftFromPrompt, OBJECT_TYPES, OBJECT_LABEL, OBJECT_PLURAL, ACTION_DEFS, describeAction, conditionText } from './workflows-data.js';
 
 await ready;
@@ -72,7 +72,7 @@ function leftHtml() {
   return `
     <h2>Elige el tipo de workflow</h2>
     <p class="muted">El tipo de objeto decide qué registros se inscriben y qué propiedades y acciones estarán disponibles.</p>
-    <div class="wfc__opts">${OBJECT_TYPES.map(([k, l]) => `<label class="wfc__opt${state.objectType === k ? ' is-on' : ''}"><input type="radio" name="object" value="${k}" ${state.objectType === k ? 'checked' : ''} /><span class="wfc__opticon">${ACT_ICONS[k] || ''}</span><span class="wfc__opttext"><strong>Basado en ${esc(OBJECT_PLURAL[k])}</strong><small>${esc(OBJECT_DESC[k])}</small></span></label>`).join('')}</div>
+    <div class="wfc__opts">${OBJECT_TYPES.map(([k, l]) => `<label class="wfc__opt${state.objectType === k ? ' is-on' : ''}"><input type="radio" name="object" value="${k}" ${state.objectType === k ? 'checked' : ''} /><span class="wfc__opticon">${OBJECT_ICONS[k] || ''}</span><span class="wfc__opttext"><strong>Basado en ${esc(OBJECT_PLURAL[k])}</strong><small>${esc(OBJECT_DESC[k])}</small></span></label>`).join('')}</div>
     <label class="field"><span>Nombre del workflow</span><input id="wfc-name" value="${esc(state.name)}" placeholder="${esc(defaultName())}" maxlength="120" /><small class="muted">Si lo dejas vacío, se llamará «${esc(defaultName())}»; puedes cambiarlo en el editor.</small></label>
     ${folderSelect}`;
 }
@@ -82,7 +82,7 @@ function render() {
   const label = state.mode === 'template' ? 'Usar plantilla' : state.mode === 'ai' ? 'Crear workflow' : 'Siguiente';
   document.title = 'Crear workflow | Omni';
   root.innerHTML = `
-    <div class="wfe wfc">
+    <div class="wfe wfc-page">
       <header class="wfe__bar"><a class="wfe__back" href="../"><span aria-hidden="true">‹</span> Volver a workflows</a><div class="wfe__name"><h1>Crear workflow</h1></div><div class="wfe__barright"><button class="btn btn--primary" type="button" data-wc="create" ${ready ? '' : 'disabled'}>${label}</button></div></header>
       <nav class="seqs__tabs wfc__tabs" role="tablist" aria-label="Formas de crear">${MODES.map(([k, l]) => `<button class="seqs__tab wfc__tab${state.mode === k ? ' is-active' : ''}" type="button" role="tab" data-mode="${k}" aria-selected="${state.mode === k}">${l}</button>`).join('')}</nav>
       <div class="wfc__body">

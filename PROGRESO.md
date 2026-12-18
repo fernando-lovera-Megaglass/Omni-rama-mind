@@ -1,5 +1,12 @@
 # Progreso — Omni CRM
 
+## 2026-12-18 · «Crear workflow»: barra encimada (hecho por Orlando Genaro Flores)
+
+- Captura del usuario: en `automation/create/` la barra oscura quedaba angosta y centrada; «Volver a workflows», «Crear workflow» y «Siguiente» se encimaban y las pestañas quedaban tapadas. Pasaba a cualquier ancho desde que se creó la página (la captura base del 22-nov ya lo muestra).
+- Causa: la página usaba la clase `wfc`, que es la del conector «+» del editor (`align-items: center`). `src/workflow-create.js`: la raíz pasa a `wfe wfc-page`. Los iconos de «Basado en contactos/empresas/negocios/tickets» salían vacíos porque se buscaban en `ACT_ICONS`; ahora vienen de `OBJECT_ICONS`.
+- La captura base `workflow-crear` (1280 y 1440) cambiará: hay que actualizarla cuando el usuario apruebe este cambio.
+- Verificado en el navegador a 920 y 1280 px en las tres pestañas; «Siguiente» abre el editor; sin errores en consola; pruebas de workflows en verde. Evidencia: `docs/evidencia/reglas-manuales/despues-crear-workflow-1280.png` y `-920.png`.
+
 ## 2026-12-18 · «Plantillas de metas» como página (hecho por Orlando Genaro Flores)
 
 - Captura del usuario: en HubSpot las plantillas de metas son una página («Volver a metas», filtros por categoría y objeto, tarjetas con «Definir meta» y «Ver detalles»); en Omni eran un panel lateral.

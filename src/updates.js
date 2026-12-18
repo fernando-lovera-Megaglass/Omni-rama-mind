@@ -9,6 +9,13 @@
 //   by:    quién lo hizo
 export const UPDATES = [
   {
+    id: '2026-12-18-crear-workflow-barra',
+    date: '2026-12-18',
+    title: '«Crear workflow»: la barra de arriba ya no se encima',
+    text: 'En Automatizaciones › Crear workflow, la barra oscura ocupa todo el ancho: «Volver a workflows», el título y «Siguiente» ya no se enciman, y las pestañas no quedan tapadas. Cada tipo de workflow muestra su icono.',
+    by: 'Orlando Genaro Flores',
+  },
+  {
     id: '2026-12-18-plantillas-metas',
     date: '2026-12-18',
     title: '«Plantillas de metas» en su propia página',
