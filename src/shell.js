@@ -92,8 +92,8 @@ const NAV = [
   ]],
   ['reports', 'Informes', 'reports/', [
     ['Paneles', 'reports/'],
-    ['Informes', 'reports/'],
-    ['Objetivos', '#'],
+    ['Informes', 'reports/list/'],
+    ['Metas', 'reports/goals/'],
     ['Análisis de marketing', '#'],
   ]],
   ['data', 'Gestión de datos', 'data/', [
@@ -208,15 +208,27 @@ export function mountShell({ root, active, sub }) {
       <div class="menu">
         <button class="topbar__icon" type="button" aria-label="Crear" aria-haspopup="true"><span class="ico ico--plus"></span></button>
         <div class="menu__panel menu__panel--right">
-          <a class="menu__item" href="${root}contacts/">Crear contacto</a>
-          <a class="menu__item" href="${root}companies/">Crear empresa</a>
-          <a class="menu__item" href="${root}deals/">Crear negocio</a>
-          <a class="menu__item" href="${root}tickets/">Crear ticket</a>
-          <a class="menu__item" href="${root}tasks/">Crear tarea</a>
+          <a class="menu__item" href="${root}contacts/?crear=contacts" data-quick-create="contacts">Crear contacto</a>
+          <a class="menu__item" href="${root}companies/?crear=companies" data-quick-create="companies">Crear empresa</a>
+          <a class="menu__item" href="${root}deals/?crear=deals" data-quick-create="deals">Crear negocio</a>
+          <a class="menu__item" href="${root}tickets/?crear=tickets" data-quick-create="tickets">Crear ticket</a>
+          <a class="menu__item" href="${root}tasks/?crear=tasks" data-quick-create="tasks">Crear tarea</a>
         </div>
       </div>
       <button class="topbar__icon" type="button" aria-label="Llamadas" id="dialer-btn"><span class="ico ico--phone"></span></button>
-      <button class="topbar__icon" type="button" aria-label="Marketplace" data-soon="Marketplace"><span class="ico ico--marketplace"></span></button>
+      <div class="menu">
+        <button class="topbar__icon" type="button" id="apps-btn" aria-label="Aplicaciones" aria-haspopup="true"><span class="ico ico--marketplace"></span></button>
+        <div class="menu__panel menu__panel--right" id="apps-panel">
+          <a class="menu__item" href="${root}marketplace/">Mercado de Omni</a>
+          <div class="menu__sep"></div>
+          <a class="menu__item" href="${root}settings/#int-connected">Aplicaciones conectadas</a>
+          <a class="menu__item" href="${root}settings/#account-marketplace">Descargas del mercado</a>
+          <button class="menu__item" type="button" data-soon="Agentes agregados">Agentes agregados</button>
+          <div class="menu__sep"></div>
+          <div data-apps-status><div class="menu__note" role="status">Consultando conexiones…</div></div>
+          <a class="menu__item" href="${root}settings/#int-connected"><strong>Ver todo</strong></a>
+        </div>
+      </div>
       <div class="menu">
         <button class="topbar__icon" type="button" id="notif-btn" data-root="${root}" aria-label="Notificaciones" aria-haspopup="true"><span class="ico ico--bell"></span><span class="count" ${unreadCount() ? '' : 'hidden'}>${unreadCount()}</span></button>
         <div class="menu__panel menu__panel--right menu__panel--wide" id="notif-panel">${notifPanelHtml(root)}</div>
@@ -255,7 +267,7 @@ export function mountShell({ root, active, sub }) {
   if (scrim) scrim.addEventListener('click', () => sidenav.classList.remove('is-open'));
 
   wireMenus();
-  // The topbar "soon" entries (Mejorar, Marketplace, help links) open the same
+  // The topbar "soon" entries (Mejorar, help links) open the same
   // "en construcción" dialog as the side navigation.
   topbar.addEventListener('click', (e) => {
     const soon = e.target.closest('[data-soon]');
@@ -265,6 +277,36 @@ export function mountShell({ root, active, sub }) {
     closeMenus();
     openSoon(root, soon.dataset.soon || soon.textContent.trim());
   });
+  // «+» (Crear): opens the create panel over the current page (quickCreate). Hecho por Orlando Genaro Flores.
+  topbar.addEventListener('click', (e) => {
+    const item = e.target.closest('[data-quick-create]');
+    if (!item || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (!canQuickCreate(item.dataset.quickCreate)) return; // the link opens its list with the panel open
+    e.preventDefault();
+    closeMenus();
+    quickCreate(item.dataset.quickCreate, root);
+  });
+  // Ícono de aplicaciones: las opciones del menú pedidas por el usuario (16-dic-2026). «Mercado de Omni» abre su página
+  // (src/marketplace.js); «Agentes agregados», el aviso de en construcción. Las aplicaciones visitadas van primero, con su estado consultado
+  // al abrir; sin visitas todavía se listan todas como «Tus aplicaciones». Hecho por Orlando Genaro Flores.
+  const appsBtn = document.getElementById('apps-btn');
+  const appsBox = document.querySelector('#apps-panel [data-apps-status]');
+  if (appsBtn && appsBox) {
+    let apps = null; // loaded on open, so a visit is saved before the link leaves the page
+    appsBtn.addEventListener('click', () => {
+      import('./settings-integrations.js').then(async (m) => {
+        apps = m;
+        const rows = await m.connectionSummary();
+        const recent = m.recentApps();
+        const shown = recent.length ? recent.map((id) => rows.find((r) => r.id === id)).filter(Boolean) : rows;
+        appsBox.innerHTML = `<div class="menu__note"><strong>${recent.length ? 'Aplicaciones visitadas recientemente' : 'Tus aplicaciones'}</strong></div>${shown.map((r) => `<a class="menu__item" href="${root}settings/#int-connected" data-app="${escN(r.id)}" title="${escN(r.error)}"><span class="menu__ico">${r.logo}</span>${escN(r.name)} <span class="muted">· ${escN(r.status || 'Estado no disponible')}</span></a>`).join('')}`;
+      }).catch(() => { appsBox.innerHTML = '<div class="menu__note" role="status">No se pudo consultar el estado de las conexiones.</div>'; });
+    });
+    appsBox.addEventListener('click', (e) => {
+      const app = e.target.closest('[data-app]');
+      if (app && apps) apps.recordAppVisit(app.dataset.app);
+    });
+  }
   // The phone icon opens the dialer (search, keypad and recent calls).
   const dialerBtn = document.getElementById('dialer-btn');
   if (dialerBtn) dialerBtn.addEventListener('click', () => { closeMenus(); import('./call.js').then((m) => m.openDialer()).catch(() => {}); });
@@ -580,6 +622,41 @@ export function wireLinkTooltips() {
   document.addEventListener('mouseout', (e) => {
     if (e.target.closest && e.target.closest('a.cell-link[data-full]')) tip.hidden = true;
   });
+}
+
+// ---------- «+» Crear: the create panels over any page ----------
+// A page that already has a create panel registers it (lists, record pages); elsewhere the panel of contacts,
+// companies, deals or tickets is loaded and mounted on demand. A type that cannot open here (tasks outside their
+// list, or a page whose own panel of that type is not registered, e.g. the inbox ticket panel) follows the
+// link: its list opens with the panel already open (?crear=<type>).
+const quickOpeners = {};
+const QUICK_PANELS = {
+  contacts: { form: 'cc-form', load: () => import('./create-contact.js').then((m) => m.mountCreateContact) },
+  companies: { form: 'cco-form', load: () => import('./create-company.js').then((m) => m.mountCreateCompany) },
+  deals: { form: 'cd-form', load: () => import('./create-deal.js').then((m) => m.mountCreateDeal) },
+  tickets: { form: 'ct-form', load: () => import('./create-ticket.js').then((m) => m.mountCreateTicket) },
+};
+export function registerQuickCreate(type, open) {
+  quickOpeners[type] = open;
+  const params = new URLSearchParams(location.search);
+  if (params.get('crear') !== type) return;
+  params.delete('crear');
+  const qs = params.toString();
+  history.replaceState(history.state, '', `${location.pathname}${qs ? `?${qs}` : ''}${location.hash}`);
+  setTimeout(() => open(), 0);
+}
+export function canQuickCreate(type) {
+  if (quickOpeners[type]) return true;
+  const p = QUICK_PANELS[type];
+  return Boolean(p && !document.getElementById(p.form));
+}
+export async function quickCreate(type, root = document.body.dataset.root || '../') {
+  if (!quickOpeners[type]) {
+    const mount = await QUICK_PANELS[type].load();
+    const panel = mount({ root: document.body, recordHref: (id) => `${root}${type}/record/?id=${encodeURIComponent(id)}` });
+    quickOpeners[type] = () => panel.open();
+  }
+  quickOpeners[type]();
 }
 
 export function recordToastAction(kind, id) {

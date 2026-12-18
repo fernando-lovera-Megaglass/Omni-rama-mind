@@ -395,3 +395,8 @@ page.addEventListener('change', (e) => {
 renderPage();
 if (params.get('id')) openEditor(params.get('id'));
 else if (params.get('new')) openEditor(null);
+else if (params.get('biblioteca')) { // desde el Mercado de Omni: la plantilla de la biblioteca, ya abierta
+  const l = LIBRARY.find((x) => x.id === params.get('biblioteca'));
+  history.replaceState(null, '', location.pathname);
+  if (l) openEditor(null, { name: l.name, subject: l.subject, body: l.body });
+}

@@ -1,5 +1,135 @@
 # Progreso — Omni CRM
 
+## 2026-12-18 · «Crear vista» quedaba detrás de «Todas las vistas» (hecho por Orlando Genaro Flores)
+
+- Captura del usuario: en Contactos › Todas las vistas, «Crear vista» abría su panel detrás de esa ventana.
+- `src/list.js` `openViewDialog`: si «Todas las vistas» está abierta, se cierra antes de abrir el panel (sirve para crear, cambiar nombre, clonar y compartir).
+- Prueba: `scripts/smoke-views.mjs` con dos comprobaciones nuevas, en verde. Sin errores en consola. Evidencia: `docs/evidencia/reglas-manuales/despues-crear-vista-1440.png`.
+
+## 2026-12-18 · Workflows: «Desde cero» sin página intermedia y «En una programación» (hecho por Orlando Genaro Flores)
+
+- Capturas del usuario: en HubSpot, «Desde cero» muestra primero «Desencadenantes» y no deja pasar al lienzo hasta elegir uno; Omni pasaba antes por la página de elegir el tipo. Respuestas del usuario: saltar esa página (como HubSpot) y construir «En una programación».
+- `src/automation.js`: «Desde cero» y el botón de la lista vacía van a `editor/?nuevo=1`. `src/workflow-create.js`: la pestaña «Desde cero» (y `?mode=blank`) abre el editor; Plantillas y Con IA siguen igual.
+- `src/workflow-editor.js`: con `?nuevo=1` crea el borrador (`trigger.pending`) y abre «Desencadenantes» a la izquierda con el lienzo bajo un velo (`wfe__lock`) y sin «Cerrar» hasta elegir. Tres opciones: «Se activa manualmente», «Cumple los criterios del filtro» y «En una programación»; cada una pide el tipo de objeto y «Guardar». «Valores de los datos» lista Contactos/Empresas/Negocios/Tickets y luego sus propiedades; el buscador busca en todos, sin acentos.
+- «En una programación»: una vez (fecha), diaria, semanal (día) o mensual (día del mes), con hora; luego los criterios. Se edita también en los detalles del desencadenante. `src/workflows-data.js`: `scheduleText`, `lastOccurrence`. `src/workflow-engine.js`: publicar no inscribe; `runSchedules` (en el verificador de cada minuto) inscribe en cada fecha a los que cumplen, una vez por fecha. Lo ejecuta la app abierta (el verificador del servidor `workflow-process` no inscribe por programación).
+- No se agregaron las categorías de correos/llamadas, sitios web, automatizaciones ni eventos: el motor no las ejecuta.
+- Pruebas: `scripts/smoke-desencadenantes.mjs` (reescrita), workflows, workflow-engine, workflow-process, bulk-workflow, bulk-enroll y empty-states en verde (se actualizaron los enlaces de «Desde cero» en smoke-workflows y smoke-empty-states). Sin errores en consola. Evidencia: `docs/evidencia/reglas-manuales/despues-desencadenantes-1440.png`, `-1280.png` y `despues-programacion-1440.png`.
+
+## 2026-12-18 · Workflows: panel «Desencadenantes» primero (hecho por Orlando Genaro Flores)
+
+- Captura del usuario: en HubSpot, un workflow creado desde cero abre primero el panel «Desencadenantes» a la izquierda; en Omni no aparecía.
+- `src/workflow-create.js`: «Desde cero» abre el editor con `&nuevo=1`. `src/workflow-editor.js`: con `nuevo` y sin condiciones abre el panel «Desencadenantes» a la izquierda (`wfe__work--left`) y limpia la dirección; opciones: «Se activa manualmente», «Cumple los criterios del filtro», propiedades en «Valores de los datos» (buscador sin acentos) y «Omitir desencadenante y elegir registros elegibles». Un clic en la tarjeta vacía del desencadenante vuelve a abrir el panel; «Detalles» sigue abriendo los detalles.
+- Solo se ofrecen los desencadenantes que el motor de Omni ejecuta (no «En una programación», correo, web ni eventos).
+- `src/workflows-data.js`: un workflow manual ya no avisa «no tiene condiciones».
+- Pruebas: `scripts/smoke-desencadenantes.mjs` (nueva), workflows, workflow-engine, workflow-process, bulk-workflow y bulk-enroll en verde. Sin errores en consola. Evidencia: `docs/evidencia/reglas-manuales/despues-desencadenantes-1440.png` y `-1280.png`.
+- La captura base `workflow-editor` puede cambiar solo si se abre con `nuevo=1` (no es el caso): pendiente de confirmar al aprobar.
+
+## 2026-12-18 · «Crear workflow»: barra encimada (hecho por Orlando Genaro Flores)
+
+- Captura del usuario: en `automation/create/` la barra oscura quedaba angosta y centrada; «Volver a workflows», «Crear workflow» y «Siguiente» se encimaban y las pestañas quedaban tapadas. Pasaba a cualquier ancho desde que se creó la página (la captura base del 22-nov ya lo muestra).
+- Causa: la página usaba la clase `wfc`, que es la del conector «+» del editor (`align-items: center`). `src/workflow-create.js`: la raíz pasa a `wfe wfc-page`. Los iconos de «Basado en contactos/empresas/negocios/tickets» salían vacíos porque se buscaban en `ACT_ICONS`; ahora vienen de `OBJECT_ICONS`.
+- La captura base `workflow-crear` (1280 y 1440) cambiará: hay que actualizarla cuando el usuario apruebe este cambio.
+- Verificado en el navegador a 920 y 1280 px en las tres pestañas; «Siguiente» abre el editor; sin errores en consola; pruebas de workflows en verde. Evidencia: `docs/evidencia/reglas-manuales/despues-crear-workflow-1280.png` y `-920.png`.
+
+## 2026-12-18 · «Plantillas de metas» como página (hecho por Orlando Genaro Flores)
+
+- Captura del usuario: en HubSpot las plantillas de metas son una página («Volver a metas», filtros por categoría y objeto, tarjetas con «Definir meta» y «Ver detalles»); en Omni eran un panel lateral.
+- `src/goals-page.js`: página `reports/goals/#plantillas` (también con «Atrás» del navegador), con «Todas las plantillas», «Categoría» (Servicio al cliente, Marketing, Ventas) y «Objeto» (Negocios, Llamadas, Contactos, Tickets), cada uno con su número de plantillas; «Ver detalles» explica qué mide y cómo se calcula; «Definir meta» abre el formulario y, al crearla, vuelve a la lista.
+- `src/goals.js` y `src/sales-dashboard.js`: plantillas nuevas «Contactos creados» (Marketing) y «Tickets creados» (Servicio al cliente), por fecha de creación y propietario, para que cada categoría tenga lo que Omni puede medir.
+- **No incluido:** el aviso «Algunos nombres de plantillas han cambiado» y los botones «Aumentar de nivel» de HubSpot (son de su suscripción). La sección se llama «Disponibles en Omni».
+- Verificado en el navegador a 1440 y 1280 px, sin errores en consola; `scripts/smoke-metas.mjs` ampliada. Evidencia: `docs/evidencia/reglas-manuales/despues-plantillas-metas-1440.png` y `-1280.png`.
+
+## 2026-12-18 · Pantalla «Metas» (hecho por Orlando Genaro Flores)
+
+- Capturas del usuario: en HubSpot, Informes › Metas abre la pantalla «Metas»; en Omni abría el panel de ventas con el formulario de metas mensuales.
+- `reports/goals/` (`src/goals-page.js`): «Crear metainforme», «Exportar» y «Crear meta» (a partir de plantilla o desde cero); buscador; pestañas «Resumen de las metas», «Desempeño del equipo» (por equipo asignado) y «Rendimiento del usuario» (por vendedor con meta); filtros de plantilla, nombre, desglose (total, trimestre o mes), equipos y pipelines; «Mostrar opciones» para las columnas; año con flechas; selección y eliminación en bloque; acciones Editar, Clonar y Eliminar.
+- `src/goals.js`: tipos de meta que Omni puede medir: cuota de ingresos, negocios ganados, negocios creados y llamadas registradas. Metas mensuales (equipo y vendedores) en `crm:settings:goals`. Las de ingresos siguen en `crm:settings:sales-goals` (una por pipeline) para que las gráficas «Total de negocios cerrados vs. meta» y «Logro de cuotas» usen la misma cifra; las que ya existían aparecen como «Cuota de ingresos · <pipeline>».
+- `src/sales-dashboard.js`: `goalActual` (lo logrado) y `removeSalesGoals`. `src/shell.js`: el menú «Metas» va a `reports/goals/`.
+- **Diferencias con HubSpot:** las metas son mensuales con la misma cifra cada mes; los equipos de una meta son una etiqueta (Omni no sabe qué vendedores forman cada equipo), así que «Desempeño del equipo» muestra el avance de toda la meta. «Crear metainforme» agrega a un panel los dos informes de metas de ingresos.
+- Sin cambios en la base de datos. Prueba nueva `scripts/smoke-metas.mjs`. Verificado en el navegador a 1440 y 1280 px y en tema oscuro, sin errores en consola, en modo demo. Evidencia: `docs/evidencia/reglas-manuales/despues-metas-1440.png`, `-1280.png` y `despues-metas-usuarios-1440.png`.
+
+## 2026-12-18 · Suites de analíticas con su pantalla (hecho por Orlando Genaro Flores)
+
+- Captura del usuario: en HubSpot, al dar clic en «Ventas» se abre «Suite de analíticas de ventas» y el menú se divide en «Actividades y leads», «Negocios» y «Previsiones y ventas»; en Omni solo salía la lista de informes.
+- `src/report-catalog.js`: `SUITES` (título, descripción, grupos y preguntas de cada suite) y `suiteCards`. Un informe puede estar en más de una suite, como en HubSpot.
+- `src/reports-list.js`: un clic en la suite la abre (`#suite-ventas`, etc.): el menú muestra sus grupos y la pantalla muestra «Respuestas rápidas» (3, con «Ver todo»), «Lo más visto» (solo informes con visitas) e «Informes preparados» por grupo. Otro clic la cierra.
+- **No incluido:** «Sugeridos para ti (Beta)» de HubSpot sugiere con IA; Omni muestra en su lugar lo más visto. Las respuestas rápidas abren el informe que responde la pregunta, con el periodo que tenga elegido.
+- Verificado en el navegador a 1440, 1280 y 960 px y en tema oscuro, sin errores en consola; prueba `scripts/smoke-mis-informes.mjs` ampliada. Evidencia: `docs/evidencia/reglas-manuales/despues-suite-ventas-1440.png` y `-1280.png`.
+
+## 2026-12-18 · «Mis informes» con ventana angosta (hecho por Orlando Genaro Flores)
+
+- Captura del usuario: con el navegador a media pantalla (la tabla con unos 600 px), las columnas fijas dejaban «Nombre» en 0 px; el nombre salía letra por letra y el encabezado se encimaba.
+- `src/app.css`: con menos de 880 px para la tabla, la tabla conserva el ancho que tiene a 1280 (Nombre 250 px) y se desplaza de lado, como en HubSpot. A 1280 y 1440 no cambia nada (Nombre 255 y 277 px, medido).
+- `src/reports-list.js`: el menú «Acciones» de las últimas filas se abre hacia arriba cuando abajo lo cortaría la tabla.
+- Verificado en el navegador a 960, 1280 y 1440 px, sin errores en consola; pruebas mis-informes, reports y dashboards en verde. Evidencia: `docs/evidencia/reglas-manuales/despues-mis-informes-angosto-960.png`.
+
+## 2026-12-17 · «Mis informes» y «Crear panel» (hecho por Orlando Genaro Flores)
+
+- Pedido del usuario con 5 capturas de HubSpot: la lista de informes, el menú «Crear», las plantillas de panel, el formulario de acceso y el menú lateral. Antes «Paneles» e «Informes» abrían la misma pantalla.
+- `reports/list/` (`src/reports-list.js`): informes predeterminados (23) y personalizados, y los paneles; pestañas, buscador, filtros, orden, lista o tarjetas, favoritos, etiquetas, vistas guardadas, acciones por fila y exportar.
+- `reports/create/` (`src/dashboard-create.js`, `src/panel-form.js`): panel desde cero o con una de 11 plantillas, todas con informes que Omni ya calcula.
+- `src/report-catalog.js`: catálogo, plantillas, acceso y uso. `src/dashboards.js`: los paneles con acceso se guardan en `account_settings` (`crm:settings:dashboard:<id>`), uno por ajuste; los de antes siguen en cada navegador hasta que se editen con «Editar nombre y acceso».
+- `src/reports.js`: paneles con informes de cualquier área e informe suelto (`?informe=`). Enlaces nuevos: `?crear=informe` y `?metas=1`. Menú lateral: «Informes» y «Metas» (antes «Objetivos», sin pantalla).
+- **Límites:** el acceso lo aplica la pantalla, no la base de datos (igual que pipelines y segmentos). Los informes personalizados son privados; a un panel compartido va una copia de su configuración. Las visitas se cuentan desde esta versión.
+- **No incluido:** «Crear informe con IA»: Omni no tiene conectado ningún servicio de IA.
+- Sin cambios en la base de datos. Prueba nueva `scripts/smoke-mis-informes.mjs`. Verificado en el navegador a 1440 y 1280 px y en tema oscuro, sin errores en consola, en modo demo. Evidencia: `docs/evidencia/reglas-manuales/despues-mis-informes-1440.png`, `-1280.png`, `despues-crear-panel-1440.png` y `-1280.png`.
+
+## 2026-12-17 · Panel «Ventas Extranjero» con filtros avanzados (hecho por Orlando Genaro Flores)
+
+- Pedido del usuario con 8 capturas del panel de HubSpot: las mismas gráficas y los mismos filtros avanzados, con la información de Omni.
+- `src/sales-dashboard.js` (nuevo): las 9 tarjetas y sus cálculos. `src/dashboard-filters.js` (nuevo): barra de filtros rápidos, panel «Filtros avanzados» (frecuencia, año fiscal, propietario, pipeline y condiciones con el editor de las listas) y formulario «Metas».
+- `src/dashboards.js`: el panel se agrega una sola vez a cada navegador; si alguien lo borra, no vuelve. `src/reports.js`, `reports/index.html`, `src/app.css` (`.dashf*`, `.viz-*`).
+- Ajuste pedido con captura: la gráfica «Total de negocios cerrados vs. meta» lleva el año pasado sombreado, una fecha cada 2 días (cada 4 a 1280 px), «Hoy» sobre la línea superior, puntos resaltados y un cuadro de detalle con encabezado, color, nombre e importe. Conserva el verde de Omni. Usa la fecha de cierre y no la de entrada a «Ganado», porque Omni pone en esa entrada el día en que se importó el negocio. Evidencia: `despues-grafica-cerrados-vs-meta-1440.png`.
+- **Reglas de los datos:** «cerrado» usa la fecha de cierre de los negocios ganados. Las cotizaciones son negocios creados con Folio Easy Glass. Una actividad firmada «Tú» se cuenta al propietario del registro. Pipeline y condiciones solo aplican a las gráficas de negocios. Las llamadas de Twilio que no se registraron como actividad no se cuentan, porque son privadas de cada usuario.
+- Las metas se guardan para toda la cuenta (`crm:settings:sales-goals`). El panel y sus filtros se guardan por navegador.
+- **Hallazgo sin corregir:** `TODAY` en `src/data.js` está fijo en 7-nov-2026, también en producción. Este panel usa la fecha real, pero los otros paneles y las condiciones de fecha relativa («este mes») siguen con la fecha fija. Falta la decisión del usuario.
+- Pruebas: `scripts/smoke-panel-ventas-extranjero.mjs` (nueva); `smoke-dashboards` y `smoke-reports` actualizadas por el panel y el contenedor nuevos. Verificado en el navegador a 1440 y 1280 px y en tema oscuro, sin errores en consola, con datos de demostración. Evidencia: `docs/evidencia/reglas-manuales/despues-panel-ventas-extranjero-1440.png`, `-1280.png` y `despues-filtros-avanzados-panel-1440.png`.
+
+## 2026-12-16 · Mercado de Omni (hecho por Orlando Genaro Flores)
+
+- Pedido del usuario con captura del mercado de HubSpot: qué se abre al elegir «Mercado de Omni» en el ícono de la tienda. Antes abría el aviso de en construcción.
+- `marketplace/index.html` y `src/marketplace.js` (nuevos): pestañas Inicio, Aplicaciones, Workflows, Plantillas y Secuencias (`#pestaña` en la dirección), buscador sin distinguir acentos y menús «Gestión» y «Crear». Solo muestra lo que Omni ya trae: Gmail, Twilio y EasyGlass, 4 plantillas de workflow, 5 de mensaje, 6 de correo de marketing y 7 secuencias. Sin cifras de uso, porque Omni no las mide.
+- Enlaces directos nuevos: `automation/create/?mode=template&template=<clave>`, `templates/?biblioteca=<id>` y `marketing/email/?view=templates&plantilla=<id>`. `sequences/create/?template=<clave>` ya existía.
+- `src/shell.js`: «Mercado de Omni» es un enlace. `src/settings-integrations.js`: `appList`. `src/app.css`: reglas `.mkt__*` sobre los componentes existentes (`.wfc__card`, `.tabs`, `.search--pill`), solo con tokens.
+- **No incluido:** «Agentes de Breeze» y «Solutions Partners» (Omni no tiene nada equivalente) ni el video de portada. El ícono de la tienda al pie de la barra lateral sigue abriendo el aviso de en construcción: falta la decisión del usuario.
+- Prueba nueva `scripts/smoke-mercado.mjs`. Verificado en el navegador a 1440 y 1280 px, sin errores en consola (modo demo: el estado de Gmail y Twilio sale «Estado no disponible»). Evidencia: `docs/evidencia/reglas-manuales/despues-mercado-omni-1440.png` y `-1280.png`.
+
+## 2026-12-16 · Menú completo en el ícono de la tienda (hecho por Orlando Genaro Flores)
+
+- El usuario vio el menú corto y pidió, con captura, todas las opciones marcadas. Reemplaza la decisión anterior de mostrar solo lo que funciona.
+- `src/shell.js`: «Mercado de Omni», «Aplicaciones conectadas», «Descargas del mercado», «Agentes agregados», «Aplicaciones visitadas recientemente» y «Ver todo». Funcionan «Aplicaciones conectadas», las visitadas y «Ver todo». **En construcción:** «Mercado de Omni» y «Agentes agregados» (aviso) y «Descargas del mercado» (su pantalla de Configuración).
+- `src/settings-integrations.js`: `recordAppVisit` y `recentApps` guardan las visitas por navegador (`crm:apps:recent`). Sin visitas, el menú lista Gmail y Twilio como «Tus aplicaciones».
+- `scripts/smoke-menu-aplicaciones.mjs` actualizada. Verificado en el navegador a 1440 y 1280 px, sin errores en consola. Evidencia: `docs/evidencia/reglas-manuales/despues-menu-aplicaciones-completo-1440.png` y `-1280.png`.
+
+## 2026-12-16 · Menú de aplicaciones en el ícono de la tienda (hecho por Orlando Genaro Flores)
+
+- Pedido del usuario con captura: el ícono de la tienda abría «Esta página aún está en construcción» («Marketplace», lugar 32 de 36). Omni no tiene tienda de aplicaciones. **Decisión del usuario: menú solo con lo que funciona.**
+- `src/shell.js`: el ícono abre un menú con «Aplicaciones conectadas» (Configuración › Integraciones, que ya funciona) y el estado de cada conexión. El estado se consulta al abrir el menú. Usa los componentes de menú existentes (`menu__item`, `menu__sep`, `menu__note`).
+- `src/settings-integrations.js`: la consulta de estado pasa a una función compartida (`providerState`). `connectionSummary` da el estado corto de Gmail y Twilio. La pantalla «Aplicaciones conectadas» funciona igual que antes.
+- Prueba nueva `scripts/smoke-menu-aplicaciones.mjs`. Verificado en el navegador a 1440 px, sin errores en consola. Evidencia: `docs/evidencia/reglas-manuales/despues-menu-aplicaciones-1440.png` (modo demo, sin Supabase) y `despues-menu-aplicaciones-con-sesion-1440.png` (estados puestos a mano para mostrar cómo se ve con sesión iniciada).
+- No se tocó el ícono de la tienda que está al pie de la barra lateral.
+
+## 2026-12-16 · Botón «+» que abre el formulario ahí mismo y «Personaliza el formulario Crear» que funciona (hecho por Orlando Genaro Flores)
+
+- Pedido del usuario con capturas de los paneles «Crear …» y del menú «+». Decisiones del usuario: abrir el formulario sobre la pantalla actual; agregar el enlace «Editar este formulario»; y, al saber que «Personaliza el formulario Crear …» no hacía nada, **hacer que funcione**.
+- `src/shell.js`: el menú «+» abre el panel de contacto, empresa, negocio o ticket sobre cualquier pantalla. Usa el panel que la página ya tiene (`registerQuickCreate`: listas y fichas) o lo carga al momento (`quickCreate`). Si no se puede abrir ahí, el enlace lleva a la lista con `?crear=<tipo>` y el panel se abre solo: tareas fuera de su lista (el formulario de tareas es parte de la lista) y tickets en la bandeja, que ya tiene su propio panel «desde conversación».
+- `src/list.js` y `src/record.js`: registran sus paneles para el «+». `src/list.js` aplica la personalización al formulario genérico de tareas.
+- `src/create-form-fields.js` (nuevo): por objeto, campos fijos (no se quitan), campos de siempre (se pueden ocultar) y propiedades editables del catálogo (se pueden agregar, sin repetir alias). La selección se guarda en `crm:settings:createform-<tipo>`: en `account_settings` (toda la cuenta) con sesión y en localStorage sin ella. Se aplica cada vez que se abre el panel; sin selección, el formulario queda igual que antes. La clave vieja `crm:<tipo>:createform` no la leía nadie y se deja de usar.
+- `src/settings.js`: el modal «Personaliza el formulario Crear …» lista fijos (marcados y bloqueados), los de siempre y el catálogo, con «Guardar», «Restablecer» y «Cancelar». `#obj-<tipo>:createform` abre el modal directo.
+- `src/create-contact.js`, `create-company.js`, `create-deal.js`, `create-ticket.js`: enlace «Editar este formulario ↗» (otra pestaña), contenedor de propiedades agregadas y aplicación al abrir. `src/app.css`: dos reglas sin valores nuevos (alinear el enlace a la derecha; ocultar `.field[hidden]` en los paneles).
+- Prueba nueva `scripts/smoke-formularios-crear.mjs`. Verificado en el navegador a 1440 px: «+» desde Paneles (los 4 paneles), desde la ficha de un negocio (sin paneles duplicados) y desde la bandeja (ticket → lista); contacto creado desde Paneles con una propiedad agregada guardada («Asesor de ventas»); negocio sin «Valor y moneda» y con «Metros cuadrados»; tareas sin «Repetir». Sin errores en consola. Evidencia en `docs/evidencia/reglas-manuales/despues-boton-crear-1440.png`, `despues-personaliza-formulario-1440.png` y `despues-crear-negocio-personalizado-1440.png`.
+- Corrección: en la comparación anterior dije que «Crear tarea» no tenía «Repetir»; sí lo tiene.
+
+## 2026-12-16 · Biblioteca de productos (hecho por Orlando Genaro Flores)
+
+- Primera de las recomendaciones de la comparación con las guías de HubSpot. **Decisión del usuario: catálogo propio en Omni** (no se toma de EasyGlass, que guarda costos y no precios de venta). Usa las pantallas que ya existían: Configuración › Ventas › Productos y Objetos › Productos dejaron de decir «en construcción».
+- `supabase/products.sql` (nueva, **pendiente de aplicar**: no hay token de administración en esta máquina). Tabla `products` (nombre, clave, precio, moneda, descripción) con la política «team access» de `rls_team.sql`. Solo crea; no borra nada. Mientras no se aplique, en producción los productos se guardan en el navegador y la pantalla lo avisa.
+- `src/products-data.js` (nuevo): el catálogo con Supabase o localStorage. Valida nombre, precio y nombres repetidos. Convierte el precio a la moneda del negocio (`priceIn`) con los tipos de cambio de la cuenta. Solo el modo demo trae productos [Prueba]; una cuenta real empieza vacía.
+- `src/settings.js`: tabla de productos con «Editar» y «Eliminar», y formulario «Nuevo producto». Usa los componentes que ya tiene Configuración (`mini-table`, `sform`, `field`).
+- `src/create-deal.js` y `src/record.js`: el campo «Producto» de los elementos de pedido ofrece el catálogo (lista del navegador, `<datalist>`). Al elegir un producto se llena su precio; se puede cambiar. Escribir un nombre libre sigue funcionando.
+- Prueba nueva `scripts/smoke-productos.mjs`. Verificado en el navegador a 1440 y 1280 px: crear, rechazar duplicado, editar, eliminar, elegir en «Crear negocio» (MXN 950) y en la ficha (USD 25 → EUR 23). Sin errores en consola. Evidencia en `docs/evidencia/reglas-manuales/despues-productos-*.png`.
+- Hallazgo previo, no corregido (no se pidió): en la ficha del negocio, la tabla «Elementos de pedido» es más ancha que su tarjeta y corta la columna «Importe». Pasa también sin este cambio.
+
 ## 2026-12-15 · Avisos automáticos de negocios y «Contacto sin trabajar» (hecho por Orlando Genaro Flores)
 
 - Sale de los manuales en PDF (Beereaders p.8 y p.19; 365 Multiservices p.7). No copia pantallas: usa la campana de avisos que Omni ya tiene.

@@ -15067,6 +15067,16 @@ a.is-done {
   gap: var(--sp-10);
 }
 
+/* «Editar este formulario ↗» arriba a la derecha de los paneles «Crear …», y los campos que la persona quitó
+   en «Personaliza el formulario» (src/create-form-fields.js). Sin valores nuevos. Orlando Genaro Flores. */
+.slideover__edit {
+  align-self: flex-end;
+}
+.slideover__body .field[hidden],
+.drawer__body .field[hidden] {
+  display: none;
+}
+
 .slideover__foot {
   display: flex;
   align-items: center;
@@ -19074,6 +19084,25 @@ body.has-slideover {
   }
 }
 
+/* Mercado de Omni (src/marketplace.js): las tarjetas de .wfc__gallery agrupadas por sección. */
+.mkt__section {
+  margin-bottom: var(--sp-24);
+}
+
+.mkt__gallery {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1023px) {
+  .mkt__gallery {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}
+
+.mkt__gallery .wfc__card {
+  grid-template-rows: auto auto 1fr auto;
+}
+
 [data-theme="dark"] .wfc__cardicon {
   background: #4a2f12;
   color: #f3b47a;
@@ -22391,4 +22420,1148 @@ body:is([data-type="companies"], [data-type="deals"], [data-type="tickets"], [da
 
 .assoc-row .osel__opt .muted {
   font-size: var(--fs-xs);
+}
+
+/* ---------- Panel «Ventas Extranjero» (src/sales-dashboard.js, src/dashboard-filters.js; 17-dic-2026) ---------- */
+.dashf {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-16);
+  margin-bottom: var(--sp-16);
+  padding-bottom: var(--sp-16);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.dashf[hidden] {
+  display: none;
+}
+
+.dashf .ico--filter {
+  margin-right: var(--sp-4);
+}
+
+.dashf__goals {
+  margin-left: auto;
+}
+
+.dashf__quick,
+.dashf__check {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+}
+
+.dashf__tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-16);
+}
+
+.dashf__tab > *,
+.dashf__row .field,
+.dashf__dates .field {
+  margin: 0;
+}
+
+.dashf__tab > .field,
+.dashf__row,
+.dashf__dates,
+#dash-conditions {
+  width: 100%;
+}
+
+#dash-conditions:empty {
+  display: none;
+}
+
+.dashf__row,
+.dashf__dates {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--sp-16);
+}
+
+.dashf__row .field,
+.dashf__dates .field {
+  flex: 1;
+}
+
+.dashf__row .link-btn {
+  height: 40px;
+}
+
+.viz-info svg {
+  width: 16px;
+  height: 16px;
+  color: var(--c-muted);
+  vertical-align: middle;
+}
+
+.viz-chips,
+.viz-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-8);
+  margin: 0 0 var(--sp-10);
+  padding: 0;
+  list-style: none;
+}
+
+.viz-legend {
+  column-gap: var(--sp-16);
+  font-size: var(--fs-xs);
+}
+
+.viz-legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+}
+
+.viz-key {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--k);
+}
+
+.viz-key--soft,
+.viz-seg.is-soft,
+.viz-dot.is-previous,
+.viz-line .is-previous {
+  opacity: 0.5;
+}
+
+.viz-key--dash {
+  width: 20px;
+  height: 0;
+  border-top: 2px dashed var(--k);
+  border-radius: 0;
+  background: none;
+}
+
+.viz-key--mark {
+  width: 2px;
+  height: 16px;
+  border-radius: 0;
+}
+
+.viz-axis,
+.viz-note {
+  margin: 0 0 var(--sp-8);
+  font-size: var(--fs-xs);
+}
+
+.viz-axis--end {
+  margin: var(--sp-4) 0 var(--sp-10);
+  text-align: center;
+}
+
+.viz-empty {
+  margin: 0;
+  padding: var(--sp-32) var(--sp-16);
+  text-align: center;
+}
+
+.viz-data summary {
+  width: fit-content;
+  color: var(--c-link);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Línea acumulada: el eje, la trama y los puntos son HTML, para que el texto no se deforme con el ancho. */
+.viz-line {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  font-size: var(--fs-xs);
+}
+
+.viz-line__plot {
+  position: relative;
+  height: 320px;
+  margin-top: var(--sp-20);
+  border-bottom: 1px solid var(--c-text);
+}
+
+.viz-line__y {
+  position: relative;
+  margin-top: var(--sp-20);
+}
+
+.viz-line__y span {
+  position: absolute;
+  right: var(--sp-10);
+  transform: translateY(-50%);
+  white-space: nowrap;
+}
+
+.viz-line__x {
+  position: relative;
+  grid-column: 2;
+  height: 28px;
+}
+
+.viz-line__x span,
+.viz-bars__x span {
+  position: absolute;
+  top: var(--sp-8);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.viz-grid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--c-border);
+}
+
+.viz-line svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.viz-line polyline {
+  fill: none;
+  stroke: var(--c-muted);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.viz-line polygon {
+  fill: var(--c-row-hover);
+}
+
+@container (max-width: 1180px) {
+  .viz-line__x .is-extra {
+    display: none;
+  }
+}
+
+.viz-line polyline.is-current {
+  stroke: var(--c-link);
+}
+
+.viz-line polyline.is-goal {
+  stroke: var(--c-text);
+  stroke-dasharray: 4 4;
+}
+
+.viz-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c-muted);
+  transform: translate(-50%, -50%);
+}
+
+.viz-dot.is-current {
+  background: var(--c-link);
+}
+
+.viz-dot.is-goal {
+  background: var(--c-text);
+}
+
+.viz-dot.is-active {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--c-text);
+  opacity: 1;
+  visibility: hidden;
+}
+
+.viz-hit:hover .is-active {
+  visibility: visible;
+}
+
+.viz-today {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 2px solid var(--c-text);
+}
+
+.viz-today span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0 var(--sp-8);
+  border-radius: var(--r-sm);
+  background: var(--c-text);
+  color: var(--c-white);
+  font-weight: 600;
+  transform: translate(-50%, -50%);
+}
+
+.viz-hit {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.viz-hit:hover::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  border-left: 1px solid var(--c-muted);
+}
+
+/* Barras horizontales por persona: la cuadrícula comparte la columna derecha de las filas. */
+.viz-bars {
+  --viz-name: 220px;
+  position: relative;
+  padding-bottom: 28px;
+  font-size: var(--fs-xs);
+}
+
+.card--report:not(.card--wide) .viz-bars {
+  --viz-name: 140px;
+}
+
+.viz-bars__grid,
+.viz-bars__x {
+  position: absolute;
+  left: var(--viz-name);
+  right: var(--sp-24);
+}
+
+.viz-bars__grid {
+  top: 0;
+  bottom: 28px;
+}
+
+.viz-bars__grid span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--c-border);
+}
+
+.viz-bars__grid span:first-child {
+  border-color: var(--c-text);
+}
+
+.viz-bars__x {
+  bottom: 0;
+  height: 28px;
+}
+
+.viz-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--viz-name) minmax(0, 1fr);
+  align-items: center;
+  padding: var(--sp-8) var(--sp-24) var(--sp-8) 0;
+}
+
+.viz-row:hover .viz-seg,
+.viz-row:focus-visible .viz-seg {
+  filter: brightness(1.1);
+}
+
+.viz-row__name {
+  display: flex;
+  flex-direction: column;
+  padding-right: var(--sp-10);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.viz-row__plot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.viz-bar {
+  display: flex;
+  align-items: center;
+  height: 20px;
+}
+
+.viz-seg {
+  flex: none;
+  height: 100%;
+  background: var(--k);
+  box-shadow: inset -2px 0 0 var(--c-white);
+}
+
+.viz-bar__value {
+  padding-left: var(--sp-8);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.viz-goal {
+  position: absolute;
+  top: calc(-1 * var(--sp-8));
+  bottom: calc(-1 * var(--sp-8));
+  border-left: 2px solid var(--c-text);
+  box-shadow: 0 0 0 1px var(--c-white);
+}
+
+.page-head__actions [hidden] {
+  display: none;
+}
+
+.card--report .mini-table th .link-btn {
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-transform: inherit;
+}
+
+.viz-tip {
+  position: fixed;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+  min-width: 260px;
+  padding-bottom: var(--sp-10);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  background: var(--c-white);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  font-size: var(--fs-xs);
+  pointer-events: none;
+}
+
+.viz-tip strong {
+  padding: var(--sp-8) var(--sp-10);
+  background: var(--c-row-hover);
+}
+
+.viz-tip > span {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+  padding: 0 var(--sp-10);
+}
+
+.viz-tip b {
+  margin-left: auto;
+  padding-left: var(--sp-16);
+  white-space: nowrap;
+}
+
+.viz-tip[hidden] {
+  display: none;
+}
+
+.table-wrap--tasks .mini-table th,
+.table-wrap--tasks .mini-table td {
+  white-space: normal;
+}
+
+.viz-task {
+  overflow-wrap: anywhere;
+}
+
+.viz-feed {
+  max-height: 420px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.viz-feed li > * {
+  display: flex;
+  gap: var(--sp-16);
+  padding: var(--sp-16) var(--sp-8);
+  border-top: 1px solid var(--c-border);
+  color: var(--c-text);
+  font-weight: 400;
+}
+
+.viz-feed a:hover {
+  background: var(--c-row-hover);
+}
+
+.viz-feed__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.viz-feed__ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  color: var(--c-muted);
+}
+
+.viz-feed__ico svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- Informes: lista y «Crear panel» (src/reports-list.js, src/dashboard-create.js; 17-dic-2026) ---------- */
+.rp,
+.rp__create {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: var(--sp-24);
+}
+
+@media (max-width: 1360px) {
+  .rp {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+}
+
+.rp:has(> [hidden]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.rp__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-16);
+  min-width: 0;
+  padding-right: var(--sp-16);
+  border-right: 1px solid var(--c-border);
+}
+
+.rp__side[hidden] {
+  display: none;
+}
+
+.rp__side .search {
+  width: 100%;
+}
+
+.rp__title,
+.rp__sidehead,
+.rp__name,
+.rp__tabs,
+.rp__filters,
+.rp__bulk {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+}
+
+.rp__title .page-title {
+  margin: 0;
+}
+
+.rp__sidehead {
+  justify-content: space-between;
+}
+
+.rp__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 40px;
+  padding: 0 var(--sp-10);
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--c-text);
+  font: inherit;
+}
+
+.rp__nav:hover,
+.rp__nav.is-active {
+  background: var(--c-soft);
+}
+
+.rp__nav.is-active {
+  font-weight: 600;
+}
+
+.rp__link {
+  display: block;
+  padding: var(--sp-4) var(--sp-10);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rp__suite summary {
+  padding: var(--sp-8) 0;
+  cursor: pointer;
+}
+
+/* Suite abierta en «Examinar» (captura del usuario, 18-dic-2026): la suite marcada como «Mis informes» y sus
+   grupos debajo, con sangría. */
+.rp__suite > summary.is-active {
+  padding-left: var(--sp-10);
+  border-radius: var(--r-sm);
+  background: var(--c-soft);
+  font-weight: 600;
+}
+
+.rp__group {
+  padding-left: var(--sp-16);
+}
+
+.rp__lead {
+  margin: 0 0 var(--sp-16);
+}
+
+.rp__questions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-8);
+}
+
+.rp__questions .chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rp__grouptitle {
+  margin: 0 0 var(--sp-8);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.rp__main {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.rp__tabs {
+  gap: var(--sp-16);
+  margin-bottom: var(--sp-16);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.rp__tabs .tabs {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  overflow-x: auto;
+}
+
+.rp__tabs .tabs__tab,
+.rp__tabs > .link-btn,
+.rp__tabs > .menu {
+  flex: none;
+}
+
+.rp__filters {
+  flex-wrap: wrap;
+  margin-bottom: var(--sp-16);
+}
+
+.rp__filters .funnel__select {
+  max-width: 180px;
+}
+
+.rp__tools {
+  margin-left: auto;
+}
+
+.rp__tool svg {
+  width: 18px;
+  height: 18px;
+}
+
+.rp__tool[aria-pressed="true"] {
+  border-color: var(--c-border);
+  background: var(--c-soft);
+  color: var(--c-text);
+}
+
+.rp__tool:disabled {
+  opacity: 0.5;
+}
+
+.rp__bulk {
+  gap: var(--sp-16);
+  margin-bottom: var(--sp-16);
+}
+
+.rp__table th .link-btn {
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.rp__table th,
+.rp__table td {
+  padding: var(--sp-8) var(--sp-10);
+  white-space: normal;
+}
+
+.rp__table {
+  table-layout: fixed;
+  min-width: 0;
+  background: var(--c-white);
+}
+
+.rp__table td .link-btn {
+  text-align: left;
+}
+
+.rp__table .table__check,
+.rp__starcol {
+  width: 44px;
+}
+
+.rp__table th:nth-child(4) {
+  width: 84px;
+}
+
+.rp__table th:nth-child(n + 5) {
+  width: 108px;
+}
+
+.rp__table th:last-child {
+  width: 124px;
+}
+
+.rp__table td {
+  overflow-wrap: anywhere;
+}
+
+.rp__name a:not(.menu__item) {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+}
+
+/* Sin sitio para el nombre y «Acciones» en la misma línea, el botón baja y el nombre se lee completo. */
+@container (max-width: 960px) {
+  .rp__table .table__check,
+  .rp__starcol {
+    width: 36px;
+  }
+
+  .rp__table th:nth-child(4) {
+    width: 78px;
+  }
+
+  .rp__table th:nth-child(n + 5) {
+    width: 96px;
+  }
+
+  .rp__table .rp__name {
+    flex-wrap: wrap;
+  }
+
+  .rp__table .rp__name > a {
+    flex-basis: calc(100% - 24px);
+  }
+}
+
+/* Ventana angosta (menos de 880px para la tabla, p. ej. el navegador a media pantalla): las columnas fijas se
+   comían «Nombre» hasta dejarlo en 0px y el nombre salía letra por letra. La tabla conserva el ancho que tiene
+   a 1280 y se desplaza de lado, como en HubSpot; 1280 y 1440 no cambian. */
+@container (max-width: 879px) {
+  .rp__main > .table-wrap,
+  .rp__main .table-wrap:has(> .rp__table) {
+    overflow-x: auto;
+  }
+
+  .rp__table {
+    min-width: 880px;
+  }
+}
+
+.rp__star.is-on {
+  color: var(--c-warn);
+}
+
+.rp__last small {
+  display: block;
+}
+
+.rp__main .table-wrap {
+  overflow: visible;
+}
+
+.rp__cards {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.rp__cards .wfc__card {
+  grid-template-rows: auto 1fr auto;
+  min-width: 0;
+  cursor: default;
+}
+
+.rp__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-8);
+}
+
+.rp__tags .tag {
+  border: 0;
+  font-family: inherit;
+}
+
+.rp__bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: var(--topbar-h);
+  padding: 0 var(--sp-16);
+  background: var(--c-nav);
+}
+
+.rp__bar .btn {
+  justify-self: start;
+}
+
+.rp__bar h1 {
+  margin: 0;
+  color: #fff;
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+
+.rp__create {
+  padding: var(--sp-24);
+}
+
+.rp__create .rp__side {
+  min-height: calc(100vh - var(--topbar-h) - 2 * var(--sp-24));
+}
+
+.rp__create .rp__side p {
+  margin: 0;
+}
+
+.rp__blank {
+  width: 100%;
+}
+
+.rp__templates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-16);
+}
+
+.rp__template {
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: var(--sp-24);
+  align-items: start;
+}
+
+.rp__templatetext {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+}
+
+.rp__thumb {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-4);
+  padding: var(--sp-8);
+  border-radius: var(--r-sm);
+  background: var(--c-soft);
+}
+
+.rp__thumb svg {
+  width: 100%;
+  padding: var(--sp-4);
+  background: var(--c-white);
+  color: var(--c-link);
+}
+
+.rp__thumb svg:nth-child(2) {
+  color: #ff7a59;
+}
+
+.rp__thumb svg:nth-child(3) {
+  color: #6a78d1;
+}
+
+.rp__thumb svg:nth-child(4) {
+  color: #f2547d;
+}
+
+/* ---------- «Metas» (Informes › Metas, reports/goals/; captura del usuario, 18-dic-2026) ---------- */
+.gl__search {
+  margin-bottom: var(--sp-16);
+}
+
+.gl__tabs {
+  margin-bottom: var(--sp-16);
+}
+
+.gl__filters {
+  align-items: center;
+}
+
+.gl__year {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.gl__name {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.gl__name .link-btn {
+  font-weight: 600;
+  text-align: left;
+}
+
+.gl__table td {
+  vertical-align: middle;
+}
+
+.gl__progress {
+  display: grid;
+  gap: var(--sp-2);
+  min-width: 160px;
+}
+
+.gl__progress .gauge__bar {
+  margin: var(--sp-2) 0;
+}
+
+.gl__create {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+/* «Plantillas de metas» (página completa, captura del usuario, 18-dic-2026). */
+.gl__tplhead {
+  margin-bottom: var(--sp-24);
+}
+
+.gl__tplhead .page-title {
+  margin: var(--sp-4) 0 0;
+}
+
+/* Icono, nombre, descripción y botones: la descripción ocupa el alto sobrante y los botones quedan abajo. */
+.rp__cards .gl__tpl {
+  grid-template-rows: auto auto 1fr auto;
+}
+
+.gl__tplfoot {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-16);
+  margin-top: var(--sp-8);
+}
+
+.gl__facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--sp-8) var(--sp-16);
+  margin: var(--sp-16) 0;
+}
+
+.gl__facts dt {
+  color: var(--c-muted);
+}
+
+.gl__facts dd {
+  margin: 0;
+}
+
+/* «Desglose de progreso total» completo; los demás filtros conservan su ancho máximo. */
+.gl__filters [data-breakdown] {
+  max-width: none;
+}
+
+/* Los nombres y subtítulos bajan de línea en lugar de empujar «Acciones» fuera de la pantalla a 1280. */
+.gl__table th,
+.gl__table td {
+  white-space: normal;
+}
+
+/* En la página de plantillas no se muestra el encabezado de la lista de metas. */
+#goals-root > .page-head[hidden] {
+  display: none;
+}
+
+.gl__tplfoot .link-btn {
+  white-space: nowrap;
+}
+
+/* ---------- Workflow: panel «Desencadenantes» (captura del usuario, 18-dic-2026) ---------- */
+/* Como en HubSpot, va a la izquierda del lienzo; los demás paneles del editor siguen a la derecha. */
+.wfe__work--left {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.wfe__work--left .wfe__panel {
+  grid-row: 1;
+  grid-column: 1;
+  border-right: 1px solid var(--c-border);
+  border-left: 0;
+}
+
+.wfe__work--left .wfe__canvaswrap {
+  grid-row: 1;
+  grid-column: 2;
+}
+
+.wft__title {
+  margin: var(--sp-16) 0;
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+
+.wft__tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-8);
+  margin: var(--sp-16) 0;
+}
+
+.wft__tile {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-8);
+  padding: var(--sp-16) var(--sp-8);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  background: var(--c-white);
+  color: var(--c-text);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.wft__tile:hover {
+  background: var(--c-soft);
+}
+
+.wft__tile svg,
+.wft__caticon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.wft__cat {
+  border-top: 1px solid var(--c-border);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.wft__cat summary {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-10);
+  padding: var(--sp-16) 0;
+  cursor: pointer;
+}
+
+.wft__cat summary small {
+  display: block;
+  color: var(--c-muted);
+}
+
+.wft__caticon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border: 2px solid var(--c-link);
+  border-radius: var(--r-pill);
+  color: var(--c-link);
+}
+
+.wft__props {
+  display: grid;
+  gap: var(--sp-4);
+  padding-bottom: var(--sp-16);
+}
+
+.wft__skip {
+  margin-top: var(--sp-16);
+  text-align: left;
+}
+
+.wft__cat summary::-webkit-details-marker {
+  display: none;
+}
+
+.wft__cat summary {
+  list-style: none;
+}
+
+.wft__chev {
+  color: var(--c-muted);
+  transition: transform 0.15s ease;
+}
+
+.wft__cat[open] .wft__chev {
+  transform: rotate(90deg);
+}
+
+/* Con el panel a la izquierda, los controles del lienzo (deshacer, zoom, minimapa) pasan a la derecha. */
+.wfe__work--left .wfe__controls {
+  right: 12px;
+  left: auto;
+}
+
+/* «Desencadenantes» de un workflow nuevo: tres opciones por fila y el lienzo bloqueado (velo de los diálogos)
+   hasta que se elige el desencadenante, como en HubSpot. Hecho por: Orlando Genaro Flores. */
+.wft__tiles {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.wft__tiles .wft__tile {
+  padding: var(--sp-16) var(--sp-4);
+}
+
+.wfe__lock {
+  display: none;
+}
+
+.wfe__work--locked .wfe__lock {
+  display: block;
+  grid-row: 1;
+  grid-column: 2;
+  z-index: 6;
+  background: rgba(33, 51, 67, 0.45);
+}
+
+.wft__back {
+  margin-bottom: var(--sp-16);
+  text-align: left;
+}
+
+.wft__props .wft__back {
+  margin-bottom: var(--sp-4);
+}
+
+.wft__subhead {
+  margin: var(--sp-16) 0 var(--sp-8);
+  font-size: var(--fs-md);
+}
+
+.wft__props .wfe__catitem .wfn__ico svg {
+  width: 16px;
+  height: 16px;
 }

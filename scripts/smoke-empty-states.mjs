@@ -157,7 +157,7 @@ log('sequences: illustration + «Crear secuencia» (link to create/)');
 // ===== 6) Workflows =====
 useDom('<!doctype html><body class="app"><aside id="sidenav"></aside><header id="topbar"></header><main class="content" id="wf-root"></main><div id="scrim"></div></body>', 'http://localhost/automation/?tab=workflows');
 // Since 22-nov-2026 (workflows engine, commit 78a2fb9) «Crear workflow» no longer opens a «Desde cero» dialog: it
-// goes to the create page (create/?mode=blank), like the «Desde cero» entry of the header menu. jsdom cannot
+// goes to the editor from scratch (editor/?nuevo=1, since 18-dic-2026), like the «Desde cero» entry of the header menu. jsdom cannot
 // navigate, so the module gets a stand-in for the global `location` that records the address it is sent to.
 const nav = [];
 const real = window.location;
@@ -170,12 +170,12 @@ await wait(20);
 const wfBtn = checkState(q('.tpls__empty .estate'), 'workflows', { title: 'Ningún workflow coincide con los filtros', cta: 'Crear workflow', art: true });
 click(wfBtn);
 await wait(20);
-if (nav[0] !== 'create/?mode=blank') fail(`workflows: «Crear workflow» goes to the create page (create/?mode=blank), got ${JSON.stringify(nav[0] ?? null)}`);
+if (nav[0] !== 'editor/?nuevo=1') fail(`workflows: «Crear workflow» starts from scratch in the editor (editor/?nuevo=1), got ${JSON.stringify(nav[0] ?? null)}`);
 if (q('#wf-modal.is-open')) fail('workflows: «Crear workflow» must not open a dialog any more');
 click(q('[data-view="deleted"]'));
 await wait(20);
 checkState(q('.tpls__empty .estate'), 'workflows (deleted view)', { title: 'No hay workflows eliminados', cta: 'Ver todos los workflows', art: true });
-log('workflows: illustration + «Crear workflow» (goes to create/?mode=blank); deleted view → «Ver todos los workflows»');
+log('workflows: illustration + «Crear workflow» (goes to editor/?nuevo=1); deleted view → «Ver todos los workflows»');
 
 console.log('[empty-states] OK');
 process.exit(0);

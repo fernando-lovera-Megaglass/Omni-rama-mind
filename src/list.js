@@ -4,7 +4,8 @@ import { getSetting, objectSettings, activitiesFor, ensureActivitiesFor } from '
 import { changeDealStage } from './deal-close.js';
 import { changeTicketStatus, ticketAutomationMessages } from './ticket-rules.js';
 import { pagination, bindPagination } from './pagination.js';
-import { customFieldsHtml } from './create-contact.js';
+import { customFieldsHtml, customFieldHtml } from './create-contact.js';
+import { CREATE_FORMS, applyCreateFields, editFormLinkHtml } from './create-form-fields.js';
 import { validatePropertyValues, addHistoryEntry, stagesFor, isClosedStage, addActivity, dealStageLabel, pipelineHasRules } from './data.js';
 import { sensitiveValue } from './property-privacy.js';
 import { propertyEditor } from './property-editor.js';
@@ -14,7 +15,7 @@ import { defaultPreview, resolvePreview } from './layout-defaults.js';
 import { isFollowing, toggleFollow } from './follows.js';
 // Generic object list: views, filter menus, search, sort, paging, selection,
 // column editor (full property catalog), advanced filters, CSV export/import, create drawer.
-import { wireMenus, closeMenus, toast, linkHtml, wireLinkTooltips, recordToastAction } from './shell.js';
+import { wireMenus, closeMenus, toast, linkHtml, wireLinkTooltips, recordToastAction, registerQuickCreate } from './shell.js';
 import { anchorFixedPanel } from './fixed-anchor.js';
 import { enhanceDatePickers, openDatePickerAt, closeDatePicker } from './date-picker.js';
 import { ACT_ICONS } from './action-icons.js';
@@ -657,7 +658,7 @@ export function mountList(cfg) {
       <div class="drawer__panel" role="dialog" aria-labelledby="create-title">
         <div class="drawer__head"><h2 id="create-title">${cfg.createLabel}</h2><button class="drawer__close" type="button" data-close="create-drawer" aria-label="Cerrar">×</button></div>
         <form class="drawer__body" id="create-form">
-          ${cfg.createFields.map((f) => fieldHtml(f, props[f.name])).join('')}${customFieldsHtml(cfg.type)}
+          ${CREATE_FORMS[cfg.type] ? editFormLinkHtml(cfg.type) : ''}${cfg.createFields.map((f) => fieldHtml(f, props[f.name])).join('')}${customFieldsHtml(cfg.type)}${CREATE_FORMS[cfg.type] ? '<div data-create-extra></div>' : ''}
         </form>
         <div class="drawer__foot">
           <button class="btn btn--primary" type="submit" form="create-form">Crear</button>
@@ -1156,6 +1157,9 @@ export function mountList(cfg) {
   // dialog for create / rename / clone / share
   let dialogMode = { kind: 'create' };
   function openViewDialog(kind, view) {
+    // Desde «Todas las vistas» (captura del usuario, 18-dic-2026): ese diálogo se cierra para que «Crear vista»
+    // (y cambiar nombre, clonar o compartir) no quede abierto detrás. Hecho por: Orlando Genaro Flores.
+    if ($('allviews-drawer').classList.contains('is-open')) closeDrawer('allviews-drawer');
     dialogMode = { kind, view };
     const form = $('view-form');
     form.reset();
@@ -2927,12 +2931,16 @@ export function mountList(cfg) {
     pendingCreate = { ...(cfg.pipeline && state.pipeline ? { [cfg.pipeline.key]: state.pipeline } : {}), ...(prefill || {}) };
     if (!Object.keys(pendingCreate).length) pendingCreate = null;
     const form = $('create-form');
+    // «Personaliza el formulario Crear …» (src/create-form-fields.js): campos ocultos y propiedades agregadas.
+    if (CREATE_FORMS[cfg.type]) { const extra = form.querySelector('[data-create-extra]'); applyCreateFields(cfg.type, form, extra, customFieldHtml); enhanceOwnerSelects(extra); }
     Object.entries(pendingCreate || {}).forEach(([k, v]) => { const field = form.elements[k]; if (field) field.value = v; });
     refreshOwnerSelects(form);
     openDrawer('create-drawer');
   }
   // A page may bring its own create panel (contacts: the original's slide-over); the generic drawer otherwise.
   const createEntry = (prefill) => (cfg.openCreate ? cfg.openCreate(prefill) : openCreate(prefill));
+  // The topbar «+» opens this list's own create panel (src/shell.js quickCreate).
+  registerQuickCreate(cfg.type, () => createEntry());
 
   // ---------- bulk actions (the original's bar over the table) ----------
   // Properties a bulk edit may set: editable catalogue properties with the list's own option lists.

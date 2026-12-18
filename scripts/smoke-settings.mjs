@@ -27,7 +27,7 @@ log('nav groups:', document.querySelectorAll('.snav__group').length, '| items:',
 // Both navigation and deep links must show the unavailable state without fake actions.
 for (const section of ['org-accounts', 'org-copy', 'int-api', 'int-private', 'int-webhooks',
   'account-marketplace', 'track-domains', 'ct-domains', 'account-payments', 'tools-payments',
-  'account-billing', 'sl-products', 'obj-products', 'obj-products:record', 'obj-custom',
+  'account-billing', 'obj-custom',
   'obj-custom:index', 'data-sync', 'mk-ads', 'mk-social', 'sv-kb']) {
   location.hash = `#${section}`;
   window.dispatchEvent(new dom.window.Event('hashchange'));
@@ -37,6 +37,15 @@ for (const section of ['org-accounts', 'org-copy', 'int-api', 'int-private', 'in
   assert.ok(pane.querySelector('.settings-construction__brand'));
   assert.equal(pane.querySelectorAll('button, input, form').length, 0, `${section}: no simulated actions`);
   assert.equal(document.querySelector('[data-act="toast"]'), null);
+}
+// Productos dejó de estar en construcción (biblioteca de productos, 16-dic-2026, Orlando Genaro Flores):
+// las dos entradas muestran el catálogo y el formulario «Nuevo producto».
+for (const section of ['sl-products', 'obj-products']) {
+  location.hash = `#${section}`;
+  window.dispatchEvent(new dom.window.Event('hashchange'));
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal(document.querySelector('.settings-construction'), null, `${section}: ya no está en construcción`);
+  assert.ok(document.querySelector('form[data-save="product"]'), `${section}: formulario de productos`);
 }
 // General page tabs
 location.hash = '#prefs-general';

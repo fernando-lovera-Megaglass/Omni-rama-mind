@@ -4,6 +4,9 @@ import { resolve } from 'node:path';
 const pages = {
   main: 'index.html',
   reports: 'reports/index.html',
+  'reports-list': 'reports/list/index.html',
+  'reports-create': 'reports/create/index.html',
+  'reports-goals': 'reports/goals/index.html',
   contacts: 'contacts/index.html',
   'contacts-record': 'contacts/record/index.html',
   companies: 'companies/index.html',
@@ -27,6 +30,7 @@ const pages = {
   'marketing-email': 'marketing/email/index.html',
   templates: 'templates/index.html',
   snippets: 'snippets/index.html',
+  marketplace: 'marketplace/index.html',
   sequences: 'sequences/index.html',
   'sequences-create': 'sequences/create/index.html',
   automation: 'automation/index.html',

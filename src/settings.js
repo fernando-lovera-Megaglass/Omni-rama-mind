@@ -29,6 +29,8 @@ import { ready as inboxSettingsReady } from './inbox-settings.js';
 import { dealTagsPaneHtml, pipelineTagsHtml, mountDealTags } from './deal-tags-ui.js';
 import { ticketTagsPaneHtml, ticketPipelineTagsHtml, mountTicketTags } from './ticket-tags-ui.js';
 import { ready as ticketTagsReady } from './ticket-tags.js';
+import { createFormChoices, createFormKey } from './create-form-fields.js';
+import { ready as productsReady, products, productById, productsLive, createProduct, updateProduct, deleteProduct, validateProduct } from './products-data.js';
 import { TICKET_PIPE_RULES, TICKET_PIPE_AUTOS, TICKET_REQUIRED_PROPS } from './ticket-rules.js';
 import { tagsForPipeline, ready as dealTagsReady } from './deal-tags.js';
 import { twilioPaneHtml, mountTwilioPane, twilioReady } from './twilio-ui.js';
@@ -120,6 +122,8 @@ function setSection(id) {
   if (m && OBJECT_PAGES.some((o) => o[0] === m[1])) {
     state.objectsObject = m[1];
     state.objectsTab = m[2] || 'config';
+    // "#obj-contacts:createform" (enlace «Editar este formulario ↗» de los paneles Crear) abre además el modal.
+    if (m[2] === 'createform') { state.objectsTab = 'config'; state.pendingCreateForm = m[1]; }
     id = 'data-objects';
   }
   // "#prefs-general:llamadas" opens General on that tab.
@@ -246,6 +250,7 @@ emailsReady.then(() => { if (state.section === 'prefs-general' && state.generalT
 twilioReady.then(() => { if (state.section === 'tools-calling' || (state.section === 'prefs-general' && state.generalTab === 'llamadas')) render(); });
 inboxSettingsReady.then(() => { if (state.section.startsWith('ib-')) render(); });
 dealTagsReady.then(() => { if (state.section === 'data-objects' && state.objectsObject === 'deals' && state.objectsTab === 'pipelines') render(); });
+productsReady.then(() => { if (state.section === 'sl-products' || (state.section === 'data-objects' && state.objectsObject === 'products')) render(); });
 ticketTagsReady.then(() => { if (state.section === 'data-objects' && state.objectsObject === 'tickets' && state.objectsTab === 'pipelines') render(); });
 function tabLlamadas() {
   const s = setting('general-llamadas', { record: true, voicemail: false });
@@ -1462,6 +1467,17 @@ function objectAssocHtml(type) {
     ${simpleTable(['Objeto', 'Tipo de asociación', 'Etiquetas disponibles'], others.map(([, l]) => [`<strong>${l}</strong>`, 'Muchos a muchos', String(labels.length)]))}
     <h3>Etiquetas de asociación</h3><p class="muted">Se usan al asociar registros entre sí (por ejemplo, "Facturación").</p><ul class="chips-list">${labels.map((l, i) => `<li><span class="chip">${esc(l)} ${i > 1 ? `<button class="chip__x" type="button" data-label-rm="${i}" aria-label="Quitar">×</button>` : ''}</span></li>`).join('')}</ul><form class="sform sform--inline" data-save="label"><input class="cellpop__input cellpop__input--sm" name="label" placeholder="Nueva etiqueta" required /><button class="btn btn--primary" type="submit">Añadir</button></form>`;
 }
+// «Personaliza el formulario Crear …»: los campos fijos (marcados, sin poder quitarse), los de siempre y las
+// propiedades del catálogo que se pueden agregar. Se guarda para toda la cuenta y el panel «Crear …» lo aplica al
+// abrirse (src/create-form-fields.js). Hecho por: Orlando Genaro Flores.
+function openCreateFormModal(type) {
+  const m = OBJ_META[type];
+  const choices = createFormChoices(type);
+  if (!m || !choices.length) return;
+  openModal(`Formulario "Crear ${m.s}"`, `<p class="muted">Marca los campos que aparecen al crear un ${m.s.toLowerCase()}. Los campos fijos no se pueden quitar. El cambio es para toda la cuenta y se ve la próxima vez que se abre el formulario.</p><form id="cf-form" class="ocardgrid ocardgrid--modal">${choices.map(([k, l, on, locked]) => `<label class="ocheck ocheck--sm"><input type="checkbox" name="k" value="${esc(k)}" ${on ? 'checked' : ''} ${locked ? 'disabled data-locked title="Campo fijo"' : ''} /><span>${esc(l)}</span></label>`).join('')}</form>`, `<button class="btn btn--primary" type="button" id="cf-save">Guardar</button><button class="btn btn--ghost" type="button" id="cf-reset">Restablecer</button><button class="btn btn--ghost" type="button" data-close>Cancelar</button>`);
+  document.getElementById('cf-save').onclick = () => { const keys = [...document.querySelectorAll('#cf-form input:checked:not([data-locked])')].map((i) => i.value); save(createFormKey(type), { fields: keys }); closeModal(); toast(`Formulario "Crear ${m.s}" guardado`); };
+  document.getElementById('cf-reset').onclick = () => { save(createFormKey(type), { fields: null }); closeModal(); toast(`Formulario "Crear ${m.s}" restablecido`); };
+}
 function paneObjects() {
   const type = state.objectsObject;
   const m = OBJ_META[type];
@@ -1487,7 +1503,25 @@ function paneObjects() {
     ${simple ? '' : `<div class="otabs"><div class="otabs__tabs">${tabs.map(([k, l]) => `<button type="button" class="${state.objectsTab === k ? 'is-active' : ''}" data-objects-tab="${k}">${l}</button>`).join('')}</div><a class="otabs__ext" href="../${type}/">Ver ${m.p} en el modelo de datos ↗</a></div>`}
     <div class="obody">${body}</div>`;
 }
-const paneProducts = () => constructionPane('Productos');
+// Biblioteca de productos (src/products-data.js): la tabla del catálogo y el formulario para crear o editar uno.
+// Los elementos de pedido de los negocios eligen de esta lista. Hecho por: Orlando Genaro Flores.
+Object.assign(state, { prodEdit: null });
+function paneProducts() {
+  const list = products();
+  const editing = state.prodEdit ? productById(state.prodEdit) : null;
+  if (state.prodEdit && !editing) state.prodEdit = null;
+  const p = editing || { name: '', sku: '', price: '', currency: homeCurrency(), description: '' };
+  const note = productsLive() ? '' : (authEnabled() ? ' <span class="muted">Se guardan en este navegador hasta aplicar la migración supabase/products.sql.</span>' : '');
+  return `<h2>Productos</h2><p class="muted">Bienes y servicios que vendes, con su precio unitario. Al agregar un elemento de pedido a un negocio se eligen de esta lista y el precio se llena solo (se puede cambiar).${note}</p>
+    ${list.length ? simpleTable(['Producto', 'Clave', 'Precio', 'Descripción', ''], list.map((x) => [`<strong>${esc(x.name)}</strong>`, esc(x.sku) || '<span class="muted">—</span>', esc(formatMoney(x.price, x.currency)), esc(x.description) || '<span class="muted">—</span>', `<button class="link-btn" type="button" data-product-edit="${esc(x.id)}">Editar</button> <button class="link-btn" type="button" data-product-rm="${esc(x.id)}">Eliminar</button>`])) : '<p class="muted">Todavía no hay productos. Crea el primero con el formulario de abajo.</p>'}
+    <h3>${editing ? `Editar «${esc(editing.name)}»` : 'Nuevo producto'}</h3>
+    <form class="sform" data-save="product"${editing ? ` data-product-id="${esc(editing.id)}"` : ''}>
+      <div class="sform__row"><label class="field"><span>Nombre</span><input name="name" required maxlength="120" value="${esc(p.name)}" placeholder="Por ejemplo: Cristal templado 6 mm" /></label><label class="field"><span>Clave</span><input name="sku" maxlength="40" value="${esc(p.sku)}" /></label></div>
+      <div class="sform__row"><label class="field"><span>Precio unitario</span><input name="price" type="number" min="0" step="0.01" required value="${esc(p.price)}" /></label><label class="field"><span>Moneda</span><select name="currency">${CURRENCY_CODES.map((c) => `<option value="${c}" ${p.currency === c ? 'selected' : ''}>${c} · ${CURRENCY_DEFS[c].name}</option>`).join('')}</select></label></div>
+      <div class="sform__row"><label class="field"><span>Descripción</span><input name="description" maxlength="200" value="${esc(p.description)}" /></label></div>
+      <div class="sform__btns">${editing ? '<button class="btn btn--ghost" type="button" data-product-cancel>Cancelar</button>' : ''}<button class="btn btn--primary" type="submit">${editing ? 'Guardar cambios' : 'Crear producto'}</button></div>
+    </form>`;
+}
 const paneCustomObjects = () => constructionPane('Objetos personalizados');
 function paneImport() {
   const log = exportsLog();
@@ -1591,6 +1625,7 @@ function render() {
   const integrationsRoot = root.querySelector("#real-integrations");
   if (integrationsRoot) unmountIntegrations = mountIntegrations(integrationsRoot);
   wireMenus(root);
+  if (state.pendingCreateForm && state.section === 'data-objects') { const t = state.pendingCreateForm; state.pendingCreateForm = null; setTimeout(() => openCreateFormModal(t), 0); }
   // Shared pagers (src/pagination.js): users, properties and record views keep their page/size in `state`.
   for (const slot of root.querySelectorAll('[data-pager]')) {
     bindPagination(slot, ({ page, size }) => {
@@ -1774,6 +1809,13 @@ root.addEventListener('submit', (e) => {
     save(`crm:${form.dataset.boardcard}:boardcard`, keys);
     render();
     toast('Tarjetas del tablero guardadas');
+  }
+  else if (what === 'product') {
+    const id = form.dataset.productId || null;
+    const problem = validateProduct(d, id);
+    if (problem) { toast(problem); return; }
+    if (id) { updateProduct(id, d); state.prodEdit = null; toast('Producto guardado'); } else { createProduct(d); toast(`Producto «${d.name.trim()}» creado`); }
+    render();
   }
   else if (what === 'label') { const labels = assocLabels(); if (!labels.includes(d.label.trim())) labels.push(d.label.trim()); save(ASSOC_LABELS_KEY, labels); render(); toast('Etiqueta añadida'); }
   else if (what.startsWith('general-')) { save(`crm:settings:${what}`, { ...setting(what, {}), ...d }); toast('Preferencias guardadas'); }
@@ -2029,6 +2071,18 @@ root.addEventListener('click', (e) => {
     propertyDependencies(type, k).then((uses) => { if (uses.length) toast(propertyInUseMessage(type, k, uses)); else apply(); }, () => apply());
     return;
   }
+  const pbtn = e.target.closest('[data-product-edit], [data-product-cancel], [data-product-rm]');
+  if (pbtn) {
+    if (pbtn.dataset.productEdit !== undefined) { state.prodEdit = pbtn.dataset.productEdit; render(); const i = root.querySelector('form[data-save="product"] input[name="name"]'); if (i) i.focus(); return; }
+    if (pbtn.dataset.productCancel !== undefined) { state.prodEdit = null; render(); return; }
+    const x = productById(pbtn.dataset.productRm);
+    if (!x || !window.confirm(`¿Eliminar el producto «${x.name}»? Los negocios que ya lo tienen conservan sus elementos de pedido.`)) return;
+    deleteProduct(x.id);
+    if (state.prodEdit === x.id) state.prodEdit = null;
+    toast('Producto eliminado');
+    render();
+    return;
+  }
   const pgrm = e.target.closest('[data-propgroup-rm]');
   if (pgrm) { save(`crm:propgroups:${state.propsObject}`, propGroupsStore(state.propsObject).filter((g) => g !== pgrm.dataset.propgroupRm)); render(); toast('Grupo eliminado'); return; }
   const irm = e.target.closest('[data-invite-rm]');
@@ -2171,13 +2225,7 @@ root.addEventListener('click', (e) => {
   else if (a === 'new-recordview') promptModal('Crear vista de equipo', [['name', 'Nombre de la vista'], ['teams', 'Asignar al equipo', 'select', teams().map((t) => t.name)]], 'Crear', (d) => { const type = act.dataset.type; const list = recordViews(type); const name = d.name.trim(); if (!name) return; if (list.some((v) => v.name.toLowerCase() === name.toLowerCase())) { toast('Ya existe una vista con ese nombre'); return; } list.push({ name, teams: d.teams ? [d.teams] : [], updated: new Date().toISOString(), by: 'Fernando Lovera Colin' }); saveRecordViews(type, list); toast(`Vista "${name}" creada`); location.href = `../layout/?type=${type}${viewsKind() === 'preview' ? '&preview=1' : ''}&view=${encodeURIComponent(name)}&from=settings`; });
   else if (a === 'rv-delete-sel') { const type = act.dataset.type; const list = recordViews(type).filter((v) => !state.rvSel.has(v.name)); saveRecordViews(type, list); state.rvSel = new Set(); render(); toast('Vistas eliminadas'); }
   else if (a === 'rv-clear-sel') { state.rvSel = new Set(); render(); }
-  else if (a === 'customize-create') {
-    const type = act.dataset.type;
-    const saved = load(`crm:${type}:createform`, null);
-    const list = propertyList(type).slice(0, 36);
-    openModal(`Formulario "Crear ${OBJ_META[type].s}"`, `<p class="muted">Marca los campos que aparecen al crear un ${OBJ_META[type].s.toLowerCase()}.</p><form id="cf-form" class="ocardgrid ocardgrid--modal">${list.map((p, i) => `<label class="ocheck ocheck--sm"><input type="checkbox" name="k" value="${esc(p.key)}" ${saved ? (saved.includes(p.key) ? 'checked' : '') : i < 8 ? 'checked' : ''} /><span>${esc(p.label)}</span></label>`).join('')}</form>`, `<button class="btn btn--primary" type="button" id="cf-save">Guardar</button><button class="btn btn--ghost" type="button" data-close>Cancelar</button>`);
-    document.getElementById('cf-save').onclick = () => { const keys = [...document.querySelectorAll('#cf-form input:checked')].map((i) => i.value); save(`crm:${type}:createform`, keys); closeModal(); toast(`Formulario guardado con ${keys.length} campos`); };
-  }
+  else if (a === 'customize-create') openCreateFormModal(act.dataset.type);
   else if (a === 'new-pipeline') openPipelinePanel('new');
   else if (a === 'avatar-pick') { const f = document.getElementById('avatar-file'); if (f) f.click(); }
   else if (a === 'avatar-rm') { removeAvatar({ user: authUser, keys: myAvatarKeys() }).then(() => { const p = profile(); delete p.avatar; save('crm:profile', p); render(); toast('Imagen de perfil quitada'); }); }

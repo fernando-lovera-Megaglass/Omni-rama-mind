@@ -8,7 +8,8 @@ import { addRecord, allCompanies, OWNERS, TODAY, strip, siteDomain, companyDomai
 import { supabase } from './supabaseClient.js';
 import { toast, recordToastAction } from './shell.js';
 import { authEnabled, currentUser } from './auth.js';
-import { customFieldsHtml, COUNTRIES, ownerForUser, catalogChoices, choiceOptions } from './create-contact.js';
+import { customFieldsHtml, customFieldHtml, COUNTRIES, ownerForUser, catalogChoices, choiceOptions } from './create-contact.js';
+import { applyCreateFields, editFormLinkHtml } from './create-form-fields.js';
 import { enhanceOwnerSelects, refreshOwnerSelects } from './owner-select.js';
 import { enhancePhoneInputs, refreshPhoneInputs } from './phone.js';
 
@@ -91,7 +92,8 @@ export function mountCreateCompany({ root = document.getElementById('list-root')
     <aside class="slideover__panel" role="dialog" aria-modal="true" aria-labelledby="cco-title">
       <header class="slideover__head"><h2 id="cco-title">Crear empresa</h2><button class="slideover__close" type="button" data-cco="cancel" aria-label="Cerrar">×</button></header>
       <form class="slideover__body" id="cco-form" novalidate>
-        ${FIELDS.map(fieldHtml).join('')}<div id="cco-custom">${customFieldsHtml('companies')}</div>
+        ${editFormLinkHtml('companies')}
+        ${FIELDS.map(fieldHtml).join('')}<div id="cco-custom">${customFieldsHtml('companies')}</div><div data-create-extra></div>
         <section class="cc-dups" id="cco-dups" aria-live="polite"><p class="cc-dups__hint muted">${HINT}</p></section>
       </form>
       <footer class="slideover__foot">
@@ -155,6 +157,9 @@ export function mountCreateCompany({ root = document.getElementById('list-root')
     state.lifecycle = prefill?.lifecycle || 'Lead';
     el.querySelector('#cco-custom').innerHTML = customFieldsHtml('companies');
     reset();
+    applyCreateFields('companies', form, el.querySelector('[data-create-extra]'), customFieldHtml);
+    enhanceOwnerSelects(el.querySelector('[data-create-extra]'));
+    enhancePhoneInputs(el.querySelector('[data-create-extra]'));
     Object.entries(prefill || {}).forEach(([k, v]) => { if (form.elements[k] && v !== undefined && v !== null) form.elements[k].value = v; });
     refreshOwnerSelects(form);
     refreshPhoneInputs(form);

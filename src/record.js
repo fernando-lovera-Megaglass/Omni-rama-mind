@@ -1,6 +1,7 @@
 import { associationIds, hasAssociation, associationPatch, isMultiAssociation } from './crm-associations.js';
 import { createTaskForm } from './task-form.js';
 import { recordAccessHtml } from './record-access.js';
+import { productByName, priceIn, productsDatalistHtml, PRODUCTS_DATALIST } from './products-data.js';
 import { openLogModal as showLogModal, selectedActivityAssociations, readLogActivity, logAssociationsHtml as sharedLogAssociationsHtml, attendeeTargets } from './log-modal.js';
 import { formatAttachmentSize } from './mail-attachments.js';
 import { TASK_ASSOCIATIONS, taskAssociationLinks, taskLinksTo } from './task-associations.js';
@@ -28,7 +29,7 @@ import { mountActivityComments } from './activity-comments.js';
 // lead stage, associations).
 import { mountSubtasks } from './subtasks.js';
 import { boot } from './page.js';
-import { toast, wireMenus, closeMenus, linkHtml, wireLinkTooltips, recordToastAction } from './shell.js';
+import { toast, wireMenus, closeMenus, linkHtml, wireLinkTooltips, recordToastAction, registerQuickCreate } from './shell.js';
 import {
   findRecord, setField, deleteRecords, addRecord, allContacts, allCompanies, allDeals, allTickets, allTasks, ALL,
   STATUSES, LIFECYCLES, SOURCES, OWNERS, TICKET_STATUSES, PRIORITIES, TASK_TYPES, TASK_STATUSES, RECUR_OPTIONS,
@@ -1403,7 +1404,7 @@ function lineItemsCard(label) {
   const amountOf = (x) => (Number(x.quantity) || 0) * (Number(x.price) || 0);
   // the editable row (a new line, or an existing one being edited)
   const inputRow = (x, id) => `<tr class="lineitems__editrow" data-li-row="${esc(id)}">
-      <td><input type="text" data-li-field="name" value="${esc(x.name)}" placeholder="Nombre del producto" aria-label="Producto" /></td>
+      <td><input type="text" data-li-field="name" value="${esc(x.name)}" placeholder="Nombre del producto" aria-label="Producto" list="${PRODUCTS_DATALIST}" autocomplete="off" /></td>
       <td><input type="number" min="0" step="1" data-li-field="quantity" value="${esc(x.quantity)}" aria-label="Cantidad" /></td>
       <td><input type="number" min="0" step="0.01" data-li-field="price" value="${esc(x.price)}" aria-label="Precio" /></td>
       <td data-li-amount>${esc(money(amountOf(x)))}</td>
@@ -1411,7 +1412,7 @@ function lineItemsCard(label) {
   const body = rows.map((r) => (st.editing === r.id ? inputRow(st.draft, r.id) : `<tr data-li-row="${esc(r.id)}"><td>${esc(r.name)}</td><td>${esc(r.quantity)}</td><td>${esc(money(r.price))}</td><td>${esc(money(r.quantity * r.price))}</td><td class="lineitems__actions"><button class="link-btn" type="button" data-li="edit" data-id="${esc(r.id)}">Editar</button><button class="link-btn" type="button" data-li="remove" data-id="${esc(r.id)}">Quitar</button></td></tr>`)).join('') + (st.adding ? inputRow(st.draft, 'new') : '');
   return `<div class="card" data-card="lineitems"><div class="card__head"><button class="card__toggle" type="button" data-toggle="lineitems"><span class="chev">⌄</span> ${esc(label)} (${rows.length})</button>${st.adding || st.editing ? '' : '<button class="link-btn" type="button" data-li="add">+ Agregar elemento de pedido</button>'}</div>
     <div data-pane="lineitems">${rows.length || st.adding
-      ? `<table class="lineitems lineitems--editable"><thead><tr><th>Producto</th><th>Cant.</th><th>Precio</th><th>Importe</th><th></th></tr></thead><tbody>${body}</tbody>${rows.length ? `<tfoot><tr><td colspan="3">Total</td><td data-li-total>${esc(money(lineItemsTotal(rows)))}</td><td></td></tr></tfoot>` : ''}</table>`
+      ? `<table class="lineitems lineitems--editable"><thead><tr><th>Producto</th><th>Cant.</th><th>Precio</th><th>Importe</th><th></th></tr></thead><tbody>${body}</tbody>${rows.length ? `<tfoot><tr><td colspan="3">Total</td><td data-li-total>${esc(money(lineItemsTotal(rows)))}</td><td></td></tr></tfoot>` : ''}</table>${st.adding || st.editing ? productsDatalistHtml() : ''}`
       : '<p class="muted">Este negocio no tiene elementos de pedido. Agrega el primero con «+ Agregar elemento de pedido».</p>'}</div></div>`;
 }
 // Editing state of the line items card: a new line being typed, or an existing line being edited.
@@ -1459,6 +1460,9 @@ mount.addEventListener('input', (e) => {
   const f = e.target.closest && e.target.closest('[data-li-field]');
   if (!f) return;
   const row = f.closest('[data-li-row]');
+  // A name picked from the product library fills its price in the deal's currency (it can be changed).
+  const prod = f.dataset.liField === 'name' ? productByName(f.value) : null;
+  if (prod) { const pi = row.querySelector('[data-li-field="price"]'); if (pi) pi.value = priceIn(prod, rec.deal_currency_code); }
   const d = lineItemDraftFrom(row);
   liState.draft = { ...liState.draft, ...d };
   const cell = row.querySelector('[data-li-amount]');
@@ -1929,6 +1933,9 @@ function addHistory(key, from, to, label) {
 const refreshAfterCreation = () => { renderAssoc(); renderTimeline(); };
 const recordCreateDeal = mountCreateDeal({ root: document.body, onCreated: refreshAfterCreation });
 const recordCreateTicket = mountCreateTicket({ root: document.body, onCreated: refreshAfterCreation });
+// The topbar «+» reuses these two panels on a record page (src/shell.js quickCreate).
+registerQuickCreate('deals', () => recordCreateDeal.open());
+registerQuickCreate('tickets', () => recordCreateTicket.open());
 function recordAssociationPrefill() {
   const contactId = type === 'contacts' ? rec.id : rec.contactId || '';
   const contact = contactId ? findRecord('contacts', contactId) : null;

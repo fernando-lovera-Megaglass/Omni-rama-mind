@@ -5,7 +5,7 @@
 // automation, generate a draft, preview it) — and a right column that previews the flow (trigger, numbered
 // steps, Fin) before anything is created. Creating goes straight to the editor.
 import { toast } from './shell.js';
-import { ACT_ICONS } from './action-icons.js';
+import { ACT_ICONS, OBJECT_ICONS } from './action-icons.js';
 import { ready, createWorkflow, folders, TEMPLATES, draftFromPrompt, OBJECT_TYPES, OBJECT_LABEL, OBJECT_PLURAL, ACTION_DEFS, describeAction, conditionText } from './workflows-data.js';
 
 await ready;
@@ -25,7 +25,7 @@ const GROUP_CLASS = { 'Comunicación': 'com', CRM: 'crm', Flujo: 'flow', Tareas:
 const state = {
   mode: MODES.some((m) => m[0] === params.get('mode')) ? params.get('mode') : 'blank',
   objectType: OBJECT_LABEL[params.get('object')] ? params.get('object') : 'contacts',
-  name: '', folder: '', templateKey: '', templateFilter: '', prompt: '', draft: null,
+  name: '', folder: '', templateKey: TEMPLATES.some((t) => t.key === params.get('template')) ? params.get('template') : '', templateFilter: '', prompt: '', draft: null,
 };
 const defaultName = () => `Workflow sin título ${new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })}`;
 const template = () => TEMPLATES.find((t) => t.key === state.templateKey) || null;
@@ -72,7 +72,7 @@ function leftHtml() {
   return `
     <h2>Elige el tipo de workflow</h2>
     <p class="muted">El tipo de objeto decide qué registros se inscriben y qué propiedades y acciones estarán disponibles.</p>
-    <div class="wfc__opts">${OBJECT_TYPES.map(([k, l]) => `<label class="wfc__opt${state.objectType === k ? ' is-on' : ''}"><input type="radio" name="object" value="${k}" ${state.objectType === k ? 'checked' : ''} /><span class="wfc__opticon">${ACT_ICONS[k] || ''}</span><span class="wfc__opttext"><strong>Basado en ${esc(OBJECT_PLURAL[k])}</strong><small>${esc(OBJECT_DESC[k])}</small></span></label>`).join('')}</div>
+    <div class="wfc__opts">${OBJECT_TYPES.map(([k, l]) => `<label class="wfc__opt${state.objectType === k ? ' is-on' : ''}"><input type="radio" name="object" value="${k}" ${state.objectType === k ? 'checked' : ''} /><span class="wfc__opticon">${OBJECT_ICONS[k] || ''}</span><span class="wfc__opttext"><strong>Basado en ${esc(OBJECT_PLURAL[k])}</strong><small>${esc(OBJECT_DESC[k])}</small></span></label>`).join('')}</div>
     <label class="field"><span>Nombre del workflow</span><input id="wfc-name" value="${esc(state.name)}" placeholder="${esc(defaultName())}" maxlength="120" /><small class="muted">Si lo dejas vacío, se llamará «${esc(defaultName())}»; puedes cambiarlo en el editor.</small></label>
     ${folderSelect}`;
 }
@@ -82,7 +82,7 @@ function render() {
   const label = state.mode === 'template' ? 'Usar plantilla' : state.mode === 'ai' ? 'Crear workflow' : 'Siguiente';
   document.title = 'Crear workflow | Omni';
   root.innerHTML = `
-    <div class="wfe wfc">
+    <div class="wfe wfc-page">
       <header class="wfe__bar"><a class="wfe__back" href="../"><span aria-hidden="true">‹</span> Volver a workflows</a><div class="wfe__name"><h1>Crear workflow</h1></div><div class="wfe__barright"><button class="btn btn--primary" type="button" data-wc="create" ${ready ? '' : 'disabled'}>${label}</button></div></header>
       <nav class="seqs__tabs wfc__tabs" role="tablist" aria-label="Formas de crear">${MODES.map(([k, l]) => `<button class="seqs__tab wfc__tab${state.mode === k ? ' is-active' : ''}" type="button" role="tab" data-mode="${k}" aria-selected="${state.mode === k}">${l}</button>`).join('')}</nav>
       <div class="wfc__body">
@@ -98,12 +98,15 @@ function create() {
   else { if (!state.draft) { toast('Genera primero el borrador.'); return null; } w = createWorkflow({ ...state.draft, folder: state.folder }); }
   if (!w) { toast('No se pudo crear el workflow.'); return null; }
   toast(state.mode === 'template' ? `Workflow «${w.name}» creado desde la plantilla` : state.mode === 'ai' ? `Borrador «${w.name}» generado con IA` : `Workflow «${w.name}» creado`);
-  location.href = `../editor/?id=${w.id}`;
+  // Desde cero, el editor abre «Desencadenantes» primero; una plantilla o la IA ya traen su desencadenante.
+  location.href = `../editor/?id=${w.id}${state.mode === 'blank' ? '&nuevo=1' : ''}`;
   return w;
 }
 
 root.addEventListener('click', (e) => {
   const mode = e.target.closest('[data-mode]');
+  // «Desde cero» ya no tiene paso aquí: abre el editor con «Desencadenantes», como HubSpot.
+  if (mode && mode.dataset.mode === 'blank') { location.href = '../editor/?nuevo=1'; return; }
   if (mode) { state.mode = mode.dataset.mode; params.set('mode', state.mode); history.replaceState(null, '', `?${params}`); render(); return; }
   const tf = e.target.closest('[data-tfilter]');
   if (tf) { state.templateFilter = tf.dataset.tfilter; render(); return; }
@@ -127,5 +130,6 @@ root.addEventListener('input', (e) => {
   if (t.id === 'wfc-prompt') { state.prompt = t.value; state.draft = null; const b = root.querySelector('[data-wc="create"]'); if (b) b.disabled = true; }
 });
 
+if (state.mode === 'blank') location.replace('../editor/?nuevo=1');
 render();
 export { state, render, create };
