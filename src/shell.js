@@ -93,7 +93,7 @@ const NAV = [
   ['reports', 'Informes', 'reports/', [
     ['Paneles', 'reports/'],
     ['Informes', 'reports/list/'],
-    ['Metas', 'reports/?metas=1'],
+    ['Metas', 'reports/goals/'],
     ['Análisis de marketing', '#'],
   ]],
   ['data', 'Gestión de datos', 'data/', [

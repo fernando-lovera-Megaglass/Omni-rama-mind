@@ -186,6 +186,27 @@ export function weightedForecast(f) {
   }).filter((r) => r.total || r.goal).sort((a, b) => b.total - a.total);
   return { p, series, rows: out };
 }
+// ---------- pantalla «Metas» (reports/goals/, 18-dic-2026) ----------
+// Quita las metas de un pipeline (al eliminar su meta de ingresos).
+export function removeSalesGoals(pipeline) {
+  const next = { ...salesGoals() };
+  delete next[pipeline];
+  if (settingsLive()) setSetting(GOALS_KEY, next, { scope: 'global' });
+  else localStorage.setItem(GOALS_KEY, JSON.stringify(next));
+}
+// Lo logrado para una meta entre `start` y `end`: el equipo entero, o un vendedor con `owner`.
+//   ingresos: importe de los negocios ganados por su fecha de cierre · negocios-creados · negocios-ganados ·
+//   llamadas: llamadas registradas (las firmadas «Tú» cuentan para el propietario del registro).
+export function goalActual(template, { pipeline = '', owner = '' }, start, end) {
+  const p = { start, end };
+  const f = { pipeline, owner, conditions: [] };
+  if (template === 'llamadas') return teamActivities(p, ['call'], f).length;
+  const deals = dealsFor(f);
+  if (template === 'negocios-creados') return deals.filter((d) => within(d.created, p)).length;
+  const won = deals.filter((d) => isWon(d) && within(d.closeDate, p));
+  return template === 'ingresos' ? Math.round(sum(won, amountOf) * 100) / 100 : won.length;
+}
+
 export function quotaAttainment(f) {
   const p = month(f);
   const now = byOwner(dealsFor(f).filter((d) => isWon(d) && within(d.closeDate, p)), amountOf);

@@ -9,6 +9,13 @@
 //   by:    quién lo hizo
 export const UPDATES = [
   {
+    id: '2026-12-18-pantalla-metas',
+    date: '2026-12-18',
+    title: 'Nueva pantalla «Metas»',
+    text: 'Informes › Metas ahora abre su propia pantalla: lista de metas con su avance del año, por trimestre o por mes; pestañas «Resumen de las metas», «Desempeño del equipo» y «Rendimiento del usuario»; «Crear meta» a partir de plantilla o desde cero (ingresos, negocios ganados, negocios creados o llamadas), «Exportar» y «Crear metainforme».',
+    by: 'Orlando Genaro Flores',
+  },
+  {
     id: '2026-12-18-suites-analiticas',
     date: '2026-12-18',
     title: 'Suites de analíticas con su propia pantalla',
