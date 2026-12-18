@@ -9,6 +9,13 @@
 //   by:    quién lo hizo
 export const UPDATES = [
   {
+    id: '2026-12-18-formularios',
+    date: '2026-12-18',
+    title: 'Nuevo: Marketing › Formularios',
+    text: 'Formularios ya funciona. La lista es como la de HubSpot: vistas, tipo de formulario, filtros, búsqueda, y visualizaciones y envíos de cada formulario. «Crear formulario» abre un editor de campos y opciones. Al publicar, «Compartir» da un enlace y un código para incrustarlo en el sitio web. Cada envío crea o completa el contacto y deja una actividad en su cronología. «Analizar» muestra visualizaciones, envíos, tasa de conversión y contactos nuevos.',
+    by: 'Orlando Genaro Flores',
+  },
+  {
     id: '2026-12-18-correo-estado',
     date: '2026-12-18',
     title: 'Correo de marketing: «Estado» como HubSpot',

@@ -24176,3 +24176,211 @@ button.mk-method strong {
 .mk-hl__table {
   min-width: 0;
 }
+
+/* Marketing › Formularios (captura del usuario, 18-dic-2026). Hecho por: Orlando Genaro Flores. */
+.mk-dot--publicado {
+  background: var(--c-link);
+}
+
+.mk-dot--borrador {
+  background: var(--c-muted);
+}
+
+.fm-sub {
+  margin-top: var(--sp-4);
+  font-size: var(--fs-sm);
+}
+
+.fm-note {
+  margin-top: var(--sp-16);
+  font-size: var(--fs-sm);
+}
+
+.fm-editor .mk-add__group {
+  margin-top: var(--sp-16);
+}
+
+.fm-editor .mk-mod:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.fm-opts {
+  display: grid;
+  gap: var(--sp-16);
+  margin-top: var(--sp-16);
+}
+
+.fm-problems {
+  max-width: 640px;
+  margin: 0 auto var(--sp-16);
+  padding: var(--sp-10) var(--sp-16);
+  border: 1px solid var(--c-warn);
+  border-radius: var(--r-sm);
+  background: var(--c-white);
+}
+
+.fm-problems p {
+  margin: 0;
+}
+
+.fm-canvas {
+  display: grid;
+  gap: var(--sp-16);
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--sp-24);
+}
+
+.fm-canvas__title {
+  margin: 0;
+}
+
+.fm-canvas > .btn {
+  justify-self: start;
+}
+
+.fm-field {
+  display: grid;
+  gap: var(--sp-8);
+  padding: var(--sp-8) var(--sp-10);
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+}
+
+.fm-field:hover,
+.fm-field.is-editing {
+  border-color: var(--c-border);
+}
+
+.fm-field.is-editing {
+  background: var(--c-head);
+}
+
+.fm-field__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--fs-sm);
+}
+
+.fm-field__btns {
+  display: flex;
+  gap: var(--sp-4);
+}
+
+.fm-field__view {
+  cursor: pointer;
+}
+
+.fm-field__view input,
+.fm-field__view select,
+.fm-field__view textarea {
+  pointer-events: none;
+}
+
+.fm-fieldform {
+  display: grid;
+  gap: var(--sp-10);
+  padding-top: var(--sp-8);
+  border-top: 1px solid var(--c-border);
+}
+
+.fm-fieldform__type {
+  margin: 0;
+  font-size: var(--fs-sm);
+}
+
+.fm-table .mk-name {
+  font-weight: 600;
+}
+
+/* Página pública del formulario (/f/?id=…) y su vista previa. */
+.fpub-body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  line-height: 20px;
+  background: var(--c-head);
+  color: var(--c-text);
+}
+
+.fpub {
+  display: grid;
+  justify-items: center;
+  padding: var(--sp-32) var(--sp-16);
+}
+
+.fpub-body--embed {
+  background: transparent;
+}
+
+.fpub-body--embed .fpub {
+  padding: 0;
+}
+
+.fpub--inline {
+  padding: 0;
+}
+
+.fpub__card {
+  display: grid;
+  gap: var(--sp-16);
+  width: 100%;
+  max-width: 560px;
+  padding: var(--sp-24);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  background: var(--c-white);
+}
+
+.fpub__card h1 {
+  margin: 0;
+  font-size: var(--fs-lg);
+}
+
+.fpub__card > .btn {
+  justify-self: start;
+}
+
+.fpub__field textarea,
+.fpub__field select {
+  font: inherit;
+}
+
+.fpub__field textarea {
+  padding: var(--sp-8) var(--sp-10);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+}
+
+.fpub__check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-8);
+}
+
+.fpub__req {
+  color: var(--c-warn);
+}
+
+.fpub__error {
+  margin: 0;
+  color: var(--c-warn);
+}
+
+.is-invalid input,
+.is-invalid select,
+.is-invalid textarea {
+  border-color: var(--c-warn);
+}
+
+.fm-table {
+  min-width: 0;
+}
+
+.fm-table th {
+  white-space: normal;
+  vertical-align: bottom;
+}
