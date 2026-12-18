@@ -23133,6 +23133,20 @@ body:is([data-type="companies"], [data-type="deals"], [data-type="tickets"], [da
   }
 }
 
+/* Ventana angosta (menos de 880px para la tabla, p. ej. el navegador a media pantalla): las columnas fijas se
+   comían «Nombre» hasta dejarlo en 0px y el nombre salía letra por letra. La tabla conserva el ancho que tiene
+   a 1280 y se desplaza de lado, como en HubSpot; 1280 y 1440 no cambian. */
+@container (max-width: 879px) {
+  .rp__main > .table-wrap,
+  .rp__main .table-wrap:has(> .rp__table) {
+    overflow-x: auto;
+  }
+
+  .rp__table {
+    min-width: 880px;
+  }
+}
+
 .rp__star.is-on {
   color: var(--c-warn);
 }
