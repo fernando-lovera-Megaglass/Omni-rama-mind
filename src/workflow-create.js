@@ -105,6 +105,8 @@ function create() {
 
 root.addEventListener('click', (e) => {
   const mode = e.target.closest('[data-mode]');
+  // «Desde cero» ya no tiene paso aquí: abre el editor con «Desencadenantes», como HubSpot.
+  if (mode && mode.dataset.mode === 'blank') { location.href = '../editor/?nuevo=1'; return; }
   if (mode) { state.mode = mode.dataset.mode; params.set('mode', state.mode); history.replaceState(null, '', `?${params}`); render(); return; }
   const tf = e.target.closest('[data-tfilter]');
   if (tf) { state.templateFilter = tf.dataset.tfilter; render(); return; }
@@ -128,5 +130,6 @@ root.addEventListener('input', (e) => {
   if (t.id === 'wfc-prompt') { state.prompt = t.value; state.draft = null; const b = root.querySelector('[data-wc="create"]'); if (b) b.disabled = true; }
 });
 
+if (state.mode === 'blank') location.replace('../editor/?nuevo=1');
 render();
 export { state, render, create };

@@ -9,6 +9,13 @@
 //   by:    quién lo hizo
 export const UPDATES = [
   {
+    id: '2026-12-18-desde-cero-programacion',
+    date: '2026-12-18',
+    title: 'Workflows: «Desde cero» empieza por los desencadenantes y llega «En una programación»',
+    text: '«Crear workflow › Desde cero» abre directo el editor con «Desencadenantes» a la izquierda y el lienzo bloqueado hasta que eliges uno. Cada opción te pide el tipo de registro y «Guardar». Nuevo: «En una programación» (una vez, diaria, semanal o mensual, a la hora que elijas) inscribe en cada fecha a los registros que cumplen los criterios. En «Valores de los datos» eliges primero el objeto y luego la propiedad.',
+    by: 'Orlando Genaro Flores',
+  },
+  {
     id: '2026-12-18-desencadenantes',
     date: '2026-12-18',
     title: 'Workflows: al crear uno desde cero se abre primero «Desencadenantes»',

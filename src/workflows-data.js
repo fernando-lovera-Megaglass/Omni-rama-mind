@@ -19,6 +19,37 @@ export const OBJECT_PLURAL = { contacts: 'contactos', companies: 'empresas', dea
 export const TOKEN_OBJECT = { contacts: 'contacto', companies: 'empresa', deals: 'negocio', tickets: 'ticket' };
 export const OPERATORS = [['is_any_of', 'es cualquiera de'], ['eq', 'es igual a'], ['neq', 'no es igual a'], ['lt', 'es menos que'], ['gt', 'es más que'], ['contains', 'contiene'], ['known', 'se conoce'], ['unknown', 'no se conoce']];
 // The list's «Estado del workflow publicado» column reads as the original: Activado / Desactivado / Borrador.
+// «En una programación» (panel «Desencadenantes», 18-dic-2026): una vez, cada día, cada semana o cada mes a una
+// hora; en cada fecha se inscriben los registros que cumplen los criterios. Hecho por: Orlando Genaro Flores.
+export const SCHEDULE_FREQS = [['once', 'Una vez'], ['daily', 'Diaria'], ['weekly', 'Semanal'], ['monthly', 'Mensual']];
+export const WEEKDAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const hm = (time) => { const m = /^(\d{1,2}):(\d{2})/.exec(String(time || '')); return m ? [Math.min(23, Number(m[1])), Math.min(59, Number(m[2]))] : [9, 0]; };
+const hhmm = (time) => hm(time).map((n) => String(n).padStart(2, '0')).join(':');
+export function scheduleText(s) {
+  if (!s) return '';
+  const at = `a las ${hhmm(s.time)}`;
+  if (s.freq === 'once') { const d = s.date ? new Date(`${s.date}T00:00:00`) : null; return d && !Number.isNaN(d.getTime()) ? `Una vez, el ${d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })} ${at}` : 'Una vez (elige la fecha)'; }
+  if (s.freq === 'weekly') return `Cada ${WEEKDAYS[Number(s.weekday) || 0]} ${at}`;
+  if (s.freq === 'monthly') return `El día ${Number(s.monthday) || 1} de cada mes ${at}`;
+  return `Cada día ${at}`;
+}
+// The latest scheduled moment at or before `now` (a Date), or null when there is none yet («Una vez» in the future).
+export function lastOccurrence(s, now = Date.now()) {
+  if (!s) return null;
+  const [h, m] = hm(s.time);
+  const n = new Date(now);
+  if (s.freq === 'once') { if (!s.date) return null; const [y, mo, d] = String(s.date).split('-').map(Number); const t = new Date(y, (mo || 1) - 1, d || 1, h, m); return Number.isNaN(t.getTime()) || t.getTime() > now ? null : t; }
+  if (s.freq === 'monthly') {
+    const day = (y, mo) => Math.min(Math.max(1, Number(s.monthday) || 1), new Date(y, mo + 1, 0).getDate());
+    let t = new Date(n.getFullYear(), n.getMonth(), day(n.getFullYear(), n.getMonth()), h, m);
+    if (t.getTime() > now) { const y = n.getMonth() ? n.getFullYear() : n.getFullYear() - 1; const mo = n.getMonth() ? n.getMonth() - 1 : 11; t = new Date(y, mo, day(y, mo), h, m); }
+    return t;
+  }
+  const t = new Date(n.getFullYear(), n.getMonth(), n.getDate(), h, m);
+  if (t.getTime() > now) t.setDate(t.getDate() - 1);
+  if (s.freq === 'weekly') { const wd = Number(s.weekday) || 0; while (t.getDay() !== wd) t.setDate(t.getDate() - 1); }
+  return t;
+}
 export const STATUS_LABELS = { published: 'Activado', off: 'Desactivado', draft: 'Borrador' };
 export const ENROLL_CAP = 25;
 export const ACTION_CATALOG = [
@@ -213,6 +244,7 @@ export function problemsOf(w) {
   const p = [];
   const groups = (w.trigger && w.trigger.groups) || [];
   // «Se activa manualmente»: sin condiciones a propósito; los registros se inscriben desde su ficha.
+  if (w.trigger && w.trigger.pending) p.push('Todavía no se eligió el desencadenante.');
   if (!(w.trigger && w.trigger.manual) && (!groups.length || groups.every((g) => !(g.conditions || []).length))) p.push('El desencadenante no tiene condiciones: ningún registro se inscribirá.');
   groups.forEach((g) => (g.conditions || []).forEach((c) => { if (!propertyDef(w.objectType, c.property)) p.push(`La condición usa una propiedad que ya no existe (${c.property}).`); if (!['known', 'unknown'].includes(c.operator) && empty(c.value)) p.push(`La condición «${conditionText(w.objectType, c)}» no tiene valor.`); }));
   if (!w.actions.length) p.push('El workflow no tiene acciones.');

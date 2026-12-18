@@ -57,7 +57,7 @@ if (!q('[data-wa="issues"]') || !q('[data-wa="issues"] .wfl__badge')) fail('issu
 // Desde cero / Desde plantilla / Con IA, each a link to the create page.
 if (text(q('.wfl__head .page-title')) !== 'Workflows' || !q('.wfl__head .wfl__actions [data-wa="issues"]')) fail('page header');
 if (qa('.wfl__actions .menu__item').map(text).join('|') !== 'Desde cero|Desde plantilla|Con IA') fail('Crear workflow menu');
-if (qa('.wfl__actions .menu__item').map((a) => a.getAttribute('href')).join('|') !== 'create/?mode=blank|create/?mode=template|create/?mode=ai') fail('Crear workflow links');
+if (qa('.wfl__actions .menu__item').map((a) => a.getAttribute('href')).join('|') !== 'editor/?nuevo=1|create/?mode=template|create/?mode=ai') fail('Crear workflow links');
 const chips = qa('.wfl__view').map(text);
 if (chips[0] !== 'Todos los workflows (3)' || !chips[1].startsWith('Eliminado') || !chips[2].startsWith('Revisión necesaria (')) fail(`views: ${chips.join(' | ')}`);
 if (!q('[data-wa="add-view"]') || !qa('.wfl__views .menu > button').some((b) => text(b).startsWith('Todas las vistas')) || !q('[data-wa="folders"]')) fail('view controls');
@@ -159,17 +159,10 @@ if (!text($('wfc-preview')).includes('Crear tarea') || !text($('wfc-preview')).i
 click(q('[data-wc="create"]'));
 const ai = W.workflows().find((w) => w.description.includes('generado con IA'));
 if (!ai || ai.objectType !== 'tickets' || !ai.actions.some((a) => a.type === 'create_task') || !ai.actions.some((a) => a.type === 'notify_email')) fail('AI draft');
-createDom('blank');
-await import(resolve(here, '../src/workflow-create.js?m=3'));
-if (qa('input[name="object"]').map((i) => i.value).join('|') !== 'contacts|companies|deals|tickets' || !q('.wfc__opt.is-on input[value="contacts"]') || text(q('[data-wc="create"]')) !== 'Siguiente') fail('object choices');
-change(q('input[name="object"][value="deals"]'));
-if (!q('.wfc__opt.is-on input[value="deals"]') || !text($('wfc-preview')).includes('Activar la inscripción para negocios')) fail('object choice updates the preview');
-input($('wfc-name'), 'Prueba automática');
-change($('wfc-folder'), 'Ventas');
-click(q('[data-wc="create"]'));
-const created = W.workflows().find((w) => w.name === 'Prueba automática');
+// «Desde cero» no tiene paso en esta página (18-dic-2026): abre el editor con «Desencadenantes» (smoke-desencadenantes).
+const created = W.createWorkflow({ name: 'Prueba automática', objectType: 'deals', folder: 'Ventas' });
 if (!created || created.status !== 'draft' || created.objectType !== 'deals' || created.folder !== 'Ventas' || created.actions.length) fail('create from scratch');
-log('create page: gallery with filter and preview, AI draft with preview, from scratch with object cards');
+log('create page: gallery with filter and preview, AI draft with preview');
 
 // ===== 2) Editor =====
 useDom('<!doctype html><body class="app app--editor"><main class="wfe-root" id="wfe-root"></main></body>', `http://localhost/automation/editor/?id=${created.id}`);
