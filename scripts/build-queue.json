@@ -3749,9 +3749,12 @@
     {
       "id": "user-pantallas-27",
       "title": "Pantallas 27\": settings, inbox, editor diseño e importación a >=1920px",
-      "status": "review",
+      "status": "done",
       "requestedBy": "usuario 15-dic-2026",
-      "note": "Auditoría propia a 2560px; regla 440px de la ficha ya aplicada (81336b1)."
+      "note": "Auditoría propia a 2560px; regla 440px de la ficha ya aplicada (81336b1).",
+      "closedAt": "2026-12-18T13:09:10-06:00",
+      "closedBy": "kimi",
+      "closeNote": "Aprobado por el usuario el 18-dic. Suite visual 116/116 en verde; commit 9d44acc."
     }
   ]
 }
