@@ -3759,9 +3759,19 @@
     {
       "id": "user-propietarios-equipo-real",
       "title": "Propietarios: la lista sale de los miembros reales del equipo (team_members), no de nombres fijos",
+      "status": "done",
+      "requestedBy": "usuario 19-dic-2026",
+      "note": "Orlando (orlando.genaro@megaglass.us, activo en team_members) no aparece en el selector Propietario. OWNERS en src/data.js:28 es una lista fija de demo. Con sesión, las opciones de propietario en contactos/empresas/negocios/tickets/tareas, filtros, formularios, menciones, bandeja y workflows deben armarse con los miembros activos de team_members (nombre visible tipo «Orlando G.» derivado del correo si no hay nombre en el perfil) más «Sin asignar». En modo demo se conservan los nombres de prueba.",
+      "closedAt": "2026-12-19T12:55:04-06:00",
+      "closedBy": "kimi",
+      "closeNote": "Aprobado por el usuario el 19-dic tras probarlo en preview con la base real (Orlando G. aparece como propietario). Commit 5790140."
+    },
+    {
+      "id": "user-zebra-hover",
+      "title": "Vista zebra: la franja se distingue también al pasar el cursor (hover relativo a la franja, como HubSpot)",
       "status": "review",
       "requestedBy": "usuario 19-dic-2026",
-      "note": "Orlando (orlando.genaro@megaglass.us, activo en team_members) no aparece en el selector Propietario. OWNERS en src/data.js:28 es una lista fija de demo. Con sesión, las opciones de propietario en contactos/empresas/negocios/tickets/tareas, filtros, formularios, menciones, bandeja y workflows deben armarse con los miembros activos de team_members (nombre visible tipo «Orlando G.» derivado del correo si no hay nombre en el perfil) más «Sin asignar». En modo demo se conservan los nombres de prueba."
+      "note": "Hoy .table--zebra tbody tr:hover pinta todas las filas con --c-row-hover y la cebra desaparece bajo el cursor (src/app.css ~5095-5102; tema oscuro ~119-121). Pedido: en filas pares (con franja) el hover debe ser un tono ligeramente más oscuro que la franja, conservando la distinción cebra como en HubSpot (captura del usuario 19-dic). Aplicar igual en tema oscuro. Va después de user-propietarios-equipo-real (constructor ocupado)."
     }
   ]
 }
