@@ -3755,6 +3755,13 @@
       "closedAt": "2026-12-18T13:09:10-06:00",
       "closedBy": "kimi",
       "closeNote": "Aprobado por el usuario el 18-dic. Suite visual 116/116 en verde; commit 9d44acc."
+    },
+    {
+      "id": "user-propietarios-equipo-real",
+      "title": "Propietarios: la lista sale de los miembros reales del equipo (team_members), no de nombres fijos",
+      "status": "review",
+      "requestedBy": "usuario 19-dic-2026",
+      "note": "Orlando (orlando.genaro@megaglass.us, activo en team_members) no aparece en el selector Propietario. OWNERS en src/data.js:28 es una lista fija de demo. Con sesión, las opciones de propietario en contactos/empresas/negocios/tickets/tareas, filtros, formularios, menciones, bandeja y workflows deben armarse con los miembros activos de team_members (nombre visible tipo «Orlando G.» derivado del correo si no hay nombre en el perfil) más «Sin asignar». En modo demo se conservan los nombres de prueba."
     }
   ]
 }

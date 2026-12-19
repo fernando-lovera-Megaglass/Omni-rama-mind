@@ -4,7 +4,7 @@
 // localStorage so the photo shows right after a reload, Gravatar as the alternative source, and the removal.
 // Without Supabase (or without a session) the photo lives in localStorage only.
 import { supabase } from './supabaseClient.js';
-import { currentUser, authEnabled } from './auth.js';
+import { currentUser, authEnabled, nameFromEmail } from './auth.js';
 
 const LS_KEY = 'crm:avatars';
 export const ME_KEY = '__me'; // the signed-in person's own photo (the top bar), whatever name the data uses
@@ -28,14 +28,15 @@ export function avatarForUser(user) {
 export const hasAnyAvatar = () => Object.keys(map).length > 0;
 // «Sofía Ramírez» → «Sofía R.» (how the data names its owners).
 export const shortOwnerName = (first, last) => { const f = String(first || '').trim(); const l = String(last || '').trim(); return f && l ? `${f} ${l[0]}.` : f; };
-// Every key one person is known by: user id, e-mail, full name, short owner name, and the owners of the
-// account whose first name matches the person (by first name or by the e-mail's local part).
+// Every key one person is known by: user id, e-mail, full name, short owner name, the «Nombre I.» derived from
+// the e-mail (the owner name of a member without profile name, src/auth.js nameFromEmail), and the owners of
+// the account whose first name matches the person (by first name or by the e-mail's local part).
 export function keysForPerson({ id = '', email = '', first = '', last = '', name = '', owners = [] } = {}) {
   const full = name || `${first} ${last}`.trim();
   const [f = '', ...rest] = full.split(' ');
   const firstName = first || f;
   const lastName = last || rest.join(' ');
-  const keys = [id, email, full, shortOwnerName(firstName, lastName)];
+  const keys = [id, email, full, shortOwnerName(firstName, lastName), nameFromEmail(email)];
   const local = strip(String(email || '').split('@')[0]);
   (owners || []).forEach((o) => {
     const of = strip(String(o).split(' ')[0]);

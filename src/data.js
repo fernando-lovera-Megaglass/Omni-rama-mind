@@ -9,7 +9,7 @@ import { setPropertyOverrideStore } from './property-options.js';
 import { customProperties, propertyList, loadCustomProperties, setCustomPropertyWriter, localCustomProperties,clearLocalCustomProperties, customPropToDb, purgeArchivedLocalProperties, CUSTOM_OBJECT_NAME, SEED_BY_TYPE } from './properties.js';
 import { REAL_DEAL_PIPELINES, LEGACY_STAGE_MAP, DEFAULT_PIPELINE_NAME, REAL_TICKET_PIPELINES, LEGACY_TICKET_MAP } from './pipelines-seed.js';
 import { supabase, DB_MODE, createAnonProbe } from './supabaseClient.js';
-import { requireSession, signOut, siteRoot } from './auth.js';
+import { requireSession, signOut, siteRoot, profileName, nameFromEmail } from './auth.js';
 import { reportDbError } from './db-report.js';
 import { notifyAssigned, notifyFollowers, ACTOR } from './notifications.js';
 import { followersOf, bindFollowSettings } from './follows.js';
@@ -829,6 +829,50 @@ export function userTeam() {
   return String((me && me.team) || '').trim();
 }
 export const refreshUserTeam = () => (dbLive ? fetchMyTeam() : Promise.resolve(userTeam()));
+// ---------- Propietarios reales (pedido del usuario 19-dic-2026, user-propietarios-equipo-real) ----------
+// With a session, the «Propietario» options of every module (lists, filters, create / edit forms, cell editor,
+// bulk assign, mentions, inbox, workflows, sequences, imports) are the ACTIVE members of public.team_members,
+// plus «Sin asignar»: OWNERS is replaced in place during initFromSupabase(), before any page module runs
+// (every importer waits for data.js's top-level await), so the modules that read it at load keep working.
+// The visible name of a member — the value saved in the records' `owner`, as before — is the name of their
+// profile (team_members' optional name / full_name / display_name, then profiles.name, which the sign-up
+// trigger fills from user_metadata) or, without one, «Nombre I.» derived from the e-mail (auth.js
+// nameFromEmail). Without Supabase the demo list above stays as it is.
+let memberRows = []; // every member once read: { id, email, name, role, team, active }
+let myOwnerName = ''; // the signed-in person's visible name (= their entry in OWNERS)
+export const teamMembers = () => memberRows.slice();
+export const membersLive = () => dbLive && memberRows.length > 0;
+export const currentOwnerName = () => myOwnerName || ACTOR;
+// The directory of Configuración › Usuarios y equipos: the entries this browser keeps plus the real members it
+// doesn't have yet by e-mail (their role as the screen names it, their state from `active`).
+export function mergeTeamMembers(base, members) {
+  const known = new Set((base || []).map((u) => String((u && u.email) || '').trim().toLowerCase()).filter(Boolean));
+  const extra = (members || []).filter((m) => m.email && !known.has(m.email)).map((m) => ({ name: m.name, email: m.email, team: m.team || '', role: m.role === 'admin' ? 'Superadministrador' : 'Usuario', status: m.active ? 'Activo' : 'Desactivado' }));
+  return extra.length ? [...(base || []), ...extra] : (base || []);
+}
+// Pure: builds the directory and the owner options from the rows of team_members and profiles (tested by
+// scripts/smoke-team-owners.mjs); returns the active names.
+export function applyTeamMembers(members, profiles = [], { userId = settingsUserId } = {}) {
+  const byId = new Map((profiles || []).filter((p) => p && p.id).map((p) => [p.id, p]));
+  memberRows = (members || []).map((m) => {
+    const p = byId.get(m.user_id) || null;
+    const email = String(m.email || (p && p.email) || '').trim().toLowerCase();
+    return { id: m.user_id, email, name: profileName(m) || profileName(p) || nameFromEmail(email), role: m.role === 'admin' ? 'admin' : 'member', team: String(m.team || '').trim(), active: m.active !== false };
+  }).filter((r) => r.name);
+  const names = [...new Set(memberRows.filter((r) => r.active).map((r) => r.name))].sort((a, b) => a.localeCompare(b, 'es'));
+  if (names.length) OWNERS.splice(0, OWNERS.length, ...names, 'Sin asignar');
+  const me = userId && memberRows.find((r) => r.id === userId);
+  myOwnerName = me ? me.name : '';
+  return names;
+}
+async function fetchTeamMembers() {
+  const [members, profiles] = await Promise.all([
+    supabase.from('team_members').select('*').order('email'),
+    supabase.from('profiles').select('id,email,name').then((r) => (r.error ? [] : r.data || []), () => []),
+  ]);
+  if (members.error) throw members.error;
+  return applyTeamMembers(members.data || [], profiles);
+}
 // ---------- Acceso a pipelines y segmentos (manuales de negocios y de segmentos; decisión del usuario del
 // 15-dic-2026: en pantalla, con la tabla de miembros de Supabase). Hecho por Orlando Genaro Flores. ----------
 // Quién es la persona: con sesión, su correo y su equipo / rol de team_members (compartidos por toda la cuenta);
@@ -3338,6 +3382,10 @@ async function initFromSupabase() {
     teamReady = fetchMyTeam();
     await Promise.all([
       teamReady,
+      fetchTeamMembers().catch((e) => {
+        // supabase/rls_team.sql not applied yet (no team_members): the demo owners stay.
+        console.error('[supabase] tabla team_members no disponible; propietarios de demostración.', e);
+      }),
       recordViews.init().catch((e) => {
         // supabase/record_views.sql not applied yet: the team views stay in account settings / localStorage.
         console.error('[supabase] tabla record_views no disponible; vistas de registro por equipo en ajustes/localStorage.', e);

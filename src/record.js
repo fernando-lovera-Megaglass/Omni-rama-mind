@@ -19,7 +19,7 @@ import { suggestedKeep } from './duplicates.js';
 import { cancelScheduled, rescheduleEmail, scheduledById, datetimeInput as scheduledInput, whenText as scheduledWhen, timeZoneName as scheduledTz } from './scheduled-emails.js';
 import { attachMentionAutocomplete, mentionsIn } from './mention-autocomplete.js';
 import { segments, segmentMembers, segmentSize, addStaticMembers, removeStaticMembers, objectPlural } from './segments-data.js';
-import { notifyMentions, recordHref, ACTOR } from './notifications.js';
+import { notifyMentions, recordHref } from './notifications.js';
 import { sensitiveValue } from './property-privacy.js';
 import { mountActivityComments } from './activity-comments.js';
 // Generic record page for contacts, companies, deals, tickets and tasks.
@@ -32,7 +32,7 @@ import { boot } from './page.js';
 import { toast, wireMenus, closeMenus, linkHtml, wireLinkTooltips, recordToastAction, registerQuickCreate } from './shell.js';
 import {
   findRecord, setField, deleteRecords, addRecord, allContacts, allCompanies, allDeals, allTickets, allTasks, ALL,
-  STATUSES, LIFECYCLES, SOURCES, OWNERS, TICKET_STATUSES, PRIORITIES, TASK_TYPES, TASK_STATUSES, RECUR_OPTIONS,
+  STATUSES, LIFECYCLES, SOURCES, OWNERS, TICKET_STATUSES, PRIORITIES, TASK_TYPES, TASK_STATUSES, RECUR_OPTIONS, currentOwnerName,
   ticketStatusIsClosed, ticketStatusesFor, ticketStatusLabel, firstOpenTicketStatus, ticketPipelines, dealPipelines, stagesFor, allDealStages, dealStageLabel, dealStageProb, isClosedStage, dealStageIsClosed,
   formatDate, formatDateTime, formatMoney, initials, colorFor, labelOf, toCsv, download, TODAY, assocLabels, CURRENCY_DEFS, CURRENCY_CODES, relativeTimeFine,
   activitiesFor, ensureActivitiesFor, addActivity, updateActivity, deleteActivity, restoreActivity, deletedActivitiesFor, activityIdForComment, historyFor, addHistoryEntry, getSetting, setSetting, settingsLive, settingScope, lineItemsFor, fetchLineItems, lineItemsTotal, addLineItems, updateLineItem, removeLineItem, applyLineItemsToDeal,
@@ -1709,7 +1709,7 @@ function unlinkAssociation(kind, otherId) {
 // The rows of «Ver historial de asociaciones»: the real association / dissociation events (newest first),
 // plus the older «<Tipo> asociados: …» entries logged before the events carried their target.
 function assocHistoryRows() {
-  const who = (w) => (!w || w === 'Tú' ? ACTOR : w);
+  const who = (w) => (!w || w === 'Tú' ? currentOwnerName() : w); // «Tú» = my real owner name with a session, the demo actor otherwise
   const rows = [];
   activitiesFor(type, id).forEach((ev) => {
     const x = ev.extra || {};

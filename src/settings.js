@@ -21,7 +21,7 @@ import { listInvitations, invite, revoke, invitationsEnabled } from './invitatio
 import { currentUser, signInWithOtp, authMessage, authEnabled } from './auth.js';
 import { TEAMS, loadLayout, cardCatalog, loadViewsList, saveViewsList, resetLayout, resetPreview, layoutUpdatedAt, deleteViewLayout, savePreview, renameRecordView } from './layout-defaults.js';
 import { STD_VIEWS, defaultTabs } from './std-views.js';
-import { getViewStore, TRASH_DAYS, userTeam, tzAbbr, accessIdentity } from './data.js';
+import { getViewStore, TRASH_DAYS, userTeam, tzAbbr, accessIdentity, dbIsLive, teamMembers, mergeTeamMembers } from './data.js';
 import { getSignature, setSignature, emailTemplates } from './compose.js';
 import { paneHtml as connectedEmailsPane, mountConnectedEmails } from './connected-emails-ui.js';
 import { paneChannels as paneIbChannels, paneInboxes as paneIbInboxes, paneAvailability as paneIbAvailability, paneSpam as paneIbSpam, mountInboxSettings } from './inbox-settings-ui.js';
@@ -160,7 +160,11 @@ async function applyAvatar(src) {
 }
 const notif = () => ({ email_assign: true, email_mention: true, email_digest: false, push_tasks: true, push_deals: true, follow_activity: true, ...load('crm:notif', {}) });
 const account = () => ({ name: 'Megaglass', tz: 'America/Mexico_City', currency: 'MXN', lang: 'Español', fiscalYear: 'Enero', ...load('crm:account', {}) });
-const users = () => load('crm:users', OWNERS.filter((o) => o !== 'Sin asignar').map((o, i) => ({ name: o, email: `${slug(o).replace(/_/g, '.')}@megaglass.us`, team: TEAMS[i % 3], role: i === 0 ? 'Superadministrador' : 'Usuario', status: 'Activo' })));
+// The directory of Usuarios y equipos: what this browser keeps (crm:users) and, with a session, the real members
+// of public.team_members (their role and state) that it doesn't already have by e-mail (pedido del usuario
+// 19-dic-2026, user-propietarios-equipo-real). Without a session, the demo owners as before.
+const demoUsers = () => OWNERS.filter((o) => o !== 'Sin asignar').map((o, i) => ({ name: o, email: `${slug(o).replace(/_/g, '.')}@megaglass.us`, team: TEAMS[i % 3], role: i === 0 ? 'Superadministrador' : 'Usuario', status: 'Activo' }));
+const users = () => { const base = load('crm:users', demoUsers()); return dbIsLive() ? mergeTeamMembers(base, teamMembers()) : base; };
 const teams = () => load('crm:teams', TEAMS.map((t) => ({ name: t })));
 const exportsLog = () => load('crm:exports', []);
 const setting = (id, defaults) => ({ ...defaults, ...load(`crm:settings:${id}`, {}) });

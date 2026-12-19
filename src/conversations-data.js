@@ -2,13 +2,15 @@
 // conversation_messages tables (supabase/conversations.sql); without them (or in local mode) in
 // localStorage, seeded with the same five [Prueba] conversations. Every message also lands on the
 // contact's timeline (activity type of the channel).
-import { allContacts, addActivity, logSystem, dbIsLive, OWNERS } from './data.js';
+import { allContacts, addActivity, logSystem, dbIsLive, OWNERS, currentOwnerName } from './data.js';
 import { unenrollByReason, sequencesLoaded, ready as sequencesReady } from './sequences-data.js';
 import { supabase } from './supabaseClient.js';
 import { reportDbError } from './db-report.js';
 import { nextAvailableAssignee } from './inbox-settings.js';
 
-export const ME = 'Fernando L.';
+// Who «I» am in the inbox («Asignados a mí», the author of what I send): with a session, my real owner name
+// (data.js currentOwnerName, from team_members); in demo mode the demo actor.
+export const ME = dbIsLive() ? currentOwnerName() : 'Fernando L.';
 export const CHANNELS = {
   email: { label: 'Correo', color: '#0091ae', activity: 'email' },
   whatsapp: { label: 'WhatsApp', color: '#25d366', activity: 'message' },

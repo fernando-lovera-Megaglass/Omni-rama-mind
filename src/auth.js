@@ -46,17 +46,29 @@ export async function currentUser() {
   return s ? s.user : null;
 }
 // Resolve at save time so attribution follows the current session, not a demo actor.
+// The visible name of a person, the same everywhere (owner options, attribution, avatars — pedido del usuario
+// 19-dic-2026, user-propietarios-equipo-real): the name of their profile when there is one (team_members or
+// user_metadata: name / full_name / display_name), otherwise derived from the e-mail as «Nombre I.»:
+// orlando.genaro@megaglass.us → «Orlando G.», fernando-lovera@megaglass.us → «Fernando L.», ana@… → «Ana».
+export const profileName = (profile) => [profile?.name, profile?.full_name, profile?.display_name]
+  .find((value) => typeof value === 'string' && value.trim())?.trim() || '';
+export function nameFromEmail(email) {
+  const local = String(email || '').split('@')[0].toLowerCase();
+  const parts = local.split(/[._+-]+/).map((p) => p.replace(/[^a-z0-9áéíóúñü]/g, '')).filter((p) => /[a-záéíóúñü]/.test(p));
+  if (!parts.length) return '';
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  return parts.length > 1 ? `${cap(parts[0])} ${parts[1].charAt(0).toUpperCase()}.` : cap(parts[0]);
+}
+export const displayName = (profile, email) => profileName(profile) || nameFromEmail(email);
 export async function currentUserName() {
   const user = await currentUser();
   if (!user) return '';
-  const name = (profile) => [profile?.name, profile?.full_name, profile?.display_name]
-    .find((value) => typeof value === 'string' && value.trim())?.trim() || '';
   try {
     // Some installations only have membership fields; optional profile fields may be absent.
     const { data, error } = await client.from('team_members').select('*').eq('user_id', user.id).maybeSingle();
-    if (!error && name(data)) return name(data);
+    if (!error && profileName(data)) return profileName(data);
   } catch { /* Fall back to the authenticated user's metadata when the profile is unavailable. */ }
-  return name(user.user_metadata) || user.email || '';
+  return displayName(user.user_metadata, user.email) || user.email || '';
 }
 // Route protection: resolves with the session, or sends the browser to the login page and never resolves
 // (the page is leaving, nothing else should render).

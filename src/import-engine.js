@@ -4,7 +4,7 @@
 // de-duplication (e-mail, domain or record ID), the three import modes, associations by company, the error
 // catalogue with its impact, the import states (STARTED → PROCESSING → DONE / FAILED / CANCELED, DEFERRED when
 // three are running), the limits and the downloads.
-import { dbIdle, ALL, deleteRecords, addRecord, setField, OWNERS, getViewStore, setViewStore, strip, dealPipelines, stagesFor, ticketPipelines, ticketStatusesFor, TICKET_STATUSES, TASK_STATUSES, DEAL_STAGES, companyDomains, settingsLive, getSetting, setSetting } from './data.js';
+import { dbIdle, ALL, deleteRecords, addRecord, setField, OWNERS, teamMembers, getViewStore, setViewStore, strip, dealPipelines, stagesFor, ticketPipelines, ticketStatusesFor, TICKET_STATUSES, TASK_STATUSES, DEAL_STAGES, companyDomains, settingsLive, getSetting, setSetting } from './data.js';
 import { propertyList, customProperties, saveCustomProperties } from './properties.js';
 import { addSegment } from './segments-data.js';
 import { currentUser } from './auth.js';
@@ -314,7 +314,8 @@ await refreshImportOwners();
 const ownerIndex = () => {
   let users = [];
   try { users = JSON.parse(localStorage.getItem('crm:users')) || []; } catch { /* No saved directory. */ }
-  return buildOwnerIndex(OWNERS, { users, user: ownerUser, invitations: ownerInvitations });
+  // The real members (team_members) resolve by e-mail too, not only by their owner name.
+  return buildOwnerIndex(OWNERS, { users: [...users, ...teamMembers()], user: ownerUser, invitations: ownerInvitations });
 };
 export function resolveOwner(raw) {
   return resolveIndexedOwner(ownerIndex(), raw);

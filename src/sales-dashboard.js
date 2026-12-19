@@ -126,7 +126,7 @@ export function dealsFor(f) {
   return allDeals().filter((d) => (!f.pipeline || pipelineOf(d) === f.pipeline) && (!f.owner || ownerOf(d) === f.owner) && match(d));
 }
 const isWon = (d) => dealStageIsWon(pipelineOf(d), d.stage);
-export const ownerNames = () => [...new Set([...(dbIsLive() ? [] : OWNERS), ...allDeals().map((d) => d.owner), ...allTasks().map((t) => t.owner), ...Object.values(salesGoals()).flatMap((g) => Object.keys((g && g.owners) || {}))])]
+export const ownerNames = () => [...new Set([...OWNERS, ...allDeals().map((d) => d.owner), ...allTasks().map((t) => t.owner), ...Object.values(salesGoals()).flatMap((g) => Object.keys((g && g.owners) || {}))])]
   .filter((o) => !isUnassigned(o)).sort((a, b) => a.localeCompare(b, 'es'));
 
 // Quién hizo la actividad. Omni firma muchas como «Tú», sin decir quién era: esas cuentan para el propietario del

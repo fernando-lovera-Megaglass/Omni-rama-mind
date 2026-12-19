@@ -3,7 +3,7 @@ import { validatePropertyValues } from './data.js';
 // change) with the fields in the original's order, Crear / Crear y agregar otro disabled until Nombre and
 // Apellidos are filled, duplicate detection while typing (Supabase ilike, or the local records), a warning
 // when the e-mail already belongs to a contact, and the insert through data.js (the contacts table).
-import { addRecord, allContacts, OWNERS, TODAY, strip } from './data.js';
+import { addRecord, allContacts, OWNERS, TODAY, strip, currentOwnerName } from './data.js';
 import { formCustomProperties, propertyMap } from './properties.js';
 import { supabase } from './supabaseClient.js';
 import { toast, recordToastAction } from './shell.js';
@@ -31,9 +31,12 @@ export const HINT = 'Comienza por escribir el nombre del Contacto, su correo o a
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-// The owner that corresponds to the signed-in person (matched by first name); the first owner otherwise.
+// The owner that corresponds to the signed-in person: their real owner name (team_members) when it is an option,
+// else the owner matched by first name; the first owner otherwise.
 export function ownerForUser(user) {
   const owners = OWNERS.filter((o) => o !== 'Sin asignar');
+  const mine = currentOwnerName();
+  if (owners.includes(mine)) return mine;
   const local = strip(String((user && user.email) || '').split('@')[0]);
   const hit = owners.find((o) => local && local.startsWith(strip(o.split(' ')[0])));
   return hit || owners[0];

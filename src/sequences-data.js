@@ -3,11 +3,13 @@ import { ACT_ICONS } from './action-icons.js';
 // (localStorage otherwise), the six pre-built sequences, the step types, the business-day maths, the
 // enrolment of a contact (first step scheduled, task created, timeline entry) and the analytics computed
 // from the enrolments (simulated but consistent stats seeded once).
-import { dbIsLive, allContacts, allCompanies, allDeals, addRecord, addActivity, logSystem, formatDate, TODAY } from './data.js';
+import { dbIsLive, allContacts, allCompanies, allDeals, addRecord, addActivity, logSystem, formatDate, TODAY, currentOwnerName } from './data.js';
 import { supabase } from './supabaseClient.js';
 import { reportDbError } from './db-report.js';
 
-export const ME = 'Fernando L.';
+// Who enrols by default («Inscribir como»): with a session, my real owner name (data.js currentOwnerName); in demo
+// mode the demo actor.
+export const ME = dbIsLive() ? currentOwnerName() : 'Fernando L.';
 const OWNERS = ['Fernando L.', 'Sofía R.', 'Diego G.', 'Laura M.'];
 const LS = { seq: 'crm:sequences', enr: 'crm:sequence_enrollments', folders: 'crm:sequence_folders', banner: 'crm:sequences:banner' };
 const DAY = 86400000;
