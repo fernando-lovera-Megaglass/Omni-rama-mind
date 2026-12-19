@@ -25,6 +25,8 @@
   --c-paper: #fafbfc;        /* previsualizaciones casi blancas */
   --c-warn: #f5a623;         /* ámbar de aviso (alerta de tarjeta, editor de diseño) */
   --c-zebra: var(--c-head);       /* franja de la vista en zebra (filas pares) */
+  --c-zebra-row-hover: var(--c-soft); /* la fila SIN franja bajo el cursor con zebra activa: más fuerte que --c-row-hover
+                                     para que no haya duda de dónde está el cursor (pedido del usuario 19-dic-2026) */
   --c-zebra-hover: var(--c-soft-2); /* la franja bajo el cursor: un escalón más abajo que la franja, distinta del hover de
                                      las filas sin franja (--c-row-hover) — pedido del usuario 19-dic-2026, user-zebra-hover;
                                      intensidad subida de --c-soft a --c-soft-2 a petición del usuario (19-dic-2026) */
@@ -76,6 +78,7 @@
   --c-paper: #1f2833;
   --c-warn: #f0b86a;
   --c-zebra: rgba(255, 255, 255, 0.04); /* la franja: un velo claro sobre la superficie */
+  --c-zebra-row-hover: var(--c-soft); /* la fila SIN franja bajo el cursor con zebra activa (pedido del usuario 19-dic-2026) */
   --c-zebra-hover: var(--c-soft-2);     /* la franja bajo el cursor: un escalón más claro que --c-row-hover (subido de --c-soft a petición del usuario, 19-dic-2026) */
   color-scheme: dark;        /* barras de scroll y controles nativos oscuros */
 }
@@ -5105,7 +5108,7 @@ td.cell--hl .cell__pen {
 
 .table--zebra tbody tr:hover,
 .table--frozen.table--zebra tbody tr:hover {
-  background: var(--c-row-hover);
+  background: var(--c-zebra-row-hover);
 }
 
 .table--zebra tbody tr:nth-child(even):hover,
