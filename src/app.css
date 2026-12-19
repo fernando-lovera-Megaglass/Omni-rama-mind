@@ -24,6 +24,9 @@
   --c-teal-soft: #d6efec;    /* selección con hover */
   --c-paper: #fafbfc;        /* previsualizaciones casi blancas */
   --c-warn: #f5a623;         /* ámbar de aviso (alerta de tarjeta, editor de diseño) */
+  --c-zebra: var(--c-head);       /* franja de la vista en zebra (filas pares) */
+  --c-zebra-hover: var(--c-soft); /* la franja bajo el cursor: un escalón más abajo que la franja, distinta del hover de
+                                     las filas sin franja (--c-row-hover) — pedido del usuario 19-dic-2026, user-zebra-hover */
 
   --fs-xs: 12.8px;
   --fs-sm: 14px;
@@ -71,6 +74,8 @@
   --c-teal-soft: #1d3a40;
   --c-paper: #1f2833;
   --c-warn: #f0b86a;
+  --c-zebra: rgba(255, 255, 255, 0.04); /* la franja: un velo claro sobre la superficie */
+  --c-zebra-hover: var(--c-soft);       /* la franja bajo el cursor: un escalón más claro que --c-row-hover */
   color-scheme: dark;        /* barras de scroll y controles nativos oscuros */
 }
 
@@ -116,10 +121,7 @@
   background: #1d3a40;
   border-color: var(--c-link);
 }
-[data-theme="dark"] .table--zebra tbody tr:nth-child(even),
-[data-theme="dark"] .table--frozen.table--zebra tbody tr:nth-child(even) {
-  background: rgba(255, 255, 255, 0.04);
-}
+/* (La franja de la vista en zebra y su hover son los tokens --c-zebra / --c-zebra-hover de arriba.) */
 [data-theme="dark"] .kcol { background: var(--c-head); }
 [data-theme="dark"] .kcard__pill {
   background: var(--c-tag-open);
@@ -5090,16 +5092,24 @@ td.cell--hl .cell__pen {
   color: var(--c-muted);
 }
 
-/* Zebra striping from the gear menu: every other row gets a light band; hover and preview still win.
-   The fixed first column inherits the row background, so the band runs across it too. */
+/* Zebra striping from the gear menu: every other row gets a light band (--c-zebra). Under the cursor the band
+   keeps telling: a row without band gets the usual --c-row-hover, a row with band goes one step further
+   (--c-zebra-hover), so the stripes survive the hover, as in the reference the user gave (19-dic-2026,
+   user-zebra-hover). Preview and selection still win (they paint the cells). The fixed first column inherits
+   the row background, so the band and both hovers run across it too. Both themes come from the tokens. */
 .table--zebra tbody tr:nth-child(even),
 .table--frozen.table--zebra tbody tr:nth-child(even) {
-  background: var(--c-head);
+  background: var(--c-zebra);
 }
 
 .table--zebra tbody tr:hover,
 .table--frozen.table--zebra tbody tr:hover {
   background: var(--c-row-hover);
+}
+
+.table--zebra tbody tr:nth-child(even):hover,
+.table--frozen.table--zebra tbody tr:nth-child(even):hover {
+  background: var(--c-zebra-hover);
 }
 
 /* Compact rows from the gear menu: shorter cells, same type size. */
