@@ -44,7 +44,7 @@ Base: `body` 14px / interlínea 20px, color `--c-text`. Pesos usados: 400 (texto
 | `--c-head` | #f5f8fa | #232d38 | encabezados de tabla, hover del botón fantasma |
 | `--c-row-hover` | #f0f6f7 | #26313d | hover de filas |
 | `--c-zebra` | = `--c-head` (#f5f8fa) | rgba(255, 255, 255, 0.04) | franja de la vista en zebra (filas pares de `.table--zebra`) |
-| `--c-zebra-hover` | = `--c-soft` (#eaf0f6) | = `--c-soft` (#2a3542) | la franja bajo el cursor: un escalón más abajo que la franja y distinta de `--c-row-hover`, así la zebra se distingue también con hover (pedido del usuario 19-dic-2026, user-zebra-hover) |
+| `--c-zebra-hover` | = `--c-soft-2` (#e6ebf0) | = `--c-soft-2` (#2e3947) | la franja bajo el cursor: un escalón más abajo que la franja y distinta de `--c-row-hover`, así la zebra se distingue también con hover (pedido del usuario 19-dic-2026, user-zebra-hover; intensidad subida de `--c-soft` a `--c-soft-2` a petición del usuario el mismo día) |
 | `--c-tag-new` / `--c-tag-open` / `--c-tag-done` | #e5f5f8 / #fdf3e1 / #e5f8f6 | #1d3a40 / #3a3320 / #17332f | etiquetas de estado, fila seleccionada, barra masiva |
 | `--c-soft` | #eaf0f6 | #2a3542 | hover suave, paneles secundarios, pistas |
 | `--c-soft-2` | #e6ebf0 | #2e3947 | avatares neutros, píldoras |
