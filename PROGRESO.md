@@ -1,5 +1,44 @@
 # Progreso — Omni CRM
 
+## 2026-12-18 · Marketing › Formularios (hecho por Orlando Genaro Flores)
+
+- Antes, el menú Marketing › Formularios solo mostraba «en construcción». El usuario mandó la captura de HubSpot y eligió construir la lista, el editor y los envíos, con datos en Supabase.
+- `supabase/forms.sql` (migración nueva, NO aplicada; la pega el usuario en el SQL Editor):
+  - Tablas `forms`, `form_submissions` y `form_views`, con la misma seguridad que `marketing_emails`.
+  - Funciones SECURITY DEFINER para la página pública:
+    - `public_form` solo da los formularios publicados.
+    - `form_view` cuenta las visualizaciones por día.
+    - `submit_form` guarda el envío, crea o completa el contacto por su correo (sin pisar datos que ya tiene) y deja una actividad «Envió el formulario «…»».
+  - No modifica ni borra nada existente, y sigue funcionando si se aplica `rls_team.sql`.
+- `src/forms-data.js`: guarda en Supabase, o en localStorage mientras no se aplique la migración. Incluye una semilla [Prueba] y procesa los envíos en modo demo.
+- `src/marketing-forms.js`, en `marketing/forms/`:
+  - **Lista:** «N formularios» y «Crear formulario»; pestañas Administrar y Analizar. Vistas «Todos los formularios» y «Publicados», más «+ Agregar vista», «Todas las vistas» y «Carpetas». Filtro de tipo, filtros rápidos y avanzados, búsqueda y «Acciones» en lote. La tabla muestra visualizaciones, envíos por visualización y envíos.
+  - **Editor:** campos de contacto y preguntas personalizadas, que se pueden editar, ordenar y quitar. En «Opciones»: tipo, carpeta, texto del botón, mensaje de agradecimiento, redirección, si crea el contacto y la etapa del ciclo de vida. Además, vista previa, publicar y despublicar.
+  - **Compartir:** enlace y código iframe.
+  - **Envíos:** tabla con el contacto (marca «Nuevo») y exportación a CSV.
+  - **Analizar:** comparación con el periodo anterior, gráfica de visualizaciones y envíos, y tabla por formulario.
+- `f/index.html` y `src/form-public.js`: la página pública del formulario, sin sesión ni menú, con validación de campos obligatorios y de correo, y con «?embed=1» para el iframe. `src/form-render.js` pinta los campos.
+- `src/shell.js`: el menú Marketing › Formularios ahora abre la página nueva.
+- `supabase/rls_team.sql` (todavía sin aplicar): incluye las tres tablas nuevas en el acceso por equipo. La página pública sigue funcionando porque solo usa las funciones.
+- Pruebas: `scripts/smoke-marketing-forms.mjs` (nueva) cubre la lista, vistas, filtros, crear, editor, publicar, compartir, la página pública (validación y envío), el contacto creado con su etapa y actividad, los envíos, exportar, Analizar, clonar, archivar y eliminar. Pasa. Sin errores en consola ni desbordes a 1440 y 1280 px. Evidencia en `docs/evidencia/reglas-manuales/`: `despues-formularios-1440.png`, `despues-formularios-1280.png`, `despues-formularios-analizar-1440.png` y `despues-formulario-publico-1440.png`.
+
+## 2026-12-18 · Correo de marketing: «Estado» como HubSpot (hecho por Orlando Genaro Flores)
+
+- Capturas del usuario de la pestaña «Estado» de HubSpot. En Omni la referencia es el propio historial (decisión del usuario), no el «Punto de referencia de HubSpot».
+- `src/marketing-email.js` (`renderHealth`):
+  - Encabezado «Monitoriza el estado de tu correo». «Comparar con:» ofrece tu promedio de los 12 meses anteriores o el periodo anterior de la misma duración. Filtros de tipo de correo y periodo.
+  - «Tu calificación» (0–100, con medidor):
+    - 50 significa igual que la referencia. Cada métrica pesa lo mismo; en rebotes y bajas, menos es mejor.
+    - Etiquetas: Buena (55 o más), Estable (45–54), Necesita atención (menos de 45).
+  - Tarjetas de aperturas, clickthroughs, rebotes, cancelaciones de suscripción y correos enviados, cada una con su cambio frente a la referencia.
+  - Bloque con menú «Resumen / Métricas»: gráfica de 12 meses (la calificación, o la métrica con su referencia en línea discontinua) y tabla mensual con «Anterior / Siguiente».
+  - «Recomendaciones para ti»: reglas sobre rebotes, bajas, aperturas y clics; si no aplica ninguna, «No hay recomendaciones hoy».
+  - «Correos con alto y bajo rendimiento» y «Segmentos de contactos con rendimiento alto y bajo»: tasa de apertura al menos un 20 % por encima o por debajo de la referencia.
+  - Guía «¿Deseas construir la mejor reputación para el correo?», con buenas prácticas.
+  - `lineChart()` ahora es genérica y la usan Analizar y Estado.
+- No hay «Informes de spam» porque Omni no los registra, y «Rebotes» incluye todos los rebotes porque Omni no separa los duros.
+- Pruebas: `scripts/smoke-marketing-email.mjs` actualizada; también pasan empty-states, filter-chips y marketing-subscriptions. Sin errores en consola ni desbordes a 1440 y 1280 px. Evidencia: `docs/evidencia/reglas-manuales/despues-correo-estado-1440.png` y `-1280.png`.
+
 ## 2026-12-18 · Correo de marketing: «Analizar» como HubSpot y «Crear correo» en panel lateral (hecho por Orlando Genaro Flores)
 
 - Capturas del usuario: en HubSpot «Crear correo» es un panel lateral con tarjetas, y «Analizar» tiene tipo y periodo, tarjetas de interacción y entrega con su cambio, motivos de baja, rendimiento en el tiempo y panel de desempeño.

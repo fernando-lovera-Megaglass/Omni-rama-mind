@@ -23956,3 +23956,441 @@ button.mk-method strong {
   text-align: center;
   font-size: var(--fs-sm);
 }
+
+/* Correo de marketing › Estado, como HubSpot (capturas del usuario, 18-dic-2026). Hecho por: Orlando Genaro Flores. */
+.mk-hl__intro {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-8);
+  text-align: center;
+  padding: var(--sp-16) var(--sp-32) 0;
+}
+
+.mk-hl__intro p {
+  max-width: 720px;
+  margin: 0;
+}
+
+.mk-hl__cmp {
+  display: flex;
+  gap: var(--sp-16);
+  text-align: left;
+}
+
+.mk-hl__summary {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) 3fr;
+}
+
+.mk-hl__score {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--sp-8);
+  padding-right: var(--sp-16);
+  border-right: 1px solid var(--c-border);
+  text-align: center;
+}
+
+.mk-hl__track,
+.mk-hl__fill {
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+.mk-hl__track {
+  stroke: var(--c-border);
+}
+
+.mk-hl__fill {
+  stroke: var(--c-link);
+}
+
+.mk-hl__tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-16);
+  padding-left: var(--sp-16);
+}
+
+.mk-hl__tile {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: var(--sp-4);
+  text-align: center;
+}
+
+.mk-hl__ref {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-4);
+  width: 100%;
+  padding: var(--sp-8);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
+}
+
+.mk-hl__detail {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) 5fr;
+  padding: 0;
+}
+
+.mk-hl__nav {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-4);
+  padding: var(--sp-16) 0;
+  border-right: 1px solid var(--c-border);
+}
+
+.mk-hl__nav h4 {
+  margin: var(--sp-8) var(--sp-16) 0;
+}
+
+.mk-hl__nav-item {
+  border: 0;
+  border-left: 2px solid transparent;
+  background: transparent;
+  color: var(--c-text);
+  padding: var(--sp-8) var(--sp-16);
+  text-align: left;
+}
+
+.mk-hl__nav-item:hover,
+.mk-hl__nav-item.is-active {
+  background: var(--c-head);
+}
+
+.mk-hl__nav-item.is-active {
+  border-left-color: var(--c-dark);
+  font-weight: 600;
+}
+
+.mk-hl__main {
+  display: grid;
+  gap: var(--sp-16);
+  min-width: 0;
+  padding: var(--sp-16) var(--sp-20);
+}
+
+.mk-hl__pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--sp-16);
+}
+
+.mk-hl__pager .link-btn:disabled {
+  color: var(--c-muted);
+  cursor: default;
+}
+
+.mk-hl__recs .card__title {
+  text-align: center;
+}
+
+.mk-hl__carousel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-16);
+}
+
+.mk-hl__rec {
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-8);
+  padding: var(--sp-16) var(--sp-20);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+}
+
+.mk-hl__rec p {
+  margin: 0;
+}
+
+.mk-hl__rec .estate__art {
+  justify-self: center;
+}
+
+.mk-hl__split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: var(--sp-16);
+}
+
+.mk-hl__split > div {
+  padding: 0 var(--sp-16);
+}
+
+.mk-hl__split > div + div {
+  border-left: 1px solid var(--c-border);
+}
+
+.mk-hl__split h4 {
+  margin: 0 0 var(--sp-8);
+}
+
+.mk-hl__empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-8);
+  padding: var(--sp-16) 0;
+  text-align: center;
+}
+
+.mk-hl__empty p {
+  margin: 0;
+}
+
+.mk-hl__list {
+  display: grid;
+  gap: var(--sp-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mk-hl__list li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-8);
+}
+
+.mk-hl__guide {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-24);
+}
+
+.mk-hl__guide p {
+  max-width: 560px;
+}
+
+.mk-hl__guide-list {
+  display: grid;
+  gap: var(--sp-10);
+  margin: 0;
+  padding-left: var(--sp-20);
+}
+
+.mk-hl__guide-list li > * {
+  display: block;
+}
+
+.mk-hl__table {
+  min-width: 0;
+}
+
+/* Marketing › Formularios (captura del usuario, 18-dic-2026). Hecho por: Orlando Genaro Flores. */
+.mk-dot--publicado {
+  background: var(--c-link);
+}
+
+.mk-dot--borrador {
+  background: var(--c-muted);
+}
+
+.fm-sub {
+  margin-top: var(--sp-4);
+  font-size: var(--fs-sm);
+}
+
+.fm-note {
+  margin-top: var(--sp-16);
+  font-size: var(--fs-sm);
+}
+
+.fm-editor .mk-add__group {
+  margin-top: var(--sp-16);
+}
+
+.fm-editor .mk-mod:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.fm-opts {
+  display: grid;
+  gap: var(--sp-16);
+  margin-top: var(--sp-16);
+}
+
+.fm-problems {
+  max-width: 640px;
+  margin: 0 auto var(--sp-16);
+  padding: var(--sp-10) var(--sp-16);
+  border: 1px solid var(--c-warn);
+  border-radius: var(--r-sm);
+  background: var(--c-white);
+}
+
+.fm-problems p {
+  margin: 0;
+}
+
+.fm-canvas {
+  display: grid;
+  gap: var(--sp-16);
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--sp-24);
+}
+
+.fm-canvas__title {
+  margin: 0;
+}
+
+.fm-canvas > .btn {
+  justify-self: start;
+}
+
+.fm-field {
+  display: grid;
+  gap: var(--sp-8);
+  padding: var(--sp-8) var(--sp-10);
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+}
+
+.fm-field:hover,
+.fm-field.is-editing {
+  border-color: var(--c-border);
+}
+
+.fm-field.is-editing {
+  background: var(--c-head);
+}
+
+.fm-field__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--fs-sm);
+}
+
+.fm-field__btns {
+  display: flex;
+  gap: var(--sp-4);
+}
+
+.fm-field__view {
+  cursor: pointer;
+}
+
+.fm-field__view input,
+.fm-field__view select,
+.fm-field__view textarea {
+  pointer-events: none;
+}
+
+.fm-fieldform {
+  display: grid;
+  gap: var(--sp-10);
+  padding-top: var(--sp-8);
+  border-top: 1px solid var(--c-border);
+}
+
+.fm-fieldform__type {
+  margin: 0;
+  font-size: var(--fs-sm);
+}
+
+.fm-table .mk-name {
+  font-weight: 600;
+}
+
+/* Página pública del formulario (/f/?id=…) y su vista previa. */
+.fpub-body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  line-height: 20px;
+  background: var(--c-head);
+  color: var(--c-text);
+}
+
+.fpub {
+  display: grid;
+  justify-items: center;
+  padding: var(--sp-32) var(--sp-16);
+}
+
+.fpub-body--embed {
+  background: transparent;
+}
+
+.fpub-body--embed .fpub {
+  padding: 0;
+}
+
+.fpub--inline {
+  padding: 0;
+}
+
+.fpub__card {
+  display: grid;
+  gap: var(--sp-16);
+  width: 100%;
+  max-width: 560px;
+  padding: var(--sp-24);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  background: var(--c-white);
+}
+
+.fpub__card h1 {
+  margin: 0;
+  font-size: var(--fs-lg);
+}
+
+.fpub__card > .btn {
+  justify-self: start;
+}
+
+.fpub__field textarea,
+.fpub__field select {
+  font: inherit;
+}
+
+.fpub__field textarea {
+  padding: var(--sp-8) var(--sp-10);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+}
+
+.fpub__check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-8);
+}
+
+.fpub__req {
+  color: var(--c-warn);
+}
+
+.fpub__error {
+  margin: 0;
+  color: var(--c-warn);
+}
+
+.is-invalid input,
+.is-invalid select,
+.is-invalid textarea {
+  border-color: var(--c-warn);
+}
+
+.fm-table {
+  min-width: 0;
+}
+
+.fm-table th {
+  white-space: normal;
+  vertical-align: bottom;
+}

@@ -28,6 +28,8 @@ const pages = {
   calls: 'calls/index.html',
   'marketing-preferences': 'marketing/preferences/index.html',
   'marketing-email': 'marketing/email/index.html',
+  'marketing-forms': 'marketing/forms/index.html',
+  'form-public': 'f/index.html',
   templates: 'templates/index.html',
   snippets: 'snippets/index.html',
   marketplace: 'marketplace/index.html',
