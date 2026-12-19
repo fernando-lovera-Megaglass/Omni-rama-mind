@@ -81,7 +81,7 @@ function renderTable() {
   const rows = list.slice((state.page - 1) * state.pageSize, state.page * state.pageSize);
   $('snp-count').textContent = plural(all.length, 'creado', 'creados');
   renderFolders();
-  const th = ([k, label]) => `<th aria-sort="${state.sort.key === k ? (state.sort.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" data-sort="${k}">${label} <span aria-hidden="true">${state.sort.key === k ? (state.sort.dir > 0 ? '↑' : '↓') : ''}</span></button></th>`;
+  const th = ([k, label]) => `<th aria-sort="${state.sort.key === k ? (state.sort.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" data-sort="${k}">${label} <span class="ico-13" aria-hidden="true">${state.sort.key === k ? (state.sort.dir > 0 ? ACT_ICONS['sort-asc'] : ACT_ICONS['sort-desc']) : ''}</span></button></th>`;
   const allChecked = rows.length > 0 && rows.every((s) => state.selected.has(s.id));
   $('snp-table').innerHTML = `
     <table class="table tpls__table">

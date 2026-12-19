@@ -96,7 +96,7 @@ function dealCard(r, ctx) {
                 </div>
                 <div class="kcard__actions">
                   <a href="./record/?id=${r.id}#tasks" class="${pending.length ? 'is-pending' : ''}" title="${taskTitle}" aria-label="${taskTitle}">${ACT_ICONS.task}${pending.length ? `<span class="kcard__badge">${pending.length}</span>` : ''}</a>
-                  <button type="button" data-kai="${r.id}" title="Resumen" aria-label="Resumen"><span class="ai-spark">✦</span></button>
+                  <button type="button" data-kai="${r.id}" title="Resumen" aria-label="Resumen"><span class="ai-spark">${ACT_ICONS.assistant}</span></button>
                   <a href="./record/?id=${r.id}#email" title="Correo" aria-label="Correo">${ACT_ICONS.email}</a>
                   <a href="./record/?id=${r.id}#note" title="Nota" aria-label="Nota">${ACT_ICONS.note}</a>
                 </div>

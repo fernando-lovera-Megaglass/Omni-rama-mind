@@ -1464,10 +1464,7 @@ h1 {
   font-weight: 600;
 }
 
-.th-sort.is-sorted::after {
-  content: " ↕";
-  color: var(--c-link);
-}
+/* (El orden de la cabecera es el icono sort-asc / sort-desc del catálogo, ya no el pseudoelemento «↕»: 19-dic-2026.) */
 
 .bulk {
   display: flex;
@@ -24398,3 +24395,26 @@ button.mk-method strong {
   white-space: normal;
   vertical-align: bottom;
 }
+
+/* ---------- Iconos del catálogo en lugar de glifos de texto (pedido del usuario 19-dic-2026, user-glifos-a-iconos) ----------
+   «↑ ↓ ⇅ ↕» → sort-asc / sort-desc / sort-none, «⋯» → more, «⋮» → more-v, «✦» → assistant (src/action-icons.js, trazo 1.8);
+   «+» → .ico--plus y «↗» → .ico--ext (máscaras del sistema). Tamaños de DESIGN.md §3: 13px en línea, 16px en botones;
+   currentColor, así el tema oscuro los tiñe solo. Las asas de arrastre «⋮⋮» y los enlaces «+ Agregar…» no son iconos. */
+.ico-13 { display: inline-flex; align-items: center; vertical-align: -2px; }
+.ico-13 svg { width: 13px; height: 13px; display: block; flex: none; }
+.ico-13--lead { margin-right: var(--sp-4); }
+.th__sorticon { display: inline-flex; align-items: center; }
+.th__sorticon svg { width: 13px; height: 13px; display: block; flex: none; }
+.ext.ico, .snav__ext.ico { width: 13px; height: 13px; vertical-align: -2px; margin-left: var(--sp-4); opacity: 1; border-radius: 0; }
+.ai-spark { display: inline-flex; align-items: center; vertical-align: -3px; }
+.ai-spark svg { width: 16px; height: 16px; display: block; flex: none; }
+.ai-badge .ico-13 { margin-right: var(--sp-4); }
+.th__more, .cd-dir, .table__add-btn, .views__add--icon, .tl__actions summary { display: inline-flex; align-items: center; justify-content: center; }
+.th__more { padding: 0; }
+.th__more svg, .kcol__tool svg, .cd-dir svg, .tl__actions summary svg, .icon-btn:not(.icon-btn--sm):not(.icon-btn--xs) > svg { width: 16px; height: 16px; display: block; flex: none; } /* los botones pequeños conservan su glifo de 15 / 14px */
+.table__add-btn .ico, .views__add--icon .ico { width: 16px; height: 16px; opacity: 1; border-radius: 0; }
+.kpi__more { display: inline-flex; align-items: center; }
+.kpi__more svg { width: 13px; height: 13px; display: block; flex: none; }
+.pmoves .icon-btn svg { width: 13px; height: 13px; }
+.mk-module__tools button svg { width: 13px; height: 13px; vertical-align: -2px; }
+.bulk__btn .ico { width: 13px; height: 13px; opacity: 1; border-radius: 0; }

@@ -6,10 +6,12 @@
 import { test, expect } from './fixtures.js';
 
 const LISTS = ['contacts', 'companies', 'deals', 'tickets', 'tasks'];
-// Los tokens (DESIGN.md §1): claro --c-head / --c-row-hover / --c-soft; oscuro velo 4 % / #26313d / #2a3542.
+// Los tokens (DESIGN.md §1, con el ajuste aprobado el 19-dic-2026, 59085d0: la fila sin franja usa --c-zebra-row-hover
+// = --c-soft y la franja con hover --c-zebra-hover = --c-soft-2): claro --c-head / #eaf0f6 / #e6ebf0; oscuro velo 4 % /
+// #2a3542 / #2e3947.
 const T = {
-  light: { franja: 'rgb(245, 248, 250)', hover: 'rgb(240, 246, 247)', franjaHover: 'rgb(234, 240, 246)', previa: 'rgb(245, 248, 250)' },
-  dark: { franja: 'rgba(255, 255, 255, 0.04)', hover: 'rgb(38, 49, 61)', franjaHover: 'rgb(42, 53, 66)', previa: 'rgb(35, 45, 56)' },
+  light: { franja: 'rgb(245, 248, 250)', hover: 'rgb(234, 240, 246)', franjaHover: 'rgb(230, 235, 240)', previa: 'rgb(245, 248, 250)' },
+  dark: { franja: 'rgba(255, 255, 255, 0.04)', hover: 'rgb(42, 53, 66)', franjaHover: 'rgb(46, 57, 71)', previa: 'rgb(35, 45, 56)' },
 };
 const bg = (loc) => loc.evaluate((el) => getComputedStyle(el).backgroundColor);
 const openGear = async (page, action) => {

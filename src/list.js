@@ -445,7 +445,7 @@ export function mountList(cfg) {
           </div>
         </div>`
           : `<div class="menu">
-          <button class="icon-btn icon-btn--round" type="button" aria-label="Más opciones" aria-haspopup="true">⋮</button>
+          <button class="icon-btn icon-btn--round" type="button" aria-label="Más opciones" aria-haspopup="true">${ACT_ICONS['more-v']}</button>
           <div class="menu__panel menu__panel--right">
             <button class="menu__item" type="button" data-action="columns">Editar columnas</button>
             <button class="menu__item" type="button" data-action="export">Exportar vista</button>
@@ -485,7 +485,7 @@ export function mountList(cfg) {
           </div>
           <button class="pill" type="button" data-action="toggle-filters" id="filter-pill"><span class="ico ico--filter"></span> Filtro</button>
           <div class="menu">
-            <button class="pill" type="button" aria-haspopup="true" aria-expanded="false" id="sort-pill">⇅ Ordenar por</button>
+            <button class="pill" type="button" aria-haspopup="true" aria-expanded="false" id="sort-pill"><span class="ico-13" aria-hidden="true">${ACT_ICONS['sort-none']}</span>Ordenar por</button>
             <div class="menu__panel" id="sort-menu"></div>
           </div>
         </div>
@@ -498,7 +498,7 @@ export function mountList(cfg) {
                   <div class="menu__panel menu__panel--right pmenu" id="pipeline-menu">
                     <div class="pmenu__search"><input type="search" id="pipeline-q" placeholder="Buscar" aria-label="Buscar pipeline" autocomplete="off" /><span class="ico ico--search" aria-hidden="true"></span></div>
                     <div class="pmenu__list" id="pipeline-items"></div>
-                    <div class="pmenu__foot"><a href="${cfg.pipeline.manageHref || '#'}">Administrar pipelines ↗</a></div>
+                    <div class="pmenu__foot"><a href="${cfg.pipeline.manageHref || '#'}">Administrar pipelines <span class="ext ico ico--ext" aria-hidden="true"></span></a></div>
                   </div>
                 </div>`
               : ''
@@ -534,7 +534,7 @@ export function mountList(cfg) {
             </div>`,
             )
             .join('')}
-          <button class="icon-btn icon-btn--round icon-btn--sm" type="button" data-action="advanced" aria-label="Añadir filtro" title="Añadir filtro">+</button>
+          <button class="icon-btn icon-btn--round icon-btn--sm" type="button" data-action="advanced" aria-label="Añadir filtro" title="Añadir filtro"><span class="ico ico--plus" aria-hidden="true"></span></button>
           <button class="icon-btn icon-btn--round icon-btn--sm" type="button" data-action="edit-quick" aria-label="Editar filtros rápidos" title="Editar filtros rápidos">${PEN}</button>
           <span class="pill pill--adv" id="adv-pill" hidden><button type="button" data-action="advanced"><span class="ico ico--filter"></span> Filtros avanzados <span class="badge" id="adv-count">0</span></button><button type="button" data-action="adv-clear-all" aria-label="Quitar filtros avanzados">×</button></span>
           <button class="link-btn" type="button" id="filters-clear-all" data-action="filters-clear-all" hidden>Borrar todo</button>
@@ -550,7 +550,7 @@ export function mountList(cfg) {
           ${bulkActions.includes('assign') ? '<button class="bulk__btn" type="button" data-action="bulk-assign"><span aria-hidden="true">→</span> Asignar</button>' : ''}
           ${bulkActions.includes('edit') ? `<button class="bulk__btn" type="button" data-action="bulk-edit">${HOMOGENEOUS ? `<span class="bulk__ico" aria-hidden="true">${ACT_ICONS.edit}</span>` : '<span aria-hidden="true">✎</span>'} Editar</button>` : ''}
           ${bulkActions.includes('delete') ? `<button class="bulk__btn" type="button" data-action="delete"><span class="bulk__ico" aria-hidden="true">${ACT_ICONS.trash}</span> Eliminar</button>` : ''}
-          ${bulkActions.includes('tasks') ? '<button class="bulk__btn" type="button" data-action="bulk-tasks"><span aria-hidden="true">+</span> Crear tareas</button>' : ''}
+          ${bulkActions.includes('tasks') ? '<button class="bulk__btn" type="button" data-action="bulk-tasks"><span class="ico ico--plus" aria-hidden="true"></span>Crear tareas</button>' : ''}
           ${bulkActions.some((a) => ['enroll', 'workflow', 'segment', 'export'].includes(a)) ? `<span class="menu">
             <button class="bulk__btn" type="button" aria-haspopup="true" aria-expanded="false">Más <span class="caret"></span></button>
             <span class="menu__panel">
@@ -1092,7 +1092,7 @@ export function mountList(cfg) {
     ];
     const picker = `
       <div class="menu views__addwrap">
-        <button class="views__add views__add--icon" type="button" aria-haspopup="true" aria-label="Añadir vista (${total}/50)" title="Añadir vista (${total}/50)">+</button>
+        <button class="views__add views__add--icon" type="button" aria-haspopup="true" aria-label="Añadir vista (${total}/50)" title="Añadir vista (${total}/50)"><span class="ico ico--plus" aria-hidden="true"></span></button>
         <div class="menu__panel menu__panel--picker">
           <div class="picker__search search search--sm"><span class="ico ico--search" aria-hidden="true"></span><input type="search" id="picker-search" placeholder="Buscar vistas" aria-label="Buscar vistas" /></div>
           <button class="menu__item menu__item--strong" type="button" data-action="view-create">＋ Crear nueva vista (${total}/50)</button>
@@ -1225,7 +1225,7 @@ export function mountList(cfg) {
           <td>${v.updated ? formatDate(new Date(v.updated)) : '—'}</td>
           <td class="allviews__actions">
             <div class="menu">
-              <button class="icon-btn" type="button" aria-label="Acciones" aria-haspopup="true">⋯</button>
+              <button class="icon-btn" type="button" aria-label="Acciones" aria-haspopup="true">${ACT_ICONS.more}</button>
               <div class="menu__panel menu__panel--right">
                 <button class="menu__item" type="button" data-open-view="${v.id}">Abrir</button>
                 <button class="menu__item" type="button" data-av="clone" data-id="${v.id}">Clonar</button>
@@ -1299,8 +1299,8 @@ export function mountList(cfg) {
       ${item('view-share', 'Administrar uso compartido', { disabled: std || foreign })}
       ${item('view-delete', 'Eliminar vista', { disabled: std || foreign, danger: true })}
       <div class="menu__sep"></div>
-      <a class="menu__item" role="menuitem" href="../views/?type=${cfg.type}">Administrar vistas <span class="ext">↗</span></a>
-      <a class="menu__item" role="menuitem" href="../settings/#obj-${cfg.type}:index">Personalizar la página de índice <span class="ext">↗</span></a>
+      <a class="menu__item" role="menuitem" href="../views/?type=${cfg.type}">Administrar vistas <span class="ext ico ico--ext" aria-hidden="true"></span></a>
+      <a class="menu__item" role="menuitem" href="../settings/#obj-${cfg.type}:index">Personalizar la página de índice <span class="ext ico ico--ext" aria-hidden="true"></span></a>
       ${item('export', 'Exportar vista')}`;
   }
 
@@ -1328,10 +1328,10 @@ export function mountList(cfg) {
             <div class="th__inner">
               <button class="th-sort${state.sort.key === c.key ? ' is-sorted' : ''}" type="button" data-sort="${c.key}" draggable="false">
                 <span class="th__label">${c.label}</span>
-                <span class="th__sorticon">${state.sort.key === c.key ? (state.sort.dir > 0 ? '↑' : '↓') : '⇅'}</span>
+                <span class="th__sorticon" aria-hidden="true">${state.sort.key === c.key ? (state.sort.dir > 0 ? ACT_ICONS['sort-asc'] : ACT_ICONS['sort-desc']) : ACT_ICONS['sort-none']}</span>
               </button>
               <div class="menu th__menu">
-                <button class="th__more" type="button" aria-label="Opciones de columna" aria-haspopup="true">⋮</button>
+                <button class="th__more" type="button" aria-label="Opciones de columna" aria-haspopup="true">${ACT_ICONS['more-v']}</button>
                 <div class="menu__panel menu__panel--right thmenu" role="menu">
                   <button class="menu__item" type="button" role="menuitem" data-col="asc" data-key="${c.key}"><span class="ico ico--arrow-up"></span>Orden ascendente</button>
                   <button class="menu__item" type="button" role="menuitem" data-col="desc" data-key="${c.key}"><span class="ico ico--arrow-down"></span>Orden descendente</button>
@@ -1349,7 +1349,7 @@ export function mountList(cfg) {
           </th>`,
         )
         .join('') +
-      `<th class="table__add"><button class="table__add-btn" type="button" data-action="columns" title="Añadir columna" aria-label="Añadir columna">+</button></th>`;
+      `<th class="table__add"><button class="table__add-btn" type="button" data-action="columns" title="Añadir columna" aria-label="Añadir columna"><span class="ico ico--plus" aria-hidden="true"></span></button></th>`;
     // The header is rebuilt on every render, so its ⋮ menus need wiring each time.
     wireMenus(headRow);
     $('undo-btn').disabled = layoutHistory.length === 0;
@@ -1424,7 +1424,7 @@ export function mountList(cfg) {
     $('collapse-ico').innerHTML = ACT_ICONS[state.showFilters ? 'chevron-up' : 'chevron-down']; // chevrons del catálogo (user, 14-dic-2026)
     $('collapse-tip').textContent = state.showFilters ? 'Ocultar filtros' : 'Mostrar filtros';
     const sortCol = col(state.sort.key);
-    $('sort-pill').innerHTML = `⇅ Ordenar por${sortCol ? `: ${sortCol.label} ${state.sort.dir > 0 ? '↑' : '↓'}` : ''}`;
+    $('sort-pill').innerHTML = `<span class="ico-13" aria-hidden="true">${ACT_ICONS['sort-none']}</span>Ordenar por${sortCol ? `: ${sortCol.label} <span class="ico-13" aria-hidden="true">${state.sort.dir > 0 ? ACT_ICONS['sort-asc'] : ACT_ICONS['sort-desc']}</span>` : ''}`;
     $('sort-menu').innerHTML = cols
       .map((c) => `<button class="menu__item${c.key === state.sort.key ? ' is-current' : ''}" type="button" data-sort="${c.key}">${c.label}</button>`)
       .join('');
@@ -1532,7 +1532,7 @@ export function mountList(cfg) {
     if (box.hidden) return;
     $('kpis-track').innerHTML = cfg
       .summary(list)
-      .map(([label, value, tip]) => `<div class="kpi tip"><div class="kpi__head"><span class="kpi__label">${esc(label)}</span><span class="kpi__info" aria-hidden="true">ⓘ</span><span class="kpi__more" aria-hidden="true">⋮</span></div><div class="kpi__value">${esc(value)}</div>${tip ? `<span class="tip__text">${esc(tip)}</span>` : ''}</div>`)
+      .map(([label, value, tip]) => `<div class="kpi tip"><div class="kpi__head"><span class="kpi__label">${esc(label)}</span><span class="kpi__info" aria-hidden="true">ⓘ</span><span class="kpi__more" aria-hidden="true">${ACT_ICONS['more-v']}</span></div><div class="kpi__value">${esc(value)}</div>${tip ? `<span class="tip__text">${esc(tip)}</span>` : ''}</div>`)
       .join('');
     layoutKpis();
   }
@@ -1634,7 +1634,7 @@ export function mountList(cfg) {
             ${b.weighted ? `<span class="kcol__sum kcol__sum--weighted" title="Cantidad neta (ponderada): importe de la etapa × probabilidad de cierre">${esc(b.weighted(rows))}</span>` : ''}
             <span class="kcol__tools">
               <div class="menu">
-                <button class="kcol__tool" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Opciones de la etapa">⋮</button>
+                <button class="kcol__tool" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Opciones de la etapa">${ACT_ICONS['more-v']}</button>
                 <div class="menu__panel menu__panel--right">
                   <button class="menu__item" type="button" data-kcol-move="-1" data-group="${esc(value)}" ${gi === 0 ? 'disabled' : ''}>← Mover etapa a la izquierda</button>
                   <button class="menu__item" type="button" data-kcol-move="1" data-group="${esc(value)}" ${gi === groups.length - 1 ? 'disabled' : ''}>→ Mover etapa a la derecha</button>
@@ -1642,7 +1642,7 @@ export function mountList(cfg) {
                   <button class="menu__item" type="button" data-kcol-collapse-others="${esc(value)}">Contraer las demás etapas</button>
                   <button class="menu__item" type="button" data-kcol-expand-all ${anyCollapsed ? '' : 'disabled'}>Expandir todas las etapas</button>
                   <button class="menu__item" type="button" data-kcol-reset ${state.boardOrder ? '' : 'disabled'}>Restablecer orden de etapas</button>
-                  <a class="menu__item" href="../settings/#obj-${cfg.type}">Editar etapas ↗</a>
+                  <a class="menu__item" href="../settings/#obj-${cfg.type}">Editar etapas <span class="ext ico ico--ext" aria-hidden="true"></span></a>
                 </div>
               </div>
               <span class="tip"><button class="kcol__tool" type="button" data-kcol-collapse="${esc(value)}" aria-label="Contraer etapa">‹</button><span class="tip__text">Contraer etapa</span></span>
@@ -1843,7 +1843,7 @@ export function mountList(cfg) {
       drag.kind = 'move';
       document.body.classList.add('is-col-dragging');
       ghost.hidden = false;
-      ghost.textContent = `${(col(drag.key) || { label: drag.key }).label} ⇅`;
+      ghost.innerHTML = `${esc((col(drag.key) || { label: drag.key }).label)} <span class="ico-13" aria-hidden="true">${ACT_ICONS['sort-none']}</span>`;
       drag.th.classList.add('is-dragging');
     }
     if (drag.kind === 'move') {
@@ -2431,7 +2431,7 @@ export function mountList(cfg) {
               ${lines.map((k) => { const v = kindValue(kind, k, x, cfg.type); return `<div class="assoc-card__row"><span class="muted">${esc(kindLabel(kind, k))}:</span> <a href="${href(x)}">${esc(v)}</a> <button class="copy" type="button" data-copy="${esc(v)}" aria-label="Copiar">${ACT_ICONS.copy}</button></div>`; }).join('')}
               ${assocLabelHtml(kind, x, s, cfg.singular)}
             </div>`).join('');
-            return `<section class="pvcard"><h3 class="pvcard__title">${label} <span class="muted">(${related.length})</span></h3>${related.length ? `${cards}<a class="link-btn assoc-more" href="../${kind}/?assoc=${cfg.type}:${r.id}">Ver todos los elementos asociados del tipo ${esc(s.title)} ↗</a>` : '<p class="muted">Sin registros asociados.</p>'}</section>`;
+            return `<section class="pvcard"><h3 class="pvcard__title">${label} <span class="muted">(${related.length})</span></h3>${related.length ? `${cards}<a class="link-btn assoc-more" href="../${kind}/?assoc=${cfg.type}:${r.id}">Ver todos los elementos asociados del tipo ${esc(s.title)} <span class="ext ico ico--ext" aria-hidden="true"></span></a>` : '<p class="muted">Sin registros asociados.</p>'}</section>`;
           }
           if (c === 'upcoming' || c === 'tasks') {
             const pending = (ALL.tasks?.() || []).filter(t => t.status !== 'done' && taskLinksTo(t, cfg.type, r.id)).map(t => ({ name: t.name, when: t.due }));
@@ -2444,7 +2444,7 @@ export function mountList(cfg) {
             // La misma línea de tiempo .tl que la ficha (src/timeline.js); cada título abre esa entrada en la pestaña Actividades.
             return `<section class="pvcard"><h3 class="pvcard__title">Actividades recientes</h3>${recent.length ? `<ul class="tl">${tlHtml(recent, (a) => tlItemHtml(a, { titleHtml: `<a href="../${cfg.type}/record/?id=${r.id}#activity=${encodeURIComponent(tlKey(a))}">${esc(tlTitle(a))}</a>` }))}</ul>` : '<p class="muted">Sin actividades recientes.</p>'}</section>`;
           }
-          if (c === 'summary') return `<section class="pvcard"><h3 class="pvcard__title">Resumen de registros <span class="ai-badge">✦ AI</span></h3><p class="muted">${esc(r.name)} · propietario ${ownerHtml(r.owner)} · última actividad ${esc(relativeTime(r.lastActivity || r.created))}.</p></section>`;
+          if (c === 'summary') return `<section class="pvcard"><h3 class="pvcard__title">Resumen de registros <span class="ai-badge"><span class="ico-13" aria-hidden="true">${ACT_ICONS.assistant}</span>AI</span></h3><p class="muted">${esc(r.name)} · propietario ${ownerHtml(r.owner)} · última actividad ${esc(relativeTime(r.lastActivity || r.created))}.</p></section>`;
           if (c === 'attachments') { const files = attachmentsFor(cfg.type, r.id); const n = files.length; return `<section class="pvcard"><h3 class="pvcard__title">Archivos adjuntos <span class="muted">(${n})</span></h3>${n ? `<ul class="pvcard__list">${files.slice(0, 3).map((f) => `<li>📎 ${esc(f.name)}</li>`).join('')}${n > 3 ? `<li class="muted">y ${n - 3} más</li>` : ''}</ul>` : '<p class="muted">Sin archivos adjuntos.</p>'}</section>`; }
           if (c.startsWith('pcard-') && pvLayout.cards && pvLayout.cards[c]) {
             // Custom property card created in the preview editor.
@@ -2620,7 +2620,7 @@ export function mountList(cfg) {
       if (window.confirm(`¿Eliminar "${r.name}"?`)) {
         deleteRecords(cfg.type, [r.id]);
         closePreview();
-        toast('Registro eliminado. Puedes restaurarlo desde ⋮ › Restaurar registros eliminados.');
+        toast('Registro eliminado. Puedes restaurarlo desde «Más opciones» › Restaurar registros eliminados.');
       }
     } else if (a === 'export') {
       download(`${cfg.singular}-${r.id}.csv`, toCsv([r], visibleColumns(), cfg.type));
@@ -3402,12 +3402,12 @@ export function mountList(cfg) {
       const n = state.selected.size;
       bulkDialog({
         title: `Eliminar ${bulkN(n)}`,
-        body: `<p>Se eliminará${n === 1 ? '' : 'n'} <strong>${n}</strong> ${n === 1 ? bulkNoun.singular : bulkNoun.plural} ${bulkWord(n, 'seleccionad')}. Podrás restaurar los registros desde ⋮ › Restaurar registros eliminados.</p>`,
+        body: `<p>Se eliminará${n === 1 ? '' : 'n'} <strong>${n}</strong> ${n === 1 ? bulkNoun.singular : bulkNoun.plural} ${bulkWord(n, 'seleccionad')}. Podrás restaurar los registros desde «Más opciones» › Restaurar registros eliminados.</p>`,
         okLabel: `Eliminar ${bulkN(n)}`,
         danger: true,
         onOk: () => {
           deleteRecords(cfg.type, [...state.selected]);
-          toast(`${bulkN(n)} ${bulkWord(n, 'eliminad')}. Puedes restaurar los registros desde ⋮ › Restaurar registros eliminados.`);
+          toast(`${bulkN(n)} ${bulkWord(n, 'eliminad')}. Puedes restaurar los registros desde «Más opciones» › Restaurar registros eliminados.`);
           state.selected.clear();
           render();
         },

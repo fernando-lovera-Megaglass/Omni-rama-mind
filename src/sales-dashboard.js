@@ -350,7 +350,7 @@ function feedHtml(rows) {
 function tasksHtml(rows, view) {
   const pages = Math.max(1, Math.ceil(rows.length / view.size));
   const page = Math.min(view.page, pages);
-  const head = (key, label) => { const on = view.sort.key === key; return `<th aria-sort="${on ? (view.sort.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button class="link-btn" type="button" data-viz-sort="${key}">${label} ${on ? (view.sort.dir > 0 ? '↑' : '↓') : '↕'}</button></th>`; };
+  const head = (key, label) => { const on = view.sort.key === key; return `<th aria-sort="${on ? (view.sort.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button class="link-btn" type="button" data-viz-sort="${key}">${label} <span class="ico-13" aria-hidden="true">${on ? (view.sort.dir > 0 ? ACT_ICONS['sort-asc'] : ACT_ICONS['sort-desc']) : ACT_ICONS['sort-none']}</span></button></th>`; };
   return `<div class="table-wrap table-wrap--tasks"><table class="mini-table"><thead><tr>${head('type', 'Tipo')}${head('due', 'Fecha de actividad')}<th>Detalles</th>${head('owner', 'Asignada a')}</tr></thead><tbody>${rows.slice((page - 1) * view.size, page * view.size).map((t) => `<tr><td>${esc(t.type || 'Tarea')}</td><td>${t.due ? esc(formatDateTime(t.due)) : '—'}</td><td><a class="viz-task" href="../tasks/record/?id=${Number(t.id)}" title="${esc(t.name)}">${esc(t.name)}</a></td><td>${esc(ownerOf(t))}</td></tr>`).join('')}</tbody></table></div>
   ${pagination({ page, pages, size: view.size, sizes: [5, 10, 25] })}`;
 }

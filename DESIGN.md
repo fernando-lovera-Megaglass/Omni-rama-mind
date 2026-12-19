@@ -306,7 +306,16 @@ Los tamaños viejos (19, 18, 15, 14, 11px) migran al más cercano (homogeneizaci
   highlight, home, library, lines, marketing, marketplace, mic, mic-off, moon, pad,
   phone, pin, plus, rec, reports, rocket, sales, search, service, sun, vmail,
   workspaces.
-- **Línea (73):** user, **user-add** (nuevo, aprobado 25-nov-2026), users, thumbsUp,
+- **Línea (78):** user, **user-add** (nuevo, aprobado 25-nov-2026), users, thumbsUp,
+  **sort-asc**, **sort-desc**, **sort-none** (nuevos, pedido del usuario 19-dic-2026, user-glifos-a-iconos: flecha
+  arriba, flecha abajo y doble flecha, el orden de columna en las cabeceras de las listas y tablas —13px en línea,
+  centrados con la etiqueta— y en el «Ordenar por» de la barra de filtros, en vez de los glifos «↑ ↓ ⇅ ↕»; también
+  «Subir / Bajar» de las listas ordenables de Configuración y marketing),
+  **more-v** (nuevo, 19-dic-2026: tres puntos en vertical, el menú de columna, el de etapa del tablero, el de métrica
+  y las acciones de actividad de la cronología, 16px, en vez de «⋮»; el «⋯» de los menús de acciones usa el `more`
+  horizontal que ya existía),
+  **assistant** (nuevo, 19-dic-2026: destello sobrio de cuatro puntas con una chispa menor, el asistente de la barra
+  superior, los resúmenes y «Generar con IA», 16px en `.ai-spark` y 13px en línea en botones y menús, en vez de «✦»),
   **undo**, **redo** (nuevos, aprobados por el usuario 30-nov-2026: flecha curva hacia atrás /
   hacia delante, 1.8px; deshacer / rehacer del editor de diseño del registro),
   **refresh**, **export** (nuevos, aprobados por el usuario 30-nov-2026: flecha circular y
@@ -430,10 +439,16 @@ definición oficial y la meta de la migración por módulos:
   «Iniciar N tareas») y las tarjetas del panel no tenían ninguno de esos cuatro caracteres; sus «⋮ ‹ + ↗» y los «‹ ›»
   de la barra de cola son los pendientes comunes. Con Tareas quedan homogeneizados los cinco módulos; solo Contactos
   conserva ⧉ ↻ ⚙ en su ficha (pendiente de su propia tarea).
-- **Pendiente en todos los módulos** (caracteres que siguen usándose como icono, por una tarea aparte): «⋯» (más
-  opciones), «↑ ↓ ⇅» (ordenar), «+» (añadir filtro / columna / crear tareas),
-  «↗» (enlace externo), «⋮» (menú de columna y acciones de actividad), «✦» (asistente). «Mostrar u ocultar
-  filtros» ya no usa «︿ / ﹀»: lleva los chevrons `chevron-up` / `chevron-down` del catálogo (14-dic-2026).
+- **Glifos migrados en todos los módulos** (pedido del usuario 19-dic-2026, user-glifos-a-iconos; cierra la lista de
+  pendientes): «⋯» → `more` (16px en `.icon-btn`), «↑ ↓ ⇅ ↕» → `sort-asc` / `sort-desc` / `sort-none` (13px en línea
+  en cabeceras, «Ordenar por», «Subir / Bajar»), «+» → `.ico--plus` (añadir filtro, añadir columna, añadir vista,
+  «Crear tareas» de la barra masiva), «↗» → `.ico--ext` (13px en línea tras el texto del enlace, también en el menú
+  lateral de Configuración `.snav__ext` y en los menús), «⋮» → `more-v` (menú de columna, de etapa, de métrica y
+  acciones de actividad), «✦» → `assistant` (`.ai-spark` 16px; 13px en línea en botones y menús); los «↗ ↙» de
+  salida / entrada del marcador usan `outbound` / `inbound`. Envoltorios de tamaño en `app.css`: `.ico-13` (+
+  `.ico-13--lead` cuando va delante de un texto), `.th__sorticon`, `.ai-spark`. Quedan como texto, porque no son
+  iconos: las asas de arrastre «⋮⋮» y los enlaces de texto «+ Agregar…» (`.link-btn`). «Mostrar u ocultar filtros»
+  ya no usa «︿ / ﹀»: lleva los chevrons `chevron-up` / `chevron-down` del catálogo (14-dic-2026).
 
 **Gráficas del panel «Ventas Extranjero»** (17-dic-2026, pedido del usuario): clases `.viz-*` (barras, línea
 acumulada, leyenda, ayuda al pasar el cursor, «Ver datos») y `.dashf*` (barra y panel de filtros), solo con los tokens

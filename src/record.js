@@ -255,9 +255,9 @@ mount.innerHTML = `
               <button class="menu__item" type="button" data-act="assoc-history">Ver historial de asociaciones</button>
               <button class="menu__item" type="button" data-act="review-assoc">Revisar asociaciones</button>
               <div class="menu__sep"></div>
-              <button class="menu__item" type="button" data-act="summarize"><span class="ai-spark">✦</span> Resumir</button>
+              <button class="menu__item" type="button" data-act="summarize"><span class="ai-spark">${ACT_ICONS.assistant}</span> Resumir</button>
               <div class="menu__sep"></div>
-              <button class="menu__item" type="button" data-act="google">Buscar en Google <span class="ext">↗</span></button>
+              <button class="menu__item" type="button" data-act="google">Buscar en Google <span class="ext ico ico--ext" aria-hidden="true"></span></button>
               ${type === 'contacts' ? '<button class="menu__item" type="button" data-act="unsubscribe">Gestionar suscripción de marketing</button>' : ''}
               <div class="menu__sep"></div>
               <button class="menu__item" type="button" data-act="restore-activity">Restaurar actividades eliminadas</button>
@@ -734,7 +734,7 @@ function renderHeader() {
   const copyBtn = (v) => `<button class="copy" type="button" data-copy="${esc(v)}" aria-label="Copiar ${esc(v)}" title="Copiar">${GLYPH.copy}</button>`;
   // The e-mail / domain is one indivisible token: never broken mid-word; if it doesn't fit it ends in an ellipsis and
   // the full value stays in the title and in the copy button (Paquete B, hallazgo 4).
-  $('rec-mail').innerHTML = mail ? `<a href="${mail.includes('@') ? `mailto:${esc(mail)}` : `https://${esc(mail.replace(/^https?:\/\//, ''))}`}" ${mail.includes('@') ? '' : 'target="_blank" rel="noopener"'} title="${esc(mail)}">${esc(mail)}</a> ${copyBtn(mail)} <span class="ext">↗</span>` : '';
+  $('rec-mail').innerHTML = mail ? `<a href="${mail.includes('@') ? `mailto:${esc(mail)}` : `https://${esc(mail.replace(/^https?:\/\//, ''))}`}" ${mail.includes('@') ? '' : 'target="_blank" rel="noopener"'} title="${esc(mail)}">${esc(mail)}</a> ${copyBtn(mail)} <span class="ext ico ico--ext" aria-hidden="true"></span>` : '';
   // Phone with its own copy button (the original's company header shows domain and phone side by side).
   const phone = displayPhone(rec.phone || rec.mobilephone || '');
   if ($('rec-phone')) $('rec-phone').innerHTML = phone ? `<a href="${esc(phoneHref(phone))}" title="${esc(phone)}">${esc(phone)}</a> ${copyBtn(phone)}` : '';
@@ -800,7 +800,7 @@ function renderAi() {
     <div class="ai-box__meta">Generado ${s.when} <button class="icon-btn icon-btn--xs" type="button" data-act="summarize" aria-label="Regenerar">${GLYPH.refresh}</button></div>
     ${s.lines.map((l) => `<p>${esc(l)}</p>`).join('')}
     <div class="ai-box__foot"><span class="src">${ACT_ICONS.link} Propiedades y cronología del registro</span><button type="button" data-act="fb-up" aria-label="Útil">${ACT_ICONS.thumbsUp}</button><button type="button" data-act="fb-down" aria-label="No útil">${ACT_ICONS.thumbsDown}</button><button type="button" data-act="copy-summary" aria-label="Copiar">${ACT_ICONS.copy}</button></div>
-    <button class="btn btn--pill btn--sm" type="button" data-act="ask">✦ Hacer una pregunta</button>`;
+    <button class="btn btn--pill btn--sm" type="button" data-act="ask"><span class="ico-13 ico-13--lead" aria-hidden="true">${ACT_ICONS.assistant}</span>Hacer una pregunta</button>`;
   if ($('ai-summary')) $('ai-summary').innerHTML = html;
   if ($('ai-right')) $('ai-right').innerHTML = html;
 }
@@ -914,8 +914,8 @@ function assocCard(title, rows, kind) {
           <span class="acard-tools__right">
             <div class="menu"><button class="pill pill--xs${ui.filter !== 'all' ? ' is-set' : ''}" type="button" aria-haspopup="true">⚟ Filtros</button>
               <div class="menu__panel menu__panel--right">${[['all', 'Todos'], ['primary', 'Solo principal'], ['unlabeled', 'Sin etiqueta']].map(([v, l]) => `<button class="menu__item${ui.filter === v ? ' is-current' : ''}" type="button" data-acard="filter" data-kind="${kind}" data-value="${v}">${l}</button>`).join('')}</div></div>
-            <div class="menu"><button class="pill pill--xs" type="button" aria-haspopup="true">${sortDir > 0 ? '↑' : '↓'} Ordenar</button>
-              <div class="menu__panel menu__panel--right">${sortable.map((k) => `<button class="menu__item${sortKey === k ? ' is-current' : ''}" type="button" data-acard="sort" data-kind="${kind}" data-value="${k}">${esc(kindLabel(kind, k))}${sortKey === k ? (sortDir > 0 ? ' ↑' : ' ↓') : ''}</button>`).join('')}</div></div>
+            <div class="menu"><button class="pill pill--xs" type="button" aria-haspopup="true"><span class="ico-13" aria-hidden="true">${sortDir > 0 ? ACT_ICONS['sort-asc'] : ACT_ICONS['sort-desc']}</span>Ordenar</button>
+              <div class="menu__panel menu__panel--right">${sortable.map((k) => `<button class="menu__item${sortKey === k ? ' is-current' : ''}" type="button" data-acard="sort" data-kind="${kind}" data-value="${k}">${esc(kindLabel(kind, k))}${sortKey === k ? ` <span class="ico-13" aria-hidden="true">${sortDir > 0 ? ACT_ICONS['sort-asc'] : ACT_ICONS['sort-desc']}</span>` : ''}</button>`).join('')}</div></div>
           </span>
         </div>
         ${ui.showSearch ? `<div class="search search--sm acard-search"><span class="ico ico--search" aria-hidden="true"></span><input type="search" data-acard="q" data-kind="${kind}" value="${esc(ui.q)}" placeholder="Buscar ${esc(s.title.toLowerCase())}" aria-label="Buscar" /></div>` : ''}` : ''}
@@ -932,7 +932,7 @@ function assocCard(title, rows, kind) {
             ${assocLabelHtml(kind, r, s, cfg.singular)}
           </div>`,
             )
-            .join('') + `<a class="link-btn assoc-more" href="${root}${kind}/?assoc=${type}:${rec.id}">Ver todos los elementos asociados del tipo ${esc(s.title)} ↗</a>`
+            .join('') + `<a class="link-btn assoc-more" href="${root}${kind}/?assoc=${type}:${rec.id}">Ver todos los elementos asociados del tipo ${esc(s.title)} <span class="ext ico ico--ext" aria-hidden="true"></span></a>`
         : rows.length
           ? '<p class="muted">Ningún registro coincide con la búsqueda o el filtro.</p>'
           : `<div class="assoc-empty"><span class="assoc-empty__art" aria-hidden="true"></span><p class="muted">${esc(emptyText(kind))}</p></div>`}
@@ -979,7 +979,7 @@ function renderAcardEditor() {
           <label class="cd-label" for="cd-name">Título de la tarjeta <span class="req">*</span> <span class="info" title="Es el nombre que verán los usuarios en la ficha.">ⓘ</span></label>
           <div class="cd-row">
             <input class="cd-input" id="cd-name" type="text" value="${esc(cd.title)}" maxlength="40" />
-            <div class="menu"><button class="icon-btn icon-btn--round" type="button" aria-haspopup="true" aria-label="Más opciones">⋯</button>
+            <div class="menu"><button class="icon-btn icon-btn--round" type="button" aria-haspopup="true" aria-label="Más opciones">${ACT_ICONS.more}</button>
               <div class="menu__panel menu__panel--right"><button class="menu__item" type="button" data-cd="reset">Restablecer valores predeterminados</button></div></div>
           </div>
           <p class="muted cd-internal">Nombre int… <span class="info" title="Nombre interno: solo se usa en la configuración, no lo ven los usuarios.">ⓘ</span>: ${cd.editInternal
@@ -1028,8 +1028,8 @@ function renderAcardEditor() {
             <span class="cd-sort">
               <div class="menu"><button class="link-btn link-btn--dark" type="button" aria-haspopup="true">${esc((sortOptions.find((o) => o[0] === cd.sortKey) || sortOptions[0])[1])} <span class="caret"></span></button>
                 <div class="menu__panel menu__panel--right menu__panel--up">${sortOptions.map(([k, l]) => `<button class="menu__item${cd.sortKey === k ? ' is-current' : ''}" type="button" data-cdsort="${k}">${esc(l)}</button>`).join('')}</div></div>
-              <button class="cd-dir${cd.sortDir < 0 ? ' is-active' : ''}" type="button" data-cddir="-1" aria-label="Descendente">↓</button>
-              <button class="cd-dir${cd.sortDir > 0 ? ' is-active' : ''}" type="button" data-cddir="1" aria-label="Ascendente">↑</button>
+              <button class="cd-dir${cd.sortDir < 0 ? ' is-active' : ''}" type="button" data-cddir="-1" aria-label="Descendente">${ACT_ICONS['sort-desc']}</button>
+              <button class="cd-dir${cd.sortDir > 0 ? ' is-active' : ''}" type="button" data-cddir="1" aria-label="Ascendente">${ACT_ICONS['sort-asc']}</button>
             </span>
           </div>
         </div>
@@ -1837,7 +1837,7 @@ function renderTimeline() {
   const item = (ev) => tlItemHtml(ev, {
     cls: `${ev === pinned ? ' tl__item--pinned' : ''}${openEvents.has(evKey(ev)) ? ' is-open' : ''}`,
     attrs: `data-ev="${esc(evKey(ev))}"`,
-    beforeHtml: `<details class="tl__actions"><summary aria-label="Acciones de actividad">⋮</summary><div class="tl__actions-panel">${actionsOf(ev).map(([action, label]) => `<button type="button" class="btn btn--ghost" data-activity-action="${action}" data-activity-key="${esc(evKey(ev))}">${label}</button>`).join('')}</div></details>`,
+    beforeHtml: `<details class="tl__actions"><summary aria-label="Acciones de actividad">${ACT_ICONS['more-v']}</summary><div class="tl__actions-panel">${actionsOf(ev).map(([action, label]) => `<button type="button" class="btn btn--ghost" data-activity-action="${action}" data-activity-key="${esc(evKey(ev))}">${label}</button>`).join('')}</div></details>`,
     titleHtml: `<button class="tl__head" type="button" aria-expanded="${openEvents.has(evKey(ev))}"><span>${ev === pinned ? '📌 Fijada · ' : ''}${esc(titleOf(ev))}</span><span class="tl__chev" aria-hidden="true">⌄</span></button>`,
     extraHtml: `
         ${activityOriginHtml(ev)}<div class="tl__text">${esc(ev.text)}</div>

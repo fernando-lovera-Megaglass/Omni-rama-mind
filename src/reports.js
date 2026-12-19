@@ -190,7 +190,7 @@ function card(title, body, wide = false, note = '', tools = '') {
         <h2 class="card__title">${title}${note ? ` <span class="card__note muted">${note}</span>` : ''}</h2>
         ${tools ? `<div class="card__tools">${tools}</div>` : ''}
         <div class="menu">
-          <button class="icon-btn" type="button" aria-label="Opciones del informe" aria-haspopup="true">⋯</button>
+          <button class="icon-btn" type="button" aria-label="Opciones del informe" aria-haspopup="true">${ACT_ICONS.more}</button>
           <div class="menu__panel menu__panel--right">
             <button class="menu__item" type="button" data-action="fullscreen">Ver a pantalla completa</button>
             <button class="menu__item" type="button" data-action="remove">Quitar del panel</button>

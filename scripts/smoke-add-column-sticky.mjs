@@ -45,7 +45,7 @@ const th = addTh();
 if (!th) fail('th.table__add missing');
 if (th !== th.parentElement.lastElementChild) fail('the «+» cell must be the last header cell');
 const btn = th.querySelector('.table__add-btn[data-action="columns"]');
-if (!btn || btn.textContent.trim() !== '+' || btn.getAttribute('aria-label') !== 'Añadir columna') fail('add-column button missing');
+if (!btn || !btn.querySelector('.ico.ico--plus') || btn.textContent.trim() !== '' || btn.getAttribute('aria-label') !== 'Añadir columna') fail('add-column button missing'); // el «+» es el icono .ico--plus del catálogo (19-dic-2026)
 log('header «+» found | aria-label:', btn.getAttribute('aria-label'));
 
 // 2) computed style: pinned to the right edge with a solid header background

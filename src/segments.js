@@ -2,6 +2,7 @@
 // Carpetas, filter chips, search, Acciones, the table and the pager). Creating or opening a segment goes to the
 // segment editor (segments/editor/); cloning, folders, conversion to static and deletion happen here.
 import { boot } from './page.js';
+import { ACT_ICONS } from './action-icons.js';
 import { wireMenus, closeMenus, toast } from './shell.js';
 import { formatDate, tzAbbr, segmentAccessible } from './data.js';
 import { segments, folders, saveFolders, updateSegment, removeSegments, segmentSize, cloneSegment, convertToStatic, matchesSearch, objectLabel, SEGMENT_OBJECTS, TYPE_LABELS, ensureEventData } from './segments-data.js';
@@ -39,7 +40,7 @@ const chip = (key, label, current, options) => `
     <div class="menu__panel">${options.map(([v, l]) => `<button class="menu__item${current === v ? ' is-current' : ''}" type="button" data-filter="${key}" data-value="${esc(v)}">${esc(l)}</button>`).join('')}</div>
   </div>`;
 const info = (tip) => `<span class="seg__info" title="${esc(tip)}" aria-label="${esc(tip)}">ⓘ</span>`;
-const sortTh = (key, label, tip) => `<th><button class="th-sort${state.sort.key === key ? ' is-sorted' : ''}" type="button" data-sort="${key}">${label}${tip ? ` ${info(tip)}` : ''}</button></th>`;
+const sortTh = (key, label, tip) => `<th><button class="th-sort${state.sort.key === key ? ' is-sorted' : ''}" type="button" data-sort="${key}">${label}${state.sort.key === key ? ` <span class="ico-13" aria-hidden="true">${state.sort.dir > 0 ? ACT_ICONS['sort-asc'] : ACT_ICONS['sort-desc']}</span>` : ''}${tip ? ` ${info(tip)}` : ''}</button></th>`;
 
 function render() {
   const all = visibleSegments();

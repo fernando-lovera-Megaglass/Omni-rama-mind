@@ -168,7 +168,7 @@ function manageBody(people) {
             ${state.sel.size ? '' : '<p class="muted mk-pickernote">Marca uno o más correos.</p>'}
           </div></div></span>
       </div>
-      <div class="table-wrap"><table class="table mk-table"><thead><tr><th class="table__check"><input type="checkbox" id="mk-pickall" aria-label="Seleccionar todos los de esta página" ${allPicked ? 'checked' : ''} /></th>${COLS.map(([k, l]) => `<th><button class="psort${state.sort.key === k ? ' is-active' : ''}" type="button" data-sort="${k}">${l} <span aria-hidden="true">${state.sort.key === k ? (state.sort.dir > 0 ? '↑' : '↓') : '⇅'}</span></button></th>`).join('')}<th></th></tr></thead>
+      <div class="table-wrap"><table class="table mk-table"><thead><tr><th class="table__check"><input type="checkbox" id="mk-pickall" aria-label="Seleccionar todos los de esta página" ${allPicked ? 'checked' : ''} /></th>${COLS.map(([k, l]) => `<th><button class="psort${state.sort.key === k ? ' is-active' : ''}" type="button" data-sort="${k}">${l} <span class="ico-13" aria-hidden="true">${state.sort.key === k ? (state.sort.dir > 0 ? ACT_ICONS['sort-asc'] : ACT_ICONS['sort-desc']) : ACT_ICONS['sort-none']}</span></button></th>`).join('')}<th></th></tr></thead>
         <tbody id="mk-rows">${shown.length ? shown.map((e) => `<tr data-id="${esc(e.id)}"${state.sel.has(e.id) ? ' class="is-selected"' : ''}>
           <td class="table__check"><input type="checkbox" data-pick="${esc(e.id)}" aria-label="Seleccionar ${esc(e.nombre)}" ${state.sel.has(e.id) ? 'checked' : ''} /></td>
           <td>${dot(e)}<a href="#" data-mk="open" class="mk-name">${esc(e.nombre)}</a><div class="muted mk-sub">${ESTADOS[e.estado]} · ${TIPOS[e.tipo] || e.tipo}${e.carpeta ? ` · ${esc(e.carpeta)}` : ''}${e.asunto ? ` · ${esc(e.asunto)}` : ''}</div></td>
@@ -592,7 +592,7 @@ function renderEditor() {
             ${e.plantilla !== 'plain' ? `<div class="mk-canvas__brand" style="background:${BRAND.primary}">MEGAGLASS</div>` : ''}
             ${zone(0)}
             ${(e.contenido || []).map((m, i) => `<div class="mk-module${state.editing === m.id ? ' is-editing' : ''}" data-mid="${esc(m.id)}" draggable="true">
-              <div class="mk-module__tools"><span class="mk-module__type">${MODULE_DEFS[m.type] ? MODULE_DEFS[m.type].label : m.type}</span><span><button type="button" data-mv="-1" aria-label="Subir" ${i === 0 ? 'disabled' : ''}>↑</button><button type="button" data-mv="1" aria-label="Bajar" ${i === e.contenido.length - 1 ? 'disabled' : ''}>↓</button><button type="button" data-del aria-label="Quitar módulo">×</button></span></div>
+              <div class="mk-module__tools"><span class="mk-module__type">${MODULE_DEFS[m.type] ? MODULE_DEFS[m.type].label : m.type}</span><span><button type="button" data-mv="-1" aria-label="Subir" ${i === 0 ? 'disabled' : ''}>${ACT_ICONS['sort-asc']}</button><button type="button" data-mv="1" aria-label="Bajar" ${i === e.contenido.length - 1 ? 'disabled' : ''}>${ACT_ICONS['sort-desc']}</button><button type="button" data-del aria-label="Quitar módulo">×</button></span></div>
               <div class="mk-module__view">${moduleHtml(m)}</div>
               ${state.editing === m.id ? moduleForm(m) : ''}
             </div>${zone(i + 1)}`).join('')}

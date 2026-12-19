@@ -1,4 +1,5 @@
 import { matchesSearch } from './search-match.js';
+import { ACT_ICONS } from './action-icons.js';
 // Shared side navigation and top bar for the app pages.
 // `root` is the relative path back to the site root ('../' or '../../').
 
@@ -202,7 +203,7 @@ export function mountShell({ root, active, sub }) {
       <span class="ico ico--search" aria-hidden="true"></span>
       <div class="menu__panel menu__panel--search" id="global-results"></div>
     </div>
-    <button class="topbar__assistant" type="button"><span class="ai-spark">✦</span> Asistente de Omni</button>
+    <button class="topbar__assistant" type="button"><span class="ai-spark">${ACT_ICONS.assistant}</span> Asistente de Omni</button>
     <div class="topbar__right">
       <button class="topbar__icon" type="button" aria-label="Mejorar" data-soon="Mejorar"><span class="ico ico--rocket"></span></button>
       <div class="menu">

@@ -5,6 +5,7 @@
 // campos y opciones, «Compartir» (enlace e iframe de la página pública /f/?id=…) y los envíos de cada formulario, que
 // crean o completan el contacto. Datos en src/forms-data.js. Hecho por: Orlando Genaro Flores.
 import { boot } from './page.js';
+import { ACT_ICONS } from './action-icons.js';
 import './filter-chip.js';
 import { toast, wireMenus, closeMenus } from './shell.js';
 import { pagination, bindPagination } from './pagination.js';
@@ -165,7 +166,7 @@ function manageBody() {
             ${n ? '' : '<p class="muted mk-pickernote">Marca uno o más formularios.</p>'}
           </div></div></span>
       </div>
-      <div class="table-wrap"><table class="table mk-table fm-table"><thead><tr><th class="table__check"><input type="checkbox" id="fm-pickall" aria-label="Seleccionar todos los de esta página" ${allPicked ? 'checked' : ''} /></th>${COLS.map(([k, l]) => `<th><button class="psort${state.sort.key === k ? ' is-active' : ''}" type="button" data-sort="${k}">${l} <span aria-hidden="true">${state.sort.key === k ? (state.sort.dir > 0 ? '↑' : '↓') : '⇅'}</span></button></th>`).join('')}<th></th></tr></thead>
+      <div class="table-wrap"><table class="table mk-table fm-table"><thead><tr><th class="table__check"><input type="checkbox" id="fm-pickall" aria-label="Seleccionar todos los de esta página" ${allPicked ? 'checked' : ''} /></th>${COLS.map(([k, l]) => `<th><button class="psort${state.sort.key === k ? ' is-active' : ''}" type="button" data-sort="${k}">${l} <span class="ico-13" aria-hidden="true">${state.sort.key === k ? (state.sort.dir > 0 ? ACT_ICONS['sort-asc'] : ACT_ICONS['sort-desc']) : ACT_ICONS['sort-none']}</span></button></th>`).join('')}<th></th></tr></thead>
         <tbody id="fm-rows">${shown.length ? shown.map((f) => `<tr data-id="${esc(f.id)}"${state.sel.has(f.id) ? ' class="is-selected"' : ''}>
           <td class="table__check"><input type="checkbox" data-pick="${esc(f.id)}" aria-label="Seleccionar ${esc(f.nombre)}" ${state.sel.has(f.id) ? 'checked' : ''} /></td>
           <td><a href="#" data-fm="edit" class="mk-name">${esc(f.nombre)}</a><div class="muted fm-sub"><span class="mk-dot mk-dot--${esc(f.estado)}" aria-hidden="true"></span>${ESTADOS[f.estado]} <span aria-hidden="true">|</span> ${TIPOS[f.tipo]}${f.carpeta ? ` <span aria-hidden="true">|</span> ${esc(f.carpeta)}` : ''}</div></td>
@@ -316,7 +317,7 @@ function renderEditor() {
           <div class="card fm-canvas">
             <h2 class="fm-canvas__title">${esc(f.nombre.replace(/^\[Prueba\]\s*/, ''))}</h2>
             ${f.campos.length ? f.campos.map((c, i) => `<div class="fm-field${state.editing === c.id ? ' is-editing' : ''}" data-cid="${esc(c.id)}">
-              <div class="fm-field__bar"><span class="muted">${esc(FIELD_TYPES[c.type])}</span><span class="fm-field__btns"><button class="icon-btn" type="button" data-move="-1" aria-label="Subir ${esc(c.label)}" ${i === 0 ? 'disabled' : ''}>↑</button><button class="icon-btn" type="button" data-move="1" aria-label="Bajar ${esc(c.label)}" ${i === f.campos.length - 1 ? 'disabled' : ''}>↓</button><button class="icon-btn" type="button" data-delfield aria-label="Quitar ${esc(c.label)}">×</button></span></div>
+              <div class="fm-field__bar"><span class="muted">${esc(FIELD_TYPES[c.type])}</span><span class="fm-field__btns"><button class="icon-btn" type="button" data-move="-1" aria-label="Subir ${esc(c.label)}" ${i === 0 ? 'disabled' : ''}>${ACT_ICONS['sort-asc']}</button><button class="icon-btn" type="button" data-move="1" aria-label="Bajar ${esc(c.label)}" ${i === f.campos.length - 1 ? 'disabled' : ''}>${ACT_ICONS['sort-desc']}</button><button class="icon-btn" type="button" data-delfield aria-label="Quitar ${esc(c.label)}">×</button></span></div>
               <div class="fm-field__view" data-editfield>${fieldHtml(c)}</div>
               ${state.editing === c.id ? fieldEditor(c) : ''}
             </div>`).join('') : '<p class="muted">Agrega campos desde el panel de la izquierda.</p>'}

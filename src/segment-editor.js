@@ -4,6 +4,7 @@
 // dialog (Activo/Estático, description, campaign, Acceso) that processes the segment. Static segments
 // keep a fixed membership edited by hand; "Usar segmento" lists the uses of §4.
 import { boot } from './page.js';
+import { ACT_ICONS } from './action-icons.js';
 import { wireMenus, closeMenus, toast } from './shell.js';
 import { ALL, formatDate, segmentAccessible, accessIdentity } from './data.js';
 import { createFilterEditor, suggestConditions, newCondition } from './filter-editor.js';
@@ -95,7 +96,7 @@ function render() {
       <aside class="sedit__filters">
         <div class="sedit__filters-head"><h2>Filtros</h2><span class="muted">${counts.total}/${LIMITS.conditions}${counts.associated ? ` · ${counts.associated}/${LIMITS.associated} asociados` : ''}</span></div>
         ${state.type === 'static' && state.id ? `<p class="muted">Este segmento es estático: los filtros solo se usaron para la foto inicial. Añade o quita registros a mano en la vista previa.</p>` : ''}
-        <details class="adv-help sedit__ai"><summary>✦ Generar filtros con IA</summary><p class="muted">Describe el segmento y se proponen filtros que puedes editar después.</p><div class="sedit__ai-row"><input type="text" id="sedit-ai" placeholder="Por ejemplo: contactos distribuidores en Monterrey con correo" /><button class="btn btn--ghost btn--sm" type="button" data-act="ai">Proponer</button></div></details>
+        <details class="adv-help sedit__ai"><summary><span class="ico-13 ico-13--lead" aria-hidden="true">${ACT_ICONS.assistant}</span>Generar filtros con IA</summary><p class="muted">Describe el segmento y se proponen filtros que puedes editar después.</p><div class="sedit__ai-row"><input type="text" id="sedit-ai" placeholder="Por ejemplo: contactos distribuidores en Monterrey con correo" /><button class="btn btn--ghost btn--sm" type="button" data-act="ai">Proponer</button></div></details>
         <p class="muted adv-summary" id="sedit-summary"></p>
         <div id="sedit-groups"></div>
         <button class="link-btn" type="button" id="sedit-add-group">+ Añadir grupo de filtros (O)</button>
@@ -161,7 +162,7 @@ function openSave() {
       <label class="radio${state.type === 'active' ? ' is-on' : ''}"><input type="radio" name="segtype" value="active" ${state.type === 'active' ? 'checked' : ''} ${state.id && existing && existing.type === 'static' ? 'disabled' : ''} /> <span><strong>Activo</strong><small>Se actualiza solo: los registros entran al cumplir los criterios y salen al dejar de cumplirlos. Para envíos recurrentes y propiedades que cambian.</small></span></label>
       <label class="radio${state.type === 'static' ? ' is-on' : ''}"><input type="radio" name="segtype" value="static" ${state.type === 'static' ? 'checked' : ''} /> <span><strong>Estático</strong><small>Foto fija de los ${num(preview)} registros que cumplen los criterios ahora; después se añaden o quitan a mano. Para envíos únicos, asistentes a un evento o borrado en bloque.</small></span></label>
     </fieldset>
-    <label class="field"><span>Descripción <button class="link-btn" type="button" data-act="describe">✦ Generar con IA</button></span><textarea id="sedit-desc" rows="3" placeholder="Para qué sirve este segmento">${esc(state.description)}</textarea></label>
+    <label class="field"><span>Descripción <button class="link-btn" type="button" data-act="describe"><span class="ico-13 ico-13--lead" aria-hidden="true">${ACT_ICONS.assistant}</span>Generar con IA</button></span><textarea id="sedit-desc" rows="3" placeholder="Para qué sirve este segmento">${esc(state.description)}</textarea></label>
     <label class="field"><span>Asociar a una campaña (opcional)</span><select id="sedit-campaign"><option value="">Sin campaña</option>${CAMPAIGNS.map((c) => `<option ${state.campaign === c ? 'selected' : ''}>${c}</option>`).join('')}</select></label>` : `
     <p class="muted">Quién puede ver y editar este segmento.</p>
     <label class="field"><span>Ver</span><select id="sedit-view"><option value="all" ${state.access.view === 'all' ? 'selected' : ''}>Todos los usuarios</option><option value="me" ${state.access.view === 'me' ? 'selected' : ''}>Solo yo</option><option value="teams" ${state.access.view === 'teams' ? 'selected' : ''}>Equipos concretos</option></select></label>

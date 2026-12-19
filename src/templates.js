@@ -95,7 +95,7 @@ function renderTable() {
   const rows = list.slice((state.page - 1) * state.pageSize, state.page * state.pageSize);
   $('tpl-count').textContent = plural(all.length, 'creado', 'creados');
   renderFolders();
-  const th = ([k, label]) => `<th aria-sort="${state.sort.key === k ? (state.sort.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" data-sort="${k}">${label} <span aria-hidden="true">${state.sort.key === k ? (state.sort.dir > 0 ? '↑' : '↓') : ''}</span></button></th>`;
+  const th = ([k, label]) => `<th aria-sort="${state.sort.key === k ? (state.sort.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" data-sort="${k}">${label} <span class="ico-13" aria-hidden="true">${state.sort.key === k ? (state.sort.dir > 0 ? ACT_ICONS['sort-asc'] : ACT_ICONS['sort-desc']) : ''}</span></button></th>`;
   const allChecked = rows.length > 0 && rows.every((t) => state.selected.has(t.id));
   $('tpl-table').innerHTML = `
     <table class="table tpls__table">
@@ -195,7 +195,7 @@ function openEditor(id, preset = {}) {
             <button type="button" data-te="link" title="Insertar enlace" aria-label="Insertar enlace">${ACT_ICONS.link}</button>
             <button type="button" data-te="image" title="Insertar imagen" aria-label="Insertar imagen">${ACT_ICONS.image}</button>
             ${insertMenu()}
-            <button class="tpe__ai" type="button" data-te="ai">✦ Generar con IA</button>
+            <button class="tpe__ai" type="button" data-te="ai"><span class="ico-13 ico-13--lead" aria-hidden="true">${ACT_ICONS.assistant}</span>Generar con IA</button>
           </div>
           <div class="tpe__body" id="tpe-body" contenteditable="true" data-placeholder="Escribe el cuerpo del correo…">${markersToChips(editor.body)}</div>
           <p class="tpe__sig muted">Se incluirá la firma predeterminada. <button class="link-btn" type="button" data-te="edit-sig">Editar</button></p>

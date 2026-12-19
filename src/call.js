@@ -1,4 +1,5 @@
 import { callOutcomes } from './activity-outcomes.js';
+import { ACT_ICONS } from './action-icons.js';
 // Real browser calls with the Twilio Voice SDK (@twilio/voice-sdk, loaded on demand so tests and
 // non-call pages never touch WebRTC). The panel: name/number, timer, mute, hang up; it also rings
 // on inbound PSTN calls to the Twilio number (twilio-voice rings the identity omni-<userId>).
@@ -496,7 +497,7 @@ export async function openDialer() {
           const title = c ? c.name : displayPhone(num);
           return `<button class="dialer__recent" type="button" data-callnum="${esc(num)}" data-callname="${esc(c ? c.name : '')}"${c ? ` data-contactid="${esc(c.id)}"` : ''}>
             <span class="dialer__avatar">${esc((c ? c.name : '?').trim().charAt(0).toUpperCase())}</span>
-            <span class="dialer__recent-main"><b>${esc(title)}</b><small>${isOut ? '↗' : '↙'} ${esc(displayPhone(num))}</small></span>
+            <span class="dialer__recent-main"><b>${esc(title)}</b><small><span class="ico-13" aria-hidden="true">${isOut ? ACT_ICONS.outbound : ACT_ICONS.inbound}</span> ${esc(displayPhone(num))}</small></span>
             <span class="dialer__recent-when">${esc(fmtAgo(r.started_at))}</span>
           </button>`;
         }).join('')

@@ -3775,6 +3775,13 @@
       "closedAt": "2026-12-19T13:38:11-06:00",
       "closedBy": "kimi",
       "closeNote": "Aprobado por el usuario el 19-dic tras dos ajustes de intensidad en vivo (1704072 + 432e37f + 59085d0). Regla documentada en DESIGN.md."
+    },
+    {
+      "id": "user-glifos-a-iconos",
+      "title": "Migrar los glifos de texto pendientes (↑ ↓ ⇅ ⋯ + ↗ ⋮ ✦) a iconos del catálogo",
+      "status": "review",
+      "requestedBy": "usuario 19-dic-2026",
+      "note": "DESIGN.md los lista como «Pendiente en todos los módulos»: «⋯» (más opciones), «↑ ↓ ⇅» (ordenar), «+» (añadir filtro/columna/crear tareas), «↗» (enlace externo fuera de fichas), «⋮» (menú de columna y acciones de actividad), «✦» (asistente). Dibujar en action-icons.js (línea 1.8px), agregar al catálogo del DESIGN.md y a iconos.html, y reemplazar en todos los módulos."
     }
   ]
 }

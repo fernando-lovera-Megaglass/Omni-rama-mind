@@ -87,4 +87,4 @@ export function applyCreateFields(type, form, extra, renderField) {
 }
 // «Editar este formulario ↗» (arriba de cada panel «Crear …»): abre en otra pestaña Configuración › Objetos con
 // el modal «Personaliza el formulario Crear …» de ese objeto.
-export const editFormLinkHtml = (type) => `<a class="link-btn slideover__edit" href="${document.body.dataset.root ?? '../'}settings/#obj-${type}:createform" target="_blank" rel="noopener">Editar este formulario ↗</a>`;
+export const editFormLinkHtml = (type) => `<a class="link-btn slideover__edit" href="${document.body.dataset.root ?? '../'}settings/#obj-${type}:createform" target="_blank" rel="noopener">Editar este formulario <span class="ext ico ico--ext" aria-hidden="true"></span></a>`;

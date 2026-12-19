@@ -76,6 +76,15 @@ export const ACT_ICONS = {
   'chevron-right': ico('<path d="M9 6l6 6-6 6"/>'),
   // Llave: identificador único de un objeto en el asistente de importación (Paquete A, 14-dic-2026; antes el emoji 🔑).
   key: ico('<circle cx="7.5" cy="15.5" r="4"/><path d="M10.5 12.5 20 3"/><path d="M16.5 6.5 19 9"/><path d="M13.5 9.5 16 12"/>'),
+  // Orden de columna (pedido del usuario 19-dic-2026, user-glifos-a-iconos): ascendente, descendente y sin orden,
+  // 13px en línea en las cabeceras; sustituyen los glifos «↑ ↓ ⇅» (y «↕»).
+  'sort-asc': ico('<path d="M12 19V5"/><path d="m6 11 6-6 6 6"/>'),
+  'sort-desc': ico('<path d="M12 5v14"/><path d="m6 13 6 6 6-6"/>'),
+  'sort-none': ico('<path d="M8 18V6"/><path d="m4.5 9.5 3.5-3.5 3.5 3.5"/><path d="M16 6v12"/><path d="m12.5 14.5 3.5 3.5 3.5-3.5"/>'),
+  // Más opciones en vertical (19-dic-2026): menú de columna, de etapa del tablero, de métrica y acciones de actividad; sustituye «⋮».
+  'more-v': ico('<circle cx="12" cy="5.5" r="1.15" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.15" fill="currentColor" stroke="none"/><circle cx="12" cy="18.5" r="1.15" fill="currentColor" stroke="none"/>'),
+  // Asistente (19-dic-2026): destello sobrio de cuatro puntas con una chispa menor; sustituye «✦» en el asistente, los resúmenes y «Generar con IA».
+  assistant: ico('<path d="M11 3.5c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7z"/><path d="M18.5 14.5c.3 1.9 1.1 2.7 3 3-1.9.3-2.7 1.1-3 3-.3-1.9-1.1-2.7-3-3 1.9-.3 2.7-1.1 3-3z"/>'),
   system: ico('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8"/>'),
 };
 

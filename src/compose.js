@@ -219,9 +219,9 @@ function render() {
       <div class="compose__editor">
         <div class="compose__text" id="cmp-text" contenteditable="true" data-placeholder="Escribe &quot;/&quot; para pedirle al asistente que redacte un correo para ${esc(ctx.to || 'este contacto')}">${ctx.body || ''}</div>
         <div class="compose__slash" id="cmp-slash" hidden>
-          <button class="menu__item" type="button" data-ai="followup">✦ Redactar un seguimiento</button>
-          <button class="menu__item" type="button" data-ai="intro">✦ Presentar Megaglass</button>
-          <button class="menu__item" type="button" data-ai="thanks">✦ Agradecer la reunión</button>
+          <button class="menu__item" type="button" data-ai="followup"><span class="ico-13 ico-13--lead" aria-hidden="true">${ACT_ICONS.assistant}</span>Redactar un seguimiento</button>
+          <button class="menu__item" type="button" data-ai="intro"><span class="ico-13 ico-13--lead" aria-hidden="true">${ACT_ICONS.assistant}</span>Presentar Megaglass</button>
+          <button class="menu__item" type="button" data-ai="thanks"><span class="ico-13 ico-13--lead" aria-hidden="true">${ACT_ICONS.assistant}</span>Agradecer la reunión</button>
         </div>
         ${signatureFor(sender[2], sig)}
         ${ctx.attachments.length ? `<div class="compose__files">${ctx.attachments.map((f, i) => `<span class="chip-to">${ACT_ICONS.attach} ${esc(f.name)} (${formatAttachmentSize(f.size)}) <button type="button" data-rmfile="${i}" aria-label="Quitar">×</button></span>`).join('')}</div>` : ''}
@@ -253,7 +253,7 @@ function render() {
         </div></div>
         <label class="compose__attach" title="Adjuntar archivo" aria-label="Adjuntar archivo">${ACT_ICONS.attach}<input type="file" id="cmp-file" multiple hidden /></label>
         <span class="compose__right">
-          <div class="menu"><button type="button" aria-haspopup="true"><span class="ai-spark">✦</span> <span class="caret"></span></button><div class="menu__panel menu__panel--right">
+          <div class="menu"><button type="button" aria-haspopup="true"><span class="ai-spark">${ACT_ICONS.assistant}</span> <span class="caret"></span></button><div class="menu__panel menu__panel--right">
             <button class="menu__item" type="button" data-ai="followup">Redactar seguimiento</button>
             <button class="menu__item" type="button" data-ai="improve">Mejorar redacción</button>
             <button class="menu__item" type="button" data-ai="shorten">Acortar</button>

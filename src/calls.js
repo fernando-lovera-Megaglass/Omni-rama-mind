@@ -116,7 +116,7 @@ function viewTabsHtml() {
         <button class="menu__item menu__item--danger" type="button" data-calls-view="delete" ${v.system ? 'disabled' : ''}>Eliminar</button>
       </div></div>` : ''}
     </div>`;
-  }).join('')}<button class="views__add views__add--icon" type="button" data-calls-view="add" aria-label="Añadir vista" title="Añadir vista">+</button></div></div>`;
+  }).join('')}<button class="views__add views__add--icon" type="button" data-calls-view="add" aria-label="Añadir vista" title="Añadir vista"><span class="ico ico--plus" aria-hidden="true"></span></button></div></div>`;
 }
 // The name dialog (create / duplicate / rename), outside the page root so re-rendering keeps it.
 let dialogMode = null;
@@ -334,16 +334,16 @@ function render() {
                 ${state.columns.map((key) => `<th class="th" aria-sort="${state.sort.key === key ? (state.sort.dir === 1 ? 'ascending' : 'descending') : 'none'}">
                   <div class="th__inner"><span class="th__label">${COLUMNS.find(([k]) => k === key)[1]}</span>
                     <div class="menu th__menu">
-                      <button class="th__more" type="button" aria-label="Opciones de columna: ${COLUMNS.find(([k]) => k === key)[1]}" aria-haspopup="true" aria-expanded="false">⋮</button>
+                      <button class="th__more" type="button" aria-label="Opciones de columna: ${COLUMNS.find(([k]) => k === key)[1]}" aria-haspopup="true" aria-expanded="false">${ACT_ICONS['more-v']}</button>
                       <div class="menu__panel thmenu" role="menu">
-                        <button class="menu__item" type="button" role="menuitem" data-sort="${key}" data-dir="1">↑ Orden ascendente</button>
-                        <button class="menu__item" type="button" role="menuitem" data-sort="${key}" data-dir="-1">↓ Orden descendente</button>
+                        <button class="menu__item" type="button" role="menuitem" data-sort="${key}" data-dir="1"><span class="ico ico--arrow-up"></span>Orden ascendente</button>
+                        <button class="menu__item" type="button" role="menuitem" data-sort="${key}" data-dir="-1"><span class="ico ico--arrow-down"></span>Orden descendente</button>
                       </div>
                     </div>
                   </div>
                 </th>`).join('')}
                 <th class="table__add"><div class="menu">
-                  <button class="table__add-btn" type="button" title="Añadir columna" aria-label="Añadir columna" aria-haspopup="true" aria-expanded="false">+</button>
+                  <button class="table__add-btn" type="button" title="Añadir columna" aria-label="Añadir columna" aria-haspopup="true" aria-expanded="false"><span class="ico ico--plus" aria-hidden="true"></span></button>
                   <div class="menu__panel menu__panel--right" role="menu">
                     ${COLUMNS.map(([key, label]) => `<button class="menu__item" type="button" role="menuitemcheckbox" aria-checked="${state.columns.includes(key)}" data-column="${key}" ${key === 'title' ? 'disabled' : ''}>${state.columns.includes(key) ? '✓ ' : '+ '}${label}</button>`).join('')}
                   </div>

@@ -70,7 +70,7 @@ function tableHtml(list, periods) {
   let head; let body;
   if (state.tab === 'summary') {
     const allOn = list.length && list.every((r) => state.picked.has(r.key));
-    head = `<th class="table__check"><input type="checkbox" data-pick-all aria-label="Seleccionar todas" ${allOn ? 'checked' : ''} /></th><th>Nombre de la meta ↑</th>${show('template') ? '<th>Plantilla</th>' : ''}${show('teams') ? '<th>Equipos</th>' : ''}${show('monthly') ? '<th>Meta mensual del equipo</th>' : ''}${show('progress') ? pcols : ''}<th></th>`;
+    head = `<th class="table__check"><input type="checkbox" data-pick-all aria-label="Seleccionar todas" ${allOn ? 'checked' : ''} /></th><th>Nombre de la meta <span class="ico-13" aria-hidden="true">${ACT_ICONS['sort-asc']}</span></th>${show('template') ? '<th>Plantilla</th>' : ''}${show('teams') ? '<th>Equipos</th>' : ''}${show('monthly') ? '<th>Meta mensual del equipo</th>' : ''}${show('progress') ? pcols : ''}<th></th>`;
     body = list.map(({ g, key }) => `<tr><td class="table__check"><input type="checkbox" data-pick="${esc(key)}" aria-label="Seleccionar ${esc(g.name)}" ${state.picked.has(key) ? 'checked' : ''} /></td><td>${nameCell(g)}</td>
       ${show('template') ? `<td>${esc(g.fromTemplate ? typeOf(g.template)[1] : 'Meta personalizada')}</td>` : ''}${show('teams') ? `<td>${g.teams.length ? esc(g.teams.join(', ')) : '<span class="muted">--</span>'}</td>` : ''}
       ${show('monthly') ? `<td>${teamMonthly(g) ? amount(g, teamMonthly(g)) : '<span class="muted">--</span>'}</td>` : ''}${show('progress') ? periods.map((p) => `<td>${progressCell(g, p)}</td>`).join('') : ''}<td>${goalMenu(g)}</td></tr>`).join('');

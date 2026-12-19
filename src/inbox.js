@@ -306,7 +306,7 @@ function renderSide() {
           <div class="props__row"><dt>Empresa</dt><dd>${company ? `<a href="../companies/record/?id=${company.id}">${esc(company.name)}</a>` : contact.company ? esc(contact.company) : '<span class="muted">--</span>'}</dd></div>
           <div class="props__row"><dt>Teléfono</dt><dd>${contact.phone ? linkHtml('phone', contact.phone) : '<span class="muted">--</span>'}</dd></div>
         </dl>
-        <a class="link-btn" href="../contacts/record/?id=${contact.id}">Ver ficha del contacto ↗</a>` : '<p class="muted">Esta conversación no tiene contacto asociado.</p>'}
+        <a class="link-btn" href="../contacts/record/?id=${contact.id}">Ver ficha del contacto <span class="ext ico ico--ext" aria-hidden="true"></span></a>` : '<p class="muted">Esta conversación no tiene contacto asociado.</p>'}
     </div>
     <div class="card inbox__card">
       <h3 class="card__title">Acciones</h3>
