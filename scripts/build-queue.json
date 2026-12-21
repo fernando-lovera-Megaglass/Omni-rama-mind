@@ -3785,6 +3785,13 @@
       "closedAt": "2026-12-21T13:26:57-06:00",
       "closedBy": "kimi",
       "closeNote": "Aprobado por el usuario el 19-dic («si me gusta como quedo»). Commit 877aecb + 26 capturas base regeneradas con el diseño aprobado."
+    },
+    {
+      "id": "user-quitar-mas-y-punto-rojo",
+      "title": "Quitar el botón «+» de la barra de vistas y el punto rojo de «Bandeja de entrada»",
+      "status": "review",
+      "requestedBy": "usuario 21-dic-2026",
+      "note": "Captura del usuario 21-dic en producción: el «+» al final de las pestañas de vistas (crear vista) no debe aparecer; el punto rojo de notificación junto a «Bandeja de entrada» en el menú lateral tampoco."
     }
   ]
 }

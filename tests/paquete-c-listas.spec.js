@@ -28,11 +28,11 @@ const viewsGeo = (page) => page.evaluate(() => {
   const bar = document.querySelector('#view-tabs');
   const tabs = [...bar.querySelectorAll('.views__tabwrap')];
   const visible = tabs.filter((t) => !t.hidden);
-  // una sola fila: todas las pestañas visibles, «+» y «Todas las vistas» apoyan en la misma línea base (la barra mide
+  // una sola fila: todas las pestañas visibles y «Todas las vistas» apoyan en la misma línea base (la barra mide
   // una fila, 44px + borde; con dos filas medía 93) y las pestañas comparten el mismo borde superior
   const bottom = (el) => Math.round(el.getBoundingClientRect().bottom);
   const tops = new Set(visible.map((t) => Math.round(t.getBoundingClientRect().top)));
-  const bottoms = [...visible.map(bottom), bottom(document.querySelector('.views__add')), bottom(document.querySelector('.views__all'))];
+  const bottoms = [...visible.map(bottom), bottom(document.querySelector('.views__all'))]; // sin «+» en la barra (21-dic-2026)
   const barH = Math.round(document.querySelector('#views-bar').getBoundingClientRect().height);
   const more = document.querySelector('.views__more');
   return { total: tabs.length, visible: visible.length, oneRow: barH <= 50 && tops.size <= 2 && Math.max(...bottoms) - Math.min(...bottoms) <= 4, fits: bar.scrollWidth <= bar.clientWidth + 1, barH, more: !more.hidden, folded: [...more.querySelectorAll('[data-more-view]')].map((b) => b.textContent.trim()), active: (document.querySelector('.views__tabwrap.is-active .views__tab') || {}).textContent, activeHidden: Boolean(document.querySelector('.views__tabwrap.is-active[hidden]')), cut: visible.filter((t) => { const b = t.querySelector('.views__tab'); return b.scrollWidth > b.clientWidth + 1 && b.getBoundingClientRect().width < 60; }).length };
@@ -146,8 +146,9 @@ test.describe('Paquete C — listas', () => {
     await expect(page.locator('#allviews-drawer')).toHaveClass(/is-open/);
     await page.keyboard.press('Escape');
     await expect(page.locator('#allviews-drawer')).not.toHaveClass(/is-open/);
-    await page.locator('.views__add').click();
-    await page.locator('.menu.is-open [data-action="view-create"]').click();
+    // Sin «+» en la barra (21-dic-2026): «Guardar como nueva vista» del engrane abre el mismo diálogo de vista.
+    await page.locator('.menu:has(#vsettings-menu) > button').click();
+    await page.locator('#vsettings-menu [data-action="view-saveas"]').click();
     await expect(page.locator('#view-dialog')).toHaveClass(/is-open/);
     await page.keyboard.press('Escape');
     await expect(page.locator('#view-dialog')).not.toHaveClass(/is-open/);

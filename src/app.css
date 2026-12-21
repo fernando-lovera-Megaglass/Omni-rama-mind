@@ -6405,35 +6405,7 @@ td.cell--hl .cell__pen {
   font: inherit;
 }
 
-/* Side navigation counters (unread conversations) */
-.sidenav__badge,
-.sidenav__railbadge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 5px;
-  border-radius: 9px;
-  background: #f2545b;
-  color: #fff;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1;
-}
-
-.sidenav__badge {
-  margin-left: var(--sp-8);
-}
-
-.sidenav__railbadge {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  min-width: 16px;
-  height: 16px;
-  font-size: 10px;
-}
+/* (Los contadores rojos del menú lateral —«Bandeja de entrada» y riel de CRM— se quitaron a petición del usuario, 21-dic-2026.) */
 
 .sidenav__item {
   position: relative;

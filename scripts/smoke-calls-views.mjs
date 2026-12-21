@@ -1,4 +1,4 @@
-// DOM smoke test for the saved views of CRM › Llamadas (src/calls.js): the two system tabs, «+ Añadir vista»
+// DOM smoke test for the saved views of CRM › Llamadas (src/calls.js): the two system tabs, «Duplicar» + «Guardar cambios» (the bar has no «+» since 21-dic-2026)
 // saving the current search/filters/sort/columns under a name («Conectadas este mes»: this month + result
 // Conectado), the tab surviving a page reload with its filters applied, switching tabs applying everything at
 // once, rename / duplicate / delete from the tab menu, «Guardar cambios», and the system views that cannot be
@@ -47,27 +47,30 @@ let C = await import(resolve(here, '../src/calls.js'));
 await waitRows();
 
 // ---- the system tabs, nothing deletable, the store seeded ----
-if (tabs().join('|') !== 'Todas las llamadas|Llamadas grabadas' || activeTab() !== 'Todas las llamadas' || !q('[data-calls-view="add"]')) fail(`system tabs + «Añadir vista» (${tabs().join('|')})`);
+if (tabs().join('|') !== 'Todas las llamadas|Llamadas grabadas' || activeTab() !== 'Todas las llamadas' || q('[data-calls-view="add"]')) fail(`system tabs, without «+» in the bar (${tabs().join('|')})`);
 if (q('[data-calls-view="delete"]')?.disabled !== true || q('[data-calls-view="rename"]')?.disabled !== true || q('[data-calls-view="clone"]')?.disabled) fail('system view: delete and rename disabled, duplicate allowed');
 if (C.deleteView('sys:all') !== false || C.deleteView('sys:recorded') !== false || tabs().length !== 2) fail('system views cannot be deleted');
 const allCount = rows().length;
 if (!allCount) fail('calls listed');
 log(`pestañas del sistema: ${tabs().join(' · ')}; eliminar/renombrar deshabilitados; ${allCount} llamadas`);
 
-// ---- filters this month + Conectado, then «+ Añadir vista» → «Conectadas este mes» ----
+// ---- «Duplicar» the active system view (the bar has no «+» since 21-dic-2026, pedido del usuario), then the filters
+// this month + Conectado and «Guardar cambios» → «Conectadas este mes» ----
+click(q('[data-calls-view="clone"]'));
+const dlg = $('calls-view-dialog');
+if (!dlg || !dlg.classList.contains('is-open') || text($('calls-view-title')) !== 'Duplicar vista' || !$('calls-view-form')) fail('the clone dialog asks for a name');
+submitName('Conectadas este mes');
+if (dlg.classList.contains('is-open')) fail('dialog closes');
+if (activeTab() !== 'Conectadas este mes' || tabs().length !== 3 || rows().length !== allCount || q('#calls-views .views__dot')) fail(`new tab active with the copied result (${activeTab()} / ${rows().length})`);
+if (!/Vista «Conectadas este mes» creada/.test(text($('toast')))) fail(`toast (${text($('toast'))})`);
 click(q('[data-call-filter="dateRange"][data-value="month"]'));
 click(q('[data-call-filter="status"][data-value="Conectado"]'));
 if (!chip('date').includes('Este mes') || !chip('status').includes('Conectado')) fail(`filters set (${chip('date')} / ${chip('status')})`);
 const connectedNow = rows().length;
 if (!connectedNow || connectedNow >= allCount || rows().some((tr) => !text(tr).includes('Conectado'))) fail(`filtered result (${connectedNow} of ${allCount})`);
 if (!q('#calls-views .views__dot')) fail('unsaved changes dot on the active tab');
-click(q('[data-calls-view="add"]'));
-const dlg = $('calls-view-dialog');
-if (!dlg || !dlg.classList.contains('is-open') || text($('calls-view-title')) !== 'Crear vista' || !$('calls-view-form')) fail('the add-view dialog asks for a name');
-submitName('Conectadas este mes');
-if (dlg.classList.contains('is-open')) fail('dialog closes');
-if (activeTab() !== 'Conectadas este mes' || tabs().length !== 3 || rows().length !== connectedNow || q('#calls-views .views__dot')) fail(`new tab active with the same result (${activeTab()} / ${rows().length})`);
-if (!/Vista «Conectadas este mes» creada/.test(text($('toast')))) fail(`toast (${text($('toast'))})`);
+click(q('[data-calls-view="save"]'));
+if (q('#calls-views .views__dot') || rows().length !== connectedNow || activeTab() !== 'Conectadas este mes') fail('saved: dot gone, same result, same tab');
 const saved = storeRaw();
 const mine = saved.custom.find((v) => v.name === 'Conectadas este mes');
 if (!mine || saved.active !== mine.id || mine.dateRange !== 'month' || mine.status !== 'Conectado' || mine.base !== 'all' || mine.sort.key !== 'when' || !Array.isArray(mine.columns) || mine.system) fail(`persisted in crm:calls:views (${JSON.stringify(mine)})`);

@@ -116,7 +116,7 @@ function viewTabsHtml() {
         <button class="menu__item menu__item--danger" type="button" data-calls-view="delete" ${v.system ? 'disabled' : ''}>Eliminar</button>
       </div></div>` : ''}
     </div>`;
-  }).join('')}<button class="views__add views__add--icon" type="button" data-calls-view="add" aria-label="Añadir vista" title="Añadir vista"><span class="ico ico--plus" aria-hidden="true"></span></button></div></div>`;
+  }).join('')}</div></div>`; // sin «+» en la barra (pedido del usuario 21-dic-2026): una vista nueva nace con «Duplicar»
 }
 // The name dialog (create / duplicate / rename), outside the page root so re-rendering keeps it.
 let dialogMode = null;

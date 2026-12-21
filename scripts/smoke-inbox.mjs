@@ -39,15 +39,16 @@ if (all.length !== 5 || all.some((c) => !c.subject.startsWith('[Prueba]') || !c.
 const navLink = [...document.querySelectorAll('#sidenav .sidenav__sub')].find((a) => text(a).startsWith('Bandeja de entrada'));
 const badge = document.querySelector('#sidenav [data-nav-badge="inbox"].sidenav__badge');
 log('nav link:', navLink && navLink.getAttribute('href'), '| badge:', badge && text(badge), '| rail badge:', text(document.querySelector('.sidenav__railbadge')));
-if (!navLink || navLink.getAttribute('href') !== '../inbox/' || !badge || Number(text(badge)) !== Conv.unreadCount() || badge.hidden) fail('side navigation entry with the unread counter');
+// Sin contador rojo en el menú lateral (pedido del usuario 21-dic-2026): ni en la entrada ni en el riel de CRM.
+if (!navLink || navLink.getAttribute('href') !== '../inbox/' || badge || document.querySelector('.sidenav__railbadge')) fail('side navigation entry without any unread badge');
 
 // 2) the list: open conversations by default, each with contact, subject, excerpt, time and channel dot
 log('open items:', items().length, '| first:', text(items()[0].querySelector('.inbox__who')), '/', text(items()[0].querySelector('.inbox__subject')), '/', text(items()[0].querySelector('.inbox__excerpt')).slice(0, 40), '/', text(items()[0].querySelector('.inbox__time')), '| dots:', items().every((li) => li.querySelector('.inbox__dot')), '| unread marked:', items().filter((li) => li.classList.contains('is-unread')).length);
 if (items().length !== 3 || !items()[0].querySelector('.inbox__dot') || !/hace|ahora/.test(text(items()[0].querySelector('.inbox__time')))) fail('the open conversations are listed with their details');
 // the selected (first) one was marked read on load
 const first = Conv.conversationById(items()[0].dataset.id);
-log('first selected:', items()[0].classList.contains('is-active'), '| read now:', !first.unread, '| badge after reading:', text(badge));
-if (!items()[0].classList.contains('is-active') || first.unread || Number(text(badge)) !== unreadAtStart - 1) fail('opening a conversation marks it read and updates the counter');
+log('first selected:', items()[0].classList.contains('is-active'), '| read now:', !first.unread, '| unread after reading:', Conv.unreadCount());
+if (!items()[0].classList.contains('is-active') || first.unread || Conv.unreadCount() !== unreadAtStart - 1) fail('opening a conversation marks it read and updates the counter');
 // filters
 click(document.querySelector('.inbox__tab[data-who="unassigned"]'));
 log('Sin asignar:', items().length, items().map((li) => text(li.querySelector('.inbox__who'))).join(', '));
@@ -126,15 +127,16 @@ log('created:', Boolean(created), '| contact:', created && created.contact.name,
 if (!created || created.contactId !== 9 || created.channel !== 'email' || created.assignedTo !== Conv.ME || Conv.messagesOf(created.id).length !== 1 || !document.querySelector(`.inbox__item[data-id="${created.id}"].is-active`) || data.activitiesFor('contacts', 9)[0].type !== 'email' || target.name !== created.contact.name) fail('new conversation');
 // an incoming conversation counts as unread until it is opened
 const incoming = Conv.createConversation({ contactId: 12, channel: 'chat', subject: 'Pregunta del chat', body: '¿Tienen vidrio templado de 12 mm?', direction: 'in', author: 'Visitante' });
-log('incoming unread:', incoming.unread, '| counter:', Conv.unreadCount(), '| badge:', text(document.querySelector('.sidenav__badge')));
+log('incoming unread:', incoming.unread, '| counter:', Conv.unreadCount());
 if (!incoming.unread) fail('incoming message is unread');
 await import(resolve(here, '../src/inbox.js') + '?again');
-log('badge after refresh:', text(document.querySelector('.sidenav__badge')), '| counter:', Conv.unreadCount());
-if (Number(text(document.querySelector('.sidenav__badge'))) !== Conv.unreadCount()) fail('badge follows the counter');
+log('after refresh: counter:', Conv.unreadCount(), '| badges in the side navigation:', document.querySelectorAll('.sidenav__badge, .sidenav__railbadge, [data-nav-badge]').length);
+// Sin contador rojo en el menú lateral (pedido del usuario 21-dic-2026): el contador vive solo en la bandeja.
+if (document.querySelector('.sidenav__badge, .sidenav__railbadge, [data-nav-badge]')) fail('no unread badge in the side navigation');
 
-// ===== Side navigation: "Bandeja de entrada" lives only in CRM (with its badge), not in Servicio =====
+// ===== Side navigation: "Bandeja de entrada" lives only in CRM (without badge since 21-dic-2026), not in Servicio =====
 const inboxLinks = [...document.querySelectorAll('#sidenav a[href$="inbox/"]')];
-if (inboxLinks.length !== 1 || !inboxLinks[0].querySelector('[data-nav-badge="inbox"]')) fail(`one inbox link with its badge expected, got ${inboxLinks.length}`);
+if (inboxLinks.length !== 1 || inboxLinks[0].querySelector('[data-nav-badge="inbox"]')) fail(`one inbox link without badge expected, got ${inboxLinks.length}`);
 const groups = [...document.querySelectorAll('#sidenav .sidenav__group')];
 const crmGroup = groups.find((g) => text(g).includes('Contactos'));
 const serviceGroup = groups.find((g) => text(g).includes('Encuestas de feedback'));

@@ -2,7 +2,7 @@ import './filter-chip.js';
 // Bandeja de entrada: the original's conversations inbox in three columns — the list with its filters on the
 // left, the thread (chat bubbles + reply box) in the middle, the contact card and the actions on the right.
 import { boot } from './page.js';
-import { toast, setNavBadge, linkHtml, wireMenus, closeMenus } from './shell.js';
+import { toast, linkHtml, wireMenus, closeMenus } from './shell.js';
 import { ACT_ICONS } from './action-icons.js';
 import { ready as templatesReady, templates as savedTemplates, resolveTokens, recordTemplateUse } from './templates-data.js';
 import { ready as snippetsReady, snippets as savedSnippets } from './snippets-data.js';
@@ -16,7 +16,7 @@ import { emptyStateHtml } from './empty-state.js';
 import { enhanceOwnerSelects } from './owner-select.js';
 import { mountCreateTicket } from './create-ticket.js';
 import { addActivity, allCompanies, allContacts, relativeTimeFine, formatDate, initials, colorFor } from './data.js';
-import { ready, conversations, conversationById, messagesOf, sendMessage, addInternalNote, isInternalNote, createConversation, markRead, bulkAssignConversations, bulkSetConversationStatus, bulkMarkConversationsRead, bulkDeleteConversations, assignConversation, setConversationStatus, reopenSnoozed, snoozeUntilFor, SNOOZE_OPTIONS, messageText, unreadCount, CHANNELS, STATUS_LABELS, ASSIGNEES, ME } from './conversations-data.js';
+import { ready, conversations, conversationById, messagesOf, sendMessage, addInternalNote, isInternalNote, createConversation, markRead, bulkAssignConversations, bulkSetConversationStatus, bulkMarkConversationsRead, bulkDeleteConversations, assignConversation, setConversationStatus, reopenSnoozed, snoozeUntilFor, SNOOZE_OPTIONS, messageText, CHANNELS, STATUS_LABELS, ASSIGNEES, ME } from './conversations-data.js';
 import { ready as gmailReady, hasGmail, sendMail } from './gmail.js';
 import { syncInbox, gmailThreadFor } from './gmail-inbox.js';
 
@@ -33,7 +33,6 @@ const composeMode = (id) => state.compose.get(id) || 'reply';
 const excerpt = (s, n = 70) => { const t = String(s || '').replace(/\s+/g, ' ').trim(); return t.length > n ? `${t.slice(0, n - 1)}…` : t; };
 const timeOf = (iso) => { const d = new Date(iso); return `${formatDate(d)} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
 const STATUS_CLASS = { open: 'tag--open', closed: 'tag--done', snoozed: 'tag--none' };
-const refreshBadge = () => setNavBadge('inbox', unreadCount());
 
 root.innerHTML = `
   <div class="inbox">
@@ -245,7 +244,6 @@ function applyBulk(action, who) {
     renderThread(); renderSide();
     if (action !== 'delete' && draft !== undefined && $('inbox-reply')) setDraft(draft);
   }
-  refreshBadge();
   toast(`${count} conversaciones ${result}`);
 }
 function renderThread() {
@@ -352,7 +350,7 @@ function snoozeActive(until) {
   toast(`Conversación pospuesta hasta ${timeOf(t.toISOString())}`);
   renderAll();
 }
-function renderAll() { renderList(); renderThread(); renderSide(); refreshBadge(); }
+function renderAll() { renderList(); renderThread(); renderSide(); }
 function select(id) {
   state.activeId = id;
   markRead(id);

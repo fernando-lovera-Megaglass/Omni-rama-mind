@@ -1,6 +1,5 @@
 // Shared page bootstrap: mounts the shell and returns helpers.
-import { mountShell, setNavBadge } from './shell.js';
-import { ready as inboxReady, unreadCount } from './conversations-data.js';
+import { mountShell } from './shell.js';
 import { applyTheme } from './theme.js';
 import { watchDatePickers } from './date-picker.js';
 
@@ -10,8 +9,6 @@ export function boot({ root, active, sub, title }) {
   mountShell({ root, active, sub });
   // The system's own calendar replaces the browser's date pickers wherever a date field appears (src/date-picker.js).
   watchDatePickers();
-  // Unread conversations on the side navigation (the inbox page refreshes it after every change).
-  inboxReady.then(() => setNavBadge('inbox', unreadCount())).catch(() => {});
   // The checkers, loaded after the page so they never delay it: the workflow engine (src/workflow-engine.js)
   // processes the due runs every minute; the task reminders (src/task-reminders.js) fire every 30 s.
   const t = setTimeout(() => {

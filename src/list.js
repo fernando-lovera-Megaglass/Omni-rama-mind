@@ -1090,25 +1090,9 @@ export function mountList(cfg) {
       ['Mis vistas', store.custom.filter((v) => (v.mine ?? v.owner === ME) && v.share === 'private')],
       ['Vistas compartidas', store.custom.filter((v) => v.share !== 'private')],
     ];
-    const picker = `
-      <div class="menu views__addwrap">
-        <button class="views__add views__add--icon" type="button" aria-haspopup="true" aria-label="Añadir vista (${total}/50)" title="Añadir vista (${total}/50)"><span class="ico ico--plus" aria-hidden="true"></span></button>
-        <div class="menu__panel menu__panel--picker">
-          <div class="picker__search search search--sm"><span class="ico ico--search" aria-hidden="true"></span><input type="search" id="picker-search" placeholder="Buscar vistas" aria-label="Buscar vistas" /></div>
-          <button class="menu__item menu__item--strong" type="button" data-action="view-create">＋ Crear nueva vista (${total}/50)</button>
-          <div id="picker-groups">
-            ${groups
-              .map(([title, list]) =>
-                list.length
-                  ? `<div class="picker__group" data-group><div class="menu__title">${title}</div>${list
-                      .map((v) => `<button class="menu__item picker__item" type="button" data-open-view="${v.id}" data-name="${esc(strip(v.name))}">${esc(v.name)}${store.open.includes(v.id) ? '<span class="muted">· abierta</span>' : ''}</button>`)
-                      .join('')}</div>`
-                  : '',
-              )
-              .join('')}
-          </div>
-        </div>
-      </div>`;
+    // El «+» de la barra de vistas (selector de vistas) se quitó a petición del usuario (21-dic-2026): las vistas se
+    // crean desde «Todas las vistas» (Crear vista) o desde el engrane («Guardar como nueva vista»).
+    const picker = '';
 
     // «Más ▾» (Paquete C, hallazgo 2): las pestañas que no caben en la fila van aquí (fitViews, medido por ancho).
     const more = `<div class="menu views__more" hidden><button class="views__tab views__more-btn" type="button" aria-haspopup="true" aria-expanded="false">Más <span class="caret"></span></button><div class="menu__panel menu__panel--right" id="view-tabs-more"></div></div>`;
@@ -3192,19 +3176,6 @@ export function mountList(cfg) {
       if (isDirty() && !window.confirm('Tienes cambios sin guardar en esta vista. ¿Cambiar de vista y descartarlos?')) return;
       activateView(tab.dataset.view);
     }
-  });
-  $('views-bar').addEventListener('input', (e) => {
-    if (e.target.id !== 'picker-search') return;
-    const q = strip(e.target.value.trim());
-    $('views-bar').querySelectorAll('.picker__item').forEach((b) => {
-      b.hidden = Boolean(q) && !b.dataset.name.includes(q);
-    });
-    $('views-bar').querySelectorAll('.picker__group').forEach((g) => {
-      g.hidden = [...g.querySelectorAll('.picker__item')].every((b) => b.hidden);
-    });
-  });
-  $('views-bar').addEventListener('click', (e) => {
-    if (e.target.closest('#picker-search')) e.stopPropagation();
   });
   // drag to reorder tabs
   let dragTab = null;
