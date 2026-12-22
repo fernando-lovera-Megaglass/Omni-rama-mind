@@ -73,11 +73,9 @@ const PEN = HOMOGENEOUS ? ACT_ICONS.edit : '✎';
 // The title line of the header: the name (text node, renderHeader() fills it) + the pencil that renames it in line.
 const H1_INNER = () => `Registro <button class="pencil" type="button" data-act="rename" aria-label="Editar nombre">${PEN}</button>`;
 // Copiar, regenerar y engranaje (DESIGN.md §3, sin caracteres como icono): Empresas desde el 2-dic-2026, Negocios desde
-// el 8-dic-2026, Tickets y Tareas desde el 9-dic-2026; el engranaje es el icono del sistema .ico--gear, el mismo de
+// el 8-dic-2026, Tickets y Tareas desde el 9-dic-2026, Contactos desde el 22-dic-2026; el engranaje es el icono del sistema .ico--gear, el mismo de
 // «Ver configuración» y «Personalizar la tarjeta».
-const GLYPH = ['companies', 'deals', 'tickets', 'tasks'].includes(type)
-  ? { copy: ACT_ICONS.copy, refresh: ACT_ICONS.refresh, gear: '<span class="ico ico--gear" aria-hidden="true"></span>' }
-  : { copy: '⧉', refresh: '↻', gear: '⚙' };
+const GLYPH = { copy: ACT_ICONS.copy, refresh: ACT_ICONS.refresh, gear: '<span class="ico ico--gear" aria-hidden="true"></span>' };
 const root = '../../';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 // Valor (+ copiar) de una fila de tarjeta de asociación. En Empresas, Negocios, Tickets y Tareas van juntos en
@@ -85,7 +83,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '
 // queda solo en otra línea.
 const valueWithCopy = (valueHtml, raw) => {
   const btn = `<button class="copy" type="button" data-copy="${esc(raw)}" aria-label="Copiar">${GLYPH.copy}</button>`;
-  return ['companies', 'deals', 'tickets', 'tasks'].includes(type) ? `<span class="assoc-card__value">${valueHtml} ${btn}</span>` : `${valueHtml} ${btn}`;
+  return `<span class="assoc-card__value">${valueHtml} ${btn}</span>`;
 };
 const opt = (list) => list.map((x) => (Array.isArray(x) ? [x[0], x[1]] : [x, x]));
 const ownerOpts = opt(OWNERS);

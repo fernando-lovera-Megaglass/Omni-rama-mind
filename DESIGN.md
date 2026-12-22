@@ -412,7 +412,10 @@ definición oficial y la meta de la migración por módulos:
    Workflows baja y el 20 de Datos sube.
 
 **Estado de la migración por módulos** (solo bajo `body[data-type="…"]` de cada módulo):
-- **Contactos** (lista y ficha, 27-nov-2026): medidas de §2/§5 e icono `edit` donde iba el carácter ✎.
+- **Contactos** (lista y ficha, 27-nov-2026): medidas de §2/§5 e icono `edit` donde iba el carácter ✎. Y en la ficha
+  (22-dic-2026, pedido del usuario al notar que el «⧉» no era el del catálogo): copiar = `copy` 13px en línea junto al
+  valor (cabecera y tarjetas de asociación con `.assoc-card__value`), regenerar = `refresh` 13px y engranajes con
+  `.ico--gear` 16px, igual que Empresas — ya no quedan caracteres ⧉ ↻ ⚙ como icono en ninguna de las 5 fichas.
 - **Empresas** (lista y ficha, 2-dic-2026, aprobado por el usuario «ponlo todo de acuerdo al design.md»): lo mismo
   que Contactos y, además, en la ficha: copiar = `copy` 13px en línea junto al valor (cabecera y tarjetas de
   asociación), regenerar = `refresh` 13px en el botón de icono xs de 22px, y los engranajes «Configurar» (botón de

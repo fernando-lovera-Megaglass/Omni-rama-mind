@@ -22099,23 +22099,23 @@ body:is([data-type="contacts"], [data-type="companies"], [data-type="deals"], [d
 body:is([data-type="contacts"], [data-type="companies"], [data-type="deals"], [data-type="tickets"], [data-type="tasks"]) .cell__pen svg,
 body:is([data-type="contacts"], [data-type="companies"], [data-type="deals"], [data-type="tickets"], [data-type="tasks"]) .props__edit svg { display: block; width: 13px; height: 13px; opacity: 0.85; }
 
-/* ---------- Empresas (2-dic-2026), Negocios (8-dic-2026), Tickets y Tareas (9-dic-2026): la ficha cambia además los caracteres ⧉ ↻ ⚙ por iconos (DESIGN.md §3) ----------
+/* ---------- Empresas (2-dic-2026), Negocios (8-dic-2026), Tickets y Tareas (9-dic-2026), Contactos (22-dic-2026): la ficha cambia además los caracteres ⧉ ↻ ⚙ por iconos (DESIGN.md §3) ----------
    copiar = «copy» del catálogo a 13px (en línea, junto al valor); regenerar = «refresh» a 13px dentro del botón de icono
    xs de 22px (14 → 13 por la escala de §3); los engranajes «Configurar» (botón de icono de 32) y «Personalizar»
    (barra de pestañas) llevan el icono del sistema .ico--gear a 16px, como «Ver configuración». */
-body:is([data-type="companies"], [data-type="deals"], [data-type="tickets"], [data-type="tasks"]) .copy { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; }
-body:is([data-type="companies"], [data-type="deals"], [data-type="tickets"], [data-type="tasks"]) .copy svg { display: block; width: 13px; height: 13px; opacity: 0.85; }
-body:is([data-type="companies"], [data-type="deals"], [data-type="tickets"], [data-type="tasks"]) .icon-btn--xs { display: inline-flex; align-items: center; justify-content: center; padding: 0; }
-body:is([data-type="companies"], [data-type="deals"], [data-type="tickets"], [data-type="tasks"]) .icon-btn--xs svg { display: block; width: 13px; height: 13px; opacity: 0.85; }
-body:is([data-type="companies"], [data-type="deals"], [data-type="tickets"], [data-type="tasks"]) .card__tools .icon-btn[data-act="customize"] { display: inline-flex; align-items: center; justify-content: center; }
-body:is([data-type="companies"], [data-type="deals"], [data-type="tickets"], [data-type="tasks"]) .card__tools .icon-btn[data-act="customize"] .ico { width: 16px; height: 16px; opacity: 0.85; } /* «Configurar» (32px): 16; «Personalizar la tarjeta» (--sm) sigue a 15 */
-body:is([data-type="companies"], [data-type="deals"], [data-type="tickets"], [data-type="tasks"]) .rtabs__custom { display: inline-flex; align-items: center; gap: var(--sp-4); }
-body:is([data-type="companies"], [data-type="deals"], [data-type="tickets"], [data-type="tasks"]) .rtabs__custom .ico { width: 16px; height: 16px; opacity: 0.85; }
+body:is([data-type="contacts"], [data-type="companies"], [data-type="deals"], [data-type="tickets"], [data-type="tasks"]) .copy { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; }
+body:is([data-type="contacts"], [data-type="companies"], [data-type="deals"], [data-type="tickets"], [data-type="tasks"]) .copy svg { display: block; width: 13px; height: 13px; opacity: 0.85; }
+body:is([data-type="contacts"], [data-type="companies"], [data-type="deals"], [data-type="tickets"], [data-type="tasks"]) .icon-btn--xs { display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+body:is([data-type="contacts"], [data-type="companies"], [data-type="deals"], [data-type="tickets"], [data-type="tasks"]) .icon-btn--xs svg { display: block; width: 13px; height: 13px; opacity: 0.85; }
+body:is([data-type="contacts"], [data-type="companies"], [data-type="deals"], [data-type="tickets"], [data-type="tasks"]) .card__tools .icon-btn[data-act="customize"] { display: inline-flex; align-items: center; justify-content: center; }
+body:is([data-type="contacts"], [data-type="companies"], [data-type="deals"], [data-type="tickets"], [data-type="tasks"]) .card__tools .icon-btn[data-act="customize"] .ico { width: 16px; height: 16px; opacity: 0.85; } /* «Configurar» (32px): 16; «Personalizar la tarjeta» (--sm) sigue a 15 */
+body:is([data-type="contacts"], [data-type="companies"], [data-type="deals"], [data-type="tickets"], [data-type="tasks"]) .rtabs__custom { display: inline-flex; align-items: center; gap: var(--sp-4); }
+body:is([data-type="contacts"], [data-type="companies"], [data-type="deals"], [data-type="tickets"], [data-type="tasks"]) .rtabs__custom .ico { width: 16px; height: 16px; opacity: 0.85; }
 /* Fila de tarjeta de asociación (DESIGN.md §2): el valor y su copiar van juntos en .assoc-card__value; si no caben junto a
    la etiqueta bajan de línea como unidad (§6 regla 1), nunca el icono solo en una segunda línea. */
-body:is([data-type="companies"], [data-type="deals"], [data-type="tickets"], [data-type="tasks"]) .assoc-card__row > .assoc-card__value { display: inline-flex; align-items: center; gap: var(--sp-8); flex: 1 1 auto; min-width: 0; max-width: 100%; }
-body:is([data-type="companies"], [data-type="deals"], [data-type="tickets"], [data-type="tasks"]) .assoc-card__value > a { min-width: 0; overflow-wrap: anywhere; }
-body:is([data-type="companies"], [data-type="deals"], [data-type="tickets"], [data-type="tasks"]) .assoc-card__value > .copy { flex: none; }
+body:is([data-type="contacts"], [data-type="companies"], [data-type="deals"], [data-type="tickets"], [data-type="tasks"]) .assoc-card__row > .assoc-card__value { display: inline-flex; align-items: center; gap: var(--sp-8); flex: 1 1 auto; min-width: 0; max-width: 100%; }
+body:is([data-type="contacts"], [data-type="companies"], [data-type="deals"], [data-type="tickets"], [data-type="tasks"]) .assoc-card__value > a { min-width: 0; overflow-wrap: anywhere; }
+body:is([data-type="contacts"], [data-type="companies"], [data-type="deals"], [data-type="tickets"], [data-type="tasks"]) .assoc-card__value > .copy { flex: none; }
 
 /* Escala por tamaño de pantalla (DESIGN.md §1, aprobada por el usuario 27-nov-2026): solo se mueven tokens de
    :root; la densidad normal (1280–1919px) queda intacta, ahí corren las pruebas y las capturas base. El logo de
