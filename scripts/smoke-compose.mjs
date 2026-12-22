@@ -210,9 +210,10 @@ $('compose').remove();
 openCompose(draftOptions);
 assert.equal($('cmp-subject').value, persistedDraft.subject);
 assert.equal($('cmp-text').innerHTML, persistedDraft.body);
-assert.equal($('cmp-cc').value, 'cc@example.com');
-assert.equal($('cmp-bcc').value, 'bcc@example.com');
-assert.equal(document.querySelectorAll('.chip-to[title]').length, 2);
+// CC / Cco son píldoras con buscador (22-dic-2026): el correo escrito queda como píldora al guardar el borrador.
+assert.match(document.querySelector('#cmp-cc-chips .chip-to').textContent, /cc@example.com/);
+assert.match(document.querySelector('#cmp-bcc-chips .chip-to').textContent, /bcc@example.com/);
+assert.equal(document.querySelectorAll('#cmp-to-chips .chip-to[title]').length, 2);
 assert.match(document.querySelector('.compose__files').textContent, /borrador.pdf/);
 assert.match(document.querySelector('.compose__foot').textContent, /Borrador guardado a las \d\d:\d\d/);
 click(document.querySelector('[data-cm="send"]'));

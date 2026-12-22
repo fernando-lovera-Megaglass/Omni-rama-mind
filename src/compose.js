@@ -10,6 +10,7 @@ import { openTokenPicker, chipHtml, chipsToMarkers, renderTokens, contextFromRec
 import { scheduleEmail, scheduledEntry, logScheduled, SEND_LATER_PRESETS, presetSendAt, datetimeInput as laterInput, whenText as laterText, timeZoneName } from './scheduled-emails.js';
 import { snippets as savedSnippets } from './snippets-data.js';
 import { attachSnippetAutocomplete } from './snippet-autocomplete.js';
+import { attachRecipientAutocomplete } from './recipient-autocomplete.js';
 import { ready as sequencesReady, sequences as savedSequences, activeEnrollment, STEP_TYPES } from './sequences-data.js';
 import { openEnrollDialog } from './sequence-enroll.js';
 import { ready as emailsReady, activeAccounts, signatureById, PROVIDERS } from './connected-emails.js';
@@ -19,6 +20,28 @@ import { fetchQuotes, quoteLabel, quoteHtml } from './easyglass-quotes.js';
 import { attachmentMetadata, formatAttachmentSize, validateAttachmentSize, encodeAttachments } from './mail-attachments.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+// Recipients of a field («to», «cc», «bcc»; pedido del usuario 22-dic-2026): a list of chips { name, email }. An old
+// draft kept CC / Cco as a text of addresses: it becomes chips of e-mails.
+const splitAddresses = (s) => String(s || '').split(/[,;]/).map((x) => x.trim()).filter(Boolean);
+const toList = (v) => (Array.isArray(v) ? v.filter((r) => r && (r.email || r.name)) : splitAddresses(v).map((email) => ({ email })));
+const emailsOf = (v) => toList(v).map((r) => r.email).filter(Boolean);
+const FIELD_LABEL = { to: 'Para', cc: 'CC', bcc: 'Cco' };
+const listOf = (field) => {
+  if (field === 'to') return ctx.recipients;
+  ctx[field] = toList(ctx[field]);
+  return ctx[field];
+};
+// A row of chips + the search field of one recipient field.
+const recipientsRow = (field) => {
+  const list = listOf(field);
+  return `<div class="compose__row">
+        <label class="compose__lbl" for="cmp-${field}">${FIELD_LABEL[field]}</label>
+        <div class="compose__chips" id="cmp-${field}-chips" data-field="${field}">
+          ${list.map((r, i) => `<span class="chip-to" title="${esc(r.email ? `Se enviará a: ${r.email}` : (r.name || ''))}">${esc(r.name || r.email)} <button type="button" data-rm="${i}" data-rmfield="${field}" aria-label="Quitar ${esc(r.name || r.email)}">×</button></span>`).join('')}
+          <input id="cmp-${field}" type="email" autocomplete="off" placeholder="${list.length ? '' : (field === 'to' ? 'Añadir destinatario' : 'Buscar contacto o escribir un correo')}" aria-label="${field === 'to' ? 'Añadir destinatario' : `Añadir ${FIELD_LABEL[field]}`}" data-recipients="${field}" />
+        </div>
+      </div>`;
+};
 const SIG_KEY = 'crm:signature';
 // "De": the user's connected and active e-mail accounts (Ajustes › General › Correo); none → nothing can be sent.
 const senders = () => activeAccounts().map((a) => [loadSig().name, a.email, a]);
@@ -191,13 +214,7 @@ function render() {
         <div class="menu" data-quotes-menu><button type="button" aria-haspopup="true">Cotizaciones <span class="caret"></span></button><div class="menu__panel menu__panel--right" id="cmp-quote-panel">${quotePanelHtml()}</div></div>
       </nav>
 
-      <div class="compose__row">
-        <label class="compose__lbl" for="cmp-to">Para</label>
-        <div class="compose__chips" id="cmp-to-chips">
-          ${ctx.recipients.map((r, i) => `<span class="chip-to" title="${esc(r.email ? `Se enviará a: ${r.email}` : (r.name || ''))}">${esc(r.name || r.email)} <button type="button" data-rm="${i}" aria-label="Quitar">×</button></span>`).join('')}
-          <input id="cmp-to" type="email" placeholder="${ctx.recipients.length ? '' : 'Añadir destinatario'}" aria-label="Añadir destinatario" />
-        </div>
-      </div>
+      ${recipientsRow('to')}
       <div class="compose__row">
         <span class="compose__lbl">De</span>
         ${senders().length ? `<div class="menu compose__from">
@@ -209,8 +226,8 @@ function render() {
           <button class="link-btn${ctx.showBcc ? ' is-on' : ''}" type="button" data-cm="bcc">Cco</button>
         </span>
       </div>
-      ${ctx.showCc ? `<div class="compose__row"><label class="compose__lbl" for="cmp-cc">CC</label><input class="compose__input" id="cmp-cc" type="text" value="${esc(ctx.cc || '')}" placeholder="correo@ejemplo.com" /></div>` : ''}
-      ${ctx.showBcc ? `<div class="compose__row"><label class="compose__lbl" for="cmp-bcc">Cco</label><input class="compose__input" id="cmp-bcc" type="text" value="${esc(ctx.bcc || '')}" placeholder="correo@ejemplo.com" /></div>` : ''}
+      ${ctx.showCc ? recipientsRow('cc') : ''}
+      ${ctx.showBcc ? recipientsRow('bcc') : ''}
       <div class="compose__row">
         <label class="compose__lbl" for="cmp-subject">Asunto</label>
         <input class="compose__input compose__subject" id="cmp-subject" type="text" value="${esc(ctx.subject || '')}" />
@@ -298,6 +315,18 @@ function render() {
     });
     // "#atajo" inserts a snippet with this contact's data in place of its tokens.
     attachSnippetAutocomplete(text, { context: composeContext });
+    // The recipient search of Para / CC / Cco (src/recipient-autocomplete.js): picking or typing an e-mail adds a chip,
+    // Backspace on the empty field removes the last one.
+    ['to', 'cc', 'bcc'].forEach((field) => {
+      const input = el.querySelector(`#cmp-${field}`);
+      if (!input) return;
+      attachRecipientAutocomplete(input, {
+        exclude: () => ['to', 'cc', 'bcc'].flatMap((f) => emailsOf(f === 'to' ? ctx.recipients : ctx[f])),
+        onPick: (c) => addRecipient(field, { name: c.name, email: c.email }),
+        onFree: (email) => addRecipient(field, { email }),
+        onBackspace: () => { const list = listOf(field); if (list.length) { list.pop(); syncFields(); render(); el.querySelector(`#cmp-${field}`)?.focus(); } },
+      });
+    });
     trackCaret(text); // tokens, snippets, links and documents land where the caret was
     const subj = el.querySelector('#cmp-subject');
     if (subj) trackCaret(subj);
@@ -424,7 +453,7 @@ async function scheduleSend(sendAt) {
     const attachments = ctx.attachments.length ? await encodeAttachments(ctx.attachments) : [];
     item = scheduleEmail({
       attachments,
-      to: ctx.recipients.map((x) => x.email).filter(Boolean), toNames: recipients, cc: splitAddresses(ctx.cc), bcc: splitAddresses(ctx.bcc),
+      to: emailsOf(ctx.recipients), toNames: recipients, cc: emailsOf(ctx.cc), bcc: emailsOf(ctx.bcc),
       subject, html, text: plainText(html), fromAccountId: account ? account.id : '', fromName: sender[0], fromEmail: sender[1], via: account && account.real ? 'gmail' : 'simulado',
       recordType: ctx.recordType || '', recordId: ctx.recordId || '', sendAt, templateId: ctx.templateId || null,
     });
@@ -437,7 +466,6 @@ async function scheduleSend(sendAt) {
 function logSent(sender, whenLabel, subject, recipients, extra) {
   ctx.onSent?.({ type: 'email', when: Date.now(), who: sender[0], text: `${extra.simulated ? `Simulación${whenLabel ? ` de programación (${whenLabel})` : ''} · no se envió ningún correo` : 'Correo enviado'} a ${recipients}: "${subject}" · enviado desde ${sender[1]}${extra.via === 'gmail' ? ' por Gmail' : ''}.`, extra: { from: sender[1], subject, attachments: ctx.attachments.map(attachmentMetadata), ...extra } });
 }
-const splitAddresses = (s) => String(s || '').split(/[,;]/).map((x) => x.trim()).filter(Boolean);
 async function sendViaGmail(account, sender, subject, recipients) {
   const sendingCtx = ctx;
   sendingCtx.sending = true;
@@ -445,7 +473,7 @@ async function sendViaGmail(account, sender, subject, recipients) {
   const btn = el.querySelector('[data-cm="send"]');
   if (btn) { btn.disabled = true; btn.textContent = 'Enviando…'; }
   try {
-    const r = await sendMail({ accountId: account.id, to: ctx.recipients.map((x) => x.email).filter(Boolean), cc: splitAddresses(ctx.cc), bcc: splitAddresses(ctx.bcc), subject, html: `${ctx.body || ''}${signatureFor(account, loadSig())}`, fromName: sender[0], attachments: [...ctx.attachments] });
+    const r = await sendMail({ accountId: account.id, to: emailsOf(ctx.recipients), cc: emailsOf(ctx.cc), bcc: emailsOf(ctx.bcc), subject, html: `${ctx.body || ''}${signatureFor(account, loadSig())}`, fromName: sender[0], attachments: [...ctx.attachments] });
     if (templateId) void recordTemplateUse(templateId);
     if (ctx !== sendingCtx || el.hidden) return;
     logSent(sender, '', subject, recipients, { via: 'gmail', gmailId: r.id || '', threadId: r.threadId || '' });
@@ -489,7 +517,7 @@ function close() {
 async function saveAndClose(explicit = false) {
   if (!ctx || ctx.sending || ctx.saving) return false;
   syncFields();
-  const hasContent = ctx.updatedAt || ctx.subject || bodyText(ctx.body) || /<(img|hr|video)\b/i.test(ctx.body) || ctx.attachments.length || ctx.cc || ctx.bcc || ctx.follow || JSON.stringify(ctx.recipients) !== ctx.initialRecipients;
+  const hasContent = ctx.updatedAt || ctx.subject || bodyText(ctx.body) || /<(img|hr|video)\b/i.test(ctx.body) || ctx.attachments.length || toList(ctx.cc).length || toList(ctx.bcc).length || ctx.follow || JSON.stringify(ctx.recipients) !== ctx.initialRecipients;
   if (!explicit && !hasContent) { close(); return true; }
   // A composer without a record (bulk e-mail, inbox) has nowhere to keep a draft: «×» just closes it, and an explicit
   // «Guardar borrador» says so instead of failing and leaving the panel open.
@@ -604,7 +632,7 @@ function wire() {
       return;
     }
     const rm = t.closest('[data-rm]');
-    if (rm) { ctx.recipients.splice(Number(rm.dataset.rm), 1); syncFields(); render(); return; }
+    if (rm) { listOf(rm.dataset.rmfield || 'to').splice(Number(rm.dataset.rm), 1); syncFields(); render(); el.querySelector(`#cmp-${rm.dataset.rmfield || 'to'}`)?.focus(); return; }
     const rmf = t.closest('[data-rmfile]');
     if (rmf) { ctx.attachments.splice(Number(rmf.dataset.rmfile), 1); syncFields(); render(); return; }
     const sender = t.closest('[data-sender]');
@@ -631,17 +659,6 @@ function wire() {
     }
   });
   el.addEventListener('keydown', (e) => {
-    if (e.target.id === 'cmp-to' && (e.key === 'Enter' || e.key === ',')) {
-      e.preventDefault();
-      const v = e.target.value.trim().replace(/,$/, '');
-      if (v) {
-        ctx.recipients.push({ email: v });
-        e.target.value = '';
-        syncFields();
-        render();
-        el.querySelector('#cmp-to').focus();
-      }
-    }
     if (e.key === 'Escape') { el.querySelector('#cmp-slash').hidden = true; }
   });
   // drag the window by its header
@@ -665,18 +682,26 @@ function wire() {
   document.addEventListener('pointerup', () => { if (drag) { drag = null; el.classList.remove('is-dragging'); } });
 }
 
+// A chip chosen from the search or typed as an e-mail: the field's pending text is dropped (the chip replaces it).
+function addRecipient(field, r) {
+  const input = el.querySelector(`#cmp-${field}`);
+  if (input) input.value = '';
+  listOf(field).push(r);
+  syncFields();
+  render();
+  el.querySelector(`#cmp-${field}`)?.focus();
+}
 function syncFields() {
   if (!el || !ctx) return;
-  const toInput = el.querySelector('#cmp-to');
-  if (toInput?.value.trim()) { ctx.recipients.push({ email: toInput.value.trim() }); toInput.value = ''; }
+  ['to', 'cc', 'bcc'].forEach((field) => {
+    const input = el.querySelector(`#cmp-${field}`);
+    const v = input?.value.trim().replace(/,$/, '');
+    if (v) { listOf(field).push({ email: v }); input.value = ''; }
+  });
   const subj = el.querySelector('#cmp-subject');
   if (subj) ctx.subject = subj.value;
   const text = el.querySelector('#cmp-text');
   if (text) { ctx.body = text.innerHTML; if (!bodyText(ctx.body) && !text.querySelector('img')) ctx.templateId = null; }
-  const cc = el.querySelector('#cmp-cc');
-  if (cc) ctx.cc = cc.value;
-  const bcc = el.querySelector('#cmp-bcc');
-  if (bcc) ctx.bcc = bcc.value;
   const f = el.querySelector('#cmp-follow');
   if (f) ctx.follow = f.checked;
 }
@@ -700,6 +725,8 @@ export function openCompose(options) {
     recordType: options.recordType || (options.contactId ? 'contacts' : ''),
     recordId: options.recordId || options.contactId || '',
     recipients: options.email ? [{ name: options.to, email: options.email }] : [],
+    cc: [],
+    bcc: [],
     senderIdx: 0,
     templateId: options.templateId || null,
     subject: options.subject || '',
@@ -717,6 +744,8 @@ export function openCompose(options) {
   try {
     const draft = getComposeDraft(ctx.recordType, ctx.recordId);
     if (draft) Object.assign(ctx, draft, { attachments: restoreDraftAttachments(draft.attachments) });
+    ctx.cc = toList(ctx.cc);
+    ctx.bcc = toList(ctx.bcc);
   } catch (error) { toast(`No se pudo recuperar el borrador: ${error.message}`); }
   collapsed = false;
   expanded = false;

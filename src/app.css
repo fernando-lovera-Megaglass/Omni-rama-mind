@@ -16185,6 +16185,18 @@ body.has-slideover {
   background: var(--c-row-hover);
 }
 
+/* Buscador de destinatarios del compositor (src/recipient-autocomplete.js; pedido del usuario 22-dic-2026): la misma
+   lista flotante que los fragmentos y las menciones, con nombre (strong) y correo (span) por sugerencia; «Sin
+   resultados para '…'» y la opción «Usar «…» como correo» cuando lo tecleado es un correo que no está en la base. */
+.snipac__empty {
+  padding: var(--sp-8) 12px;
+  font-size: var(--fs-xs);
+}
+
+.recip-ac__free strong {
+  color: var(--c-text);
+}
+
 .btn--green {
   background: #1f6f60;
   border-color: #1f6f60;
