@@ -7,7 +7,8 @@ import { propertyGroups, propertyMap } from './properties.js';
 import { associationsFor, associationLabelOptions, assocPropertyGroups, assocValueOptions, assocConditionMatches, assocKindGroup, assocText, SINGULAR } from './assoc-filters.js';
 import { opsFor, kindGroup, normalizeOp, evalCondition, conditionValues, NO_VALUE_OPS, TWO_VALUE_OPS, MULTI_OPS, DAYS_OPS } from './filter-ops.js';
 import { EVENTS_ASSOC, EVENTS_LABEL, eventPropertyGroups, eventValueOptions, eventKindGroup, eventMatcher } from './event-filters.js';
-import { enhancePropertySelects } from './property-select.js';
+import { enhancePropertySelects, scrollParentOf, placeFloatingPanel } from './property-select.js';
+import { anchorFixedPanel } from './fixed-anchor.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 export const SEGMENT_ASSOC = '__segment';
@@ -16,6 +17,54 @@ export { EVENTS_ASSOC };
 const isCategory = (assoc) => assoc === SEGMENT_ASSOC || assoc === EVENTS_ASSOC;
 export const LIMITS = { conditions: 250, associated: 60 };
 const DATE_KEYS = new Set(['created', 'lastActivity', 'closeDate', 'due', 'closedate']);
+
+// Multi-value picker of «es cualquiera de» (pedido del usuario 21-dic-2026, user-filtros-panel-corta-dropdown): a
+// 36px button with the chosen values and a floating list of checkboxes (position: fixed, anchored under the button
+// with src/fixed-anchor.js, its own scroll), so the «Todos los filtros» panel never clips it nor grows with it. The
+// checkboxes keep their data-multi: the change handler, the smokes and the tests read them as before.
+const vselLabel = (choices, list) => {
+  const names = choices.filter(([v]) => list.includes(String(v))).map(([, l]) => l);
+  if (!names.length) return '<span class="vsel__label muted">Elige valores…</span>';
+  const shown = names.slice(0, 2).join(', ');
+  return `<span class="vsel__label">${esc(names.length > 2 ? `${shown} +${names.length - 2}` : shown)}</span>`;
+};
+let vselGlobal = false;
+function closeVsel(w) {
+  if (!w.classList.contains('is-open')) return;
+  w.classList.remove('is-open');
+  const b = w.querySelector('.vsel__btn');
+  if (b) b.setAttribute('aria-expanded', 'false');
+  const p = w.querySelector('.vsel__panel');
+  if (p) { p.hidden = true; p.style.cssText = ''; }
+  if (w._release) { w._release(); w._release = null; }
+}
+const closeVsels = (except = null) => document.querySelectorAll('.vsel.is-open').forEach((w) => { if (w !== except) closeVsel(w); });
+function wireValueSelects(container) {
+  if (!vselGlobal && typeof document !== 'undefined') {
+    vselGlobal = true;
+    document.addEventListener('click', (e) => { document.querySelectorAll('.vsel.is-open').forEach((w) => { if (!w.contains(e.target)) closeVsel(w); }); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.vsel.is-open').forEach((w) => { closeVsel(w); const b = w.querySelector('.vsel__btn'); if (b) b.focus(); }); });
+  }
+  container.querySelectorAll('.vsel').forEach((w) => {
+    if (w.dataset.wired) return;
+    w.dataset.wired = '1';
+    const btn = w.querySelector('.vsel__btn');
+    const panel = w.querySelector('.vsel__panel');
+    const place = () => placeFloatingPanel(panel, btn);
+    const open = () => {
+      closeVsels(w);
+      w.classList.add('is-open');
+      btn.setAttribute('aria-expanded', 'true');
+      panel.hidden = false;
+      place();
+      if (w._release) w._release();
+      w._release = anchorFixedPanel({ anchor: btn, within: scrollParentOf(w), place, close: () => closeVsel(w), alive: () => w.classList.contains('is-open') });
+      const first = panel.querySelector('input');
+      if (first) first.focus();
+    };
+    btn.addEventListener('click', () => (w.classList.contains('is-open') ? closeVsel(w) : open()));
+  });
+}
 
 export const newCondition = (group = 0) => ({ key: '', op: '', value: '', value2: '', group: Number(group) || 0, assoc: '', label: '' });
 
@@ -113,7 +162,7 @@ export function createFilterEditor({ type, container, summary, get, set, onChang
       const t = grp === 'date' ? 'date' : 'number';
       return `<span class="advc__range"><input data-k="value" type="${t}" value="${esc(c.value)}" aria-label="Desde" /><span>y</span><input data-k="value2" type="${t}" value="${esc(c.value2)}" aria-label="Hasta" /></span>`;
     }
-    if (MULTI_OPS.has(op) && choices) return `<div class="advc__multi" role="group" aria-label="Valores">${choices.map(([v, l]) => `<label class="advc__check"><input type="checkbox" data-multi value="${esc(v)}" ${list.includes(String(v)) ? 'checked' : ''} /> <span>${esc(l)}</span></label>`).join('')}</div>`;
+    if (MULTI_OPS.has(op) && choices) return `<div class="vsel"><button type="button" class="vsel__btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Valores">${vselLabel(choices, list)}<span class="ico ico--arrow-down vsel__arrow" aria-hidden="true"></span></button><div class="vsel__panel" role="group" aria-label="Valores" hidden>${choices.map(([v, l]) => `<label class="vsel__opt"><input type="checkbox" data-multi value="${esc(v)}" ${list.includes(String(v)) ? 'checked' : ''} /> <span>${esc(l)}</span></label>`).join('')}</div></div>`;
     if (MULTI_OPS.has(op)) return `<input data-k="value" type="text" value="${esc(Array.isArray(c.value) ? c.value.join('; ') : c.value)}" placeholder="Uno o varios valores separados por ; (Boston; Chicago)" aria-label="Valores" />`;
     if (grp === 'number') return `<input data-k="value" type="number" step="any" value="${esc(c.value)}" placeholder="0" aria-label="Valor" />`;
     if (grp === 'date') return `<input data-k="value" type="date" value="${esc(String(c.value).slice(0, 10))}" aria-label="Fecha" />`;
@@ -126,7 +175,6 @@ export function createFilterEditor({ type, container, summary, get, set, onChang
     const isEvent = c.assoc === EVENTS_ASSOC;
     const ops = isSeg ? [['anyof', 'es miembro de'], ['noneof', 'no es miembro de']] : opsFor(condGroup(c));
     const value = valueHtml(c);
-    const wide = value.startsWith('<div class="advc__multi"');
     const labels = associationLabelOptions();
     return `
       <div class="advc${a ? ' advc--assoc' : ''}${isSeg ? ' advc--seg' : ''}${isEvent ? ' advc--event' : ''}" data-i="${i}">
@@ -140,7 +188,7 @@ export function createFilterEditor({ type, container, summary, get, set, onChang
           ${a && a.labels ? `<select data-k="label" aria-label="Etiqueta de asociación"><option value="">Cualquier registro asociado</option>${labels.map((l) => `<option value="${esc(l)}" ${c.label === l ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>` : ''}
           <button class="icon-btn advc__remove" type="button" data-remove aria-label="Quitar condición">×</button>
         </div>
-        <div class="advc__row${wide ? ' advc__row--wide' : ''}">
+        <div class="advc__row">
           ${isSeg ? '<input type="hidden" data-k="key" value="membership" /><span class="advc__fixed">Pertenencia</span>' : `<select data-k="key" data-prop-select aria-label="Propiedad"><option value="">Propiedad…</option>${isEvent ? eventPropertyOptions(c.key) : a ? assocPropertyOptions(a.key, c.key) : propertyOptions(c.key)}</select>`}
           <select data-k="op" aria-label="Condición" ${c.key ? '' : 'disabled'}>${ops.map(([v, l]) => `<option value="${v}" ${c.op === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
           ${value}
@@ -176,6 +224,7 @@ export function createFilterEditor({ type, container, summary, get, set, onChang
     }).join('');
     // The property pickers (own, associated record's and events') over their native selects (property-select.js).
     enhancePropertySelects(container);
+    wireValueSelects(container);
     if (summary) summary.textContent = summaryText(conds) + (counts.total ? ` · ${counts.total}/${LIMITS.conditions} filtros${counts.associated ? ` (${counts.associated}/${LIMITS.associated} asociados)` : ''}` : '');
   }
   const changed = () => { if (onChange) onChange(get()); };
@@ -184,6 +233,8 @@ export function createFilterEditor({ type, container, summary, get, set, onChang
     const row = e.target.closest('.advc');
     const c = get()[Number(row.dataset.i)];
     c.value = [...row.querySelectorAll('[data-multi]:checked')].map((b) => b.value);
+    const label = row.querySelector('.vsel__btn .vsel__label');
+    if (label) label.outerHTML = vselLabel(condChoices(c) || [], c.value.map(String));
     if (summary) summary.textContent = summaryText(get());
     changed();
   });

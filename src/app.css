@@ -4818,15 +4818,6 @@ td.cell--hl .cell__pen {
   align-items: center;
 }
 
-/* A checkbox list of values takes a full row under the property and operator. */
-.advc__row--wide {
-  grid-template-columns: 1fr 1fr;
-}
-
-.advc__row--wide .advc__multi {
-  grid-column: 1 / -1;
-}
-
 .advc__novalue {
   font-size: var(--fs-sm);
   padding-left: var(--sp-4);
@@ -4847,39 +4838,96 @@ td.cell--hl .cell__pen {
   width: 100%;
 }
 
-.advc__multi {
+/* Selector de valores de «es cualquiera de» (pedido del usuario 21-dic-2026, user-filtros-panel-corta-dropdown): un
+   botón de 36px como los demás campos de la condición y una lista flotante de casillas (position: fixed, anclada bajo el
+   botón con src/fixed-anchor.js, desplazamiento propio, misma caja que .psel__panel), nunca recortada por el panel ni
+   empujándolo. Sustituye la caja en línea de casillas (.advc__multi). */
+.vsel {
+  position: relative;
+  min-width: 0;
+}
+
+.vsel__btn {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-4) var(--sp-10);
-  padding: var(--sp-8) var(--sp-10);
+  align-items: center;
+  gap: var(--sp-8);
+  width: 100%;
+  height: 36px;
+  padding: 0 var(--sp-8);
   border: 1px solid var(--c-border);
   border-radius: var(--r-sm);
   background: var(--c-white);
-  max-height: 150px;
-  overflow: auto;
+  color: var(--c-text);
+  font: inherit;
   font-size: var(--fs-sm);
-}
-
-.advc__check {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 2px 8px 2px 2px;
-  border-radius: var(--r-pill);
+  text-align: left;
   cursor: pointer;
 }
 
-.advc__check:hover {
-  background: var(--c-head);
+.vsel__btn:focus-visible {
+  outline: 2px solid var(--c-link);
+  outline-offset: 1px;
 }
 
-.advc__check input {
+.vsel.is-open .vsel__btn {
+  border-color: var(--c-link);
+}
+
+.vsel__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vsel__arrow {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+.vsel__panel {
+  position: fixed;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  min-width: 260px;
+  max-height: 340px;
+  overflow: auto;
+  padding: var(--sp-4) 0;
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+}
+
+.vsel__panel[hidden] {
+  display: none;
+}
+
+.vsel__opt {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+  flex: none;
+  min-height: 36px;
+  padding: 0 var(--sp-10);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+
+.vsel__opt:hover {
+  background: var(--c-row-hover);
+}
+
+.vsel__opt input {
   height: auto;
   margin: 0;
   accent-color: var(--c-link);
 }
 
-/* Campos de texto y selectores de una condición; las casillas de «es cualquiera de» (.advc__check) y cualquier radio
+/* Campos de texto y selectores de una condición; las casillas de «es cualquiera de» (.vsel__opt) y cualquier radio
    conservan su tamaño (3-dic-2026: esta altura las estiraba a 13×36). */
 .advc select,
 .advc input:not([type="radio"]):not([type="checkbox"]) {
@@ -19769,6 +19817,14 @@ body.has-slideover {
   border: 1px solid var(--c-border);
   border-radius: var(--r-md);
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+}
+
+/* Dentro de un contenedor con desplazamiento propio (panel «Todos los filtros») el menú flota: position: fixed con la
+   posición calculada desde el botón (src/property-select.js, pedido del usuario 21-dic-2026). */
+.psel__panel.is-fixed {
+  position: fixed;
+  top: auto;
+  left: auto;
 }
 
 .psel__panel[hidden] {

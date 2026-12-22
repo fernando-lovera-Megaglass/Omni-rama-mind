@@ -40,6 +40,7 @@ test('panel «Todos los filtros» de Contactos: las casillas de «es cualquiera 
   await page.locator('#rows tr[data-id]').first().waitFor({ state: 'visible' });
   await page.locator('.quickbar .icon-btn[data-action="advanced"]').click();
   await page.locator('#adv-drawer .advc [data-k="key"]').first().selectOption('pais');
+  await page.locator('#adv-drawer .advc .vsel__btn').first().click(); // el selector de valores flota (21-dic-2026)
   const boxes = page.locator('#adv-drawer .advc [data-multi]');
   await boxes.first().waitFor({ state: 'visible' });
   const sizes = await boxes.evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }));

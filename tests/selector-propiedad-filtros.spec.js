@@ -24,7 +24,8 @@ const expectMenu = async (psel) => {
   await expect(btn).toHaveAttribute('aria-expanded', 'true');
   const b = await box(btn);
   const p = await box(panel);
-  expect(Math.abs(p.y - (b.bottom + 4))).toBeLessThanOrEqual(1); // anclado bajo el trigger
+  // anclado 4px bajo el trigger o, dentro del panel con scroll y sin sitio debajo, 4px encima (flota sobre el panel, 21-dic-2026)
+  expect(Math.min(Math.abs(p.y - (b.bottom + 4)), Math.abs(p.bottom - (b.y - 4)))).toBeLessThanOrEqual(1);
   expect(Math.abs(p.x - b.x)).toBeLessThanOrEqual(1);
   expect(p.w).toBeGreaterThanOrEqual(260);
   expect(p.h).toBeLessThanOrEqual(340);

@@ -3792,6 +3792,13 @@
       "status": "review",
       "requestedBy": "usuario 21-dic-2026",
       "note": "Captura del usuario 21-dic en producción: el «+» al final de las pestañas de vistas (crear vista) no debe aparecer; el punto rojo de notificación junto a «Bandeja de entrada» en el menú lateral tampoco."
+    },
+    {
+      "id": "user-filtros-panel-corta-dropdown",
+      "title": "Panel «Todos los filtros»: los desplegables (propiedad y valores) se ven cortados por el borde del panel",
+      "status": "review",
+      "requestedBy": "usuario 21-dic-2026",
+      "note": "Capturas del usuario 21-dic: al abrir el selector de propiedad o el de valores (ej. Estado/Región) dentro del panel de filtros avanzados, la lista de opciones queda recortada por el overflow del panel. Deben flotar por encima del panel o el panel no debe recortarlos. Va después de user-quitar-mas-y-punto-rojo."
     }
   ]
 }

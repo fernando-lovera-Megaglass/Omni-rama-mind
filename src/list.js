@@ -2313,7 +2313,7 @@ export function mountList(cfg) {
     const open = [...root.querySelectorAll('.drawer.is-open')].pop();
     if (!open) return;
     if (e.target && e.target.matches && e.target.matches('input[type="search"]') && e.target.value) return;
-    if (open.querySelector('.menu.is-open, .psel.is-open, .osel.is-open, .ksel.is-open')) return;
+    if (open.querySelector('.menu.is-open, .psel.is-open, .osel.is-open, .ksel.is-open, .vsel.is-open')) return; // .vsel: la lista flotante de valores de los filtros (21-dic-2026)
     if (document.querySelector('.dpick__pop:not([hidden])')) return;
     e.preventDefault();
     closeDrawer(open.id);

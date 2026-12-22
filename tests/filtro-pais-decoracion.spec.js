@@ -27,6 +27,7 @@ test('Contactos: la columna «País» no trae valores inventados y el filtro Pa�
   await page.locator('.quickbar .icon-btn[data-action="advanced"]').click();
   await expect(page.locator('#adv-drawer')).toHaveClass(/is-open/);
   await page.locator('#adv-drawer .advc [data-k="key"]').first().selectOption('pais');
+  await page.locator('#adv-drawer .advc .vsel__btn').first().click(); // el selector de valores flota (21-dic-2026)
   const mexico = page.locator('#adv-drawer .advc [data-multi][value="MEXICO"]').first();
   await mexico.waitFor({ state: 'visible' });
   await mexico.check();

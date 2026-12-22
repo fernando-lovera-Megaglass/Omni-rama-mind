@@ -8,6 +8,7 @@
 // (.psel--pop: the existing button is the trigger and the menu hangs under it).
 import { FIELD_ICONS, ACT_ICONS } from './action-icons.js';
 import { kindGroup } from './filter-ops.js';
+import { anchorFixedPanel } from './fixed-anchor.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const PROPERTY_SELECT = 'select[data-prop-select]';
@@ -24,12 +25,44 @@ export function propertyIconHtml(kind) {
   return `<span class="psel__ico" title="${esc(GROUP_TITLE[group] || 'Texto')}" aria-hidden="true">${icon}</span>`;
 }
 
+// The nearest ancestor that scrolls its own content (the body of a side panel, a modal): there an absolute menu
+// would be clipped by its overflow, so the menu floats with position: fixed and follows its trigger while open
+// (src/fixed-anchor.js, the mechanism of the cell editor and the column menus) — pedido del usuario 21-dic-2026,
+// user-filtros-panel-corta-dropdown. Pages without such a container keep the absolute menu.
+export function scrollParentOf(el) {
+  if (typeof getComputedStyle !== 'function') return null;
+  let n = el && el.parentElement;
+  while (n && n !== document.body) {
+    const o = getComputedStyle(n).overflowY;
+    if (o === 'auto' || o === 'scroll') return n;
+    n = n.parentElement;
+  }
+  return null;
+}
+// Places a floating panel under its trigger (4px below, same left edge, at least 260px wide), clamped to the
+// viewport, with its height limited to what fits below (or above the trigger when there is more room there).
+export function placeFloatingPanel(panel, trigger, { minWidth = 260, maxHeight = 340, fullWidth = true } = {}) {
+  const r = trigger.getBoundingClientRect();
+  const vw = window.innerWidth || document.documentElement.clientWidth;
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  const width = Math.max(minWidth, fullWidth ? Math.round(r.width) : 0);
+  const below = vh - (r.bottom + 4) - 8;
+  const above = r.top - 4 - 8;
+  const flip = below < 200 && above > below;
+  const h = Math.max(120, Math.min(maxHeight, flip ? above : below));
+  panel.style.position = 'fixed';
+  panel.style.width = `${width}px`;
+  panel.style.maxHeight = `${h}px`;
+  panel.style.left = `${Math.max(8, Math.min(r.left, vw - width - 8))}px`;
+  panel.style.top = `${flip ? Math.max(8, r.top - 4 - panel.offsetHeight) : r.bottom + 4}px`;
+}
 function closePsel(wrap) {
   wrap.classList.remove('is-open');
   const b = wrap._psel && wrap._psel.trigger;
   if (b) b.setAttribute('aria-expanded', 'false');
   const p = wrap.querySelector(':scope > .psel__panel');
-  if (p) p.hidden = true;
+  if (p) { p.hidden = true; p.classList.remove('is-fixed'); p.style.cssText = ''; }
+  if (wrap._psel && wrap._psel.release) { wrap._psel.release(); wrap._psel.release = null; }
 }
 export const closePropertySelects = (except = null) => { document.querySelectorAll('.psel.is-open').forEach((w) => { if (w !== except) closePsel(w); }); };
 function wireGlobal() {
@@ -115,6 +148,8 @@ export function enhancePropertySelect(sel, opts = {}) {
       : '<div class="psel__empty muted">Ninguna propiedad coincide con la búsqueda.</div>')
       + (actions.length ? `<div class="psel__acts">${actions.map((o) => `<button type="button" class="psel__act" data-value="${esc(o.value)}" data-action="${esc(o.getAttribute('data-action'))}">${esc(o.textContent.trim())}</button>`).join('')}</div>` : '');
   };
+  const scroller = scrollParentOf(wrap);
+  const placeFixed = () => placeFloatingPanel(panel, trigger, { fullWidth: ownTrigger });
   const open = () => {
     closePropertySelects(wrap);
     wrap.classList.add('is-open');
@@ -122,6 +157,13 @@ export function enhancePropertySelect(sel, opts = {}) {
     panel.hidden = false;
     search.value = '';
     renderList();
+    if (scroller) {
+      // Inside a scrolling container (the «Todos los filtros» panel): float over it and follow the trigger.
+      panel.classList.add('is-fixed');
+      placeFixed();
+      if (wrap._psel.release) wrap._psel.release();
+      wrap._psel.release = anchorFixedPanel({ anchor: trigger, within: scroller, place: placeFixed, close: () => closePsel(wrap), alive: () => wrap.classList.contains('is-open') });
+    }
     search.focus();
   };
   const pick = (value) => {
@@ -147,7 +189,7 @@ export function enhancePropertySelect(sel, opts = {}) {
   });
   sel.addEventListener('change', renderBtn);
   renderBtn();
-  wrap._psel = { trigger, renderBtn, renderList, open, close: () => closePsel(wrap) };
+  wrap._psel = { trigger, renderBtn, renderList, open, close: () => closePsel(wrap), release: null };
   return wrap;
 }
 

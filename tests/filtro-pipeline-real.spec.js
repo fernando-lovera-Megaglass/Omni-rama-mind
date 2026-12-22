@@ -29,6 +29,7 @@ for (const type of ['deals', 'tickets']) {
     await page.locator('#adv-drawer .advc select[data-k="key"]').first().selectOption('pipeline');
     const row = page.locator('#adv-drawer .advc').first();
     await expect(row.locator('select[data-k="op"]')).toHaveValue('anyof');
+    await row.locator('.vsel__btn').click(); // el selector de valores flota (21-dic-2026)
     const boxes = row.locator('[data-multi]');
     await expect(boxes.first()).toBeVisible();
     expect(await boxes.evaluateAll((els) => els.map((e) => e.value))).toEqual(pipelines);
