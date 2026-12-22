@@ -3944,19 +3944,12 @@ h1 {
   white-space: nowrap;
 }
 
-.sidenav__pin {
-  color: var(--c-muted);
-  opacity: 0;
-  font-size: 14px;
-}
+/* (El «⊕» que aparecía al pasar el cursor por cada entrada del menú flotante del riel se eliminó
+   a petición del usuario, 22-dic-2026 — las entradas ya no llevan ningún adorno al final.) */
 
 .sidenav__sub:hover {
   background: var(--c-row-hover);
   color: var(--c-link);
-}
-
-.sidenav__sub:hover .sidenav__pin {
-  opacity: 1;
 }
 
 .sidenav__sub.is-active {

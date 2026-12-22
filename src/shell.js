@@ -139,7 +139,7 @@ export function mountShell({ root, active, sub }) {
               <div class="sidenav__fly-title">${label}</div>
               ${children
                 .map(
-                  ([l, h, extra]) => `<a class="sidenav__sub${sub === l && key === active ? ' is-active' : ''}" href="${h === '#' ? '#' : root + h}" ${h === '#' ? 'data-soon="1"' : ''}><span class="sidenav__sublabel">${l}${extra || ''}</span><span class="sidenav__pin" aria-hidden="true">⊕</span></a>`,
+                  ([l, h, extra]) => `<a class="sidenav__sub${sub === l && key === active ? ' is-active' : ''}" href="${h === '#' ? '#' : root + h}" ${h === '#' ? 'data-soon="1"' : ''}><span class="sidenav__sublabel">${l}${extra || ''}</span></a>`,
                 )
                 .join('')}
             </div>`
