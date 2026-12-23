@@ -1,0 +1,25 @@
+Base: aws-1-us-west-2.pooler.supabase.com:5432/postgres | modo: ENSAYO (rollback)
+Tamaño de la base antes: 492.8 MB
+  [antes] negocios de un contacto     4.702 s  filas=    0  plan: RECORRIDO COMPLETO
+  [antes] contactos de una empresa    3.035 s  filas=    3  plan: RECORRIDO COMPLETO
+  [antes] negocios de una empresa     0.542 s  filas=    0  plan: RECORRIDO COMPLETO
+  [antes] tickets de un contacto      0.275 s  filas=    0  plan: RECORRIDO COMPLETO
+  [antes] tickets de una empresa      0.076 s  filas=    0  plan: RECORRIDO COMPLETO
+  [antes] tickets de un negocio       0.073 s  filas=    0  plan: RECORRIDO COMPLETO
+  [antes] tareas de un contacto       0.096 s  filas=    0  plan: RECORRIDO COMPLETO
+  [antes] empresas secundarias        0.098 s  filas=    0  plan: índice
+Índices creados: 19 · 2.28 MB
+  [después] negocios de un contacto     0.133 s  filas=    0  plan: RECORRIDO COMPLETO
+  [después] contactos de una empresa    3.205 s  filas=    3  plan: RECORRIDO COMPLETO
+  [después] negocios de una empresa     0.132 s  filas=    0  plan: RECORRIDO COMPLETO
+  [después] tickets de un contacto      0.082 s  filas=    0  plan: RECORRIDO COMPLETO
+  [después] tickets de una empresa      0.072 s  filas=    0  plan: RECORRIDO COMPLETO
+  [después] tickets de un negocio       0.071 s  filas=    0  plan: RECORRIDO COMPLETO
+  [después] tareas de un contacto       0.080 s  filas=    0  plan: RECORRIDO COMPLETO
+  [después] empresas secundarias        0.085 s  filas=    0  plan: índice
+  función · no miembro: error InsufficientPrivilege OK
+  función · anon: error InsufficientPrivilege OK
+  función · 60 fichas de muestra, la más lenta 0.983 s
+  muestra guardada en C:/Users/USER/AppData/Local/Temp/claude/s/192023592040/scratchpad/muestra-prod.json
+Tamaño estimado después: 495.1 MB (límite de seguridad 499 MB)
+Ensayo: ROLLBACK
