@@ -503,6 +503,11 @@ function taskForm() { return createTaskForm({ type, rec, cfg, $, openModal, clos
 function openTaskForm() { return taskForm().openTaskForm(); }
 function saveTaskForm() { return taskForm().saveTaskForm(); }
 
+// Plain-text values go in their own element so the «.props__value > *» rule can wrap long words (URLs in a
+// description): loose text in the flex row would overflow into the next column. Values that already come
+// as an element (owner, links, tags) are left as they are.
+const valueHtml = (html) => (/^\s*</.test(String(html)) ? html : `<span>${html}</span>`);
+
 function displayValue(f, r) {
   const [key, , kind, options] = f;
   const v = key === 'recur' ? ((r.recur && r.recur.freq) || '') : r[key]; // the recurrence is stored as { freq }
@@ -657,7 +662,7 @@ function renderProps() {
       const ro = f[2] === 'ro' || f[2] === 'date-ro' || f[2] === 'calc';
       return `<div class="props__row" data-key="${f[0]}">
         <dt>${f[1]}</dt>
-        <dd class="props__value">${displayValue(f, rec)}${ro ? '' : `<button class="props__edit" type="button" data-edit-key="${f[0]}" aria-label="Editar ${f[1]}">${PEN}</button>`}</dd>
+        <dd class="props__value">${valueHtml(displayValue(f, rec))}${ro ? '' : `<button class="props__edit" type="button" data-edit-key="${f[0]}" aria-label="Editar ${f[1]}">${PEN}</button>`}</dd>
       </div>`;
     })
     .join('');
@@ -699,7 +704,7 @@ function renderAllPropsPanel() {
         .map(([k, l]) => {
           const f = fieldFor(k);
           const ro = !f || f[2] === 'ro' || f[2] === 'date-ro' || f[2] === 'calc';
-          return `<div class="props__row" data-key="${esc(k)}"><dt>${esc(l)}</dt><dd class="props__value">${f ? displayValue(f, rec) : propValue(props[k], rec[k])}${ro ? '' : `<button class="props__edit" type="button" data-edit-key="${esc(k)}" aria-label="Editar ${esc(l)}">${PEN}</button>`}</dd></div>`;
+          return `<div class="props__row" data-key="${esc(k)}"><dt>${esc(l)}</dt><dd class="props__value">${valueHtml(f ? displayValue(f, rec) : propValue(props[k], rec[k]))}${ro ? '' : `<button class="props__edit" type="button" data-edit-key="${esc(k)}" aria-label="Editar ${esc(l)}">${PEN}</button>`}</dd></div>`;
         })
         .join('')}</dl></section>`;
     })
