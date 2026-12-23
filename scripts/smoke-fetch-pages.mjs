@@ -5,14 +5,16 @@ import { fetchAllPages } from '../src/fetch-pages.js';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Fake table: rows 1..n by id, PostgREST-like range(from, to) inclusive, optional latency and failure.
-function table(n, { latency = 5, failAt = -1, growBy = 0, noCount = false } = {}) {
+function table(n, { latency = 5, failAt = -1, failTimes = Infinity, throwAt = -1, growBy = 0, noCount = false } = {}) {
+  let fails = 0; let throws = 0;
   let rows = Array.from({ length: n }, (_, i) => ({ id: i + 1 }));
   const stats = { calls: 0, inFlight: 0, maxInFlight: 0 };
   const build = async (from, to, withCount) => {
     stats.calls += 1; stats.inFlight += 1; stats.maxInFlight = Math.max(stats.maxInFlight, stats.inFlight);
     await sleep(latency);
     stats.inFlight -= 1;
-    if (from === failAt) return { data: null, error: new Error('timeout 8s') };
+    if (from === failAt && fails < failTimes) { fails += 1; return { data: null, error: new Error('timeout 8s') }; }
+    if (from === throwAt && throws < 1) { throws += 1; throw new TypeError('Failed to fetch'); }
     const res = { data: rows.slice(from, to + 1), error: null, count: withCount && !noCount ? rows.length : null };
     if (withCount && growBy) rows = rows.concat(Array.from({ length: growBy }, (_, i) => ({ id: n + i + 1 })));
     return res;
@@ -35,13 +37,27 @@ await caso('tabla vacía', async () => { const t = table(0); assert.deepEqual(aw
 await caso('menos de una página', async () => { const t = table(999); assert.equal((await fetchAllPages(t.build)).length, 999); assert.equal(t.stats.calls, 1); });
 await caso('exactamente una página', async () => { const t = table(1000); assert.deepEqual(ids(await fetchAllPages(t.build)), range(1000)); });
 await caso('múltiplo exacto de la página (3000)', async () => { const t = table(3000); assert.deepEqual(ids(await fetchAllPages(t.build)), range(3000)); assert.equal(t.stats.calls, 4); }); // 3 llenas + 1 de confirmación (igual que la versión secuencial)
-await caso('error en una página intermedia → rechaza', async () => {
+const R = { delay: 1 };
+await caso('error permanente en una página intermedia → rechaza tras 2 reintentos', async () => {
   const t = table(10000, { failAt: 5000 });
-  await assert.rejects(fetchAllPages(t.build), /timeout/);
+  await assert.rejects(fetchAllPages(t.build, R), /timeout/);
 });
-await caso('error en la primera página → rechaza', async () => {
+await caso('error permanente en la primera página → rechaza tras 2 reintentos', async () => {
   const t = table(10, { failAt: 0 });
-  await assert.rejects(fetchAllPages(t.build), /timeout/);
+  await assert.rejects(fetchAllPages(t.build, R), /timeout/);
+  assert.equal(t.stats.calls, 3);
+});
+await caso('falla pasajera (1 vez) en una página → se reintenta y llegan todas', async () => {
+  const t = table(10000, { failAt: 5000, failTimes: 1 });
+  assert.deepEqual(ids(await fetchAllPages(t.build, R)), range(10000));
+});
+await caso('falla pasajera (2 veces) en la primera página → se reintenta y llegan todas', async () => {
+  const t = table(2500, { failAt: 0, failTimes: 2 });
+  assert.deepEqual(ids(await fetchAllPages(t.build, R)), range(2500));
+});
+await caso('excepción de red (Failed to fetch) → se reintenta', async () => {
+  const t = table(4000, { throwAt: 2000 });
+  assert.deepEqual(ids(await fetchAllPages(t.build, R)), range(4000));
 });
 await caso('sin conteo: lee hasta una página corta, como antes', async () => {
   const t = table(2500, { noCount: true });

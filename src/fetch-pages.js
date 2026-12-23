@@ -3,7 +3,19 @@
 // order; with `withCount` it must ask for `count: 'exact'`. The first page brings the total, the rest are
 // fetched with at most `concurrency` requests in flight, and the rows come back in the same order as the
 // sequential version. Any error rejects (the caller decides whether that means demo mode).
-export async function fetchAllPages(build, { page = 1000, concurrency = 6 } = {}) {
+// A page that fails (network cut, timeout) is asked again up to `retries` times before giving up: one bad request
+// out of the ~150 of a start-up used to send the whole app to demo mode.
+async function withRetry(build, from, to, withCount, retries, delay) {
+  for (let attempt = 0; ; attempt += 1) {
+    let res;
+    try { res = await build(from, to, withCount); } catch (e) { res = { data: null, error: e }; }
+    if (!res.error || attempt >= retries) return res;
+    await new Promise((r) => setTimeout(r, delay * (attempt + 1)));
+  }
+}
+
+export async function fetchAllPages(rawBuild, { page = 1000, concurrency = 6, retries = 2, delay = 700 } = {}) {
+  const build = (from, to, withCount) => withRetry(rawBuild, from, to, withCount, retries, delay);
   const first = await build(0, page - 1, true);
   if (first.error) throw first.error;
   const rows = first.data || [];
