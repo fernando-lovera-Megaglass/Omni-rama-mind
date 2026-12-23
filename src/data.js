@@ -3165,7 +3165,18 @@ export async function ensureTrash(type) {
   trashLoaded.add(type);
   return true;
 }
-async function fetchTable(type) {
+// Rows of a table as the app uses them; with `gentle` the conversion goes in batches and lets the browser breathe
+// between them (background loads must not freeze a page that is already on screen).
+async function convertRows(type, rows, gentle = false) {
+  if (!gentle) return rows.map((r) => augment(type, fromDb(type, r)));
+  const out = [];
+  for (let i = 0; i < rows.length; i += 1000) {
+    for (const r of rows.slice(i, i + 1000)) out.push(augment(type, fromDb(type, r)));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  }
+  return out;
+}
+async function fetchTable(type, { gentle = false } = {}) {
   const all = await fetchAllPages((from, to, withCount) => {
     let q = supabase.from(type).select('*', withCount ? { count: 'exact' } : undefined);
     if (softDeletes(type)) q = q.is('deleted_at', null);
@@ -3175,8 +3186,8 @@ async function fetchTable(type) {
   const live = [];
   const trash = [];
   all.forEach((r) => (softDeletes(type) && r.deleted_at ? trash : live).push(r));
-  trashRows[type] = trash.map((r) => augment(type, fromDb(type, r)));
-  return live.map((r) => augment(type, fromDb(type, r)));
+  trashRows[type] = await convertRows(type, trash, gentle);
+  return convertRows(type, live, gentle);
 }
 // Re-read one table from Supabase so a check runs against the current rows (the import wizard does this
 // before looking for duplicates). Does nothing in local mode.
@@ -3208,7 +3219,13 @@ async function seedAll() {
 // and, like the record pages, only the activities they show; every other page keeps the full bootstrap.
 const PATH = typeof location !== 'undefined' ? location.pathname : '';
 const LIST_PAGE = /\/(contacts|companies|deals|tickets)\/(index\.html)?$/;
-const lazyTypes = new Set(DB_MODE && LIST_PAGE.test(PATH) ? [PATH.match(LIST_PAGE)[1]] : []);
+// A record page (ficha) paints with its own record and the associated ones (public.record_neighborhood, one call);
+// the five tables complete in the background (loadRemainingRecords) for the searches that need every record.
+const RECORD_PAGE = /\/(contacts|companies|deals|tickets|tasks)\/record\/(index\.html)?$/;
+const RECORD_TYPE = RECORD_PAGE.test(PATH) ? PATH.match(RECORD_PAGE)[1] : null;
+const RECORD_ID = RECORD_TYPE && typeof location !== 'undefined' ? Number(new URLSearchParams(location.search).get('id')) : NaN;
+const RECORD_LIGHT = Boolean(DB_MODE && RECORD_TYPE && Number.isSafeInteger(RECORD_ID) && RECORD_ID > 0);
+const lazyTypes = new Set(RECORD_LIGHT ? ['contacts', 'companies', 'deals', 'tickets', 'tasks'] : DB_MODE && LIST_PAGE.test(PATH) ? [PATH.match(LIST_PAGE)[1]] : []);
 const LIGHT_ACTIVITIES = lazyTypes.size > 0 || /\/record\//.test(PATH);
 const lazyCounts = {};
 const ensurePromises = {};
@@ -3216,7 +3233,9 @@ export const isLazy = (type) => dbLive && lazyTypes.has(type);
 export const lazyCount = (type) => lazyCounts[type] || 0;
 // Row count and highest id of a lazy table (for the pager and for new ids) without downloading it.
 async function fetchLazyMeta(type) {
-  const { data, count, error } = await supabase.from(type).select('id', { count: 'exact' }).is('deleted_at', null).order('id', { ascending: false }).limit(1);
+  let q = supabase.from(type).select('id', { count: 'exact' });
+  if (softDeletes(type)) q = q.is('deleted_at', null);
+  const { data, count, error } = await q.order('id', { ascending: false }).limit(1);
   if (error) throw error;
   lazyCounts[type] = Number(count) || 0;
   nextId[type] = ((data && data[0] && Number(data[0].id)) || 0) + 1;
@@ -3227,7 +3246,13 @@ async function fetchLazyMeta(type) {
 export function ensureAll(type) {
   if (!isLazy(type)) return Promise.resolve(false);
   if (!ensurePromises[type]) {
-    ensurePromises[type] = fetchTable(type).then((rows) => {
+    ensurePromises[type] = fetchTable(type, { gentle: RECORD_LIGHT }).then((rows) => {
+      // Rows already in memory stay the same objects (a record page holds them and may have edited them); rows
+      // created meanwhile and not yet in the download are kept too.
+      const current = new Map((dbRows[type] || []).map((r) => [String(r.id), r]));
+      const fresh = new Set(rows.map((r) => String(r.id)));
+      rows = rows.map((r) => current.get(String(r.id)) || r);
+      for (const [rid, r] of current) if (!fresh.has(rid)) rows.push(r);
       dbRows[type] = rows;
       nextId[type] = Math.max(nextId[type] || 1, rows.reduce((m, r) => Math.max(m, Number(r.id) || 0), 0) + 1);
       lazyTypes.delete(type);
@@ -3237,6 +3262,43 @@ export function ensureAll(type) {
     }).catch((e) => { delete ensurePromises[type]; throw e; });
   }
   return ensurePromises[type];
+}
+// The record of a record page and its associated records, in one call. Returns false when the function is not
+// available (migration not applied) or fails: the caller then falls back to the full download.
+async function fetchNeighborhood(type, id) {
+  try {
+    const { data, error } = await supabase.rpc('record_neighborhood', { p_type: type, p_id: id });
+    if (error || !data || typeof data !== 'object') {
+      if (error) console.warn('[supabase] record_neighborhood no disponible; se descargan las tablas completas.', error);
+      return false;
+    }
+    const out = {};
+    for (const t of ['contacts', 'companies', 'deals', 'tickets', 'tasks']) {
+      const rows = Array.isArray(data[t]) ? data[t] : [];
+      out[t] = { live: rows.filter((r) => !(softDeletes(t) && r.deleted_at)).map((r) => augment(t, fromDb(t, r))), trash: rows.filter((r) => softDeletes(t) && r.deleted_at).map((r) => augment(t, fromDb(t, r))) };
+    }
+    return out;
+  } catch (e) {
+    console.warn('[supabase] record_neighborhood falló; se descargan las tablas completas.', e);
+    return false;
+  }
+}
+let remainingPromise = null;
+// Record pages: true once the five tables are complete in memory (every other page: always true).
+export const allRecordsReady = () => !RECORD_LIGHT || !dbLive || ['contacts', 'companies', 'deals', 'tickets', 'tasks'].every((t) => !lazyTypes.has(t));
+// Starts (once) the background download of the rest of the five tables on a record page; resolves when done.
+export function loadRemainingRecords() {
+  if (allRecordsReady()) return Promise.resolve(true);
+  if (!remainingPromise) {
+    remainingPromise = (async () => {
+      // One table after another: the page stays responsive and the smallest (most used in searches) come first.
+      for (const t of ['tickets', 'tasks', 'companies', 'contacts', 'deals']) {
+        if (lazyTypes.has(t)) await ensureAll(t);
+      }
+      return true;
+    })().catch((e) => { remainingPromise = null; throw e; });
+  }
+  return remainingPromise;
 }
 // Activities of specific records (a record page's timeline, the board's cards), merged into the cache.
 const loadedActivityKeys = new Set();
@@ -3347,6 +3409,7 @@ function showRlsNotice(session) {
   document.getElementById('rls-reload').onclick = () => location.reload();
   document.getElementById('rls-signout').onclick = async () => { await signOut(); location.replace(siteRoot()); };
 }
+let neighborhood = null;
 async function initFromSupabase() {
   // Route protection: without a session the browser goes to the login page and nothing else loads.
   const session = await requireSession();
@@ -3378,6 +3441,7 @@ async function initFromSupabase() {
         console.error('[supabase] tablas pipelines no disponibles; pipelines en localStorage.', e);
       }),
       ...Object.keys(BUILDERS).map((type) => (lazyTypes.has(type) ? fetchLazyMeta(type) : fetchTable(type).then((rows) => { dbRows[type] = rows; }))),
+      (RECORD_LIGHT ? fetchNeighborhood(RECORD_TYPE, RECORD_ID) : Promise.resolve(null)).then((n) => { neighborhood = n; }),
       fetchViews().catch((e) => {
         // supabase/crm_views.sql not applied yet: the saved views stay in localStorage (not shared).
         viewRows = null;
@@ -3420,6 +3484,19 @@ async function initFromSupabase() {
         },
       ),
     ]);
+    if (RECORD_LIGHT) {
+      if (neighborhood) {
+        for (const t of Object.keys(neighborhood)) {
+          dbRows[t] = neighborhood[t].live;
+          trashRows[t] = neighborhood[t].trash;
+        }
+      } else {
+        // No neighbourhood (function missing or failed): the record page downloads everything, as before.
+        const full = await Promise.all(Object.keys(BUILDERS).map((t) => fetchTable(t)));
+        Object.keys(BUILDERS).forEach((t, i) => { dbRows[t] = full[i]; });
+        lazyTypes.clear();
+      }
+    }
     const known = (type) => dbRows[type].length + (lazyCounts[type] || 0);
     if (session && !known('contacts') && !known('companies') && (await anonSeesRows('contacts'))) {
       showRlsNotice(session);

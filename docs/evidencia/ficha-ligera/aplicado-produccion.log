@@ -1,0 +1,24 @@
+Base: aws-1-us-west-2.pooler.supabase.com:5432/postgres | modo: APLICAR
+Tamaño de la base antes: 492.8 MB
+  [antes] negocios de un contacto     6.968 s  filas=    0  plan: RECORRIDO COMPLETO
+  [antes] contactos de una empresa    4.046 s  filas=    3  plan: RECORRIDO COMPLETO
+  [antes] negocios de una empresa     2.477 s  filas=    0  plan: RECORRIDO COMPLETO
+  [antes] tickets de un contacto      0.248 s  filas=    0  plan: RECORRIDO COMPLETO
+  [antes] tickets de una empresa      0.085 s  filas=    0  plan: RECORRIDO COMPLETO
+  [antes] tickets de un negocio       0.085 s  filas=    0  plan: RECORRIDO COMPLETO
+  [antes] tareas de un contacto       0.100 s  filas=    0  plan: RECORRIDO COMPLETO
+  [antes] empresas secundarias        0.102 s  filas=    0  plan: índice
+Índices creados: 19 · 2.28 MB
+  [después] negocios de un contacto     0.171 s  filas=    0  plan: RECORRIDO COMPLETO
+  [después] contactos de una empresa    2.353 s  filas=    3  plan: RECORRIDO COMPLETO
+  [después] negocios de una empresa     0.131 s  filas=    0  plan: RECORRIDO COMPLETO
+  [después] tickets de un contacto      0.102 s  filas=    0  plan: RECORRIDO COMPLETO
+  [después] tickets de una empresa      0.086 s  filas=    0  plan: RECORRIDO COMPLETO
+  [después] tickets de un negocio       0.085 s  filas=    0  plan: RECORRIDO COMPLETO
+  [después] tareas de un contacto       0.092 s  filas=    0  plan: RECORRIDO COMPLETO
+  [después] empresas secundarias        0.092 s  filas=    0  plan: índice
+  función · no miembro: error InsufficientPrivilege OK
+  función · anon: error InsufficientPrivilege OK
+  función · 60 fichas de muestra, la más lenta 1.159 s
+Tamaño estimado después: 495.1 MB (límite de seguridad 499 MB)
+COMMIT aplicado
