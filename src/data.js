@@ -1,5 +1,6 @@
 import { matchesSearch } from './search-match.js';
 import { bootstrapDemo } from './demo-bootstrap.js';
+import { fetchAllPages } from './fetch-pages.js';
 export { getDemoBootstrapStatus } from './demo-bootstrap.js';
 // Sample data for the app (placeholder people and companies, not real records).
 // When VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY are set, records live in
@@ -1852,14 +1853,8 @@ let contactCompanyRows = null; // null until the table has been read
 let contactCompanyIndex = null;
 const linkFromDb = (r) => ({ id: r.id, contactId: Number(r.contact_id), companyId: Number(r.company_id), label: r.label || 'Sin etiqueta', isPrimary: Boolean(r.is_primary) });
 async function fetchContactCompanies() {
-  const all = [];
-  const PAGE = 1000;
-  for (let from = 0; ; from += PAGE) {
-    const { data, error } = await supabase.from('contact_companies').select('*').order('id').range(from, from + PAGE - 1);
-    if (error) throw error;
-    all.push(...data);
-    if (data.length < PAGE) break;
-  }
+  const all = await fetchAllPages((from, to, withCount) =>
+    supabase.from('contact_companies').select('*', withCount ? { count: 'exact' } : undefined).order('id').range(from, to));
   return all.map(linkFromDb);
 }
 function linksByContact() {
@@ -3171,18 +3166,11 @@ export async function ensureTrash(type) {
   return true;
 }
 async function fetchTable(type) {
-  const all = [];
-  const PAGE = 1000;
-  for (let from = 0; ; from += PAGE) {
-    let q = supabase.from(type).select('*');
+  const all = await fetchAllPages((from, to, withCount) => {
+    let q = supabase.from(type).select('*', withCount ? { count: 'exact' } : undefined);
     if (softDeletes(type)) q = q.is('deleted_at', null);
-    let { data, error } = await q
-      .order('id')
-      .range(from, from + PAGE - 1);
-    if (error) throw error;
-    all.push(...data);
-    if (data.length < PAGE) break;
-  }
+    return q.order('id').range(from, to);
+  });
   // Soft-deleted rows go to the trash, the rest to the list.
   const live = [];
   const trash = [];
@@ -3273,18 +3261,8 @@ export async function ensureAllActivities() {
   return true;
 }
 async function fetchActivities() {
-  const all = [];
-  const PAGE = 1000;
-  for (let from = 0; ; from += PAGE) {
-    const { data, error } = await supabase
-      .from('activities')
-      .select('*')
-      .order('id')
-      .range(from, from + PAGE - 1);
-    if (error) throw error;
-    all.push(...data);
-    if (data.length < PAGE) break;
-  }
+  const all = await fetchAllPages((from, to, withCount) =>
+    supabase.from('activities').select('*', withCount ? { count: 'exact' } : undefined).order('id').range(from, to));
   return all.map(activityFromDb);
 }
 
