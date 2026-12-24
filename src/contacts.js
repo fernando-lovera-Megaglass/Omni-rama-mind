@@ -1,7 +1,7 @@
 import { boot } from './page.js';
 import { mountList, tag, link, avatarName, ownerHtml } from './list.js';
 import { displayPhone } from './phone.js';
-import { allContacts, allCompanies, allDeals, STATUSES, LIFECYCLES, SOURCES, OWNERS, formatDate, formatShortDate, TODAY, lifecycleTag, contactCompanyLinks } from './data.js';
+import { allContacts, allCompanies, allDeals, STATUSES, LIFECYCLES, SOURCES, OWNERS, myOwnerFilter, formatDate, formatShortDate, TODAY, lifecycleTag, contactCompanyLinks } from './data.js';
 import { mountCreateContact } from './create-contact.js';
 import { segments, addSegment } from './segments-data.js';
 import { SEGMENT_ASSOC } from './filter-editor.js';
@@ -77,7 +77,7 @@ const list = mountList({
   // `where` = the same view/filter as a Supabase (PostgREST) clause, for the server-side pages (src/server-list.js).
   views: [
     { key: 'all', label: 'Todos los contactos' },
-    { key: 'mine', label: 'Mis contactos', filter: (r) => r.owner === 'Fernando L.', where: (q, h) => q.eq(h.col('owner'), 'Fernando L.') },
+    { key: 'mine', label: 'Mis contactos', filter: (r) => r.owner === myOwnerFilter(), where: (q, h) => q.eq(h.col('owner'), myOwnerFilter()) },
     { key: 'unassigned', label: 'Contactos sin asignar', filter: (r) => r.owner === 'Sin asignar', where: (q, h) => q.eq(h.col('owner'), 'Sin asignar') },
     { key: 'recent', label: 'Creados este mes', filter: (r) => days(r.created) <= 30, where: (q, h) => q.gte(h.col('created'), h.daysAgo(30)) },
   ],

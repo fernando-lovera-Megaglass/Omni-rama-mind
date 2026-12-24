@@ -2,7 +2,7 @@ import { boot } from './page.js';
 import { companyAvatarHtml } from './owner.js';
 import { mountList, ownerHtml, link } from './list.js';
 import { displayPhone } from './phone.js';
-import { allCompanies, allContacts, allDeals, OWNERS, LIFECYCLES, formatDate, formatMoney, formatMoneyShort, formatShortDate, TODAY, lifecycleTag, toHomeCurrency, homeCurrency, parentCompanyOf, childCompaniesOf, additionalDomainsOf } from './data.js';
+import { allCompanies, allContacts, allDeals, OWNERS, myOwnerFilter, LIFECYCLES, formatDate, formatMoney, formatMoneyShort, formatShortDate, TODAY, lifecycleTag, toHomeCurrency, homeCurrency, parentCompanyOf, childCompaniesOf, additionalDomainsOf } from './data.js';
 import { mountCreateCompany } from './create-company.js';
 
 boot({ root: '../', active: 'crm', sub: 'Empresas', title: 'Empresas' });
@@ -64,7 +64,7 @@ const list = mountList({
   rows: allCompanies,
   views: [
     { key: 'all', label: 'Todas las empresas' },
-    { key: 'mine', label: 'Mis empresas', filter: (r) => r.owner === 'Fernando L.', where: (q, h) => q.eq(h.col('owner'), 'Fernando L.') },
+    { key: 'mine', label: 'Mis empresas', filter: (r) => r.owner === myOwnerFilter(), where: (q, h) => q.eq(h.col('owner'), myOwnerFilter()) },
     { key: 'customers', label: 'Clientes', filter: (r) => r.lifecycle === 'Cliente', where: (q, h) => q.eq(h.col('lifecycle'), 'Cliente') },
   ],
   filters: [

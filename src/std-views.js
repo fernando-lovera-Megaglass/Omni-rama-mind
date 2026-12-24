@@ -26,7 +26,7 @@ export const TYPE_LABELS = { contacts: 'Contactos', companies: 'Empresas', deals
 const BUILTIN_DEFAULT_TABS = {
   contacts: ['std:all', 'std:mine', 'std:unassigned', 'std:recent'],
   companies: ['std:all', 'std:mine', 'std:customers'],
-  deals: ['std:mine', 'std:all', 'std:collab'],
+  deals: ['std:all', 'std:mine', 'std:collab'],
   tickets: ['std:all', 'std:open', 'std:mine', 'std:high'],
   tasks: ['std:all', 'std:today', 'std:overdue', 'std:upcoming', 'std:done'],
 };

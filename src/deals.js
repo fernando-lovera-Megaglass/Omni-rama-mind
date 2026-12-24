@@ -3,7 +3,7 @@ import { dealForecastLabel, objectSettings, accessibleDealPipelines } from './da
 import { boot } from './page.js';
 import { mountList, tag, link } from './list.js';
 import { ownerHtml, ownerAvatarHtml } from './owner.js';
-import { allDeals, allCompanies, allTasks, DEAL_STAGES, PRIORITIES, OWNERS, formatDate, formatMoney, formatMoneyShort, labelOf, classOf, TODAY, dealPipelines, dealPipelineDefs, stagesFor, allDealStages, isClosedStage, activitiesFor, CURRENCY_DEFS, CURRENCY_CODES, homeCurrency, toHomeCurrency } from './data.js';
+import { allDeals, allCompanies, allTasks, DEAL_STAGES, PRIORITIES, OWNERS, myOwnerFilter, formatDate, formatMoney, formatMoneyShort, labelOf, classOf, TODAY, dealPipelines, dealPipelineDefs, stagesFor, allDealStages, isClosedStage, activitiesFor, CURRENCY_DEFS, CURRENCY_CODES, homeCurrency, toHomeCurrency } from './data.js';
 import { mountCreateDeal } from './create-deal.js';
 import { dealTagChips, tagsForDeal, ready as dealTagsReady } from './deal-tags.js';
 
@@ -173,10 +173,10 @@ const list = mountList({
   // `where` = the same view/filter as a Supabase (PostgREST) clause, for the server-side pages (src/server-list.js).
   views: [
     { key: 'all', label: 'Todos negocios' },
-    { key: 'mine', label: 'Mis negocios', filter: (r) => r.owner === 'Fernando L.', where: (q, h) => q.eq(h.col('owner'), 'Fernando L.') },
-    { key: 'won-month', label: 'Mis negocios ganados este mes', filter: (r) => r.owner === 'Fernando L.' && r.stage === 'won' && Math.abs(days(r.closeDate)) <= 30, where: (q, h) => q.eq(h.col('owner'), 'Fernando L.').eq(h.col('stage'), 'won').gte(h.col('closeDate'), h.daysAgo(30)).lte(h.col('closeDate'), h.daysAhead(30)) },
-    { key: 'assigned', label: 'Mis negocios recientemente asignados', filter: (r) => r.owner === 'Fernando L.' && days(r.created) <= 14, where: (q, h) => q.eq(h.col('owner'), 'Fernando L.').gte(h.col('created'), h.daysAgo(14)) },
-    { key: 'collab', label: 'Negocios en los que estoy colaborando', filter: (r) => r.owner !== 'Fernando L.' && r.priority === 'high' && isOpen(r), where: (q, h) => openWhere(q.neq(h.col('owner'), 'Fernando L.').eq(h.col('priority'), 'high'), h) },
+    { key: 'mine', label: 'Mis negocios', filter: (r) => r.owner === myOwnerFilter(), where: (q, h) => q.eq(h.col('owner'), myOwnerFilter()) },
+    { key: 'won-month', label: 'Mis negocios ganados este mes', filter: (r) => r.owner === myOwnerFilter() && r.stage === 'won' && Math.abs(days(r.closeDate)) <= 30, where: (q, h) => q.eq(h.col('owner'), myOwnerFilter()).eq(h.col('stage'), 'won').gte(h.col('closeDate'), h.daysAgo(30)).lte(h.col('closeDate'), h.daysAhead(30)) },
+    { key: 'assigned', label: 'Mis negocios recientemente asignados', filter: (r) => r.owner === myOwnerFilter() && days(r.created) <= 14, where: (q, h) => q.eq(h.col('owner'), myOwnerFilter()).gte(h.col('created'), h.daysAgo(14)) },
+    { key: 'collab', label: 'Negocios en los que estoy colaborando', filter: (r) => r.owner !== myOwnerFilter() && r.priority === 'high' && isOpen(r), where: (q, h) => openWhere(q.neq(h.col('owner'), myOwnerFilter()).eq(h.col('priority'), 'high'), h) },
     { key: 'new-month', label: 'Nuevos negocios este mes', filter: (r) => days(r.created) <= 30, where: (q, h) => q.gte(h.col('created'), h.daysAgo(30)) },
     { key: 'forecast', label: 'Previsión', filter: (r) => isOpen(r) && -days(r.closeDate) >= 0 && -days(r.closeDate) <= 90, where: (q, h) => openWhere(q.gte(h.col('closeDate'), h.daysAgo(0)).lte(h.col('closeDate'), h.daysAhead(90)), h) },
     { key: 'followups', label: 'Seguimientos sugeridos', filter: (r) => isOpen(r) && days(r.lastActivity) > 14, where: (q, h) => openWhere(q.lt(h.col('lastActivity'), h.daysAgo(14)), h) },
