@@ -844,6 +844,16 @@ let myOwnerName = ''; // the signed-in person's visible name (= their entry in O
 export const teamMembers = () => memberRows.slice();
 export const membersLive = () => dbLive && memberRows.length > 0;
 export const currentOwnerName = () => myOwnerName || ACTOR;
+// «Mis contactos / empresas / negocios / tickets» (pedido del usuario 24-dic-2026): los registros traídos de HubSpot
+// guardan en `owner` el nombre del propietario de HubSpot («Fernando Lovera»); supabase/my-owner-label.sql da el de
+// quien está conectado. Sin esa función, el nombre de su perfil; sin Supabase, el usuario de la demostración.
+let myOwnerLabel = '';
+export const myOwnerFilter = () => (dbLive ? myOwnerLabel || myOwnerName || currentOwnerName() : ACTOR);
+async function fetchMyOwnerLabel() {
+  const { data, error } = await supabase.rpc('my_owner_label');
+  if (error) throw error;
+  myOwnerLabel = typeof data === 'string' ? data.trim() : '';
+}
 // The directory of Configuración › Usuarios y equipos: the entries this browser keeps plus the real members it
 // doesn't have yet by e-mail (their role as the screen names it, their state from `active`).
 export function mergeTeamMembers(base, members) {
@@ -3426,6 +3436,10 @@ async function initFromSupabase() {
       fetchTeamMembers().catch((e) => {
         // supabase/rls_team.sql not applied yet (no team_members): the demo owners stay.
         console.error('[supabase] tabla team_members no disponible; propietarios de demostración.', e);
+      }),
+      fetchMyOwnerLabel().catch((e) => {
+        // supabase/my-owner-label.sql not applied yet: «Mis …» views use the profile name.
+        console.error('[supabase] función my_owner_label no disponible; las vistas «Mis …» usan el nombre del perfil.', e);
       }),
       recordViews.init().catch((e) => {
         // supabase/record_views.sql not applied yet: the team views stay in account settings / localStorage.

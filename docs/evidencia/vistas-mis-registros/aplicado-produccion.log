@@ -1,0 +1,9 @@
+Base: aws-1-us-west-2.pooler.supabase.com:5432/postgres | modo: APLICAR
+Respaldo: la función no existía; volver atrás = drop function public.my_owner_label()
+  OK    miembro fernando-lovera@… → 'Fernando Lovera' (esperado 'Fernando Lovera')
+        «Mis negocios» de esa persona: 188 negocios
+  OK    miembro orlando.genaro@… → 'Orlando Genaro Flores' (esperado 'Orlando Genaro Flores')
+        «Mis negocios» de esa persona: 0 negocios
+  OK    no miembro → None (esperado None)
+  OK    anon → error InsufficientPrivilege
+Pruebas en verde · COMMIT aplicado

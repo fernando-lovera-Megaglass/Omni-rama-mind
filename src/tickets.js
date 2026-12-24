@@ -4,7 +4,7 @@ import { toast } from './shell.js';
 import { ticketMoveRefusal, runTicketAutomation } from './ticket-rules.js';
 import { mountCreateTicket } from './create-ticket.js';
 import { ticketTagChips, tagsForTicket, ready as ticketTagsReady } from './ticket-tags.js';
-import { allTickets, allContacts, PRIORITIES, OWNERS, formatDate, labelOf, classOf, TODAY, ticketPipelines, ticketStatusesFor, allTicketStatuses, ticketStatusLabel, ticketStatusClass, isTicketOpen, firstOpenTicketStatus, ticketPipelineCounts } from './data.js';
+import { allTickets, allContacts, PRIORITIES, OWNERS, myOwnerFilter, formatDate, labelOf, classOf, TODAY, ticketPipelines, ticketStatusesFor, allTicketStatuses, ticketStatusLabel, ticketStatusClass, isTicketOpen, firstOpenTicketStatus, ticketPipelineCounts } from './data.js';
 
 boot({ root: '../', active: 'crm', sub: 'Tickets', title: 'Tickets' });
 
@@ -98,7 +98,7 @@ const list = mountList({
     { key: 'all', label: 'Todos los tickets' },
     { key: 'open', label: 'Tickets abiertos', filter: (r) => isTicketOpen(r), where: (q, h) => q.in(h.col('status'), statusKeys('open')) },
     { key: 'closed', label: 'Tickets cerrados', filter: (r) => !isTicketOpen(r), where: (q, h) => q.in(h.col('status'), statusKeys('closed')) },
-    { key: 'mine', label: 'Mis tickets', filter: (r) => r.owner === 'Fernando L.', where: (q, h) => q.eq(h.col('owner'), 'Fernando L.') },
+    { key: 'mine', label: 'Mis tickets', filter: (r) => r.owner === myOwnerFilter(), where: (q, h) => q.eq(h.col('owner'), myOwnerFilter()) },
     { key: 'high', label: 'Prioridad alta', filter: (r) => r.priority === 'high', where: (q, h) => q.eq(h.col('priority'), 'high') },
   ],
   filters: [
