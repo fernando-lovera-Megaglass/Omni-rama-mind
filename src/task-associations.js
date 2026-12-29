@@ -1,4 +1,5 @@
 import { allContacts, allCompanies, allDeals, allTickets, strip, addActivity } from './data.js';
+import { assistSearch } from './picker-assist.js';
 
 export const TASK_ASSOCIATIONS = { contacts: 'Contactos', companies: 'Empresas', deals: 'Negocios', tickets: 'Tickets' };
 // A task links to one record of each kind through a scalar key (+ its name) — the primary association the
@@ -50,7 +51,7 @@ export function mountTaskAssociations(form) {
     host.querySelector(`#ta-${kind}-list`).innerHTML = selected[kind].map(r => `<li class="cd-assoc__row"><div class="cd-assoc__who"><div><strong>${esc(r.name)}</strong><small>${esc(r.email || r.domain || '')}</small></div><button type="button" class="icon-btn" data-ta-remove="${kind}" data-id="${esc(r.id)}" aria-label="Quitar ${esc(r.name)}">×</button></div></li>`).join('');
     search(kind);
   }
-  host.addEventListener('input', e => { if (e.target.dataset.taSearch) search(e.target.dataset.taSearch); });
+  host.addEventListener('input', e => { if (e.target.dataset.taSearch) { search(e.target.dataset.taSearch); assistSearch(e.target.dataset.taSearch, e.target.value, () => search(e.target.dataset.taSearch)); } });
   host.addEventListener('keydown', e => {
     if (e.key === 'Enter' && e.target.dataset.taSearch) { e.preventDefault(); results(e.target.dataset.taSearch).querySelector('button')?.click(); }
   });

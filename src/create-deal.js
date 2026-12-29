@@ -8,6 +8,7 @@ import { validatePropertyValues, assocRequiredRefusal, accessibleDealPipelines }
 // and deal_line_items for the lines.
 import { addRecord, setField, addActivity, addLineItems, allContacts, allCompanies, allDeals, OWNERS, TODAY, strip, dealPipelines, stagesFor, assocLabels, CURRENCY_DEFS, CURRENCY_CODES, homeCurrency, formatMoney, initials } from './data.js';
 import { toast, recordToastAction } from './shell.js';
+import { assistSearch } from './picker-assist.js';
 import { productByName, priceIn, productsDatalistHtml, PRODUCTS_DATALIST } from './products-data.js';
 import { authEnabled, currentUser } from './auth.js';
 import { customFieldsHtml, customFieldHtml, ownerForUser } from './create-contact.js';
@@ -294,7 +295,7 @@ export function mountCreateDeal({ root = document.getElementById('list-root') ||
   }
   form.addEventListener('input', (e) => {
     const t = e.target;
-    if (t.dataset.cdSearch) { renderResults(t.dataset.cdSearch); return; }
+    if (t.dataset.cdSearch) { renderResults(t.dataset.cdSearch); assistSearch(t.dataset.cdSearch, t.value, () => renderResults(t.dataset.cdSearch)); return; }
     if (t.dataset.item) {
       const x = state.items[Number(t.dataset.i)];
       if (!x) return;

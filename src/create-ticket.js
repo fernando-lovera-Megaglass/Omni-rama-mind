@@ -12,6 +12,7 @@ import { authEnabled, currentUser } from './auth.js';
 import { customFieldsHtml, customFieldHtml, ownerForUser } from './create-contact.js';
 import { applyCreateFields, editFormLinkHtml } from './create-form-fields.js';
 import { findAssociable } from './create-deal.js';
+import { assistSearch } from './picker-assist.js';
 import { enhanceOwnerSelects, refreshOwnerSelects } from './owner-select.js';
 
 export const FIELD_ORDER = ['name', 'pipeline', 'status', 'description', 'source', 'priority', 'owner'];
@@ -252,7 +253,7 @@ export function mountCreateTicket({ root = document.getElementById('list-root') 
   }
   form.addEventListener('input', (e) => {
     const t = e.target;
-    if (t.dataset.ctSearch) { renderResults(t.dataset.ctSearch); return; }
+    if (t.dataset.ctSearch) { renderResults(t.dataset.ctSearch); assistSearch(t.dataset.ctSearch, t.value, () => renderResults(t.dataset.ctSearch)); return; }
     update();
   });
   form.addEventListener('change', (e) => {

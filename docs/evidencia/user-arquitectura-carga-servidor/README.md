@@ -47,6 +47,10 @@ Cómo se eligió la consulta de cada asociación (EXPLAIN y `pg_stat_statements`
 
 ## Límites de la fase 1 (para la fase 2)
 
+> Fase 2 (mismo día): búsqueda global y selectores en el servidor, páginas restantes sin arranque completo y
+> duplicados reales en la ficha — `docs/evidencia/user-arquitectura-fase-2/README.md`. Los puntos 2, 3 y 4 de esta
+> lista quedan resueltos allí (con un mínimo de 3 letras por los índices trigram); el 1, el 5 y el 6 siguen.
+
 1. **Asociaciones que un negocio guarda solo en su `extra->assoc_*`** no se pueden pedir por contención desde PostgREST (ver arriba). Con `record_neighborhood` (la función del carril «ficha ligera», ya en el repositorio) la ficha las recibe completas en una llamada. En el camino de respaldo por ids (sin la función) los registros importados las llevan por los dos lados (24 195 contactos y 11 381 empresas tienen `assoc_deals` / `assoc_tickets` / `assoc_contacts` en su `extra`), así que llegan por clave primaria desde su propio lado; lo que ese respaldo no cubre es un enlace creado en Omni desde la ficha del negocio hacia un contacto / empresa, que solo se escribe en el negocio.
 2. **Búsquedas ILIKE** (destinatarios, selectores de asociar / fusionar / empresa matriz): ≈4 s por consulta sobre contactos. Fase 2: índice trigram (`pg_trgm`) en `contacts(name, email)`, `companies(name, domain)`, `deals(name)`.
 3. **Tarjeta «Duplicados» de la ficha** con la base real: muestra «La comprobación de duplicados de la ficha llegará con los índices de búsqueda (fase 2)…» en vez de un falso «no hay duplicados» sobre las filas cargadas.

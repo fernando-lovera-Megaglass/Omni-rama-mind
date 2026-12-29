@@ -9,7 +9,9 @@ import { toast, wireMenus, closeMenus } from './shell.js';
 import { ACT_ICONS } from './action-icons.js';
 import { ownerHtml } from './owner.js';
 import { emptyStateHtml } from './empty-state.js';
-import { allContacts, formatDate, dateCellHtml } from './data.js';
+import { allContacts, formatDate, dateCellHtml, loadRecent } from './data.js';
+// Real base: contacts stay on the server on this page; the editor's sample contacts are the latest ones.
+loadRecent('contacts', 50).catch(() => {});
 import { ready, templates, templateById, folders, owners, createTemplate, updateTemplate, cloneTemplate, deleteTemplates, moveTemplates, setShared, createFolder, stats, bodyText, templatesCsv, LIBRARY, ME } from './templates-data.js';
 import { getSignature, editSignature, signatureHtmlOf } from './compose.js';
 import { openTokenPicker, chipHtml, markersToChips, chipsToMarkers, renderTokens, contextFromRecord, plainText, insertAtCaret, insertIntoField, trackCaret } from './tokens.js';

@@ -1,0 +1,14 @@
+[search-records:aplicar] función creada y confirmada en 889 ms
+[search-records:aplicar]   contacts «mar»: 4 resultados · 82 ms
+[search-records:aplicar]   companies «mar»: 3 resultados · 85 ms
+[search-records:aplicar]   deals «mar»: 3 resultados · 89 ms
+[search-records:aplicar]   tickets «mar»: 3 resultados · 90 ms
+[search-records:aplicar]   contacts «ana»: 8 resultados · 98 ms
+[search-records:aplicar]   deals «Instalación» (exacto): 0 resultados · 98 ms
+[search-records:aplicar]   contacts «mar»: 906 ms ida y vuelta por la API
+[search-records:aplicar]   companies «mar»: 650 ms ida y vuelta por la API
+[search-records:aplicar]   deals «mar»: 633 ms ida y vuelta por la API
+[search-records:aplicar]   tickets «mar»: 743 ms ida y vuelta por la API
+[search-records:aplicar] la función EXISTE en la base tras el aplicar
+[search-records:aplicar] permisos: authenticated:EXECUTE, postgres:EXECUTE, service_role:EXECUTE
+[search-records:aplicar] anon no puede ejecutarla (HTTP 400: {"message":"Failed to run sql query: ERROR: 42501: permission denied for functio…)

@@ -1,0 +1,12 @@
+[search-records:ensayo] función creada en una transacción (ROLLBACK al final) en 3861 ms
+[search-records:ensayo]   contacts «mar»: 4 resultados · 2061 ms
+[search-records:ensayo]   companies «mar»: 3 resultados · 2361 ms
+[search-records:ensayo]   deals «mar»: 3 resultados · 2614 ms
+[search-records:ensayo]   tickets «mar»: 3 resultados · 2638 ms
+[search-records:ensayo]   contacts «ana»: 8 resultados · 3056 ms
+[search-records:ensayo]   deals «Instalación» (exacto): 0 resultados · 3074 ms
+[search-records:ensayo]   contacts «mar»: 783 ms ida y vuelta por la API
+[search-records:ensayo]   companies «mar»: 657 ms ida y vuelta por la API
+[search-records:ensayo]   deals «mar»: 694 ms ida y vuelta por la API
+[search-records:ensayo]   tickets «mar»: 656 ms ida y vuelta por la API
+[search-records:ensayo] la función no existe en la base tras el ensayo

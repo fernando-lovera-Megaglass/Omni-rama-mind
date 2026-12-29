@@ -3206,8 +3206,10 @@ export async function refreshTable(type) {
   if (!dbLive || !BUILDERS[type]) return false;
   dbRows[type] = await fetchTable(type);
   nextId[type] = dbRows[type].reduce((m, r) => Math.max(m, Number(r.id) || 0), 0) + 1;
+  lazyTypes.delete(type); // whole from now on (the import wizard reads it in memory)
   delete baseCache[type];
   bump();
+  if (type === 'contacts') await ensureContactLinksWhole();
   return true;
 }
 
@@ -3245,10 +3247,34 @@ const RECORD_PAGE = /\/(contacts|companies|deals|tickets|tasks)\/record\/(index\
 const RECORD_TYPE = RECORD_PAGE.test(PATH) ? PATH.match(RECORD_PAGE)[1] : null;
 const RECORD_ID = RECORD_TYPE && typeof location !== 'undefined' ? Number(new URLSearchParams(location.search).get('id')) : NaN;
 const RECORD_LIGHT = Boolean(DB_MODE && RECORD_TYPE && Number.isSafeInteger(RECORD_ID) && RECORD_ID > 0);
-const LIGHT_PAGE = DB_MODE && (LIST_PAGE.test(PATH) || RECORD_PAGE.test(PATH));
 const LAZY_TYPES = ['contacts', 'companies', 'deals', 'tickets'];
-const lazyTypes = new Set(LIGHT_PAGE ? LAZY_TYPES : []);
-const LIGHT_ACTIVITIES = LIGHT_PAGE;
+// Phase 2 (29-dic-2026): what each of the other pages downloads whole at start-up. A page not listed keeps every
+// table (the safe default); a listed page downloads only the types it reads whole, and the rest start lazy and
+// come by ids (ensureRelatedFor, ensureRecords) or by server search (searchRecords), like the lists and the record
+// pages. `tasks` is never lazy (small; reminders, queue bar and subtasks read it everywhere).
+const PAGE_NEEDS = [
+  [/\/tasks\/(index\.html)?$/, []], // the records each task links to come by ids for the rows on screen
+  [/\/reports\/create\//, []],
+  [/\/reports\//, LAZY_TYPES], // dashboards and reports aggregate every table
+  [/\/segments\//, LAZY_TYPES], // a segment's filters run over its whole object
+  [/\/automation\//, []], // enrolments carry the record's name; record lookups happen from a record page
+  [/\/inbox\//, ['contacts', 'companies']], // senders are matched to contacts by e-mail, in memory
+  [/\/settings\//, LAZY_TYPES], // pipeline and stage edits rewrite every deal and ticket of a pipeline
+  [/\/data\//, []], // the import wizard refreshes the table it imports when it needs it (refreshTable)
+  [/\/calls\//, ['contacts']], // the call log resolves callers in memory
+  [/\/marketing\/preferences\//, []], // one contact, by id
+  [/\/marketing\//, ['contacts']], // recipients, opt-outs and form submissions over every contact
+  [/\/sequences\//, ['contacts', 'companies', 'deals']], // enrolment stats read the deals of the enrolled contacts
+  [/\/(templates|snippets|views|layout|marketplace)\//, []],
+];
+const pageNeeds = () => {
+  if (LIST_PAGE.test(PATH) || RECORD_PAGE.test(PATH)) return [];
+  const hit = PAGE_NEEDS.find(([re]) => re.test(PATH));
+  return hit ? hit[1] : LAZY_TYPES;
+};
+const lazyTypes = new Set(DB_MODE ? LAZY_TYPES.filter((t) => !pageNeeds().includes(t)) : []);
+const LIGHT_PAGE = lazyTypes.size > 0; // at least one main table stays on the server
+const LIGHT_ACTIVITIES = DB_MODE && (LIST_PAGE.test(PATH) || RECORD_PAGE.test(PATH));
 const lazyCounts = {};
 const ensurePromises = {};
 export const isLazy = (type) => dbLive && lazyTypes.has(type);
@@ -3282,10 +3308,21 @@ export function ensureAll(type) {
       lazyTypes.delete(type);
       delete baseCache[type];
       bump();
-      return true;
+      // Whole contacts need their whole links (primary company, labels) too.
+      return type === 'contacts' ? ensureContactLinksWhole().then(() => true) : true;
     }).catch((e) => { delete ensurePromises[type]; throw e; });
   }
   return ensurePromises[type];
+}
+// contact_companies whole (after a whole download of contacts on a light page); nothing to do when it already is.
+async function ensureContactLinksWhole() {
+  if (!dbLive || contactLinksWhole || contactCompanyRows === null) return;
+  const rows = await fetchContactCompanies();
+  contactCompanyRows = rows;
+  contactCompanyIndex = null;
+  contactLinksWhole = true;
+  delete baseCache.contacts;
+  bump();
 }
 // The record of a record page and its associated records, in one call (supabase/record-neighborhood.sql: every
 // association rule of src/record.js, with the base's indexes). Returns false when the function is not available
@@ -3344,13 +3381,14 @@ async function fetchWhere(type, build, { all = false } = {}) {
   mergeRows(type, out);
   return out;
 }
-// The records of a lazy type with these ids that are not in memory yet (chunks of 200).
+// The records of a lazy type with these ids that are not in memory yet (chunks of 200); how many arrived.
 export async function ensureRecords(type, list) {
-  if (!isLazy(type)) return false;
+  if (!isLazy(type)) return 0;
   const have = new Set((dbRows[type] || []).map((r) => Number(r.id)));
   const missing = idsOf(list).filter((n) => !have.has(n));
-  for (let i = 0; i < missing.length; i += 200) await fetchWhere(type, (q) => q.in('id', missing.slice(i, i + 200)), { all: true });
-  return true;
+  let got = 0;
+  for (let i = 0; i < missing.length; i += 200) got += (await fetchWhere(type, (q) => q.in('id', missing.slice(i, i + 200)), { all: true })).length;
+  return got;
 }
 // The rows of a lazy type whose `column` is one of these ids (the deals of these contacts…), once per id.
 async function loadBy(type, column, list) {
@@ -3389,11 +3427,40 @@ async function loadLinked(type, kind, id, key = null) {
 // a trigram index (pg_trgm) is the phase-2 migration that makes it instant.
 const SEARCH_COLS = { contacts: ['name', 'email'], companies: ['name', 'domain'], deals: ['name'], tickets: ['name'] };
 export const escapeLike = (s) => String(s ?? '').replace(/[%_\\,()]/g, (c) => `\\${c}`);
+// Phase 2: the trigram indexes of the real base (contacts_search_trgm…) serve ILIKE '%q%' only from three
+// characters (a trigram needs three); with one or two the base would scan the table (3-4 s), so the server search
+// starts at three. The pickers say so instead of asking.
+export const SERVER_SEARCH_MIN = 3;
+// The ids of the records of `type` whose name / e-mail / domain contain `q` (or equal it, `exact`), by name.
+// Through public.search_records (supabase/search-records.sql): under RLS, ILIKE is not «leakproof» and PostgREST's
+// filters make the base scan the whole table even with the trigram indexes (deals: 7,4 s); the security-definer
+// function uses them (≈0,3 s). Without the function (migration not applied) the same filters serve as fallback.
+let searchRpc = true;
+async function searchIds(type, term, limit, exact = false) {
+  if (searchRpc) {
+    const { data, error } = await supabase.rpc('search_records', { p_type: type, p_q: term, p_limit: limit, p_exact: exact });
+    if (!error) return (data || []).map(Number);
+    if (error.code === 'PGRST202' || /search_records/.test(String(error.message || ''))) {
+      searchRpc = false;
+      console.warn('[supabase] función search_records no disponible; búsqueda con filtros (más lenta).', error);
+    } else throw error;
+  }
+  const like = exact ? escapeLike(term) : `%${escapeLike(term)}%`;
+  let qq = supabase.from(type).select('id');
+  if (softDeletes(type)) qq = qq.is('deleted_at', null);
+  const { data, error } = await qq.or(SEARCH_COLS[type].map((c) => `${c}.ilike.${like}`).join(',')).order('name').limit(limit);
+  if (error) throw error;
+  return (data || []).map((r) => Number(r.id));
+}
 export async function searchRecords(type, q, limit = 8) {
   const term = String(q || '').trim();
-  if (!isLazy(type) || !term || !SEARCH_COLS[type]) return [];
-  const like = `%${escapeLike(term)}%`;
-  return fetchWhere(type, (qq) => qq.or(SEARCH_COLS[type].map((c) => `${c}.ilike.${like}`).join(',')).order('name').limit(limit));
+  if (!isLazy(type) || term.length < SERVER_SEARCH_MIN || !SEARCH_COLS[type]) return [];
+  // Two steps: the ids of the best matches (narrow: sorting them by name never touches the wide `extra` of every
+  // candidate), then the rows by primary key.
+  const ids = await searchIds(type, term, limit);
+  await ensureRecords(type, ids);
+  const have = new Map((dbRows[type] || []).map((r) => [Number(r.id), r]));
+  return ids.map((id) => have.get(id)).filter(Boolean);
 }
 // The latest records of a lazy type (what a picker shows before anyone types), once.
 export async function loadRecent(type, limit = 20) {
@@ -3401,11 +3468,22 @@ export async function loadRecent(type, limit = 20) {
   relatedLoaded.add(`${type}:recent`);
   return fetchWhere(type, (q) => q.order('created', { ascending: false, nullsFirst: false }).limit(limit));
 }
+// Possible duplicates of a record (same e-mail, domain or name, case-insensitive), for the record page's card:
+// exact searches on the trigram indexes (search_records with p_exact; phase 2), then the rows by primary key.
+async function loadLookalikes(type, raw) {
+  if (!isLazy(type) || !SEARCH_COLS[type]) return [];
+  const values = [...new Set([raw.name, type === 'contacts' ? raw.email : type === 'companies' ? raw.domain : ''].map((v) => String(v || '').trim()).filter(Boolean))];
+  if (!values.length) return [];
+  const ids = (await Promise.all(values.map((v) => searchIds(type, v, 50, true)))).flat();
+  await ensureRecords(type, ids);
+  return idsOf(ids);
+}
 // The company links (contact_companies) of these contacts or companies, by id, when the table was not
-// downloaded (light pages); the links already in memory stay.
+// downloaded whole (contacts lazy); the links already in memory stay.
 const linksLoaded = new Set();
+let contactLinksWhole = false; // true once contact_companies was read whole
 async function loadLinks(column, list) {
-  if (!dbLive || !LIGHT_PAGE || contactCompanyRows === null) return;
+  if (!dbLive || contactLinksWhole || contactCompanyRows === null) return;
   const want = idsOf(list).filter((n) => !linksLoaded.has(`${column}:${n}`));
   for (let i = 0; i < want.length; i += 200) {
     const chunk = want.slice(i, i + 200);
@@ -3419,29 +3497,37 @@ async function loadLinks(column, list) {
   }
   if (want.length) { delete baseCache.contacts; bump(); }
 }
-// The company links of these contacts and the companies they point to (plus their own primary), by id.
+// The company links of these contacts and the companies they point to (plus their own primary), by id; how many
+// companies arrived.
 export async function ensureContactLinks(list) {
   const contactIds = idsOf(list);
   await loadLinks('contact_id', contactIds);
   const set = new Set(contactIds);
   const fromLinks = (contactCompanyRows || []).filter((l) => set.has(l.contactId)).map((l) => l.companyId);
   const own = (dbRows.contacts || []).filter((c) => set.has(Number(c.id))).map((c) => c.companyId);
-  await ensureRecords('companies', [...fromLinks, ...own]);
+  return ensureRecords('companies', [...fromLinks, ...own]);
 }
+const TASK_KEYS = { contacts: 'contactId', companies: 'companyId', deals: 'dealId', tickets: 'ticketId' };
 // What a list page needs for the rows on screen, by ids: the contacts' company links and companies (and their
 // deals, for the metrics card), the companies' contacts and deals (their columns), the deals' companies and
-// contacts, the tickets' contacts (the «Contacto» column).
+// contacts, the tickets' contacts (the «Contacto» column), the records the tasks link to (phase 2). Returns how
+// many rows arrived (0: nothing new, the caller need not repaint).
 export async function ensureRelatedFor(type, rows) {
-  if (!dbLive || !LIGHT_PAGE || !rows || !rows.length) return false;
+  if (!dbLive || !LIGHT_PAGE || !rows || !rows.length) return 0;
   const own = rows.map((r) => r.id);
   const of = (key) => rows.map((r) => r[key]);
+  const sum = (parts) => parts.reduce((s, p) => s + (Array.isArray(p) ? p.length : Number(p) || 0), 0);
   try {
-    if (type === 'contacts') await Promise.all([ensureContactLinks(own), loadBy('deals', 'contact_id', own)]);
-    else if (type === 'companies') await Promise.all([loadBy('contacts', 'company_id', own), loadBy('deals', 'company_id', own)]);
-    else if (type === 'deals') await Promise.all([ensureRecords('companies', of('companyId')), ensureRecords('contacts', of('contactId'))]);
-    else if (type === 'tickets') await ensureRecords('contacts', of('contactId'));
-    return true;
-  } catch (e) { console.error('[carga] filas relacionadas', e); return false; }
+    if (type === 'contacts') return sum(await Promise.all([ensureContactLinks(own), loadBy('deals', 'contact_id', own)]));
+    if (type === 'companies') return sum(await Promise.all([loadBy('contacts', 'company_id', own), loadBy('deals', 'company_id', own)]));
+    if (type === 'deals') return sum(await Promise.all([ensureRecords('companies', of('companyId')), ensureRecords('contacts', of('contactId'))]));
+    if (type === 'tickets') return ensureRecords('contacts', of('contactId'));
+    if (type === 'tasks') {
+      return sum(await Promise.all(Object.entries(TASK_KEYS).map(([kind, key]) =>
+        ensureRecords(kind, rows.flatMap((r) => [r[key], ...(Array.isArray(r[`assoc_${kind}`]) ? r[`assoc_${kind}`] : [])])))));
+    }
+    return 0;
+  } catch (e) { console.error('[carga] filas relacionadas', e); return 0; }
 }
 // The record page (and the lists' preview panel): the record by id and the records of its association cards —
 // by ids when the record keeps them (companyId, assoc_companies…), by their own keys when they keep the link
@@ -3454,17 +3540,21 @@ export async function ensureRecordAssociations(type, id) {
   try {
     if (neighborhoodLoaded === `${type}:${rid}`) {
       // record_neighborhood already brought the record and its associated records; only the contact ↔ company
-      // link rows (primary company, labels) are still needed.
+      // link rows (primary company, labels) and the possible duplicates are still needed.
+      const me = (dbRows[type] || []).find((r) => Number(r.id) === rid);
+      const dups = me ? loadLookalikes(type, me) : Promise.resolve([]);
       if (type === 'contacts') await ensureContactLinks([rid]);
       else if (type === 'companies') {
         await loadLinks('company_id', [rid]);
         await ensureContactLinks((contactCompanyRows || []).filter((l) => l.companyId === rid).map((l) => l.contactId));
       }
+      await dups;
       return true;
     }
     await ensureRecords(type, [rid]);
     const raw = (dbRows[type] || []).find((r) => Number(r.id) === rid);
     if (!raw) return false;
+    const lookalikes = loadLookalikes(type, raw);
     const arr = (key) => (Array.isArray(raw[key]) ? raw[key] : []);
     const linked = (kind) => [raw[kind === 'contacts' ? 'contactId' : 'companyId'], ...arr(`assoc_${kind}`)];
     // The imported records also keep the ids of their deals and tickets on their own side (contacts and
@@ -3510,9 +3600,9 @@ export async function ensureRecordAssociations(type, id) {
         ensureRecords('deals', arr('assoc_deals')),
       ]);
     } else if (type === 'tasks') {
-      const keys = { contacts: 'contactId', companies: 'companyId', deals: 'dealId', tickets: 'ticketId' };
-      await Promise.all(Object.entries(keys).map(([kind, key]) => ensureRecords(kind, [raw[key], ...arr(`assoc_${kind}`)])));
+      await Promise.all(Object.entries(TASK_KEYS).map(([kind, key]) => ensureRecords(kind, [raw[key], ...arr(`assoc_${kind}`)])));
     }
+    await lookalikes;
     return true;
   } catch (e) { console.error('[carga] ficha por id', e); return false; }
 }
@@ -3675,8 +3765,8 @@ async function initFromSupabase() {
           console.error('[supabase] tabla user_settings no disponible; ajustes de la interfaz en localStorage.', e);
         },
       ),
-      // Light pages: the links table is not downloaded either; the links of the rows on screen come by id.
-      (LIGHT_PAGE ? Promise.resolve([]) : fetchContactCompanies()).then(
+      // Contacts lazy: the links table is not downloaded either; the links of the rows on screen come by id.
+      (lazyTypes.has('contacts') ? Promise.resolve([]) : fetchContactCompanies().then((rows) => { contactLinksWhole = true; return rows; })).then(
         (rows) => { contactCompanyRows = rows; contactCompanyIndex = null; },
         (e) => {
           // supabase/contact_companies.sql not applied yet: the links stay on the contact records.

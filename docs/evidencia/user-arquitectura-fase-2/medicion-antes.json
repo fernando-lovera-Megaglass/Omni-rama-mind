@@ -1,0 +1,883 @@
+{
+  "label": "antes",
+  "when": "2026-12-29T20:56:34.652Z",
+  "screens": {
+    "ficha-contacto": {
+      "ms": 4600,
+      "total": {
+        "requests": 49,
+        "rows": 456,
+        "bytes": 168074
+      },
+      "byTable": {
+        "roadmap_sections": {
+          "requests": 1,
+          "rows": 37,
+          "bytes": 2993
+        },
+        "profiles": {
+          "requests": 2,
+          "rows": 6,
+          "bytes": 646
+        },
+        "connected_accounts": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "record_views": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "team_members": {
+          "requests": 2,
+          "rows": 4,
+          "bytes": 572
+        },
+        "custom_properties": {
+          "requests": 2,
+          "rows": 135,
+          "bytes": 51087
+        },
+        "tasks": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "rpc/my_owner_label": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 4
+        },
+        "deals": {
+          "requests": 2,
+          "rows": 1,
+          "bytes": 16
+        },
+        "user_settings": {
+          "requests": 2,
+          "rows": 0,
+          "bytes": 4
+        },
+        "companies": {
+          "requests": 2,
+          "rows": 1,
+          "bytes": 16
+        },
+        "segments": {
+          "requests": 1,
+          "rows": 13,
+          "bytes": 8409
+        },
+        "crm_views": {
+          "requests": 1,
+          "rows": 4,
+          "bytes": 1945
+        },
+        "contacts": {
+          "requests": 2,
+          "rows": 1,
+          "bytes": 16
+        },
+        "tickets": {
+          "requests": 2,
+          "rows": 1,
+          "bytes": 15
+        },
+        "pipelines": {
+          "requests": 1,
+          "rows": 12,
+          "bytes": 2814
+        },
+        "rpc/record_neighborhood": {
+          "requests": 1,
+          "rows": 1,
+          "bytes": 7418
+        },
+        "account_settings": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "pipeline_stages": {
+          "requests": 1,
+          "rows": 92,
+          "bytes": 14197
+        },
+        "products": {
+          "requests": 1,
+          "rows": 7,
+          "bytes": 4269
+        },
+        "connected_emails": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "workflows": {
+          "requests": 1,
+          "rows": 11,
+          "bytes": 5249
+        },
+        "invitations": {
+          "requests": 1,
+          "rows": 7,
+          "bytes": 772
+        },
+        "sequences": {
+          "requests": 1,
+          "rows": 9,
+          "bytes": 4116
+        },
+        "message_templates": {
+          "requests": 1,
+          "rows": 4,
+          "bytes": 2527
+        },
+        "snippets": {
+          "requests": 1,
+          "rows": 3,
+          "bytes": 1073
+        },
+        "workflow_actions": {
+          "requests": 1,
+          "rows": 10,
+          "bytes": 3248
+        },
+        "snippet_folders": {
+          "requests": 1,
+          "rows": 2,
+          "bytes": 225
+        },
+        "sequence_steps": {
+          "requests": 1,
+          "rows": 41,
+          "bytes": 19059
+        },
+        "message_template_folders": {
+          "requests": 1,
+          "rows": 3,
+          "bytes": 339
+        },
+        "import_jobs": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "workflow_enrollments": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "sequence_enrollments": {
+          "requests": 1,
+          "rows": 48,
+          "bytes": 36658
+        },
+        "activities": {
+          "requests": 2,
+          "rows": 0,
+          "bytes": 4
+        },
+        "sequence_folders": {
+          "requests": 1,
+          "rows": 2,
+          "bytes": 226
+        },
+        "workflow_runs": {
+          "requests": 2,
+          "rows": 0,
+          "bytes": 4
+        },
+        "call_logs": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "contact_companies": {
+          "requests": 1,
+          "rows": 1,
+          "bytes": 135
+        },
+        "attachments": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        }
+      },
+      "slowest": [
+        "connected_accounts 582 ms (select=id,email,provider,status,last_error,last_checked_at,last_synced_at,create)",
+        "profiles 580 ms (select=id,email,name,avatar_url)",
+        "roadmap_sections 576 ms (select=key,label,position,status&order=position.asc)",
+        "rpc/record_neighborhood 487 ms ()",
+        "pipelines 481 ms (select=*&order=orden.asc)",
+        "team_members 468 ms (select=*&order=email.asc)",
+        "tickets 466 ms (select=id&deleted_at=is.null&order=id.desc&limit=1)",
+        "contacts 460 ms (select=id&deleted_at=is.null&order=id.desc&limit=1)"
+      ],
+      "queries": [
+        "[863 ms, 576 ms] roadmap_sections?select=key,label,position,status&order=position.asc",
+        "[864 ms, 580 ms] profiles?select=id,email,name,avatar_url",
+        "[864 ms, 582 ms] connected_accounts?select=id,email,provider,status,last_error,last_checked_at,last_synced_at,created_at&provider=eq.gmail&order=created_at.asc",
+        "[1028 ms, 405 ms] record_views?select=*&order=updated_at.asc",
+        "[1028 ms, 409 ms] team_members?select=team,role&user_id=eq.b59d07d8-e983-49cb-84f3-76f1b9518d1d",
+        "[1044 ms, 418 ms] custom_properties?select=*&order=created_at.asc",
+        "[1046 ms, 424 ms] tasks?select=*&order=id.asc&offset=0&limit=1000",
+        "[1050 ms, 430 ms] rpc/my_owner_label?",
+        "[1050 ms, 430 ms] deals?select=id&deleted_at=is.null&order=id.desc&limit=1",
+        "[1070 ms, 445 ms] user_settings?select=*&user_id=eq.b59d07d8-e983-49cb-84f3-76f1b9518d1d&scope=eq.user&order=updated_at.asc",
+        "[1070 ms, 450 ms] profiles?select=id,email,name",
+        "[1070 ms, 448 ms] companies?select=id&deleted_at=is.null&order=id.desc&limit=1",
+        "[1071 ms, 450 ms] segments?select=*&order=id.asc&offset=0&limit=1000",
+        "[1072 ms, 452 ms] crm_views?select=*&order=updated_at.asc",
+        "[1079 ms, 460 ms] contacts?select=id&deleted_at=is.null&order=id.desc&limit=1",
+        "[1092 ms, 468 ms] team_members?select=*&order=email.asc",
+        "[1092 ms, 466 ms] tickets?select=id&deleted_at=is.null&order=id.desc&limit=1",
+        "[1101 ms, 481 ms] pipelines?select=*&order=orden.asc",
+        "[1114 ms, 487 ms] rpc/record_neighborhood?",
+        "[1145 ms, 288 ms] user_settings?select=value&user_id=eq.b59d07d8-e983-49cb-84f3-76f1b9518d1d&key=eq.crm:profile&limit=1",
+        "[1252 ms, 184 ms] account_settings?select=*",
+        "[1286 ms, 175 ms] pipeline_stages?select=*&order=orden.asc",
+        "[1451 ms, 166 ms] products?select=*&order=name.asc",
+        "[1454 ms, 169 ms] contacts?select=id&deleted_at=lt.2026-09-30T20:56:40.066Z&limit=1000",
+        "[1454 ms, 169 ms] connected_emails?select=*&user_id=eq.smoke.carga.my96s47w@megaglass.us&order=created_at.asc",
+        "[1466 ms, 179 ms] workflows?select=*&order=updated_at.desc",
+        "[1466 ms, 181 ms] invitations?select=email,invited_by,created_at&order=created_at.desc",
+        "[1472 ms, 187 ms] sequences?select=*&order=updated_at.desc",
+        "[1476 ms, 190 ms] message_templates?select=*&order=updated_at.desc",
+        "[1477 ms, 191 ms] snippets?select=*&order=updated_at.desc",
+        "[1645 ms, 176 ms] workflow_actions?select=*&order=position.asc",
+        "[1645 ms, 188 ms] companies?select=id&deleted_at=lt.2026-09-30T20:56:40.066Z&limit=1000",
+        "[1645 ms, 166 ms] snippet_folders?select=*&order=name.asc",
+        "[1650 ms, 176 ms] sequence_steps?select=*&order=position.asc",
+        "[1664 ms, 187 ms] message_template_folders?select=*&order=name.asc",
+        "[1796 ms, 175 ms] import_jobs?select=*&order=id.asc&offset=0&limit=500",
+        "[1809 ms, 167 ms] deals?select=id&deleted_at=lt.2026-09-30T20:56:40.066Z&limit=1000",
+        "[1821 ms, 180 ms] workflow_enrollments?select=*&order=enrolled_at.desc",
+        "[1828 ms, 179 ms] sequence_enrollments?select=*&order=enrolled_at.desc",
+        "[1943 ms, 166 ms] activities?select=*&record_type=eq.contacts&record_id=in.(39398)&order=id.asc",
+        "[1977 ms, 166 ms] tickets?select=id&deleted_at=lt.2026-09-30T20:56:40.066Z&limit=1000",
+        "[1989 ms, 159 ms] sequence_folders?select=*&order=name.asc",
+        "[1990 ms, 168 ms] workflow_runs?select=*&order=started_at.desc",
+        "[2155 ms, 176 ms] activities?select=id,extra&extra->>deletedAt=not.is.null&limit=1000",
+        "[2163 ms, 172 ms] call_logs?select=call_sid,direction,status,duration_sec,started_at,recording_url,transcript,outcome&contact_id=eq.39398&order=started_at.desc&limit=100",
+        "[2344 ms, 186 ms] custom_properties?select=objeto,name&archived=eq.true&archived_at=lt.2026-09-30T20:56:40.066Z",
+        "[2432 ms, 184 ms] contact_companies?select=*&contact_id=in.(39398)&order=id.asc",
+        "[2607 ms, 175 ms] attachments?select=*&order=created_at.desc",
+        "[3411 ms, 122 ms] workflow_runs?select=*&order=started_at.desc"
+      ],
+      "duplicados": {
+        "tarjeta": "⋮⋮Registros duplicadosLa comprobación de duplicados de la ficha llegará con los índices de búsqueda (fase 2). Mientras tanto, la lista los detecta desde Accione",
+        "sql": 0
+      },
+      "cards": {
+        "companies": {
+          "shown": 1,
+          "sql": 1
+        },
+        "deals": {
+          "shown": 4,
+          "sql": 4
+        },
+        "tickets": {
+          "shown": 0,
+          "sql": 0
+        }
+      }
+    },
+    "busqueda-global": {
+      "ms": 86329,
+      "total": {
+        "requests": 137,
+        "rows": 108514,
+        "bytes": 116349481
+      },
+      "byTable": {
+        "tickets": {
+          "requests": 2,
+          "rows": 1819,
+          "bytes": 1404481
+        },
+        "contacts": {
+          "requests": 48,
+          "rows": 39376,
+          "bytes": 41771954
+        },
+        "deals": {
+          "requests": 62,
+          "rows": 51751,
+          "bytes": 53851675
+        },
+        "companies": {
+          "requests": 24,
+          "rows": 15568,
+          "bytes": 19321369
+        },
+        "workflow_runs": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        }
+      },
+      "slowest": [
+        "contacts 26563 ms (select=*&deleted_at=is.null&order=id.asc&offset=32000&limit=1000)",
+        "deals 25822 ms (select=*&deleted_at=is.null&order=id.asc&offset=23000&limit=1000)",
+        "contacts 23638 ms (select=*&deleted_at=is.null&order=id.asc&offset=33000&limit=1000)",
+        "contacts 23468 ms (select=*&deleted_at=is.null&order=id.asc&offset=34000&limit=1000)",
+        "deals 23172 ms (select=*&deleted_at=is.null&order=id.asc&offset=24000&limit=1000)",
+        "contacts 23148 ms (select=*&deleted_at=is.null&order=id.asc&offset=35000&limit=1000)",
+        "companies 22633 ms (select=*&deleted_at=is.null&order=id.asc&offset=9000&limit=1000)",
+        "contacts 22361 ms (select=*&deleted_at=is.null&order=id.asc&offset=7000&limit=1000)"
+      ],
+      "queries": [
+        "[996 ms, 812 ms] tickets?select=*&deleted_at=is.null&order=id.asc&offset=0&limit=1000",
+        "[1019 ms, 822 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=0&limit=1000",
+        "[1076 ms, 898 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=0&limit=1000",
+        "[1221 ms, 1032 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=0&limit=1000",
+        "[1752 ms, 755 ms] tickets?select=*&deleted_at=is.null&order=id.asc&offset=1000&limit=1000",
+        "[1922 ms, 903 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=3000&limit=1000",
+        "[1957 ms, 852 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=1000&limit=1000",
+        "[1974 ms, 925 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=2000&limit=1000",
+        "[2014 ms, 958 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=5000&limit=1000",
+        "[2045 ms, 1006 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=1000&limit=1000",
+        "[2065 ms, 1002 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=4000&limit=1000",
+        "[2082 ms, 1010 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=6000&limit=1000",
+        "[2094 ms, 952 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=2000&limit=1000",
+        "[2218 ms, 1142 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=3000&limit=1000",
+        "[2773 ms, 1534 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=1000&limit=1000",
+        "[3546 ms, 2441 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=4000&limit=1000",
+        "[4798 ms, 2829 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=8000&limit=1000",
+        "[4855 ms, 2858 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=9000&limit=1000",
+        "[5417 ms, 4333 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=5000&limit=1000",
+        "[6403 ms, 5180 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=2000&limit=1000",
+        "[7470 ms, 5417 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=12000&limit=1000",
+        "[7510 ms, 5439 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=10000&limit=1000",
+        "[7575 ms, 6493 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=6000&limit=1000",
+        "[7666 ms, 2811 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=14000&limit=1000",
+        "[8282 ms, 6224 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=11000&limit=1000",
+        "[8584 ms, 1108 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=15000&limit=1000",
+        "[8665 ms, 7434 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=3000&limit=1000",
+        "[10857 ms, 6043 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=13000&limit=1000",
+        "[11444 ms, 9505 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=7000&limit=1000",
+        "[12956 ms, 5452 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=16000&limit=1000",
+        "[13428 ms, 11381 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=8000&limit=1000",
+        "[21011 ms, 19828 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=4000&limit=1000",
+        "[21220 ms, 20037 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=5000&limit=1000",
+        "[21506 ms, 20324 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=6000&limit=1000",
+        "[23205 ms, 15522 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=17000&limit=1000",
+        "[23697 ms, 21503 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=9000&limit=1000",
+        "[23826 ms, 16244 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=12000&limit=1000",
+        "[23828 ms, 17420 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=8000&limit=1000",
+        "[23828 ms, 18428 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=11000&limit=1000",
+        "[23998 ms, 20498 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=10000&limit=1000",
+        "[24011 ms, 21283 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=7000&limit=1000",
+        "[24192 ms, 15898 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=18000&limit=1000",
+        "[24288 ms, 22361 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=7000&limit=1000",
+        "[24336 ms, 15757 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=19000&limit=1000",
+        "[25624 ms, 14759 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=20000&limit=1000",
+        "[26436 ms, 13474 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=21000&limit=1000",
+        "[26572 ms, 2138 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=9000&limit=1000",
+        "[26916 ms, 3704 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=22000&limit=1000",
+        "[27131 ms, 2961 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=23000&limit=1000",
+        "[27648 ms, 3347 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=24000&limit=1000",
+        "[27670 ms, 16201 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=13000&limit=1000",
+        "[27680 ms, 2929 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=10000&limit=1000",
+        "[28199 ms, 14756 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=14000&limit=1000",
+        "[28321 ms, 3979 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=25000&limit=1000",
+        "[28363 ms, 6595 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=4000&limit=1000",
+        "[28979 ms, 5136 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=15000&limit=1000",
+        "[29348 ms, 7368 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=5000&limit=1000",
+        "[29803 ms, 7550 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=6000&limit=1000",
+        "[29837 ms, 3259 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=16000&limit=1000",
+        "[30588 ms, 5829 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=7000&limit=1000",
+        "[30668 ms, 3748 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=28000&limit=1000",
+        "[31257 ms, 22633 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=9000&limit=1000",
+        "[31319 ms, 6765 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=11000&limit=1000",
+        "[31449 ms, 3770 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=17000&limit=1000",
+        "[33606 ms, 7993 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=26000&limit=1000",
+        "[33817 ms, 7382 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=27000&limit=1000",
+        "[34005 ms, 6329 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=18000&limit=1000",
+        "[34043 ms, 6903 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=29000&limit=1000",
+        "[39758 ms, 9918 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=21000&limit=1000",
+        "[39994 ms, 10644 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=11000&limit=1000",
+        "[40189 ms, 11834 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=10000&limit=1000",
+        "[40348 ms, 11374 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=20000&limit=1000",
+        "[40581 ms, 9244 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=22000&limit=1000",
+        "[40633 ms, 12992 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=30000&limit=1000",
+        "[40661 ms, 12332 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=31000&limit=1000",
+        "[40712 ms, 12527 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=19000&limit=1000",
+        "[40808 ms, 16269 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=8000&limit=1000",
+        "[42684 ms, 10657 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=9000&limit=1000",
+        "[43729 ms, 13900 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=12000&limit=1000",
+        "[45582 ms, 14999 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=13000&limit=1000",
+        "[52528 ms, 12518 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=14000&limit=1000",
+        "[57126 ms, 17400 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=25000&limit=1000",
+        "[57142 ms, 23172 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=24000&limit=1000",
+        "[57160 ms, 23148 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=35000&limit=1000",
+        "[57196 ms, 26563 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=32000&limit=1000",
+        "[57215 ms, 23638 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=33000&limit=1000",
+        "[57232 ms, 25822 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=23000&limit=1000",
+        "[57237 ms, 16550 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=28000&limit=1000",
+        "[57254 ms, 23468 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=34000&limit=1000",
+        "[57287 ms, 16683 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=36000&limit=1000",
+        "[61890 ms, 9749 ms] workflow_runs?select=*&order=started_at.desc",
+        "[62296 ms, 21671 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=37000&limit=1000",
+        "[62359 ms, 22205 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=15000&limit=1000",
+        "[62367 ms, 22049 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=26000&limit=1000",
+        "[62367 ms, 21824 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=27000&limit=1000",
+        "[67813 ms, 9852 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=23000&limit=1000",
+        "[68020 ms, 10091 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=32000&limit=1000",
+        "[69374 ms, 11474 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=24000&limit=1000",
+        "[69409 ms, 11454 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=33000&limit=1000",
+        "[69885 ms, 12017 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=25000&limit=1000",
+        "[69968 ms, 11980 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=36000&limit=1000",
+        "[69975 ms, 12036 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=28000&limit=1000",
+        "[70152 ms, 12163 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=34000&limit=1000",
+        "[70414 ms, 12550 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=35000&limit=1000",
+        "[71083 ms, 7969 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=26000&limit=1000",
+        "[71529 ms, 8426 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=27000&limit=1000",
+        "[71713 ms, 8668 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=37000&limit=1000",
+        "[71867 ms, 3833 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=38000&limit=1000",
+        "[71907 ms, 2519 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=39000&limit=1000",
+        "[72113 ms, 702 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=28000&limit=1000",
+        "[72376 ms, 954 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=36000&limit=1000",
+        "[72572 ms, 4763 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=29000&limit=1000",
+        "[72776 ms, 848 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=35000&limit=1000",
+        "[73393 ms, 3985 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=30000&limit=1000",
+        "[74553 ms, 4632 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=31000&limit=1000",
+        "[75484 ms, 4408 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=32000&limit=1000",
+        "[75659 ms, 12599 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=15000&limit=1000",
+        "[75925 ms, 4385 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=33000&limit=1000",
+        "[76277 ms, 4140 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=34000&limit=1000",
+        "[76380 ms, 3790 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=35000&limit=1000",
+        "[76697 ms, 3298 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=36000&limit=1000",
+        "[76748 ms, 2203 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=37000&limit=1000",
+        "[77069 ms, 1582 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=38000&limit=1000",
+        "[77407 ms, 1485 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=39000&limit=1000",
+        "[77997 ms, 1746 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=40000&limit=1000",
+        "[78214 ms, 1842 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=41000&limit=1000",
+        "[78703 ms, 1958 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=43000&limit=1000",
+        "[78721 ms, 2019 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=42000&limit=1000",
+        "[78832 ms, 1770 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=44000&limit=1000",
+        "[79602 ms, 2188 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=45000&limit=1000",
+        "[79683 ms, 1674 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=46000&limit=1000",
+        "[79965 ms, 1731 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=47000&limit=1000",
+        "[80174 ms, 1444 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=48000&limit=1000",
+        "[80338 ms, 1606 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=49000&limit=1000",
+        "[80608 ms, 1757 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=50000&limit=1000",
+        "[80911 ms, 1256 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=51000&limit=1000",
+        "[82250 ms, 5095 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=15000&limit=1000"
+      ],
+      "items": 14
+    },
+    "pagina-tareas": {
+      "ms": 78251,
+      "total": {
+        "requests": 175,
+        "rows": 132583,
+        "bytes": 119746911
+      },
+      "byTable": {
+        "connected_accounts": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "profiles": {
+          "requests": 2,
+          "rows": 6,
+          "bytes": 646
+        },
+        "roadmap_sections": {
+          "requests": 1,
+          "rows": 37,
+          "bytes": 2993
+        },
+        "user_settings": {
+          "requests": 2,
+          "rows": 0,
+          "bytes": 4
+        },
+        "pipelines": {
+          "requests": 1,
+          "rows": 12,
+          "bytes": 2814
+        },
+        "record_views": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "team_members": {
+          "requests": 2,
+          "rows": 4,
+          "bytes": 572
+        },
+        "crm_views": {
+          "requests": 1,
+          "rows": 4,
+          "bytes": 1945
+        },
+        "segments": {
+          "requests": 1,
+          "rows": 13,
+          "bytes": 8409
+        },
+        "rpc/my_owner_label": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 4
+        },
+        "activities": {
+          "requests": 1,
+          "rows": 5,
+          "bytes": 1837
+        },
+        "custom_properties": {
+          "requests": 1,
+          "rows": 135,
+          "bytes": 51085
+        },
+        "tasks": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "pipeline_stages": {
+          "requests": 1,
+          "rows": 92,
+          "bytes": 14197
+        },
+        "account_settings": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "tickets": {
+          "requests": 2,
+          "rows": 1819,
+          "bytes": 1404481
+        },
+        "contact_companies": {
+          "requests": 24,
+          "rows": 23639,
+          "bytes": 3241218
+        },
+        "contacts": {
+          "requests": 42,
+          "rows": 39370,
+          "bytes": 41771354
+        },
+        "deals": {
+          "requests": 58,
+          "rows": 51747,
+          "bytes": 53851275
+        },
+        "companies": {
+          "requests": 16,
+          "rows": 15560,
+          "bytes": 19320569
+        },
+        "connected_emails": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "sequences": {
+          "requests": 1,
+          "rows": 9,
+          "bytes": 4116
+        },
+        "snippets": {
+          "requests": 1,
+          "rows": 3,
+          "bytes": 1073
+        },
+        "invitations": {
+          "requests": 1,
+          "rows": 7,
+          "bytes": 772
+        },
+        "message_templates": {
+          "requests": 1,
+          "rows": 4,
+          "bytes": 2527
+        },
+        "sequence_steps": {
+          "requests": 1,
+          "rows": 41,
+          "bytes": 19059
+        },
+        "snippet_folders": {
+          "requests": 1,
+          "rows": 2,
+          "bytes": 225
+        },
+        "message_template_folders": {
+          "requests": 1,
+          "rows": 3,
+          "bytes": 339
+        },
+        "sequence_enrollments": {
+          "requests": 1,
+          "rows": 48,
+          "bytes": 36658
+        },
+        "sequence_folders": {
+          "requests": 1,
+          "rows": 2,
+          "bytes": 226
+        },
+        "import_jobs": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "attachments": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "task_queues": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "workflows": {
+          "requests": 1,
+          "rows": 11,
+          "bytes": 5249
+        },
+        "workflow_actions": {
+          "requests": 1,
+          "rows": 10,
+          "bytes": 3248
+        }
+      },
+      "slowest": [
+        "companies 29384 ms (select=*&deleted_at=is.null&order=id.asc&offset=9000&limit=1000)",
+        "deals 27803 ms (select=*&deleted_at=is.null&order=id.asc&offset=21000&limit=1000)",
+        "deals 27264 ms (select=*&deleted_at=is.null&order=id.asc&offset=23000&limit=1000)",
+        "deals 27061 ms (select=*&deleted_at=is.null&order=id.asc&offset=24000&limit=1000)",
+        "contacts 24709 ms (select=*&deleted_at=is.null&order=id.asc&offset=21000&limit=1000)",
+        "deals 24694 ms (select=*&deleted_at=is.null&order=id.asc&offset=25000&limit=1000)",
+        "companies 23628 ms (select=*&deleted_at=is.null&order=id.asc&offset=13000&limit=1000)",
+        "companies 23548 ms (select=*&deleted_at=is.null&order=id.asc&offset=11000&limit=1000)"
+      ],
+      "queries": [
+        "[214 ms, 181 ms] connected_accounts?select=id,email,provider,status,last_error,last_checked_at,last_synced_at,created_at&provider=eq.gmail&order=created_at.asc",
+        "[215 ms, 182 ms] profiles?select=id,email,name,avatar_url",
+        "[251 ms, 215 ms] roadmap_sections?select=key,label,position,status&order=position.asc",
+        "[396 ms, 179 ms] user_settings?select=value&user_id=eq.b59d07d8-e983-49cb-84f3-76f1b9518d1d&key=eq.crm:profile&limit=1",
+        "[461 ms, 195 ms] pipelines?select=*&order=orden.asc",
+        "[461 ms, 197 ms] record_views?select=*&order=updated_at.asc",
+        "[461 ms, 198 ms] profiles?select=id,email,name",
+        "[461 ms, 202 ms] team_members?select=team,role&user_id=eq.b59d07d8-e983-49cb-84f3-76f1b9518d1d",
+        "[462 ms, 207 ms] team_members?select=*&order=email.asc",
+        "[473 ms, 221 ms] crm_views?select=*&order=updated_at.asc",
+        "[484 ms, 232 ms] user_settings?select=*&user_id=eq.b59d07d8-e983-49cb-84f3-76f1b9518d1d&scope=eq.user&order=updated_at.asc",
+        "[485 ms, 233 ms] segments?select=*&order=id.asc&offset=0&limit=1000",
+        "[485 ms, 235 ms] rpc/my_owner_label?",
+        "[485 ms, 235 ms] activities?select=*&order=id.asc&offset=0&limit=1000",
+        "[490 ms, 239 ms] custom_properties?select=*&order=created_at.asc",
+        "[514 ms, 264 ms] tasks?select=*&order=id.asc&offset=0&limit=1000",
+        "[675 ms, 224 ms] pipeline_stages?select=*&order=orden.asc",
+        "[711 ms, 224 ms] account_settings?select=*",
+        "[2728 ms, 2448 ms] tickets?select=*&deleted_at=is.null&order=id.asc&offset=0&limit=1000",
+        "[2731 ms, 2457 ms] contact_companies?select=*&order=id.asc&offset=0&limit=1000",
+        "[2954 ms, 2679 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=0&limit=1000",
+        "[2978 ms, 2690 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=0&limit=1000",
+        "[3243 ms, 2951 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=0&limit=1000",
+        "[3323 ms, 604 ms] contact_companies?select=*&order=id.asc&offset=1000&limit=1000",
+        "[3583 ms, 860 ms] contact_companies?select=*&order=id.asc&offset=2000&limit=1000",
+        "[3713 ms, 990 ms] contact_companies?select=*&order=id.asc&offset=3000&limit=1000",
+        "[4169 ms, 1442 ms] contact_companies?select=*&order=id.asc&offset=4000&limit=1000",
+        "[4179 ms, 1456 ms] contact_companies?select=*&order=id.asc&offset=5000&limit=1000",
+        "[4184 ms, 1462 ms] contact_companies?select=*&order=id.asc&offset=6000&limit=1000",
+        "[5097 ms, 2355 ms] tickets?select=*&deleted_at=is.null&order=id.asc&offset=1000&limit=1000",
+        "[5620 ms, 2653 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=1000&limit=1000",
+        "[5945 ms, 2616 ms] contact_companies?select=*&order=id.asc&offset=7000&limit=1000",
+        "[6800 ms, 2608 ms] contact_companies?select=*&order=id.asc&offset=12000&limit=1000",
+        "[6953 ms, 1008 ms] contact_companies?select=*&order=id.asc&offset=13000&limit=1000",
+        "[7445 ms, 4444 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=1000&limit=1000",
+        "[7568 ms, 3388 ms] contact_companies?select=*&order=id.asc&offset=11000&limit=1000",
+        "[7597 ms, 3885 ms] contact_companies?select=*&order=id.asc&offset=9000&limit=1000",
+        "[7757 ms, 4774 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=2000&limit=1000",
+        "[7786 ms, 4790 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=5000&limit=1000",
+        "[7952 ms, 4969 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=3000&limit=1000",
+        "[7954 ms, 379 ms] contact_companies?select=*&order=id.asc&offset=16000&limit=1000",
+        "[7985 ms, 1034 ms] contact_companies?select=*&order=id.asc&offset=15000&limit=1000",
+        "[7988 ms, 3824 ms] contact_companies?select=*&order=id.asc&offset=10000&limit=1000",
+        "[8189 ms, 5192 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=6000&limit=1000",
+        "[8231 ms, 5213 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=4000&limit=1000",
+        "[8231 ms, 4593 ms] contact_companies?select=*&order=id.asc&offset=8000&limit=1000",
+        "[8728 ms, 772 ms] contact_companies?select=*&order=id.asc&offset=18000&limit=1000",
+        "[8876 ms, 691 ms] contact_companies?select=*&order=id.asc&offset=21000&limit=1000",
+        "[8923 ms, 1490 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=7000&limit=1000",
+        "[8976 ms, 6009 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=3000&limit=1000",
+        "[9271 ms, 546 ms] contact_companies?select=*&order=id.asc&offset=22000&limit=1000",
+        "[9482 ms, 6490 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=4000&limit=1000",
+        "[9498 ms, 6488 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=2000&limit=1000",
+        "[9647 ms, 2851 ms] contact_companies?select=*&order=id.asc&offset=14000&limit=1000",
+        "[10084 ms, 2303 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=8000&limit=1000",
+        "[10123 ms, 6856 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=1000&limit=1000",
+        "[10136 ms, 7144 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=5000&limit=1000",
+        "[10244 ms, 7277 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=6000&limit=1000",
+        "[10248 ms, 1378 ms] contact_companies?select=*&order=id.asc&offset=23000&limit=1000",
+        "[10314 ms, 2368 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=9000&limit=1000",
+        "[10593 ms, 2393 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=11000&limit=1000",
+        "[10924 ms, 1993 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=12000&limit=1000",
+        "[10948 ms, 5297 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=7000&limit=1000",
+        "[10952 ms, 2932 ms] contact_companies?select=*&order=id.asc&offset=20000&limit=1000",
+        "[11314 ms, 3538 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=8000&limit=1000",
+        "[11319 ms, 3333 ms] contact_companies?select=*&order=id.asc&offset=19000&limit=1000",
+        "[11524 ms, 2534 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=9000&limit=1000",
+        "[11632 ms, 8381 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=3000&limit=1000",
+        "[11639 ms, 1541 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=14000&limit=1000",
+        "[11658 ms, 3456 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=10000&limit=1000",
+        "[11861 ms, 2386 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=10000&limit=1000",
+        "[11888 ms, 1550 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=15000&limit=1000",
+        "[12079 ms, 1962 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=11000&limit=1000",
+        "[12113 ms, 8874 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=2000&limit=1000",
+        "[12235 ms, 8989 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=4000&limit=1000",
+        "[12261 ms, 1655 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=16000&limit=1000",
+        "[12329 ms, 2086 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=12000&limit=1000",
+        "[12545 ms, 1611 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=17000&limit=1000",
+        "[12727 ms, 5126 ms] contact_companies?select=*&order=id.asc&offset=17000&limit=1000",
+        "[12787 ms, 3294 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=13000&limit=1000",
+        "[12823 ms, 1865 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=13000&limit=1000",
+        "[12936 ms, 9690 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=5000&limit=1000",
+        "[12979 ms, 1687 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=14000&limit=1000",
+        "[13005 ms, 1341 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=18000&limit=1000",
+        "[13110 ms, 9881 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=6000&limit=1000",
+        "[13397 ms, 3280 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=7000&limit=1000",
+        "[13472 ms, 1950 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=15000&limit=1000",
+        "[13501 ms, 1826 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=19000&limit=1000",
+        "[30048 ms, 17034 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=20000&limit=1000",
+        "[30784 ms, 18902 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=20000&limit=1000",
+        "[30891 ms, 18655 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=10000&limit=1000",
+        "[30921 ms, 18568 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=18000&limit=1000",
+        "[31108 ms, 19034 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=17000&limit=1000",
+        "[31135 ms, 19270 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=16000&limit=1000",
+        "[31470 ms, 18925 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=22000&limit=1000",
+        "[31521 ms, 18711 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=19000&limit=1000",
+        "[31550 ms, 19929 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=8000&limit=1000",
+        "[31589 ms, 18455 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=12000&limit=1000",
+        "[36513 ms, 23548 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=11000&limit=1000",
+        "[37044 ms, 23628 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=13000&limit=1000",
+        "[38148 ms, 24709 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=21000&limit=1000",
+        "[38154 ms, 24694 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=25000&limit=1000",
+        "[38274 ms, 7356 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=14000&limit=1000",
+        "[39874 ms, 8322 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=15000&limit=1000",
+        "[40026 ms, 27264 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=23000&limit=1000",
+        "[40026 ms, 27803 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=21000&limit=1000",
+        "[40029 ms, 27061 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=24000&limit=1000",
+        "[40082 ms, 9205 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=23000&limit=1000",
+        "[40320 ms, 9565 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=26000&limit=1000",
+        "[40498 ms, 10452 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=22000&limit=1000",
+        "[42351 ms, 29384 ms] companies?select=*&deleted_at=is.null&order=id.asc&offset=9000&limit=1000",
+        "[42375 ms, 10720 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=24000&limit=1000",
+        "[42903 ms, 4003 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=21000&limit=1000",
+        "[43321 ms, 12171 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=25000&limit=1000",
+        "[43690 ms, 2874 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=23000&limit=1000",
+        "[45175 ms, 13636 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=26000&limit=1000",
+        "[45233 ms, 4478 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=21000&limit=1000",
+        "[45802 ms, 5306 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=27000&limit=1000",
+        "[45802 ms, 14328 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=27000&limit=1000",
+        "[46921 ms, 6152 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=23000&limit=1000",
+        "[47104 ms, 4722 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=28000&limit=1000",
+        "[47255 ms, 4352 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=29000&limit=1000",
+        "[48183 ms, 4863 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=30000&limit=1000",
+        "[48215 ms, 7431 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=24000&limit=1000",
+        "[48942 ms, 5235 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=31000&limit=1000",
+        "[49157 ms, 10270 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=25000&limit=1000",
+        "[51738 ms, 6561 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=32000&limit=1000",
+        "[51759 ms, 5216 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=27000&limit=1000",
+        "[51773 ms, 10693 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=26000&limit=1000",
+        "[51803 ms, 5987 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=33000&limit=1000",
+        "[53060 ms, 5943 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=34000&limit=1000",
+        "[53771 ms, 6515 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=35000&limit=1000",
+        "[54063 ms, 8827 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=28000&limit=1000",
+        "[54094 ms, 5913 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=36000&limit=1000",
+        "[54589 ms, 7683 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=29000&limit=1000",
+        "[54824 ms, 6604 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=30000&limit=1000",
+        "[54857 ms, 5890 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=37000&limit=1000",
+        "[54983 ms, 3203 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=39000&limit=1000",
+        "[57524 ms, 3302 ms] contacts?select=*&deleted_at=is.null&order=id.asc&offset=38000&limit=1000",
+        "[57557 ms, 5972 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=31000&limit=1000",
+        "[57578 ms, 3762 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=32000&limit=1000",
+        "[57587 ms, 3853 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=33000&limit=1000",
+        "[57610 ms, 1828 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=34000&limit=1000",
+        "[57624 ms, 1409 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=35000&limit=1000",
+        "[57634 ms, 1402 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=36000&limit=1000",
+        "[58237 ms, 671 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=37000&limit=1000",
+        "[58344 ms, 787 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=38000&limit=1000",
+        "[58383 ms, 827 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=39000&limit=1000",
+        "[58601 ms, 1049 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=40000&limit=1000",
+        "[58620 ms, 1068 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=41000&limit=1000",
+        "[59199 ms, 1631 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=42000&limit=1000",
+        "[60128 ms, 1896 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=43000&limit=1000",
+        "[72082 ms, 13738 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=44000&limit=1000",
+        "[72103 ms, 13460 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=47000&limit=1000",
+        "[72112 ms, 12895 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=48000&limit=1000",
+        "[72124 ms, 11959 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=49000&limit=1000",
+        "[72130 ms, 13703 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=45000&limit=1000",
+        "[72139 ms, 13478 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=46000&limit=1000",
+        "[72682 ms, 581 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=50000&limit=1000",
+        "[74207 ms, 576 ms] deals?select=*&deleted_at=is.null&order=id.asc&offset=51000&limit=1000",
+        "[74495 ms, 302 ms] connected_emails?select=*&user_id=eq.smoke.carga.my96s47w@megaglass.us&order=created_at.asc",
+        "[74522 ms, 326 ms] sequences?select=*&order=updated_at.desc",
+        "[74522 ms, 329 ms] snippets?select=*&order=updated_at.desc",
+        "[74522 ms, 329 ms] invitations?select=email,invited_by,created_at&order=created_at.desc",
+        "[74724 ms, 533 ms] message_templates?select=*&order=updated_at.desc",
+        "[75189 ms, 668 ms] sequence_steps?select=*&order=position.asc",
+        "[75251 ms, 729 ms] snippet_folders?select=*&order=name.asc",
+        "[75353 ms, 627 ms] message_template_folders?select=*&order=name.asc",
+        "[75753 ms, 559 ms] sequence_enrollments?select=*&order=enrolled_at.desc",
+        "[76016 ms, 265 ms] sequence_folders?select=*&order=name.asc",
+        "[76234 ms, 330 ms] import_jobs?select=*&order=id.asc&offset=0&limit=500",
+        "[76473 ms, 248 ms] attachments?select=*&order=created_at.desc",
+        "[76527 ms, 261 ms] task_queues?select=*&order=name.asc",
+        "[77983 ms, 241 ms] workflows?select=*&order=updated_at.desc",
+        "[78221 ms, 247 ms] workflow_actions?select=*&order=position.asc"
+      ]
+    }
+  },
+  "errors": [
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()",
+    "Failed to load resource: the server responded with a status of 500 ()"
+  ]
+}

@@ -1352,6 +1352,9 @@ export function mountList(cfg) {
     if (state.page > pages) state.page = pages;
     const start = (state.page - 1) * state.size;
     const slice = paged ? list : list.slice(start, start + state.size);
+    // In-memory lists (tasks; a list after its full download): the records the rows on screen point to come by
+    // ids and the page repaints once when something new arrived (data.js ensureRelatedFor; phase 2).
+    if (!paged) ensureRelatedFor(cfg.type, slice).then((n) => { if (n) render(); }).catch((e) => console.error('[lista] filas relacionadas', e));
     const hlStats = highlightStats(list, cols);
     const hlOf = (c, r) => hlCell(c, r, hlStats);
 

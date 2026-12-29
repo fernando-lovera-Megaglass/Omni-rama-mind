@@ -497,7 +497,19 @@ export function wireGlobalSearch(root, loadData = () => import('./data.js')) {
         ['tickets', 'Ticket', data.allTickets, ['name'], 3],
         ['tasks', 'Tarea', data.allTasks, ['name'], 3],
       ];
-      await Promise.all(groups.map(([type]) => data.ensureAll(type)));
+      // Real base («Rendimiento», fase 2, 29-dic-2026): a table that is not in memory is searched on the server
+      // (name / e-mail / domain, from three characters: the trigram indexes need three) instead of being downloaded
+      // whole; the hits join the cache and the same filter below ranks them. In memory (the demo, a page that keeps
+      // every table) nothing changes.
+      const lazy = (type) => typeof data.isLazy === 'function' && data.isLazy(type);
+      const min = Number(data.SERVER_SEARCH_MIN) || 3;
+      if (groups.some(([type]) => lazy(type)) && q.length < min) {
+        results.innerHTML = `<div class="menu__note">Escribe ${min} letras o más para buscar.</div>`;
+        box.classList.add('is-open');
+        input.setAttribute('aria-expanded', 'true');
+        return;
+      }
+      await Promise.all(groups.map(([type, , , , limit]) => (lazy(type) ? data.searchRecords(type, q, limit) : data.ensureAll(type))));
       if (request !== revision) return;
       const matches = groups.map(([type, label, rows, keys, limit]) => ({
         type, label, limit, rows: rows().filter((r) => matchesSearch(r, q, keys)),

@@ -31,13 +31,14 @@ import { mountSubtasks } from './subtasks.js';
 import { boot } from './page.js';
 import { toast, wireMenus, closeMenus, linkHtml, wireLinkTooltips, recordToastAction, registerQuickCreate } from './shell.js';
 import {
-  findRecord, setField, deleteRecords, addRecord, allContacts, allCompanies, allDeals, allTickets, allTasks, ALL, ensureRecordAssociations, searchRecords, loadRecent,
+  findRecord, setField, deleteRecords, addRecord, allContacts, allCompanies, allDeals, allTickets, allTasks, ALL, ensureRecordAssociations,
   STATUSES, LIFECYCLES, SOURCES, OWNERS, TICKET_STATUSES, PRIORITIES, TASK_TYPES, TASK_STATUSES, RECUR_OPTIONS, currentOwnerName,
   ticketStatusIsClosed, ticketStatusesFor, ticketStatusLabel, firstOpenTicketStatus, ticketPipelines, dealPipelines, stagesFor, allDealStages, dealStageLabel, dealStageProb, isClosedStage, dealStageIsClosed,
   formatDate, formatDateTime, formatMoney, initials, colorFor, labelOf, toCsv, download, TODAY, assocLabels, CURRENCY_DEFS, CURRENCY_CODES, relativeTimeFine,
   activitiesFor, ensureActivitiesFor, addActivity, updateActivity, deleteActivity, restoreActivity, deletedActivitiesFor, activityIdForComment, historyFor, addHistoryEntry, getSetting, setSetting, settingsLive, settingScope, lineItemsFor, fetchLineItems, lineItemsTotal, addLineItems, updateLineItem, removeLineItem, applyLineItemsToDeal,
-  parentCompanyOf, childCompaniesOf, isCompanyDescendant, dbIsLive, isLazy, allRecordsReady, lazyCount,
+  parentCompanyOf, childCompaniesOf, isCompanyDescendant, dbIsLive, allRecordsReady, lazyCount,
 } from './data.js';
+import { assistSearch, assistOpen } from './picker-assist.js';
 import { supabase } from './supabaseClient.js';
 import { currentUserName } from './auth.js';
 import { ensureAttachments, attachmentsFor, attachmentsEnabled, attachmentsStatus, uploadAttachment, removeAttachment, attachmentUrl, formatSize, MIGRATION as ATTACHMENTS_MIGRATION } from './attachments.js';
@@ -89,17 +90,10 @@ const opt = (list) => list.map((x) => (Array.isArray(x) ? [x[0], x[1]] : [x, x])
 const ownerOpts = opt(OWNERS);
 const byId = (list, id) => list.find((r) => Number(r.id) === Number(id));
 // The pickers of this page filter the cache in memory (associations, merge, parent company). With the real base
-// the tables are not in memory («Rendimiento», 29-dic-2026): the typed text is also asked to the server
-// (data.js searchRecords, debounced: ILIKE has no index on the real base yet); the hits join the cache and the
-// picker re-renders. In the demo nothing changes.
-const assistTimers = {};
-function serverAssist(kind, q, rerender) {
-  clearTimeout(assistTimers[kind]);
-  if (!String(q || '').trim()) return;
-  assistTimers[kind] = setTimeout(() => {
-    searchRecords(kind, q).then((rows) => { if (rows.length) rerender(); }).catch((e) => console.error('[búsqueda]', e));
-  }, 350);
-}
+// the tables are not in memory («Rendimiento», 29-dic-2026): the typed text is also asked to the server and the
+// latest records fill the empty picker (src/picker-assist.js); the hits join the cache and the picker re-renders.
+// In the demo nothing changes.
+const serverAssist = (kind, q, rerender) => assistSearch(kind, q, rerender);
 const dateInput = (iso) => (iso ? new Date(iso).toISOString().slice(0, 10) : '');
 // Two records of different objects linked through assoc_<kind> on either of them (tickets ↔ deals).
 const crossLinked = (a, aKind, b, bKind) => (a[`assoc_${bKind}`] || []).map(Number).includes(Number(b.id)) || (b[`assoc_${aKind}`] || []).map(Number).includes(Number(a.id));
@@ -1188,9 +1182,8 @@ function middleCardHtml(id) {
         : '<p class="muted">Todos los datos de la tarjeta están completos. ✓</p>'}</div>`;
     }
     case 'duplicates': {
-      // Real base: the table is not in memory and the base has no index yet for a search by e-mail / name
-      // («Rendimiento», 29-dic-2026): say so instead of reporting "no duplicates" over the rows at hand.
-      if (isLazy(type)) return `<div class="card"><h3 class="card__title">${esc(label)}</h3><p class="muted">La comprobación de duplicados de la ficha llegará con los índices de búsqueda (fase 2). Mientras tanto, la lista los detecta desde Acciones.</p></div>`;
+      // Real base: the records that share this one's e-mail, domain or name came with the page (data.js
+      // loadLookalikes, on the trigram indexes; phase 2), so the same check runs over the cache.
       const all = ALL[type]().filter((r) => Number(r.id) !== Number(rec.id));
       // companies: any shared domain, main or additional («Dominios adicionales»)
       const mine = type === 'companies' ? companyDomains(rec) : [];
@@ -1514,7 +1507,7 @@ function openAssocDrawer(kind) {
   $('assoc-drawer').hidden = false;
   setTimeout(() => $('ad-search')?.focus(), 0);
   // Table not in memory (real base): the latest records of the kind fill the list until something is typed.
-  loadRecent(kind).then((rows) => { if (rows.length && ad && ad.kind === kind && ad.step === 1 && !ad.q) refreshAssocDrawer(); }).catch((e) => console.error('[asociar]', e));
+  assistOpen(kind, () => { if (ad && ad.kind === kind && ad.step === 1 && !ad.q) refreshAssocDrawer(); });
 }
 // Re-renders the drawer keeping the caret of its search box.
 function refreshAssocDrawer() {

@@ -1,6 +1,7 @@
 import { callOutcomes } from './activity-outcomes.js';
 // Shared activity form, usable without booting a record page.
 import { TODAY, getSetting, dbIsLive, allContacts, allCompanies, allDeals, allTickets, ticketStatusIsClosed, strip } from './data.js';
+import { assistSearch } from './picker-assist.js';
 import { ACTIVITY_COMPANY_SETTING, ACTIVITY_RULES_SETTING, activityAssociations, activityRule } from './activity-associations.js';
 import { OBJECT_ICONS } from './action-icons.js';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -226,7 +227,7 @@ function mountAttendees($, { type, rec, activity }) {
     render();
     input.focus();
   };
-  box.addEventListener('input', (e) => { if (e.target === input) search(); });
+  box.addEventListener('input', (e) => { if (e.target === input) { search(); assistSearch('contacts', input.value, search); } });
   box.addEventListener('keydown', (e) => {
     if (e.target !== input || e.key !== 'Enter') return;
     e.preventDefault();

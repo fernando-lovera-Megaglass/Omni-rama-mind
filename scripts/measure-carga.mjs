@@ -25,7 +25,10 @@ const args = process.argv.slice(2);
 const opt = (name, def) => { const i = args.indexOf(`--${name}`); return i >= 0 ? args[i + 1] : def; };
 const label = opt('label', 'medicion');
 const port = Number(opt('port', '4713'));
-const outDir = resolve(app, 'docs/evidencia/user-arquitectura-carga-servidor');
+// --phase 1 (default): record page, recipient search, contacts list. --phase 2: record page with its duplicates
+// card, the top bar's global search and the tasks page. --out <dir> (relative to app/) for the files.
+const phase = Number(opt('phase', '1'));
+const outDir = resolve(app, opt('out', phase === 2 ? 'docs/evidencia/user-arquitectura-fase-2' : 'docs/evidencia/user-arquitectura-carga-servidor'));
 const MB = (bytes) => (bytes / 1048576).toFixed(2).replace('.', ',');
 
 if (!loadEnv() || !hasMgmtToken()) { console.error('FAIL: faltan app/.env o app/.supabase-mgmt-token'); process.exit(2); }
@@ -119,6 +122,13 @@ try {
   await page.locator('#rec-name').waitFor({ timeout: 300000 });
   await settle();
   const ficha = summarize('ficha-contacto', t0);
+  // Phase 2: the «Duplicados» card (Calidad de los datos) must run its real check, and SQL says how many records
+  // share the e-mail or the name.
+  if (phase === 2) {
+    const dupText = await page.locator('[data-lcard="duplicates"]').first().textContent().catch(() => '');
+    const dupSql = await sql(`select count(*) as n from public.contacts c, (select name, email from public.contacts where id = ${contactId}) me where c.deleted_at is null and c.id <> ${contactId} and ((me.email <> '' and lower(c.email) = lower(me.email)) or (me.name <> '' and lower(c.name) = lower(me.name)))`);
+    result.screens['ficha-contacto'].duplicados = { tarjeta: String(dupText || '').replace(/\s+/g, ' ').trim().slice(0, 160), sql: Number(dupSql && dupSql[0] && dupSql[0].n) || 0 };
+  }
   // The association cards must show what SQL counts for that contact (companies by contact_companies + its
   // primary; deals and tickets by contact_id or their assoc_contacts).
   const cardCount = async (kind) => { const t = await page.locator(`.card--assoc[data-kind="${kind}"] .card__toggle`).first().textContent().catch(() => ''); const m = /\((\d+)\)/.exec(t || ''); return m ? Number(m[1]) : null; };
@@ -132,6 +142,26 @@ try {
   result.screens['ficha-contacto'].cards = checks;
   await capture('ficha-contacto', `Ficha de contacto (${label})`, ficha);
 
+  if (phase === 2) {
+    // 2) The global search of the top bar («mar», three letters: the trigram indexes need three) from that record.
+    log = []; t0 = Date.now();
+    await page.locator('#global-search input').click();
+    await page.keyboard.type('mar', { delay: 80 });
+    await page.locator('#global-results a').first().waitFor({ timeout: 300000 }).catch(() => {});
+    await settle();
+    const global = summarize('busqueda-global', t0);
+    result.screens['busqueda-global'].items = await page.locator('#global-results a').count();
+    await capture('busqueda-global', `Búsqueda global «mar» (${label})`, global);
+    await page.keyboard.press('Escape');
+    // 3) The tasks page (one of the pages that kept the full bootstrap in phase 1).
+    log = []; t0 = Date.now();
+    await page.goto(`http://localhost:${port}/tasks/`, { waitUntil: 'load', timeout: 300000 });
+    await page.locator('#list-root .table, #list-root table').first().waitFor({ timeout: 300000 });
+    await settle();
+    const tareas = summarize('pagina-tareas', t0);
+    await capture('pagina-tareas', `Página de tareas (${label})`, tareas);
+  }
+  if (phase === 1) {
   // 2) The recipient search of the composer, from that record.
   log = []; t0 = Date.now();
   await page.locator('.quick[data-action="email"]').click();
@@ -156,6 +186,7 @@ try {
   await settle();
   const lista = summarize('lista-contactos', t0);
   await capture('lista-contactos', `Lista de contactos, primera página (${label})`, lista);
+  }
 
   mkdirSync(outDir, { recursive: true });
   writeFileSync(resolve(outDir, `medicion-${label}.json`), JSON.stringify(result, null, 2));
@@ -169,6 +200,8 @@ try {
   console.log(`[carga:${label}] OK`);
   for (const [name, s] of Object.entries(result.screens)) console.log(`  ${name}: ${s.total.requests} peticiones, ${s.total.rows} filas, ${MB(s.total.bytes)} MB, ${s.ms} ms${s.items !== undefined ? ` · ${s.items} sugerencias` : ''}`);
   console.log(`  tarjetas de la ficha (mostradas / SQL): ${Object.entries(checks).map(([k, v]) => `${k} ${v.shown} / ${v.sql}`).join(', ')}`);
+  const dup = result.screens['ficha-contacto'].duplicados;
+  if (dup) console.log(`  tarjeta Duplicados: «${dup.tarjeta}» · SQL: ${dup.sql} con el mismo correo o nombre`);
   console.log(`  errores de consola: ${errors.length}${errors.length ? `\n    ${errors.join('\n    ')}` : ''}`);
 } catch (e) {
   console.error(`[carga:${label}] FAIL: ${e && e.message ? e.message : e}`);

@@ -1,4 +1,4 @@
-import { findRecord, setField } from './data.js';
+import { findRecord, setField, ensureRecords } from './data.js';
 const root = document.getElementById('preferences');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function render() {
@@ -14,6 +14,8 @@ function render() {
     document.getElementById('saved').textContent = 'Preferencias actualizadas';
   };
 }
-window.addEventListener('hashchange', render);
+// Real base: the page starts without the contacts table; the contact of the link comes by id (phase 2).
+const load = () => ensureRecords('contacts', [new URLSearchParams(location.hash.slice(1) || location.search).get('c')]).catch(() => {}).then(render);
+window.addEventListener('hashchange', load);
 window.addEventListener('storage', render);
-render();
+load();

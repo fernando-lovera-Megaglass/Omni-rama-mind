@@ -21,7 +21,7 @@ for (const failure of [{ code: 'PGRST202', message: 'function missing' }, new Er
     const dbRows = {}, lazyCounts = {}, nextId = {}, lazyTypes = new Set();
     const LIGHT_ACTIVITIES = true, LIGHT_PAGE = false, RECORD_LIGHT = false, RECORD_TYPE = null, RECORD_ID = NaN;
     const trashRows = {}, mergeRows = () => {}, fetchNeighborhood = async () => null, fetchMyOwnerLabel = async () => {};
-    let neighborhood = null;
+    let neighborhood = null, contactLinksWhole = false;
     const requireSession = async () => null, fetchMyTeam = async () => [], fetchTeamMembers = async () => [];
     const recordViews = { init: async () => {} }, anonSeesRows = async () => false, teamMembership = async () => 'member';
     const showRlsNotice = () => {}, showTeamNotice = () => {}, migrateLocalActivities = async () => {};

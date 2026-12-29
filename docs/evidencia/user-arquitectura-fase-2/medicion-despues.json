@@ -1,0 +1,589 @@
+{
+  "label": "despues",
+  "when": "2026-12-29T21:11:42.544Z",
+  "screens": {
+    "ficha-contacto": {
+      "ms": 4371,
+      "total": {
+        "requests": 51,
+        "rows": 458,
+        "bytes": 168087
+      },
+      "byTable": {
+        "profiles": {
+          "requests": 2,
+          "rows": 6,
+          "bytes": 646
+        },
+        "connected_accounts": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "rpc/my_owner_label": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 4
+        },
+        "record_views": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "team_members": {
+          "requests": 2,
+          "rows": 4,
+          "bytes": 571
+        },
+        "roadmap_sections": {
+          "requests": 1,
+          "rows": 37,
+          "bytes": 2993
+        },
+        "custom_properties": {
+          "requests": 2,
+          "rows": 135,
+          "bytes": 51087
+        },
+        "contacts": {
+          "requests": 2,
+          "rows": 1,
+          "bytes": 16
+        },
+        "segments": {
+          "requests": 1,
+          "rows": 13,
+          "bytes": 8409
+        },
+        "user_settings": {
+          "requests": 2,
+          "rows": 0,
+          "bytes": 4
+        },
+        "tickets": {
+          "requests": 2,
+          "rows": 1,
+          "bytes": 15
+        },
+        "companies": {
+          "requests": 2,
+          "rows": 1,
+          "bytes": 16
+        },
+        "deals": {
+          "requests": 2,
+          "rows": 1,
+          "bytes": 16
+        },
+        "tasks": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "crm_views": {
+          "requests": 1,
+          "rows": 4,
+          "bytes": 1945
+        },
+        "pipelines": {
+          "requests": 1,
+          "rows": 12,
+          "bytes": 2814
+        },
+        "rpc/record_neighborhood": {
+          "requests": 1,
+          "rows": 1,
+          "bytes": 7418
+        },
+        "account_settings": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "pipeline_stages": {
+          "requests": 1,
+          "rows": 92,
+          "bytes": 14197
+        },
+        "connected_emails": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "message_templates": {
+          "requests": 1,
+          "rows": 4,
+          "bytes": 2527
+        },
+        "products": {
+          "requests": 1,
+          "rows": 7,
+          "bytes": 4269
+        },
+        "workflows": {
+          "requests": 1,
+          "rows": 11,
+          "bytes": 5249
+        },
+        "sequences": {
+          "requests": 1,
+          "rows": 9,
+          "bytes": 4116
+        },
+        "snippets": {
+          "requests": 1,
+          "rows": 3,
+          "bytes": 1073
+        },
+        "invitations": {
+          "requests": 1,
+          "rows": 7,
+          "bytes": 772
+        },
+        "message_template_folders": {
+          "requests": 1,
+          "rows": 3,
+          "bytes": 339
+        },
+        "workflow_actions": {
+          "requests": 1,
+          "rows": 10,
+          "bytes": 3248
+        },
+        "sequence_steps": {
+          "requests": 1,
+          "rows": 41,
+          "bytes": 19059
+        },
+        "snippet_folders": {
+          "requests": 1,
+          "rows": 2,
+          "bytes": 225
+        },
+        "import_jobs": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "workflow_enrollments": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "sequence_enrollments": {
+          "requests": 1,
+          "rows": 48,
+          "bytes": 36658
+        },
+        "activities": {
+          "requests": 2,
+          "rows": 0,
+          "bytes": 4
+        },
+        "workflow_runs": {
+          "requests": 2,
+          "rows": 0,
+          "bytes": 4
+        },
+        "sequence_folders": {
+          "requests": 1,
+          "rows": 2,
+          "bytes": 226
+        },
+        "call_logs": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "contact_companies": {
+          "requests": 1,
+          "rows": 1,
+          "bytes": 135
+        },
+        "rpc/search_records": {
+          "requests": 2,
+          "rows": 2,
+          "bytes": 14
+        },
+        "attachments": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        }
+      },
+      "slowest": [
+        "roadmap_sections 475 ms (select=key,label,position,status&order=position.asc)",
+        "connected_accounts 459 ms (select=id,email,provider,status,last_error,last_checked_at,last_synced_at,create)",
+        "rpc/record_neighborhood 364 ms ()",
+        "pipelines 349 ms (select=*&order=orden.asc)",
+        "crm_views 323 ms (select=*&order=updated_at.asc)",
+        "profiles 318 ms (select=id,email,name,avatar_url)",
+        "rpc/search_records 254 ms ()",
+        "rpc/search_records 237 ms ()"
+      ],
+      "queries": [
+        "[470 ms, 318 ms] profiles?select=id,email,name,avatar_url",
+        "[604 ms, 459 ms] connected_accounts?select=id,email,provider,status,last_error,last_checked_at,last_synced_at,created_at&provider=eq.gmail&order=created_at.asc",
+        "[605 ms, 180 ms] rpc/my_owner_label?",
+        "[610 ms, 183 ms] record_views?select=*&order=updated_at.asc",
+        "[621 ms, 194 ms] team_members?select=team,role&user_id=eq.409b430d-e13d-4932-984c-67792c58bbf7",
+        "[621 ms, 475 ms] roadmap_sections?select=key,label,position,status&order=position.asc",
+        "[622 ms, 195 ms] profiles?select=id,email,name",
+        "[626 ms, 197 ms] custom_properties?select=*&order=created_at.asc",
+        "[634 ms, 199 ms] team_members?select=*&order=email.asc",
+        "[635 ms, 203 ms] contacts?select=id&deleted_at=is.null&order=id.desc&limit=1",
+        "[635 ms, 209 ms] segments?select=*&order=id.asc&offset=0&limit=1000",
+        "[646 ms, 219 ms] user_settings?select=*&user_id=eq.409b430d-e13d-4932-984c-67792c58bbf7&scope=eq.user&order=updated_at.asc",
+        "[646 ms, 220 ms] tickets?select=id&deleted_at=is.null&order=id.desc&limit=1",
+        "[647 ms, 221 ms] companies?select=id&deleted_at=is.null&order=id.desc&limit=1",
+        "[647 ms, 185 ms] user_settings?select=value&user_id=eq.409b430d-e13d-4932-984c-67792c58bbf7&key=eq.crm:profile&limit=1",
+        "[649 ms, 224 ms] deals?select=id&deleted_at=is.null&order=id.desc&limit=1",
+        "[650 ms, 224 ms] tasks?select=*&order=id.asc&offset=0&limit=1000",
+        "[751 ms, 323 ms] crm_views?select=*&order=updated_at.asc",
+        "[776 ms, 349 ms] pipelines?select=*&order=orden.asc",
+        "[802 ms, 364 ms] rpc/record_neighborhood?",
+        "[817 ms, 171 ms] account_settings?select=*",
+        "[958 ms, 176 ms] pipeline_stages?select=*&order=orden.asc",
+        "[1131 ms, 171 ms] connected_emails?select=*&user_id=eq.smoke.carga.my97bkr4@megaglass.us&order=created_at.asc",
+        "[1133 ms, 175 ms] message_templates?select=*&order=updated_at.desc",
+        "[1141 ms, 184 ms] products?select=*&order=name.asc",
+        "[1142 ms, 185 ms] workflows?select=*&order=updated_at.desc",
+        "[1155 ms, 193 ms] sequences?select=*&order=updated_at.desc",
+        "[1156 ms, 195 ms] snippets?select=*&order=updated_at.desc",
+        "[1156 ms, 196 ms] contacts?select=id&deleted_at=lt.2026-09-30T21:11:47.064Z&limit=1000",
+        "[1156 ms, 197 ms] invitations?select=email,invited_by,created_at&order=created_at.desc",
+        "[1317 ms, 170 ms] message_template_folders?select=*&order=name.asc",
+        "[1320 ms, 165 ms] workflow_actions?select=*&order=position.asc",
+        "[1320 ms, 171 ms] sequence_steps?select=*&order=position.asc",
+        "[1337 ms, 185 ms] snippet_folders?select=*&order=name.asc",
+        "[1337 ms, 185 ms] companies?select=id&deleted_at=lt.2026-09-30T21:11:47.064Z&limit=1000",
+        "[1502 ms, 180 ms] import_jobs?select=*&order=id.asc&offset=0&limit=500",
+        "[1504 ms, 177 ms] workflow_enrollments?select=*&order=enrolled_at.desc",
+        "[1505 ms, 176 ms] sequence_enrollments?select=*&order=enrolled_at.desc",
+        "[1514 ms, 176 ms] deals?select=id&deleted_at=lt.2026-09-30T21:11:47.064Z&limit=1000",
+        "[1648 ms, 174 ms] activities?select=*&record_type=eq.contacts&record_id=in.(39398)&order=id.asc",
+        "[1670 ms, 162 ms] workflow_runs?select=*&order=started_at.desc",
+        "[1686 ms, 179 ms] sequence_folders?select=*&order=name.asc",
+        "[1687 ms, 171 ms] tickets?select=id&deleted_at=lt.2026-09-30T21:11:47.064Z&limit=1000",
+        "[1862 ms, 174 ms] activities?select=id,extra&extra->>deletedAt=not.is.null&limit=1000",
+        "[1873 ms, 186 ms] call_logs?select=call_sid,direction,status,duration_sec,started_at,recording_url,transcript,outcome&contact_id=eq.39398&order=started_at.desc&limit=100",
+        "[2051 ms, 174 ms] contact_companies?select=*&contact_id=in.(39398)&order=id.asc",
+        "[2073 ms, 208 ms] custom_properties?select=objeto,name&archived=eq.true&archived_at=lt.2026-09-30T21:11:47.064Z",
+        "[2117 ms, 237 ms] rpc/search_records?",
+        "[2214 ms, 254 ms] rpc/search_records?",
+        "[2373 ms, 168 ms] attachments?select=*&order=created_at.desc",
+        "[3116 ms, 137 ms] workflow_runs?select=*&order=started_at.desc"
+      ],
+      "duplicados": {
+        "tarjeta": "⋮⋮Registros duplicadosNo se han detectado registros duplicados. ✓",
+        "sql": 0
+      },
+      "cards": {
+        "companies": {
+          "shown": 1,
+          "sql": 1
+        },
+        "deals": {
+          "shown": 4,
+          "sql": 4
+        },
+        "tickets": {
+          "shown": 0,
+          "sql": 0
+        }
+      }
+    },
+    "busqueda-global": {
+      "ms": 2573,
+      "total": {
+        "requests": 8,
+        "rows": 26,
+        "bytes": 12049
+      },
+      "byTable": {
+        "rpc/search_records": {
+          "requests": 4,
+          "rows": 13,
+          "bytes": 87
+        },
+        "contacts": {
+          "requests": 1,
+          "rows": 4,
+          "bytes": 4200
+        },
+        "tickets": {
+          "requests": 1,
+          "rows": 3,
+          "bytes": 2090
+        },
+        "companies": {
+          "requests": 1,
+          "rows": 3,
+          "bytes": 2193
+        },
+        "deals": {
+          "requests": 1,
+          "rows": 3,
+          "bytes": 3479
+        }
+      },
+      "slowest": [
+        "rpc/search_records 478 ms ()",
+        "rpc/search_records 403 ms ()",
+        "rpc/search_records 298 ms ()",
+        "rpc/search_records 298 ms ()",
+        "tickets 206 ms (select=*&deleted_at=is.null&id=in.(741,1501,1113)&order=id.asc&offset=0&limit=10)",
+        "contacts 194 ms (select=*&deleted_at=is.null&id=in.(75809,70144,58920,65340)&order=id.asc&offset=)",
+        "companies 193 ms (select=*&deleted_at=is.null&id=in.(24756,29047,29254)&order=id.asc&offset=0&limi)",
+        "deals 172 ms (select=*&deleted_at=is.null&id=in.(16780,18414,20345)&order=id.asc&offset=0&limi)"
+      ],
+      "queries": [
+        "[501 ms, 298 ms] rpc/search_records?",
+        "[501 ms, 298 ms] rpc/search_records?",
+        "[606 ms, 403 ms] rpc/search_records?",
+        "[682 ms, 478 ms] rpc/search_records?",
+        "[697 ms, 194 ms] contacts?select=*&deleted_at=is.null&id=in.(75809,70144,58920,65340)&order=id.asc&offset=0&limit=1000",
+        "[708 ms, 206 ms] tickets?select=*&deleted_at=is.null&id=in.(741,1501,1113)&order=id.asc&offset=0&limit=1000",
+        "[803 ms, 193 ms] companies?select=*&deleted_at=is.null&id=in.(24756,29047,29254)&order=id.asc&offset=0&limit=1000",
+        "[861 ms, 172 ms] deals?select=*&deleted_at=is.null&id=in.(16780,18414,20345)&order=id.asc&offset=0&limit=1000"
+      ],
+      "items": 14
+    },
+    "pagina-tareas": {
+      "ms": 3379,
+      "total": {
+        "requests": 38,
+        "rows": 454,
+        "bytes": 158759
+      },
+      "byTable": {
+        "roadmap_sections": {
+          "requests": 1,
+          "rows": 37,
+          "bytes": 2993
+        },
+        "profiles": {
+          "requests": 2,
+          "rows": 6,
+          "bytes": 646
+        },
+        "connected_accounts": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "user_settings": {
+          "requests": 2,
+          "rows": 0,
+          "bytes": 4
+        },
+        "deals": {
+          "requests": 1,
+          "rows": 1,
+          "bytes": 14
+        },
+        "custom_properties": {
+          "requests": 1,
+          "rows": 135,
+          "bytes": 51085
+        },
+        "rpc/my_owner_label": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 4
+        },
+        "team_members": {
+          "requests": 2,
+          "rows": 4,
+          "bytes": 571
+        },
+        "segments": {
+          "requests": 1,
+          "rows": 13,
+          "bytes": 8409
+        },
+        "record_views": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "activities": {
+          "requests": 1,
+          "rows": 7,
+          "bytes": 2526
+        },
+        "companies": {
+          "requests": 1,
+          "rows": 1,
+          "bytes": 14
+        },
+        "tickets": {
+          "requests": 1,
+          "rows": 1,
+          "bytes": 13
+        },
+        "pipelines": {
+          "requests": 1,
+          "rows": 12,
+          "bytes": 2814
+        },
+        "tasks": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "contacts": {
+          "requests": 1,
+          "rows": 1,
+          "bytes": 14
+        },
+        "account_settings": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "crm_views": {
+          "requests": 1,
+          "rows": 4,
+          "bytes": 1945
+        },
+        "pipeline_stages": {
+          "requests": 1,
+          "rows": 92,
+          "bytes": 14197
+        },
+        "sequences": {
+          "requests": 1,
+          "rows": 9,
+          "bytes": 4116
+        },
+        "snippets": {
+          "requests": 1,
+          "rows": 3,
+          "bytes": 1073
+        },
+        "connected_emails": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "invitations": {
+          "requests": 1,
+          "rows": 7,
+          "bytes": 772
+        },
+        "message_templates": {
+          "requests": 1,
+          "rows": 4,
+          "bytes": 2527
+        },
+        "sequence_steps": {
+          "requests": 1,
+          "rows": 41,
+          "bytes": 19059
+        },
+        "snippet_folders": {
+          "requests": 1,
+          "rows": 2,
+          "bytes": 225
+        },
+        "message_template_folders": {
+          "requests": 1,
+          "rows": 3,
+          "bytes": 339
+        },
+        "sequence_enrollments": {
+          "requests": 1,
+          "rows": 48,
+          "bytes": 36658
+        },
+        "import_jobs": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "sequence_folders": {
+          "requests": 1,
+          "rows": 2,
+          "bytes": 226
+        },
+        "attachments": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "task_queues": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "workflows": {
+          "requests": 1,
+          "rows": 11,
+          "bytes": 5249
+        },
+        "workflow_actions": {
+          "requests": 1,
+          "rows": 10,
+          "bytes": 3248
+        },
+        "workflow_enrollments": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        }
+      },
+      "slowest": [
+        "crm_views 348 ms (select=*&order=updated_at.asc)",
+        "contacts 220 ms (select=id&deleted_at=is.null&order=id.desc&limit=1)",
+        "pipelines 217 ms (select=*&order=orden.asc)",
+        "tasks 217 ms (select=*&order=id.asc&offset=0&limit=1000)",
+        "profiles 215 ms (select=id,email,name)",
+        "connected_accounts 213 ms (select=id,email,provider,status,last_error,last_checked_at,last_synced_at,create)",
+        "tickets 211 ms (select=id&deleted_at=is.null&order=id.desc&limit=1)",
+        "companies 210 ms (select=id&deleted_at=is.null&order=id.desc&limit=1)"
+      ],
+      "queries": [
+        "[218 ms, 190 ms] roadmap_sections?select=key,label,position,status&order=position.asc",
+        "[220 ms, 193 ms] profiles?select=id,email,name,avatar_url",
+        "[240 ms, 213 ms] connected_accounts?select=id,email,provider,status,last_error,last_checked_at,last_synced_at,created_at&provider=eq.gmail&order=created_at.asc",
+        "[356 ms, 135 ms] user_settings?select=value&user_id=eq.409b430d-e13d-4932-984c-67792c58bbf7&key=eq.crm:profile&limit=1",
+        "[450 ms, 138 ms] user_settings?select=*&user_id=eq.409b430d-e13d-4932-984c-67792c58bbf7&scope=eq.user&order=updated_at.asc",
+        "[456 ms, 146 ms] deals?select=id&deleted_at=is.null&order=id.desc&limit=1",
+        "[460 ms, 150 ms] custom_properties?select=*&order=created_at.asc",
+        "[486 ms, 176 ms] rpc/my_owner_label?",
+        "[486 ms, 177 ms] team_members?select=team,role&user_id=eq.409b430d-e13d-4932-984c-67792c58bbf7",
+        "[491 ms, 183 ms] team_members?select=*&order=email.asc",
+        "[497 ms, 185 ms] segments?select=*&order=id.asc&offset=0&limit=1000",
+        "[507 ms, 198 ms] record_views?select=*&order=updated_at.asc",
+        "[516 ms, 204 ms] activities?select=*&order=id.asc&offset=0&limit=1000",
+        "[520 ms, 210 ms] companies?select=id&deleted_at=is.null&order=id.desc&limit=1",
+        "[522 ms, 211 ms] tickets?select=id&deleted_at=is.null&order=id.desc&limit=1",
+        "[523 ms, 215 ms] profiles?select=id,email,name",
+        "[526 ms, 217 ms] pipelines?select=*&order=orden.asc",
+        "[527 ms, 217 ms] tasks?select=*&order=id.asc&offset=0&limit=1000",
+        "[529 ms, 220 ms] contacts?select=id&deleted_at=is.null&order=id.desc&limit=1",
+        "[590 ms, 140 ms] account_settings?select=*",
+        "[659 ms, 348 ms] crm_views?select=*&order=updated_at.asc",
+        "[702 ms, 169 ms] pipeline_stages?select=*&order=orden.asc",
+        "[867 ms, 166 ms] sequences?select=*&order=updated_at.desc",
+        "[870 ms, 170 ms] snippets?select=*&order=updated_at.desc",
+        "[882 ms, 181 ms] connected_emails?select=*&user_id=eq.smoke.carga.my97bkr4@megaglass.us&order=created_at.asc",
+        "[884 ms, 183 ms] invitations?select=email,invited_by,created_at&order=created_at.desc",
+        "[884 ms, 183 ms] message_templates?select=*&order=updated_at.desc",
+        "[988 ms, 121 ms] sequence_steps?select=*&order=position.asc",
+        "[1039 ms, 168 ms] snippet_folders?select=*&order=name.asc",
+        "[1053 ms, 169 ms] message_template_folders?select=*&order=name.asc",
+        "[1191 ms, 186 ms] sequence_enrollments?select=*&order=enrolled_at.desc",
+        "[1191 ms, 170 ms] import_jobs?select=*&order=id.asc&offset=0&limit=500",
+        "[1292 ms, 115 ms] sequence_folders?select=*&order=name.asc",
+        "[1309 ms, 124 ms] attachments?select=*&order=created_at.desc",
+        "[1388 ms, 191 ms] task_queues?select=*&order=name.asc",
+        "[2882 ms, 184 ms] workflows?select=*&order=updated_at.desc",
+        "[3057 ms, 176 ms] workflow_actions?select=*&order=position.asc",
+        "[3233 ms, 174 ms] workflow_enrollments?select=*&order=enrolled_at.desc"
+      ]
+    }
+  },
+  "errors": []
+}
