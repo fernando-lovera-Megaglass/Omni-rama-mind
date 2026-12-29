@@ -1,0 +1,694 @@
+{
+  "label": "antes",
+  "when": "2026-12-29T18:05:07.219Z",
+  "screens": {
+    "ficha-contacto": {
+      "ms": 59889,
+      "total": {
+        "requests": 176,
+        "rows": 132578,
+        "bytes": 119748678
+      },
+      "byTable": {
+        "connected_accounts": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "profiles": {
+          "requests": 2,
+          "rows": 6,
+          "bytes": 646
+        },
+        "roadmap_sections": {
+          "requests": 1,
+          "rows": 37,
+          "bytes": 2993
+        },
+        "team_members": {
+          "requests": 2,
+          "rows": 4,
+          "bytes": 572
+        },
+        "pipelines": {
+          "requests": 1,
+          "rows": 12,
+          "bytes": 2814
+        },
+        "crm_views": {
+          "requests": 1,
+          "rows": 4,
+          "bytes": 1945
+        },
+        "segments": {
+          "requests": 1,
+          "rows": 13,
+          "bytes": 8409
+        },
+        "pipeline_stages": {
+          "requests": 1,
+          "rows": 92,
+          "bytes": 14197
+        },
+        "user_settings": {
+          "requests": 2,
+          "rows": 0,
+          "bytes": 4
+        },
+        "record_views": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "custom_properties": {
+          "requests": 2,
+          "rows": 135,
+          "bytes": 51087
+        },
+        "tasks": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "contact_companies": {
+          "requests": 24,
+          "rows": 23640,
+          "bytes": 3241355
+        },
+        "account_settings": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "deals": {
+          "requests": 53,
+          "rows": 51741,
+          "bytes": 53850677
+        },
+        "contacts": {
+          "requests": 41,
+          "rows": 39368,
+          "bytes": 41771138
+        },
+        "tickets": {
+          "requests": 3,
+          "rows": 1819,
+          "bytes": 1404483
+        },
+        "companies": {
+          "requests": 17,
+          "rows": 15560,
+          "bytes": 19320571
+        },
+        "snippets": {
+          "requests": 1,
+          "rows": 3,
+          "bytes": 1073
+        },
+        "invitations": {
+          "requests": 1,
+          "rows": 7,
+          "bytes": 772
+        },
+        "workflows": {
+          "requests": 1,
+          "rows": 11,
+          "bytes": 5249
+        },
+        "sequences": {
+          "requests": 1,
+          "rows": 9,
+          "bytes": 4116
+        },
+        "connected_emails": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "products": {
+          "requests": 1,
+          "rows": 7,
+          "bytes": 4269
+        },
+        "message_templates": {
+          "requests": 1,
+          "rows": 4,
+          "bytes": 2527
+        },
+        "workflow_actions": {
+          "requests": 1,
+          "rows": 10,
+          "bytes": 3248
+        },
+        "snippet_folders": {
+          "requests": 1,
+          "rows": 2,
+          "bytes": 225
+        },
+        "sequence_steps": {
+          "requests": 1,
+          "rows": 41,
+          "bytes": 19059
+        },
+        "message_template_folders": {
+          "requests": 1,
+          "rows": 3,
+          "bytes": 339
+        },
+        "workflow_enrollments": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "import_jobs": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "sequence_enrollments": {
+          "requests": 1,
+          "rows": 48,
+          "bytes": 36658
+        },
+        "workflow_runs": {
+          "requests": 2,
+          "rows": 0,
+          "bytes": 4
+        },
+        "activities": {
+          "requests": 2,
+          "rows": 0,
+          "bytes": 4
+        },
+        "sequence_folders": {
+          "requests": 1,
+          "rows": 2,
+          "bytes": 226
+        },
+        "call_logs": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "attachments": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        }
+      },
+      "queries": [
+        "connected_accounts?select=id,email,provider,status,last_error,last_checked_at,last_synced_at,created_at&provider=eq.gmail&order=created_at.asc",
+        "profiles?select=id,email,name,avatar_url",
+        "roadmap_sections?select=key,label,position,status&order=position.asc",
+        "team_members?select=team,role&user_id=eq.078fd1d2-0745-40d4-bbf5-281beef9c450",
+        "team_members?select=*&order=email.asc",
+        "pipelines?select=*&order=orden.asc",
+        "profiles?select=id,email,name",
+        "crm_views?select=*&order=updated_at.asc",
+        "segments?select=*&order=id.asc&offset=0&limit=1000",
+        "pipeline_stages?select=*&order=orden.asc",
+        "user_settings?select=value&user_id=eq.078fd1d2-0745-40d4-bbf5-281beef9c450&key=eq.crm:profile&limit=1",
+        "record_views?select=*&order=updated_at.asc",
+        "custom_properties?select=*&order=created_at.asc",
+        "tasks?select=*&order=id.asc&offset=0&limit=1000",
+        "user_settings?select=*&user_id=eq.078fd1d2-0745-40d4-bbf5-281beef9c450&scope=eq.user&order=updated_at.asc",
+        "contact_companies?select=*&order=id.asc&offset=0&limit=1000",
+        "account_settings?select=*",
+        "contact_companies?select=*&order=id.asc&offset=1000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=0&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=0&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=2000&limit=1000",
+        "tickets?select=*&deleted_at=is.null&order=id.asc&offset=0&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=0&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=3000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=4000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=1000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=1000&limit=1000",
+        "tickets?select=*&deleted_at=is.null&order=id.asc&offset=1000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=5000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=6000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=7000&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=1000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=8000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=2000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=2000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=9000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=10000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=11000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=3000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=3000&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=2000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=12000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=13000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=14000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=4000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=4000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=15000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=16000&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=3000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=17000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=18000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=5000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=5000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=19000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=20000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=21000&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=4000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=6000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=6000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=22000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=23000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=7000&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=5000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=7000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=8000&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=6000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=8000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=9000&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=7000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=9000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=10000&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=8000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=11000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=10000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=12000&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=9000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=11000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=13000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=12000&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=10000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=14000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=13000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=15000&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=11000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=14000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=16000&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=12000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=15000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=17000&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=13000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=16000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=18000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=17000&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=14000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=19000&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=15000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=18000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=20000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=21000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=19000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=22000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=20000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=23000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=21000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=24000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=22000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=25000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=23000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=26000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=24000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=27000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=25000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=28000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=26000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=29000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=30000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=27000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=31000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=28000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=32000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=29000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=33000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=30000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=31000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=34000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=32000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=35000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=33000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=36000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=34000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=37000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=35000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=38000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=36000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=39000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=37000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=40000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=38000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=41000&limit=1000",
+        "contacts?select=*&deleted_at=is.null&order=id.asc&offset=39000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=42000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=43000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=44000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=45000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=46000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=47000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=48000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=49000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=50000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=51000&limit=1000",
+        "snippets?select=*&order=updated_at.desc",
+        "invitations?select=email,invited_by,created_at&order=created_at.desc",
+        "workflows?select=*&order=updated_at.desc",
+        "sequences?select=*&order=updated_at.desc",
+        "contacts?select=id&deleted_at=lt.2026-09-30T18:06:04.895Z&limit=1000",
+        "connected_emails?select=*&user_id=eq.smoke.carga.my90nmdv@megaglass.us&order=created_at.asc",
+        "products?select=*&order=name.asc",
+        "message_templates?select=*&order=updated_at.desc",
+        "companies?select=id&deleted_at=lt.2026-09-30T18:06:04.895Z&limit=1000",
+        "workflow_actions?select=*&order=position.asc",
+        "snippet_folders?select=*&order=name.asc",
+        "sequence_steps?select=*&order=position.asc",
+        "message_template_folders?select=*&order=name.asc",
+        "deals?select=id&deleted_at=lt.2026-09-30T18:06:04.895Z&limit=1000",
+        "workflow_enrollments?select=*&order=enrolled_at.desc",
+        "import_jobs?select=*&order=id.asc&offset=0&limit=500",
+        "sequence_enrollments?select=*&order=enrolled_at.desc",
+        "tickets?select=id&deleted_at=lt.2026-09-30T18:06:04.895Z&limit=1000",
+        "workflow_runs?select=*&order=started_at.desc",
+        "activities?select=*&record_type=eq.contacts&record_id=in.(39398)&order=id.asc",
+        "sequence_folders?select=*&order=name.asc",
+        "activities?select=id,extra&extra->>deletedAt=not.is.null&limit=1000",
+        "custom_properties?select=objeto,name&archived=eq.true&archived_at=lt.2026-09-30T18:06:04.895Z",
+        "call_logs?select=call_sid,direction,status,duration_sec,started_at,recording_url,transcript,outcome&contact_id=eq.39398&order=started_at.desc&limit=100",
+        "workflow_runs?select=*&order=started_at.desc",
+        "attachments?select=*&order=created_at.desc"
+      ]
+    },
+    "buscador-destinatarios": {
+      "ms": 3103,
+      "total": {
+        "requests": 0,
+        "rows": 0,
+        "bytes": 0
+      },
+      "byTable": {},
+      "queries": []
+    },
+    "lista-contactos": {
+      "ms": 43101,
+      "total": {
+        "requests": 128,
+        "rows": 93229,
+        "bytes": 78003657
+      },
+      "byTable": {
+        "profiles": {
+          "requests": 2,
+          "rows": 6,
+          "bytes": 646
+        },
+        "connected_accounts": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "roadmap_sections": {
+          "requests": 1,
+          "rows": 37,
+          "bytes": 2993
+        },
+        "team_members": {
+          "requests": 2,
+          "rows": 4,
+          "bytes": 572
+        },
+        "contact_companies": {
+          "requests": 24,
+          "rows": 23640,
+          "bytes": 3241355
+        },
+        "user_settings": {
+          "requests": 3,
+          "rows": 0,
+          "bytes": 4
+        },
+        "record_views": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "custom_properties": {
+          "requests": 1,
+          "rows": 135,
+          "bytes": 51085
+        },
+        "tasks": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "contacts": {
+          "requests": 2,
+          "rows": 26,
+          "bytes": 30404
+        },
+        "segments": {
+          "requests": 1,
+          "rows": 13,
+          "bytes": 8409
+        },
+        "crm_views": {
+          "requests": 1,
+          "rows": 4,
+          "bytes": 1945
+        },
+        "account_settings": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "pipelines": {
+          "requests": 1,
+          "rows": 12,
+          "bytes": 2814
+        },
+        "deals": {
+          "requests": 52,
+          "rows": 51741,
+          "bytes": 53850675
+        },
+        "pipeline_stages": {
+          "requests": 1,
+          "rows": 92,
+          "bytes": 14197
+        },
+        "tickets": {
+          "requests": 2,
+          "rows": 1819,
+          "bytes": 1404481
+        },
+        "companies": {
+          "requests": 16,
+          "rows": 15560,
+          "bytes": 19320569
+        },
+        "snippets": {
+          "requests": 1,
+          "rows": 3,
+          "bytes": 1073
+        },
+        "connected_emails": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "message_templates": {
+          "requests": 1,
+          "rows": 4,
+          "bytes": 2527
+        },
+        "sequences": {
+          "requests": 1,
+          "rows": 9,
+          "bytes": 4116
+        },
+        "invitations": {
+          "requests": 1,
+          "rows": 7,
+          "bytes": 772
+        },
+        "snippet_folders": {
+          "requests": 1,
+          "rows": 2,
+          "bytes": 225
+        },
+        "message_template_folders": {
+          "requests": 1,
+          "rows": 3,
+          "bytes": 339
+        },
+        "sequence_steps": {
+          "requests": 1,
+          "rows": 41,
+          "bytes": 19059
+        },
+        "sequence_enrollments": {
+          "requests": 1,
+          "rows": 48,
+          "bytes": 36658
+        },
+        "import_jobs": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "sequence_folders": {
+          "requests": 1,
+          "rows": 2,
+          "bytes": 226
+        },
+        "attachments": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        },
+        "workflows": {
+          "requests": 1,
+          "rows": 11,
+          "bytes": 5249
+        },
+        "workflow_actions": {
+          "requests": 1,
+          "rows": 10,
+          "bytes": 3248
+        },
+        "workflow_enrollments": {
+          "requests": 1,
+          "rows": 0,
+          "bytes": 2
+        }
+      },
+      "queries": [
+        "profiles?select=id,email,name,avatar_url",
+        "connected_accounts?select=id,email,provider,status,last_error,last_checked_at,last_synced_at,created_at&provider=eq.gmail&order=created_at.asc",
+        "roadmap_sections?select=key,label,position,status&order=position.asc",
+        "team_members?select=team,role&user_id=eq.078fd1d2-0745-40d4-bbf5-281beef9c450",
+        "team_members?select=*&order=email.asc",
+        "contact_companies?select=*&order=id.asc&offset=0&limit=1000",
+        "user_settings?select=*&user_id=eq.078fd1d2-0745-40d4-bbf5-281beef9c450&scope=eq.user&order=updated_at.asc",
+        "record_views?select=*&order=updated_at.asc",
+        "custom_properties?select=*&order=created_at.asc",
+        "tasks?select=*&order=id.asc&offset=0&limit=1000",
+        "user_settings?select=value&user_id=eq.078fd1d2-0745-40d4-bbf5-281beef9c450&key=eq.crm:profile&limit=1",
+        "profiles?select=id,email,name",
+        "contacts?select=id&deleted_at=is.null&order=id.desc&limit=1",
+        "segments?select=*&order=id.asc&offset=0&limit=1000",
+        "crm_views?select=*&order=updated_at.asc",
+        "account_settings?select=*",
+        "pipelines?select=*&order=orden.asc",
+        "contact_companies?select=*&order=id.asc&offset=1000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=0&limit=1000",
+        "pipeline_stages?select=*&order=orden.asc",
+        "contact_companies?select=*&order=id.asc&offset=2000&limit=1000",
+        "tickets?select=*&deleted_at=is.null&order=id.asc&offset=0&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=3000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=1000&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=0&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=4000&limit=1000",
+        "tickets?select=*&deleted_at=is.null&order=id.asc&offset=1000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=5000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=2000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=6000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=7000&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=1000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=3000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=8000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=9000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=10000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=4000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=11000&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=2000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=12000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=5000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=13000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=14000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=15000&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=3000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=6000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=16000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=17000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=7000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=18000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=19000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=8000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=20000&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=4000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=21000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=9000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=22000&limit=1000",
+        "contact_companies?select=*&order=id.asc&offset=23000&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=5000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=10000&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=6000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=11000&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=7000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=12000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=13000&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=8000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=14000&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=9000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=15000&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=10000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=16000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=17000&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=11000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=18000&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=12000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=19000&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=13000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=20000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=21000&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=14000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=22000&limit=1000",
+        "companies?select=*&deleted_at=is.null&order=id.asc&offset=15000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=23000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=24000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=25000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=26000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=27000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=28000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=29000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=30000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=31000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=32000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=33000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=34000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=35000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=36000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=37000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=38000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=39000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=40000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=41000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=42000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=43000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=44000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=45000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=46000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=47000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=48000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=49000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=50000&limit=1000",
+        "deals?select=*&deleted_at=is.null&order=id.asc&offset=51000&limit=1000",
+        "snippets?select=*&order=updated_at.desc",
+        "connected_emails?select=*&user_id=eq.smoke.carga.my90nmdv@megaglass.us&order=created_at.asc",
+        "message_templates?select=*&order=updated_at.desc",
+        "sequences?select=*&order=updated_at.desc",
+        "invitations?select=email,invited_by,created_at&order=created_at.desc",
+        "snippet_folders?select=*&order=name.asc",
+        "message_template_folders?select=*&order=name.asc",
+        "sequence_steps?select=*&order=position.asc",
+        "sequence_enrollments?select=*&order=enrolled_at.desc",
+        "import_jobs?select=*&order=id.asc&offset=0&limit=500",
+        "sequence_folders?select=*&order=name.asc",
+        "attachments?select=*&order=created_at.desc",
+        "user_settings?on_conflict=user_id,key",
+        "contacts?select=*&deleted_at=is.null&order=created.desc.nullslast,id.asc&offset=0&limit=25",
+        "workflows?select=*&order=updated_at.desc",
+        "workflow_actions?select=*&order=position.asc",
+        "workflow_enrollments?select=*&order=enrolled_at.desc"
+      ]
+    }
+  }
+}

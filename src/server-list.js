@@ -5,7 +5,7 @@ import { phoneQuery } from './search-match.js';
 // `extra` jsonb as `extra->>campo`). Soft-deleted rows are excluded in the query (`deleted_at is null`).
 // Anything the database cannot express (association filters, several OR groups, computed columns) is
 // reported as `exact: false` and the list falls back to loading everything, as before.
-import { dbIsLive, isLazy, rowFromDb, dbColumnFor, softDeletes, TODAY } from './data.js';
+import { dbIsLive, isLazy, rowFromDb, dbColumnFor, softDeletes, TODAY, escapeLike } from './data.js';
 import { supabase } from './supabaseClient.js';
 import { applyConditions } from './filter-query.js';
 
@@ -15,7 +15,8 @@ let override = null;
 export function setListClient(client) { override = client; }
 export const listClient = () => override || (dbIsLive() ? supabase : null);
 export const serverListEnabled = (type) => Boolean(override) || (dbIsLive() && isLazy(type));
-export const escapeLike = (s) => String(s ?? '').replace(/[%_\\,()]/g, (c) => `\\${c}`);
+// The LIKE escaping lives in data.js since the by-id loaders search there too («Rendimiento», 29-dic-2026).
+export { escapeLike };
 export const PAGE_SIZES = [25, 50, 100];
 
 // Helpers handed to the `where` functions of views and quick filters: column names, dates relative to TODAY.

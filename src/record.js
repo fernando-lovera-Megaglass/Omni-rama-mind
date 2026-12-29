@@ -31,12 +31,12 @@ import { mountSubtasks } from './subtasks.js';
 import { boot } from './page.js';
 import { toast, wireMenus, closeMenus, linkHtml, wireLinkTooltips, recordToastAction, registerQuickCreate } from './shell.js';
 import {
-  findRecord, setField, deleteRecords, addRecord, allContacts, allCompanies, allDeals, allTickets, allTasks, ALL,
+  findRecord, setField, deleteRecords, addRecord, allContacts, allCompanies, allDeals, allTickets, allTasks, ALL, ensureRecordAssociations, searchRecords, loadRecent,
   STATUSES, LIFECYCLES, SOURCES, OWNERS, TICKET_STATUSES, PRIORITIES, TASK_TYPES, TASK_STATUSES, RECUR_OPTIONS, currentOwnerName,
   ticketStatusIsClosed, ticketStatusesFor, ticketStatusLabel, firstOpenTicketStatus, ticketPipelines, dealPipelines, stagesFor, allDealStages, dealStageLabel, dealStageProb, isClosedStage, dealStageIsClosed,
   formatDate, formatDateTime, formatMoney, initials, colorFor, labelOf, toCsv, download, TODAY, assocLabels, CURRENCY_DEFS, CURRENCY_CODES, relativeTimeFine,
   activitiesFor, ensureActivitiesFor, addActivity, updateActivity, deleteActivity, restoreActivity, deletedActivitiesFor, activityIdForComment, historyFor, addHistoryEntry, getSetting, setSetting, settingsLive, settingScope, lineItemsFor, fetchLineItems, lineItemsTotal, addLineItems, updateLineItem, removeLineItem, applyLineItemsToDeal,
-  parentCompanyOf, childCompaniesOf, isCompanyDescendant, dbIsLive, allRecordsReady, loadRemainingRecords, lazyCount,
+  parentCompanyOf, childCompaniesOf, isCompanyDescendant, dbIsLive, isLazy, allRecordsReady, lazyCount,
 } from './data.js';
 import { supabase } from './supabaseClient.js';
 import { currentUserName } from './auth.js';
@@ -88,12 +88,22 @@ const valueWithCopy = (valueHtml, raw) => {
 const opt = (list) => list.map((x) => (Array.isArray(x) ? [x[0], x[1]] : [x, x]));
 const ownerOpts = opt(OWNERS);
 const byId = (list, id) => list.find((r) => Number(r.id) === Number(id));
+// The pickers of this page filter the cache in memory (associations, merge, parent company). With the real base
+// the tables are not in memory («Rendimiento», 29-dic-2026): the typed text is also asked to the server
+// (data.js searchRecords, debounced: ILIKE has no index on the real base yet); the hits join the cache and the
+// picker re-renders. In the demo nothing changes.
+const assistTimers = {};
+function serverAssist(kind, q, rerender) {
+  clearTimeout(assistTimers[kind]);
+  if (!String(q || '').trim()) return;
+  assistTimers[kind] = setTimeout(() => {
+    searchRecords(kind, q).then((rows) => { if (rows.length) rerender(); }).catch((e) => console.error('[búsqueda]', e));
+  }, 350);
+}
 const dateInput = (iso) => (iso ? new Date(iso).toISOString().slice(0, 10) : '');
 // Two records of different objects linked through assoc_<kind> on either of them (tickets ↔ deals).
 const crossLinked = (a, aKind, b, bKind) => (a[`assoc_${bKind}`] || []).map(Number).includes(Number(b.id)) || (b[`assoc_${aKind}`] || []).map(Number).includes(Number(a.id));
 const EMPTY = '<span class="muted">--</span>';
-// The searches over every record wait for the background download of the record page (data.js loadRemainingRecords).
-const LOADING_ALL = 'Cargando todos los registros…';
 const COMPUTED_KINDS = new Set(['calculation', 'rollup', 'sync']); // property kinds the system fills: read-only
 const fmtTime = (d) => `${d.getDate()} de ${['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][d.getMonth()]} de ${d.getFullYear()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 
@@ -219,6 +229,9 @@ async function loadCallLogs() {
   } catch { /* sin llamadas */ }
 }
 await loadCallLogs();
+// With the real base the record comes by id and the records of its association cards by ids (data.js, light
+// pages: no table is downloaded); in the demo everything is already in memory.
+await ensureRecordAssociations(type, id);
 let rec = findRecord(type, id);
 // A ticket's status choices are the statuses of its own pipeline.
 if (type === 'tickets' && rec) { const f = cfg.fields.find((x) => x[0] === 'status'); if (f) f[3] = opt(ticketStatusesFor(rec.pipeline).map(([k, l]) => [k, l])); }
@@ -1175,7 +1188,9 @@ function middleCardHtml(id) {
         : '<p class="muted">Todos los datos de la tarjeta están completos. ✓</p>'}</div>`;
     }
     case 'duplicates': {
-      if (!allRecordsReady()) return `<div class="card"><h3 class="card__title">${esc(label)}</h3><p class="muted">${LOADING_ALL}</p></div>`;
+      // Real base: the table is not in memory and the base has no index yet for a search by e-mail / name
+      // («Rendimiento», 29-dic-2026): say so instead of reporting "no duplicates" over the rows at hand.
+      if (isLazy(type)) return `<div class="card"><h3 class="card__title">${esc(label)}</h3><p class="muted">La comprobación de duplicados de la ficha llegará con los índices de búsqueda (fase 2). Mientras tanto, la lista los detecta desde Acciones.</p></div>`;
       const all = ALL[type]().filter((r) => Number(r.id) !== Number(rec.id));
       // companies: any shared domain, main or additional («Dominios adicionales»)
       const mine = type === 'companies' ? companyDomains(rec) : [];
@@ -1225,13 +1240,12 @@ let parentQuery = '';
 function parentCompanyCard(label) {
   const parent = parentCompanyOf(rec);
   const q = parentQuery.trim().toLowerCase();
-  const loadingAll = Boolean(q) && !allRecordsReady();
-  const hits = q && !loadingAll ? allCompanies().filter((c) => Number(c.id) !== Number(rec.id) && (c.name.toLowerCase().includes(q) || String(c.domain || '').toLowerCase().includes(q))).slice(0, 6) : [];
+  const hits = q ? allCompanies().filter((c) => Number(c.id) !== Number(rec.id) && (c.name.toLowerCase().includes(q) || String(c.domain || '').toLowerCase().includes(q))).slice(0, 6) : [];
   return `<div class="card" data-card="parent"><div class="card__head"><button class="card__toggle" type="button" data-toggle="parent"><span class="chev">⌄</span> ${esc(label)}</button>${parent ? `<button class="link-btn" type="button" data-parent-clear aria-label="Quitar la empresa matriz">Quitar</button>` : ''}</div>
     <div data-pane="parent">
       ${parent ? companyItem(parent) : '<p class="muted">Esta empresa no cuelga de ninguna otra.</p>'}
       <div class="hier__search"><input type="search" id="parent-q" value="${esc(parentQuery)}" placeholder="${parent ? 'Cambiar la empresa matriz' : 'Buscar la empresa matriz'}" aria-label="Buscar la empresa matriz" autocomplete="off" />
-        ${q ? `<ul class="hier__results" id="parent-results">${loadingAll ? `<li class="muted">${LOADING_ALL}</li>` : hits.length ? hits.map((c) => { const blocked = isCompanyDescendant(rec.id, c.id); return `<li><button type="button" data-parent-pick="${c.id}" ${blocked ? 'disabled title="Es una empresa secundaria de esta"' : ''}><strong>${esc(c.name)}</strong>${c.domain ? `<span class="muted">${esc(c.domain)}</span>` : ''}${blocked ? '<span class="muted">(secundaria)</span>' : ''}</button></li>`; }).join('') : '<li><span class="muted" style="padding:0 10px">Ninguna empresa coincide.</span></li>'}</ul>` : ''}
+        ${q ? `<ul class="hier__results" id="parent-results">${hits.length ? hits.map((c) => { const blocked = isCompanyDescendant(rec.id, c.id); return `<li><button type="button" data-parent-pick="${c.id}" ${blocked ? 'disabled title="Es una empresa secundaria de esta"' : ''}><strong>${esc(c.name)}</strong>${c.domain ? `<span class="muted">${esc(c.domain)}</span>` : ''}${blocked ? '<span class="muted">(secundaria)</span>' : ''}</button></li>`; }).join('') : '<li><span class="muted" style="padding:0 10px">Ninguna empresa coincide.</span></li>'}</ul>` : ''}
       </div>
     </div></div>`;
 }
@@ -1499,6 +1513,16 @@ function openAssocDrawer(kind) {
   renderAssocDrawer();
   $('assoc-drawer').hidden = false;
   setTimeout(() => $('ad-search')?.focus(), 0);
+  // Table not in memory (real base): the latest records of the kind fill the list until something is typed.
+  loadRecent(kind).then((rows) => { if (rows.length && ad && ad.kind === kind && ad.step === 1 && !ad.q) refreshAssocDrawer(); }).catch((e) => console.error('[asociar]', e));
+}
+// Re-renders the drawer keeping the caret of its search box.
+function refreshAssocDrawer() {
+  const inp = $('ad-search');
+  const focused = Boolean(inp && document.activeElement === inp);
+  const pos = focused ? inp.selectionStart : 0;
+  renderAssocDrawer();
+  if (focused) { const again = $('ad-search'); if (again) { again.focus(); again.setSelectionRange(pos, pos); } }
 }
 function closeAssocDrawer() {
   $('assoc-drawer').hidden = true;
@@ -1539,21 +1563,20 @@ function renderAssocDrawer() {
       </form>`;
     foot = `<span></span><span class="ad-foot__btns"><button class="pill" type="button" data-ad="close">Cancelar</button><button class="pill pill--primary" type="submit" form="ad-new-form">Crear y asociar</button></span>`;
   } else {
-    const loadingAll = !allRecordsReady();
-    const list = loadingAll ? [] : adCandidates();
+    const list = adCandidates();
     const pages = Math.max(1, Math.ceil(list.length / ad.size));
     if (ad.page > pages) ad.page = pages;
     const slice = list.slice((ad.page - 1) * ad.size, ad.page * ad.size);
     body = `
       <div class="search ad-search"><input id="ad-search" type="search" value="${esc(ad.q)}" placeholder="Buscar ${meta.p}" aria-label="Buscar ${meta.p}" /><span class="ico ico--search" aria-hidden="true"></span></div>
       <div class="ad-bar">
-        <strong>${loadingAll ? LOADING_ALL : `${list.length.toLocaleString('es-ES')} ${meta.p}`}</strong>
+        <strong>${list.length.toLocaleString('es-ES')} ${meta.p}</strong>
         <div class="menu"><button class="link-btn link-btn--dark" type="button" aria-haspopup="true">${SORTS.find((s) => s[0] === ad.sort)[1]} <span class="caret caret--lg"></span></button>
           <div class="menu__panel menu__panel--right">${SORTS.map(([v, l]) => `<button class="menu__item${v === ad.sort ? ' is-current' : ''}" type="button" data-adsort="${v}">${l}</button>`).join('')}</div></div>
       </div>
       <ul class="ad-list">${slice.length
         ? slice.map((r) => `<li><label class="ad-row"><input type="checkbox" data-adpick="${r.id}" ${ad.selected.has(Number(r.id)) ? 'checked' : ''} /><span>${esc(r.name)}${meta.sub(r) ? ` <span class="muted">(${esc(meta.sub(r))})</span>` : ''}</span></label></li>`).join('')
-        : loadingAll ? '' : '<li class="muted">No hay resultados.</li>'}</ul>
+        : '<li class="muted">No hay resultados.</li>'}</ul>
       <div class="ad-pager">
         <button class="pager__btn" type="button" data-adpage="${ad.page - 1}" ${ad.page <= 1 ? 'disabled' : ''}>‹</button>
         ${Array.from({ length: Math.min(pages, 10) }, (_, i) => i + 1).map((n) => `<button class="pager__num${n === ad.page ? ' is-active' : ''}" type="button" data-adpage="${n}">${n}</button>`).join('')}
@@ -2214,7 +2237,7 @@ function mergeCandidates(q) {
   const likely = all.filter((r) => (rec.email && r.email && r.email.toLowerCase() === rec.email.toLowerCase()) || (rec.domain && r.domain && r.domain === rec.domain) || (rec.name && r.name && r.name.toLowerCase() === rec.name.toLowerCase()));
   return [...likely, ...all.filter((r) => !likely.includes(r))].slice(0, 8);
 }
-const mergeResultsHtml = (q) => { if (!allRecordsReady()) return `<li class="muted">${LOADING_ALL}</li>`; const rows = mergeCandidates(q); return rows.length ? rows.map((r) => `<li><button class="merge__pick" type="button" data-merge-pick="${r.id}"><strong>${esc(r.name)}</strong><span class="muted">${esc(r.email || r.domain || r.company || '')}</span></button></li>`).join('') : '<li class="muted">Sin resultados</li>'; };
+const mergeResultsHtml = (q) => { const rows = mergeCandidates(q); return rows.length ? rows.map((r) => `<li><button class="merge__pick" type="button" data-merge-pick="${r.id}"><strong>${esc(r.name)}</strong><span class="muted">${esc(r.email || r.domain || r.company || '')}</span></button></li>`).join('') : '<li class="muted">Sin resultados</li>'; };
 function openMergePick(preselect = null) {
   mergeState = null;
   if (preselect && findRecord(type, preselect)) { openMergeCompare(preselect); return; }
@@ -2261,7 +2284,11 @@ $('rec-modal').addEventListener('click', (e) => {
   if (pick) { openMergeCompare(Number(pick.dataset.mergePick)); return; }
   if (e.target.closest('[data-merge-back]')) openMergePick();
 });
-$('rec-modal').addEventListener('input', (e) => { if (e.target.id === 'merge-search') $('merge-results').innerHTML = mergeResultsHtml(e.target.value); });
+$('rec-modal').addEventListener('input', (e) => {
+  if (e.target.id !== 'merge-search') return;
+  $('merge-results').innerHTML = mergeResultsHtml(e.target.value);
+  serverAssist(type, e.target.value, () => { const i = $('merge-search'); if (i && $('merge-results')) $('merge-results').innerHTML = mergeResultsHtml(i.value); });
+});
 $('rec-modal').addEventListener('change', (e) => { if (e.target.name === 'merge-keep' && mergeState) { mergeState.keepId = Number(e.target.value); syncMergeDefaults(); } });
 
 // ---------- «Agregar a lista»: the record's memberships in the real segments of its object ----------
@@ -2612,25 +2639,6 @@ $('rec-modal').addEventListener('click', async (e) => {
   }
 });
 
-function refreshAfterFullLoad() {
-  rec = findRecord(type, id) || rec;
-  if (ad && !$('assoc-drawer').hidden) renderAssocDrawer();
-  const pq = $('parent-q');
-  if (pq && parentQuery.trim()) {
-    const card = pq.closest('[data-card="parent"]');
-    const focused = document.activeElement === pq;
-    if (card) card.outerHTML = parentCompanyCard((CATALOG.parent || { label: 'Empresa matriz' }).label);
-    if (focused) { const inp = $('parent-q'); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
-  }
-  const mr = $('merge-results');
-  if (mr) mr.innerHTML = mergeResultsHtml($('merge-search')?.value || '');
-  document.querySelectorAll('[data-lcard="duplicates"]').forEach((el) => {
-    el.outerHTML = middleCardHtml('duplicates').replace('<div class="card', `<div data-lcard="duplicates" data-ltab="${esc(el.dataset.ltab || '')}" data-sect="${esc(el.dataset.sect || '')}" class="card`);
-  });
-  const usage = document.querySelector('.cd-usage');
-  if (usage) usage.textContent = `Se usa en ${ALL[type]().length} fichas`;
-}
-
 // ---------- wiring ----------
 if (!rec) {
   $('rec-name').firstChild.textContent = 'Registro no encontrado ';
@@ -2640,11 +2648,6 @@ if (!rec) {
   $('back').href = cfg.listHref;
   $('desc-form').querySelector('textarea').value = rec.description || '';
   renderAll();
-  // The page is painted with its record and the associated ones; the rest of the tables arrive in the background
-  // and only what depends on every record is refreshed (never a full repaint: an open editor keeps its text).
-  if (!allRecordsReady()) {
-    setTimeout(() => loadRemainingRecords().then(refreshAfterFullLoad).catch((e) => console.error('[ficha] carga en segundo plano', e)), 0);
-  }
 
   // Deep links from the list preview: #note, #email, #call, #task, #meeting, #more, #advanced
   const hash = location.hash.replace('#', '');
@@ -3016,13 +3019,17 @@ if (!rec) {
       renderAllPropsPanel();
     } else if (e.target.id === 'parent-q') {
       parentQuery = e.target.value;
-      const card = e.target.closest('[data-card="parent"]');
-      if (card) {
+      const repaint = () => {
+        const card = document.querySelector('[data-card="parent"]');
+        if (!card) return;
         card.outerHTML = parentCompanyCard((CATALOG.parent || { label: 'Empresa matriz' }).label);
         const inp = $('parent-q');
         inp.focus();
         inp.setSelectionRange(inp.value.length, inp.value.length);
-      }
+      };
+      repaint();
+      const q = parentQuery;
+      serverAssist('companies', q, () => { if (parentQuery === q) repaint(); });
     }
   });
 }
@@ -3217,6 +3224,8 @@ if (rec) {
       const inp = $('ad-search');
       inp.focus();
       inp.setSelectionRange(pos, pos);
+      const q = ad.q;
+      serverAssist(ad.kind, q, () => { if (ad && ad.step === 1 && ad.q === q) refreshAssocDrawer(); });
     }
   });
   el.addEventListener('submit', async (e) => {

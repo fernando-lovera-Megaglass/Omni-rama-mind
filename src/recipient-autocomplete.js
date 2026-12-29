@@ -3,34 +3,53 @@
 // case ignored), name first and e-mail under it, in the same floating list as the snippet and mention
 // autocompletes (.snipac: position fixed, following the field with src/fixed-anchor.js). Enter / click turns the
 // contact into a chip {name, email}; a text that matches nobody but is an e-mail is offered as a free chip (Enter or
-// comma add it, as before); ↑ ↓ move, Escape closes, Backspace on an empty field removes the last chip. Works the
-// same with the demo data and with the real base (allContacts()).
-import { allContacts, strip } from './data.js';
+// comma add it, as before); ↑ ↓ move, Escape closes, Backspace on an empty field removes the last chip.
+// With the real base («Rendimiento», 29-dic-2026) the search is a server query — contacts not deleted whose name or
+// e-mail ILIKE '%q%', ordered by name, 8 results — so the contacts table never comes to the browser; the demo keeps
+// searching its contacts in memory (allContacts()), with the same list.
+import { allContacts, strip, dbIsLive, escapeLike } from './data.js';
+import { supabase } from './supabaseClient.js';
 import { anchorFixedPanel } from './fixed-anchor.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export const isEmail = (s) => EMAIL_RE.test(String(s || '').trim());
 let ac = null; // { host, opts, el, items, active, q, free, release }
+let pending = { timer: null, seq: 0 }; // the server search in flight (debounced; a late answer is dropped)
 
-// Contacts whose name or e-mail contains `q` (without the e-mails already chosen), at most `limit`.
+const excluded = (exclude) => new Set(exclude.map((e) => strip(e)).filter(Boolean));
+const usable = (c) => { const email = String(c.email || '').trim(); const name = String(c.name || '').trim(); return email || name ? { id: c.id, name, email } : null; };
+// Contacts whose name or e-mail contains `q` (without the e-mails already chosen), at most `limit` — in memory
+// (the demo, or the fallback when the server search fails).
 export function searchRecipients(q, { exclude = [] } = {}, limit = 8) {
   const k = strip(String(q || '')).trim();
   if (!k) return [];
-  const ex = new Set(exclude.map((e) => strip(e)).filter(Boolean));
+  const ex = excluded(exclude);
   const out = [];
   for (const c of allContacts()) {
-    const email = String(c.email || '').trim();
-    const name = String(c.name || '').trim();
-    if (!email && !name) continue;
-    if (email && ex.has(strip(email))) continue;
-    if (strip(name).includes(k) || strip(email).includes(k)) {
-      out.push({ id: c.id, name, email });
+    const hit = usable(c);
+    if (!hit) continue;
+    if (hit.email && ex.has(strip(hit.email))) continue;
+    if (strip(hit.name).includes(k) || strip(hit.email).includes(k)) {
+      out.push(hit);
       if (out.length >= limit) break;
     }
   }
   return out;
 }
+// The same search on the server (Supabase): contacts WHERE deleted_at IS NULL AND (name ILIKE '%q%' OR email ILIKE
+// '%q%') ORDER BY name LIMIT 8 (+ the e-mails already chosen, dropped here so 8 can still be offered).
+export async function searchRecipientsRemote(q, { exclude = [] } = {}, limit = 8) {
+  const term = String(q || '').trim();
+  if (!term || !supabase) return [];
+  const ex = excluded(exclude);
+  const like = `%${escapeLike(term)}%`;
+  const { data, error } = await supabase.from('contacts').select('id,name,email').is('deleted_at', null)
+    .or(`name.ilike.${like},email.ilike.${like}`).order('name').limit(limit + Math.min(ex.size, 12));
+  if (error) throw error;
+  return (data || []).map(usable).filter((c) => c && !(c.email && ex.has(strip(c.email)))).slice(0, limit);
+}
+export const recipientSearchIsRemote = () => dbIsLive() && Boolean(supabase);
 export function closeRecipientAutocomplete() { if (ac) { if (ac.release) ac.release(); ac.el.remove(); ac = null; } }
 export const recipientAutocompleteOpen = () => Boolean(ac);
 const count = () => (ac ? ac.items.length + (ac.free ? 1 : 0) : 0);
@@ -47,10 +66,9 @@ function render() {
   const free = ac.free ? `<button class="snipac__item recip-ac__item recip-ac__free${active === items.length ? ' is-active' : ''}" type="button" role="option" aria-selected="${active === items.length}" data-recipient="free"><strong>Usar «${esc(q)}» como correo</strong><span>No está en los contactos</span></button>` : '';
   ac.el.innerHTML = `<div class="snipac__title">Destinatarios <span class="muted">· ${esc(q)}</span></div>${rows}${empty}${free}`;
 }
-function update(host, opts) {
-  const q = host.value.trim().replace(/,$/, '');
-  if (!q) { closeRecipientAutocomplete(); return; }
-  const items = searchRecipients(q, { exclude: opts.exclude ? opts.exclude() : [] });
+const current = (host) => host.value.trim().replace(/,$/, '');
+// Opens (or refreshes) the list under `host` with these items.
+function show(host, opts, q, items) {
   if (!ac || ac.host !== host) {
     closeRecipientAutocomplete();
     const el = document.createElement('div');
@@ -66,6 +84,21 @@ function update(host, opts) {
   render();
   if (ac.active >= count()) ac.active = Math.max(0, count() - 1);
   position(host);
+}
+function update(host, opts) {
+  const q = current(host);
+  clearTimeout(pending.timer);
+  if (!q) { closeRecipientAutocomplete(); return; }
+  const exclude = opts.exclude ? opts.exclude() : [];
+  if (!recipientSearchIsRemote()) { show(host, opts, q, searchRecipients(q, { exclude })); return; }
+  // Real base: one query per pause in the typing (ILIKE has no index there yet: ~4 s per query on 39k contacts,
+  // the phase-2 trigram index makes it instant); only the answer to the latest text is shown.
+  const seq = (pending.seq += 1);
+  pending.timer = setTimeout(() => {
+    searchRecipientsRemote(q, { exclude })
+      .catch((e) => { console.error('[destinatarios] búsqueda en el servidor', e); return searchRecipients(q, { exclude }); })
+      .then((items) => { if (seq !== pending.seq || current(host) !== q || document.activeElement !== host) return; show(host, opts, q, items); });
+  }, 300);
 }
 function choose(i) {
   if (!ac) return;
@@ -86,9 +119,9 @@ export function attachRecipientAutocomplete(host, opts = {}) {
     if (e.key === 'ArrowDown' && open && n) { e.preventDefault(); ac.active = (ac.active + 1) % n; render(); }
     else if (e.key === 'ArrowUp' && open && n) { e.preventDefault(); ac.active = (ac.active - 1 + n) % n; render(); }
     else if (e.key === 'Enter' || e.key === ',' || (e.key === 'Tab' && open && n)) {
-      const v = host.value.trim().replace(/,$/, '');
+      const v = current(host);
       if (open && n) { e.preventDefault(); choose(ac.active); }
-      else if (v && isEmail(v)) { e.preventDefault(); closeRecipientAutocomplete(); host.value = ''; opts.onFree(v); }
+      else if (v && isEmail(v)) { e.preventDefault(); clearTimeout(pending.timer); pending.seq += 1; closeRecipientAutocomplete(); host.value = ''; opts.onFree(v); }
       else if (e.key !== 'Tab') e.preventDefault();
     } else if (e.key === 'Escape' && open) { e.preventDefault(); e.stopPropagation(); closeRecipientAutocomplete(); }
     else if (e.key === 'Backspace' && !host.value && opts.onBackspace) { e.preventDefault(); closeRecipientAutocomplete(); opts.onBackspace(); }

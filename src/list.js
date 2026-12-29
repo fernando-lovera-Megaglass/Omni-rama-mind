@@ -26,7 +26,7 @@ import { tlHtml, tlItemHtml, tlTitle, tlKey } from './timeline.js';
 import { emptyStateHtml } from './empty-state.js';
 import { enhanceOwnerSelects, refreshOwnerSelects } from './owner-select.js';
 import { enhancePhoneInputs, displayPhone } from './phone.js';
-import { formatDateTime, addRecord, deleteRecords, restoreAll, restoreRecords, trashedRecords, mergeRecords, softDeletes, getPrefs, setPrefs, getViewStore, setViewStore, matches, strip, toCsv, download, formatDate, formatMoney, formatShortDate, relativeTime, setField, TODAY, ALL, OWNERS, TASK_TYPES, ensureAll, ensureTrash, ensureAllActivities, isLazy, setPageRows } from './data.js';
+import { formatDateTime, addRecord, deleteRecords, restoreAll, restoreRecords, trashedRecords, mergeRecords, softDeletes, getPrefs, setPrefs, getViewStore, setViewStore, matches, strip, toCsv, download, formatDate, formatMoney, formatShortDate, relativeTime, setField, TODAY, ALL, OWNERS, TASK_TYPES, ensureAll, ensureTrash, ensureAllActivities, isLazy, setPageRows, ensureRelatedFor, ensureRecordAssociations, ensureRecords } from './data.js';
 import { serverListEnabled, fetchPage, listClient } from './server-list.js';
 import { exportColumns, buildExport, downloadBlob, defaultExportName, EXPORT_FORMATS } from './export.js';
 import { findDuplicateGroups, suggestedKeep, formatFixes } from './duplicates.js';
@@ -191,7 +191,9 @@ export function mountList(cfg) {
     if (!isLazy(cfg.type)) return Promise.resolve(false);
     if (!fullLoading) {
       root.classList.add('is-loading');
-      fullLoading = Promise.all([ensureAll(cfg.type), ensureAllActivities()])
+      // The other tables too: the board's cards, the exports and the association filters read them in memory.
+      const related = ['contacts', 'companies', 'deals', 'tickets'].filter((t) => t !== cfg.type);
+      fullLoading = Promise.all([ensureAll(cfg.type), ensureAllActivities(), ...related.map((t) => ensureAll(t))])
         .then(() => { root.classList.remove('is-loading'); render(); return true; })
         .catch((e) => { console.error('[lista] carga completa', e); root.classList.remove('is-loading'); fullLoading = null; return false; });
     }
@@ -208,7 +210,7 @@ export function mountList(cfg) {
     remote.timer = setTimeout(() => {
       const seq = (remote.seq += 1);
       fetchPage(listClient(), cfg.type, spec)
-        .then((res) => {
+        .then(async (res) => {
           if (seq !== remote.seq) return;
           if (!res.exact) {
             // Not expressible in the query: load everything and go on in memory. Meanwhile (and if the full
@@ -218,6 +220,9 @@ export function mountList(cfg) {
             ensureFull().then((loaded) => { if (!loaded) { root.classList.remove('is-loading'); render(); } });
             return;
           }
+          // The rows this page points to (the contacts' companies, the tickets' contacts…) come by id before the paint.
+          await ensureRelatedFor(cfg.type, res.rows);
+          if (seq !== remote.seq) return;
           remote.sig = sig;
           remote.fallback = false;
           remote.total = res.total;
@@ -2464,7 +2469,8 @@ export function mountList(cfg) {
     if (state.previewId === Number(rid)) { closePreview(); return; }
     state.previewId = Number(rid);
     render();
-    Promise.all([ensureActivitiesFor(cfg.type, [rid]), ...['contacts', 'companies', 'deals', 'tickets', 'tasks'].filter(type => type !== cfg.type).map(type => ensureAll(type))]).then(() => { if (state.previewId === Number(rid)) renderPreview(); }).catch(error => toast(`No se pudieron cargar las actividades o asociaciones: ${error.message}`));
+    // Its activities and the records of its association cards, by ids (never the other tables whole).
+    Promise.all([ensureActivitiesFor(cfg.type, [rid]), ensureRecordAssociations(cfg.type, rid)]).then(() => { if (state.previewId === Number(rid)) renderPreview(); }).catch(error => toast(`No se pudieron cargar las actividades o asociaciones: ${error.message}`));
   }
   function closePreview() {
     state.previewId = null;
@@ -3656,7 +3662,8 @@ export function mountList(cfg) {
     state.showFilters = true;
     state.page = 1;
     ensureFull();
-    if (isLazy(assocType)) ensureAll(assocType).then(() => render()).catch((e) => console.error('[lista] registro de origen', e));
+    // The origin record itself comes by id (its own table stays on the server).
+    if (isLazy(assocType)) ensureRecords(assocType, [assocId]).then(() => render()).catch((e) => console.error('[lista] registro de origen', e));
   }
   // «?view=<id>» (the segment of an import, a link to a saved view): that view becomes the active tab, with its
   // filters, sort and columns; an id the store does not know is ignored.

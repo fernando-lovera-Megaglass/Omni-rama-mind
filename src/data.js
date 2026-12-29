@@ -3225,29 +3225,43 @@ async function seedAll() {
   return bootstrapDemo(supabase, payload);
 }
 
-// Which pages load light: the four record lists download their own table one page at a time (src/server-list.js)
-// and, like the record pages, only the activities they show; every other page keeps the full bootstrap.
+// Which pages load light («Rendimiento», pedido del usuario 29-dic-2026: Omni must stop downloading whole tables).
+// On the four record lists and on the five record pages no main table is downloaded at start-up: contacts,
+// companies, deals and tickets start lazy — their highest id only (fetchLazyMeta) — and each module asks
+// for what it shows: the list its page (src/server-list.js) plus the rows that page points to, by ids
+// (ensureRelatedFor); the record page its record by id and the records of its association cards, by ids or by
+// the keys that link them (ensureRecordAssociations); the pickers a server search (searchRecords); the composer's
+// recipient search the server (src/recipient-autocomplete.js). What still needs a whole table (board, exports,
+// duplicates, nested hierarchy, filters the database can't express, the global search) asks for it with
+// ensureAll, on demand. `tasks` stays fully loaded: it is small and the reminders, the task-queue bar and the
+// subtasks read it on every page. The activities of those pages load per record, as before. Every other page
+// keeps the full bootstrap (phase 2).
 const PATH = typeof location !== 'undefined' ? location.pathname : '';
 const LIST_PAGE = /\/(contacts|companies|deals|tickets)\/(index\.html)?$/;
-// A record page (ficha) paints with its own record and the associated ones (public.record_neighborhood, one call);
-// the five tables complete in the background (loadRemainingRecords) for the searches that need every record.
+// A record page (ficha) paints with its own record and the associated ones: public.record_neighborhood in one call
+// (supabase/record-neighborhood.sql) when the function exists, the by-id loaders below otherwise. The tables are
+// never completed in the background: what still needs a whole table asks for it with ensureAll, on demand.
 const RECORD_PAGE = /\/(contacts|companies|deals|tickets|tasks)\/record\/(index\.html)?$/;
 const RECORD_TYPE = RECORD_PAGE.test(PATH) ? PATH.match(RECORD_PAGE)[1] : null;
 const RECORD_ID = RECORD_TYPE && typeof location !== 'undefined' ? Number(new URLSearchParams(location.search).get('id')) : NaN;
 const RECORD_LIGHT = Boolean(DB_MODE && RECORD_TYPE && Number.isSafeInteger(RECORD_ID) && RECORD_ID > 0);
-const lazyTypes = new Set(RECORD_LIGHT ? ['contacts', 'companies', 'deals', 'tickets', 'tasks'] : DB_MODE && LIST_PAGE.test(PATH) ? [PATH.match(LIST_PAGE)[1]] : []);
-const LIGHT_ACTIVITIES = lazyTypes.size > 0 || /\/record\//.test(PATH);
+const LIGHT_PAGE = DB_MODE && (LIST_PAGE.test(PATH) || RECORD_PAGE.test(PATH));
+const LAZY_TYPES = ['contacts', 'companies', 'deals', 'tickets'];
+const lazyTypes = new Set(LIGHT_PAGE ? LAZY_TYPES : []);
+const LIGHT_ACTIVITIES = LIGHT_PAGE;
 const lazyCounts = {};
 const ensurePromises = {};
 export const isLazy = (type) => dbLive && lazyTypes.has(type);
 export const lazyCount = (type) => lazyCounts[type] || 0;
-// Row count and highest id of a lazy table (for the pager and for new ids) without downloading it.
+// Highest id of a lazy table (for new ids) without downloading it, and whether it has rows (1 / 0: all the
+// bootstrap's seeding check reads; the lists get their exact totals with each page, src/server-list.js). One
+// single-row query per table: no `count: 'exact'` (an index-only scan of ~0,5 s per table on the real base).
 async function fetchLazyMeta(type) {
-  let q = supabase.from(type).select('id', { count: 'exact' });
+  let q = supabase.from(type).select('id', { count: 'estimated' });
   if (softDeletes(type)) q = q.is('deleted_at', null);
   const { data, count, error } = await q.order('id', { ascending: false }).limit(1);
   if (error) throw error;
-  lazyCounts[type] = Number(count) || 0;
+  lazyCounts[type] = Math.max(Number(count) || 0, data && data.length ? 1 : 0);
   nextId[type] = ((data && data[0] && Number(data[0].id)) || 0) + 1;
   dbRows[type] = [];
 }
@@ -3273,13 +3287,15 @@ export function ensureAll(type) {
   }
   return ensurePromises[type];
 }
-// The record of a record page and its associated records, in one call. Returns false when the function is not
-// available (migration not applied) or fails: the caller then falls back to the full download.
+// The record of a record page and its associated records, in one call (supabase/record-neighborhood.sql: every
+// association rule of src/record.js, with the base's indexes). Returns false when the function is not available
+// (migration not applied) or fails: the page then loads its record and associations by ids (ensureRecordAssociations).
+let neighborhoodLoaded = null; // `${type}:${id}` once the call succeeded
 async function fetchNeighborhood(type, id) {
   try {
     const { data, error } = await supabase.rpc('record_neighborhood', { p_type: type, p_id: id });
     if (error || !data || typeof data !== 'object') {
-      if (error) console.warn('[supabase] record_neighborhood no disponible; se descargan las tablas completas.', error);
+      if (error) console.warn('[supabase] record_neighborhood no disponible; la ficha se carga por ids.', error);
       return false;
     }
     const out = {};
@@ -3287,28 +3303,218 @@ async function fetchNeighborhood(type, id) {
       const rows = Array.isArray(data[t]) ? data[t] : [];
       out[t] = { live: rows.filter((r) => !(softDeletes(t) && r.deleted_at)).map((r) => augment(t, fromDb(t, r))), trash: rows.filter((r) => softDeletes(t) && r.deleted_at).map((r) => augment(t, fromDb(t, r))) };
     }
+    neighborhoodLoaded = `${type}:${id}`;
     return out;
   } catch (e) {
-    console.warn('[supabase] record_neighborhood falló; se descargan las tablas completas.', e);
+    console.warn('[supabase] record_neighborhood falló; la ficha se carga por ids.', e);
     return false;
   }
 }
-let remainingPromise = null;
-// Record pages: true once the five tables are complete in memory (every other page: always true).
-export const allRecordsReady = () => !RECORD_LIGHT || !dbLive || ['contacts', 'companies', 'deals', 'tickets', 'tasks'].every((t) => !lazyTypes.has(t));
-// Starts (once) the background download of the rest of the five tables on a record page; resolves when done.
-export function loadRemainingRecords() {
-  if (allRecordsReady()) return Promise.resolve(true);
-  if (!remainingPromise) {
-    remainingPromise = (async () => {
-      // One table after another: the page stays responsive and the smallest (most used in searches) come first.
-      for (const t of ['tickets', 'tasks', 'companies', 'contacts', 'deals']) {
-        if (lazyTypes.has(t)) await ensureAll(t);
+// True when every main table is complete in memory (the light pages: only after ensureAll; the rest: always).
+export const allRecordsReady = () => !dbLive || LAZY_TYPES.every((t) => !lazyTypes.has(t));
+// ---------- loading by ids (the light pages; «Rendimiento», 29-dic-2026) ----------
+// Rows fetched by id, by the keys that link them or by a search join the type's working set without the table
+// ever being downloaded; from then on the modules read them from the cache (allContacts()…) as before.
+const relatedLoaded = new Set(); // `${type}:${column}:${id}` already asked for
+const idsOf = (list) => [...new Set((Array.isArray(list) ? list : [list]).map(Number).filter((n) => Number.isSafeInteger(n) && n > 0))];
+function mergeRows(type, rows) {
+  if (!rows.length) return;
+  const have = new Map((dbRows[type] || []).map((r) => [Number(r.id), r]));
+  rows.forEach((r) => have.set(Number(r.id), r)); // a fresh copy replaces the one in memory
+  dbRows[type] = [...have.values()];
+  delete baseCache[type];
+  bump();
+}
+// The live rows of a lazy type that match `build(query)` (soft-deleted ones excluded), merged into the working
+// set: the query as built (`limit` and `order` of the caller) or, with `all`, every page of 1000 by id.
+async function fetchWhere(type, build, { all = false } = {}) {
+  if (!isLazy(type)) return [];
+  const rows = [];
+  const PAGE = 1000;
+  for (let from = 0; ; from += PAGE) {
+    let q = supabase.from(type).select('*');
+    if (softDeletes(type)) q = q.is('deleted_at', null);
+    q = build(q);
+    const { data, error } = await (all ? q.order('id').range(from, from + PAGE - 1) : q);
+    if (error) throw error;
+    rows.push(...(data || []));
+    if (!all || (data || []).length < PAGE) break;
+  }
+  const out = rows.map((r) => augment(type, fromDb(type, r)));
+  mergeRows(type, out);
+  return out;
+}
+// The records of a lazy type with these ids that are not in memory yet (chunks of 200).
+export async function ensureRecords(type, list) {
+  if (!isLazy(type)) return false;
+  const have = new Set((dbRows[type] || []).map((r) => Number(r.id)));
+  const missing = idsOf(list).filter((n) => !have.has(n));
+  for (let i = 0; i < missing.length; i += 200) await fetchWhere(type, (q) => q.in('id', missing.slice(i, i + 200)), { all: true });
+  return true;
+}
+// The rows of a lazy type whose `column` is one of these ids (the deals of these contacts…), once per id.
+async function loadBy(type, column, list) {
+  if (!isLazy(type)) return [];
+  const want = idsOf(list).filter((n) => !relatedLoaded.has(`${type}:${column}:${n}`));
+  const out = [];
+  for (let i = 0; i < want.length; i += 200) {
+    const chunk = want.slice(i, i + 200);
+    out.push(...await fetchWhere(type, (q) => q.in(column, chunk), { all: true }));
+    chunk.forEach((n) => relatedLoaded.add(`${type}:${column}:${n}`));
+  }
+  return out;
+}
+// The rows of a lazy type linked to one record from their side — their scalar key (`contact_id`,
+// `extra->>companyId`) and, on a small table, the assoc_<kind> array their `extra` keeps — once per record.
+// The big tables (contacts, deals) only through their indexed key: PostgREST sends the json path key as a
+// parameter (`extra->$1 @> $2`), so the GIN indexes of the real base on extra->assoc_* cannot serve the
+// containment and the query would scan the whole table (6-8 s on 52k deals: the statement timeout). The
+// imported records keep those links on both sides, so the other side's ids (a contact's assoc_deals) fetch
+// them by primary key; a link made in Omni from the deal's page alone waits for phase 2 (a server function).
+const CONTAINS_OK = new Set(['tickets']);
+async function loadLinked(type, kind, id, key = null) {
+  const rid = Number(id);
+  const memo = `${type}:${kind}:${rid}`;
+  if (!isLazy(type) || !(rid > 0) || relatedLoaded.has(memo)) return [];
+  const parts = [];
+  if (key) parts.push(`${key}.eq.${rid}`);
+  if (CONTAINS_OK.has(type)) parts.push(`extra->assoc_${kind}.cs.[${rid}]`);
+  relatedLoaded.add(memo);
+  if (!parts.length) return [];
+  return fetchWhere(type, (q) => q.or(parts.join(',')), { all: true });
+}
+// Server-side search of a lazy type (name / e-mail / domain contain `q`), merged into the working set so the
+// pickers that filter the cache in memory find the hits. Without Supabase there is nothing to do. ILIKE '%q%'
+// has no index on the real base yet (a sequential scan of contacts takes ~4 s there): the callers debounce it;
+// a trigram index (pg_trgm) is the phase-2 migration that makes it instant.
+const SEARCH_COLS = { contacts: ['name', 'email'], companies: ['name', 'domain'], deals: ['name'], tickets: ['name'] };
+export const escapeLike = (s) => String(s ?? '').replace(/[%_\\,()]/g, (c) => `\\${c}`);
+export async function searchRecords(type, q, limit = 8) {
+  const term = String(q || '').trim();
+  if (!isLazy(type) || !term || !SEARCH_COLS[type]) return [];
+  const like = `%${escapeLike(term)}%`;
+  return fetchWhere(type, (qq) => qq.or(SEARCH_COLS[type].map((c) => `${c}.ilike.${like}`).join(',')).order('name').limit(limit));
+}
+// The latest records of a lazy type (what a picker shows before anyone types), once.
+export async function loadRecent(type, limit = 20) {
+  if (!isLazy(type) || relatedLoaded.has(`${type}:recent`)) return [];
+  relatedLoaded.add(`${type}:recent`);
+  return fetchWhere(type, (q) => q.order('created', { ascending: false, nullsFirst: false }).limit(limit));
+}
+// The company links (contact_companies) of these contacts or companies, by id, when the table was not
+// downloaded (light pages); the links already in memory stay.
+const linksLoaded = new Set();
+async function loadLinks(column, list) {
+  if (!dbLive || !LIGHT_PAGE || contactCompanyRows === null) return;
+  const want = idsOf(list).filter((n) => !linksLoaded.has(`${column}:${n}`));
+  for (let i = 0; i < want.length; i += 200) {
+    const chunk = want.slice(i, i + 200);
+    const { data, error } = await supabase.from('contact_companies').select('*').in(column, chunk).order('id');
+    if (error) throw error;
+    const fresh = (data || []).map(linkFromDb);
+    const known = new Set(fresh.map((l) => l.id));
+    contactCompanyRows = [...contactCompanyRows.filter((l) => l.id === null || !known.has(l.id)), ...fresh];
+    contactCompanyIndex = null;
+    chunk.forEach((n) => linksLoaded.add(`${column}:${n}`));
+  }
+  if (want.length) { delete baseCache.contacts; bump(); }
+}
+// The company links of these contacts and the companies they point to (plus their own primary), by id.
+export async function ensureContactLinks(list) {
+  const contactIds = idsOf(list);
+  await loadLinks('contact_id', contactIds);
+  const set = new Set(contactIds);
+  const fromLinks = (contactCompanyRows || []).filter((l) => set.has(l.contactId)).map((l) => l.companyId);
+  const own = (dbRows.contacts || []).filter((c) => set.has(Number(c.id))).map((c) => c.companyId);
+  await ensureRecords('companies', [...fromLinks, ...own]);
+}
+// What a list page needs for the rows on screen, by ids: the contacts' company links and companies (and their
+// deals, for the metrics card), the companies' contacts and deals (their columns), the deals' companies and
+// contacts, the tickets' contacts (the «Contacto» column).
+export async function ensureRelatedFor(type, rows) {
+  if (!dbLive || !LIGHT_PAGE || !rows || !rows.length) return false;
+  const own = rows.map((r) => r.id);
+  const of = (key) => rows.map((r) => r[key]);
+  try {
+    if (type === 'contacts') await Promise.all([ensureContactLinks(own), loadBy('deals', 'contact_id', own)]);
+    else if (type === 'companies') await Promise.all([loadBy('contacts', 'company_id', own), loadBy('deals', 'company_id', own)]);
+    else if (type === 'deals') await Promise.all([ensureRecords('companies', of('companyId')), ensureRecords('contacts', of('contactId'))]);
+    else if (type === 'tickets') await ensureRecords('contacts', of('contactId'));
+    return true;
+  } catch (e) { console.error('[carga] filas relacionadas', e); return false; }
+}
+// The record page (and the lists' preview panel): the record by id and the records of its association cards —
+// by ids when the record keeps them (companyId, assoc_companies…), by their own keys when they keep the link
+// (deals / tickets of a contact or a company, the subsidiaries of a company). Every query here walks an index of
+// the real base (primary keys, contact_id / company_id, parent_company_id, contact_companies) or scans the
+// small tickets table: never a sequential scan of contacts, companies or deals.
+export async function ensureRecordAssociations(type, id) {
+  const rid = Number(id);
+  if (!dbLive || !LIGHT_PAGE || !(rid > 0) || !BUILDERS[type]) return false;
+  try {
+    if (neighborhoodLoaded === `${type}:${rid}`) {
+      // record_neighborhood already brought the record and its associated records; only the contact ↔ company
+      // link rows (primary company, labels) are still needed.
+      if (type === 'contacts') await ensureContactLinks([rid]);
+      else if (type === 'companies') {
+        await loadLinks('company_id', [rid]);
+        await ensureContactLinks((contactCompanyRows || []).filter((l) => l.companyId === rid).map((l) => l.contactId));
       }
       return true;
-    })().catch((e) => { remainingPromise = null; throw e; });
-  }
-  return remainingPromise;
+    }
+    await ensureRecords(type, [rid]);
+    const raw = (dbRows[type] || []).find((r) => Number(r.id) === rid);
+    if (!raw) return false;
+    const arr = (key) => (Array.isArray(raw[key]) ? raw[key] : []);
+    const linked = (kind) => [raw[kind === 'contacts' ? 'contactId' : 'companyId'], ...arr(`assoc_${kind}`)];
+    // The imported records also keep the ids of their deals and tickets on their own side (contacts and
+    // companies: extra.assoc_deals / assoc_tickets / assoc_contacts): those come by primary key and cover the
+    // associations a deal keeps only in its array (its second contact…).
+    if (type === 'contacts') {
+      await ensureContactLinks([rid]);
+      await Promise.all([
+        ensureRecords('companies', linked('companies')),
+        loadLinked('deals', 'contacts', rid, 'contact_id'),
+        ensureRecords('deals', arr('assoc_deals')),
+        loadLinked('tickets', 'contacts', rid, 'contact_id'),
+        ensureRecords('tickets', arr('assoc_tickets')),
+      ]);
+    } else if (type === 'companies') {
+      await loadLinks('company_id', [rid]);
+      const members = (contactCompanyRows || []).filter((l) => l.companyId === rid).map((l) => l.contactId);
+      await Promise.all([
+        loadLinked('contacts', 'companies', rid, 'company_id').then(() => ensureRecords('contacts', [...members, ...arr('assoc_contacts')])),
+        loadLinked('deals', 'companies', rid, 'company_id'),
+        ensureRecords('deals', arr('assoc_deals')),
+        loadLinked('tickets', 'companies', rid, 'extra->>companyId'),
+        ensureRecords('tickets', arr('assoc_tickets')),
+        ensureRecords('companies', [raw.parentCompanyId]),
+        loadBy('companies', 'parent_company_id', [rid]),
+      ]);
+      // The contacts' complete links (primary company and labels) and the tickets of those whose primary company this is.
+      const contactIds = [...members, ...(dbRows.contacts || []).filter((c) => Number(c.companyId) === rid).map((c) => c.id)];
+      await ensureContactLinks(contactIds);
+      await loadBy('tickets', 'contact_id', allContacts().filter((c) => Number(c.companyId) === rid).map((c) => c.id));
+    } else if (type === 'deals') {
+      await Promise.all([
+        ensureRecords('contacts', linked('contacts')),
+        ensureRecords('companies', linked('companies')),
+        loadLinked('tickets', 'deals', rid),
+        ensureRecords('tickets', arr('assoc_tickets')),
+      ]);
+    } else if (type === 'tickets') {
+      await Promise.all([
+        ensureRecords('contacts', linked('contacts')),
+        ensureRecords('companies', linked('companies')),
+        loadLinked('deals', 'tickets', rid),
+        ensureRecords('deals', arr('assoc_deals')),
+      ]);
+    } else if (type === 'tasks') {
+      const keys = { contacts: 'contactId', companies: 'companyId', deals: 'dealId', tickets: 'ticketId' };
+      await Promise.all(Object.entries(keys).map(([kind, key]) => ensureRecords(kind, [raw[key], ...arr(`assoc_${kind}`)])));
+    }
+    return true;
+  } catch (e) { console.error('[carga] ficha por id', e); return false; }
 }
 // Activities of specific records (a record page's timeline, the board's cards), merged into the cache.
 const loadedActivityKeys = new Set();
@@ -3469,7 +3675,8 @@ async function initFromSupabase() {
           console.error('[supabase] tabla user_settings no disponible; ajustes de la interfaz en localStorage.', e);
         },
       ),
-      fetchContactCompanies().then(
+      // Light pages: the links table is not downloaded either; the links of the rows on screen come by id.
+      (LIGHT_PAGE ? Promise.resolve([]) : fetchContactCompanies()).then(
         (rows) => { contactCompanyRows = rows; contactCompanyIndex = null; },
         (e) => {
           // supabase/contact_companies.sql not applied yet: the links stay on the contact records.
@@ -3498,17 +3705,13 @@ async function initFromSupabase() {
         },
       ),
     ]);
-    if (RECORD_LIGHT) {
-      if (neighborhood) {
-        for (const t of Object.keys(neighborhood)) {
-          dbRows[t] = neighborhood[t].live;
-          trashRows[t] = neighborhood[t].trash;
-        }
-      } else {
-        // No neighbourhood (function missing or failed): the record page downloads everything, as before.
-        const full = await Promise.all(Object.keys(BUILDERS).map((t) => fetchTable(t)));
-        Object.keys(BUILDERS).forEach((t, i) => { dbRows[t] = full[i]; });
-        lazyTypes.clear();
+    if (neighborhood) {
+      // The record page's record and associated records join the working sets (the tables stay on the server;
+      // without the function, src/record.js loads them by ids: ensureRecordAssociations).
+      for (const t of Object.keys(neighborhood)) {
+        mergeRows(t, neighborhood[t].live);
+        const known = new Set((trashRows[t] || []).map((r) => Number(r.id)));
+        trashRows[t] = [...(trashRows[t] || []), ...neighborhood[t].trash.filter((r) => !known.has(Number(r.id)))];
       }
     }
     const known = (type) => dbRows[type].length + (lazyCounts[type] || 0);
