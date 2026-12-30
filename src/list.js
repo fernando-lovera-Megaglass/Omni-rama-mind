@@ -18,6 +18,7 @@ import { isFollowing, toggleFollow } from './follows.js';
 import { wireMenus, closeMenus, toast, linkHtml, wireLinkTooltips, recordToastAction, registerQuickCreate } from './shell.js';
 import { anchorFixedPanel } from './fixed-anchor.js';
 import { enhanceDatePickers, openDatePickerAt, closeDatePicker } from './date-picker.js';
+import { openValueSelect, closeValueSelect } from './value-select.js';
 import { ACT_ICONS } from './action-icons.js';
 import { enhancePropertySelect, propertyIconHtml } from './property-select.js';
 import { ownerHtml, companyAvatarHtml } from './owner.js';
@@ -2104,6 +2105,15 @@ export function mountList(cfg) {
   function placePopover(td) {
     const rect = td.getBoundingClientRect();
     pop.hidden = false;
+    // Celdas desplegables (pedido del usuario, 29-dic-2026): el editor va SOBRE la celda — el campo ocupa el
+    // lugar de la celda y la tarjeta con buscador se abre bajo ella, sobre la misma columna, como HubSpot.
+    if (cell && cell.kind === 'select') {
+      pop.style.left = `${Math.max(8, Math.round(rect.left))}px`;
+      pop.style.top = `${Math.round(rect.top - 4)}px`;
+      pop.style.width = `${Math.max(200, Math.round(rect.width))}px`;
+      return;
+    }
+    pop.style.width = '';
     pop.style.left = '0px';
     pop.style.top = '0px';
     const w = pop.offsetWidth || 560;
@@ -2129,6 +2139,8 @@ export function mountList(cfg) {
     cell = { id: Number(r.id), key, td, kind: ek.kind, raw: false };
     document.querySelectorAll('td.is-editing').forEach((x) => x.classList.remove('is-editing'));
     td.classList.add('is-editing');
+    pop.classList.remove('cellpop--inline');
+    pop.style.width = '';
     $('cellpop-title').textContent = `Editar ${c ? c.label : key}`;
     const v = r[key] ?? '';
     let body = '';
@@ -2187,6 +2199,20 @@ export function mountList(cfg) {
       first.focus();
       if (first.select) first.select();
     }
+    if (cell.kind === 'select') {
+      // La celda desplegable se edita sobre la propia columna (pedido del usuario, 29-dic-2026, como HubSpot):
+      // la tarjeta con buscador se abre bajo la celda al momento; elegir una opción guarda (con las mismas
+      // reglas de pipeline/etapa/estado de saveCell) y Esc o un clic fuera cancela sin guardar.
+      pop.classList.add('cellpop--inline');
+      const sel = $('cp-value');
+      if (sel) {
+        let picked = false;
+        sel.addEventListener('change', () => { picked = true; saveCell(); });
+        sel.addEventListener('dsel:close', () => setTimeout(() => { if (!picked && cell && cell.td === td) closeCellEditor(); }, 0));
+        openValueSelect(sel);
+      }
+      placePopover(td);
+    }
     validate();
   }
   // A date cell works on the local calendar day: the input shows the stored instant's local date and a chosen day is
@@ -2219,6 +2245,9 @@ export function mountList(cfg) {
   function closeCellEditor() {
     pop.hidden = true;
     document.querySelectorAll('td.is-editing').forEach((x) => x.classList.remove('is-editing'));
+    pop.classList.remove('cellpop--inline');
+    pop.style.width = '';
+    closeValueSelect();
     if (cell && cell.release) cell.release();
     cell = null;
     closeDatePicker(); // the direct calendar of a date cell (no-op when none is open)

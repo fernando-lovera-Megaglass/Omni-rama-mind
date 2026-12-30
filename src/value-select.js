@@ -103,7 +103,10 @@ function close({ refocus = false } = {}) {
   panel.style.cssText = '';
   sel.classList.remove('is-dsel-open');
   if (refocus && sel.isConnected) sel.focus();
+  // The inline cell editor cancels when the card closes without a pick (list.js).
+  sel.dispatchEvent(new (sel.ownerDocument.defaultView || window).CustomEvent('dsel:close'));
 }
+export function openValueSelect(sel, seed = '') { if (valueSelectEligible(sel)) open(sel, seed); }
 function open(sel, seed = '') {
   close();
   ensurePanel();

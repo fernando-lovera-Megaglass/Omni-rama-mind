@@ -6,6 +6,7 @@ import { test, expect } from './fixtures.js';
 
 const card = (page) => page.locator('.dsel__panel');
 // Anclada 4px bajo el campo (o 4px por encima cuando abajo no cabe), con el borde izquierdo del campo y al menos su ancho.
+// Solo se desplaza a la IZQUIERDA lo justo para no salirse de la ventana (columnas pegadas al borde derecho).
 const anchored = async (page, sel) => {
   const s = await sel.boundingBox();
   const c = await card(page).boundingBox();
@@ -13,23 +14,34 @@ const anchored = async (page, sel) => {
   const below = Math.abs(c.y - (s.y + s.height + 4));
   const above = Math.abs(c.y + c.height - (s.y - 4));
   expect(Math.min(below, above)).toBeLessThanOrEqual(2);
-  expect(Math.abs(c.x - s.x)).toBeLessThanOrEqual(2);
+  const vw = await page.evaluate(() => window.innerWidth);
+  expect(c.x).toBeLessThanOrEqual(s.x + 2); // nunca se abre a la derecha del campo
+  expect(c.x).toBeGreaterThanOrEqual(7);
+  expect(c.x + c.width).toBeLessThanOrEqual(vw - 6); // dentro de la ventana
   expect(c.width).toBeGreaterThanOrEqual(Math.min(220, s.width) - 1);
 };
 const optionLabels = (sel) => sel.evaluate((el) => [...el.options].filter((o) => !o.disabled && !o.hidden).map((o) => o.textContent.trim()));
 
-test('editor de celda de la lista: tarjeta flotante con buscador, palomita, filtro, teclado, Escape y clic fuera', async ({ page }) => {
+// Editor de celda desplegable (pedido del usuario, 29-dic-2026, como HubSpot): al hacer clic en la celda el campo
+// ocupa el lugar de la propia celda y la tarjeta con buscador se abre AL MOMENTO bajo él, sobre la misma columna;
+// elegir una opción guarda y cierra todo, y Escape o un clic fuera sin elegir cancela sin guardar.
+test('editor de celda de la lista: la tarjeta abre sobre la misma columna, con buscador, palomita, filtro, teclado, Escape y clic fuera', async ({ page }) => {
   await page.goto('/contacts/');
   const tr = page.locator('#rows tr[data-id]').first();
   await tr.waitFor({ state: 'visible' });
-  await tr.locator('td[data-key="status"]').click();
+  const tdStatus = () => tr.locator('td[data-key="status"]');
+  await tdStatus().click();
   const pop = page.locator('#cellpop');
   await expect(pop).toBeVisible();
+  await expect(pop).toHaveClass(/cellpop--inline/);
   const sel = pop.locator('#cp-value');
   expect(await sel.evaluate((el) => el.tagName)).toBe('SELECT');
-  // 1) Clic en el campo: la tarjeta sale anclada bajo él, con el buscador enfocado y todas las opciones.
-  await sel.click();
+  // 1) La tarjeta sale al momento, sin otro clic: el campo va sobre la misma columna (su borde izquierdo es el de
+  //    la celda) y la tarjeta cuelga bajo él, con el buscador enfocado y todas las opciones.
   await expect(card(page)).toBeVisible();
+  const tdBox = await tdStatus().boundingBox();
+  const selBox = await sel.boundingBox();
+  expect(Math.abs(selBox.x - tdBox.x)).toBeLessThanOrEqual(12); // sobre la misma columna
   await anchored(page, sel);
   await expect(card(page).locator('.dsel__search input')).toBeFocused();
   await expect(sel).toHaveClass(/is-dsel-open/);
@@ -41,37 +53,40 @@ test('editor de celda de la lista: tarjeta flotante con buscador, palomita, filt
   await expect(chosen).toHaveCount(1);
   await expect(chosen.locator('.dsel__check svg')).toHaveCount(1);
   expect(await chosen.textContent()).toBe(await sel.evaluate((el) => el.selectedOptions[0].textContent.trim()));
-  // 3) El buscador filtra (sin acentos ni mayúsculas) y Enter elige la resaltada: el select cambia y dispara change.
+  // 3) El buscador filtra (sin acentos ni mayúsculas) y Enter elige la resaltada: guarda al momento y la celda
+  //    queda con el valor nuevo (el editor se cierra solo, como HubSpot).
   await card(page).locator('.dsel__search input').fill('CONECT');
   await expect(card(page).locator('.dsel__opt')).toHaveCount(1);
   await expect(card(page).locator('.dsel__opt')).toHaveText('Conectado');
   await page.keyboard.press('Enter');
   await expect(card(page)).toBeHidden();
-  await expect(sel).toHaveValue('done');
-  await expect(sel).toBeFocused();
-  await expect(pop.locator('#cellpop-save')).toBeEnabled();
-  // 4) Teclado desde el campo: Espacio abre, ↓ mueve el resaltado, Enter elige.
-  await page.keyboard.press('Space');
+  await expect(pop).toBeHidden();
+  await expect(tdStatus()).toContainText('Conectado');
+  // 4) Teclado: la tarjeta vuelve a abrir al hacer clic en la celda, ↓ mueve el resaltado y Enter elige y guarda.
+  await tdStatus().click();
   await expect(card(page)).toBeVisible();
   await expect(card(page).locator('.dsel__opt.is-active')).toHaveText('Conectado');
   await page.keyboard.press('ArrowDown');
-  const next = await card(page).locator('.dsel__opt.is-active').textContent();
+  const next = (await card(page).locator('.dsel__opt.is-active').textContent()).trim();
   expect(next).not.toBe('Conectado');
   await page.keyboard.press('Enter');
   await expect(card(page)).toBeHidden();
-  expect(await sel.evaluate((el) => el.selectedOptions[0].textContent.trim())).toBe(next);
-  // 5) Escape cierra solo la tarjeta (el editor de celda sigue) y devuelve el foco al campo; clic fuera la cierra.
-  await sel.click();
+  await expect(pop).toBeHidden();
+  await expect(tdStatus()).toContainText(next);
+  // 5) Escape sin elegir cancela sin guardar (tarjeta y editor se cierran); clic fuera hace lo mismo.
+  const kept = (await tdStatus().textContent()).trim();
+  await tdStatus().click();
   await expect(card(page)).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(card(page)).toBeHidden();
-  await expect(pop).toBeVisible();
-  await expect(sel).toBeFocused();
-  await sel.click();
+  await expect(pop).toBeHidden();
+  await expect(tdStatus()).toContainText(kept);
+  await tdStatus().click();
   await expect(card(page)).toBeVisible();
   await page.mouse.click(8, 300);
   await expect(card(page)).toBeHidden();
-  await expect(sel).not.toHaveClass(/is-dsel-open/);
+  await expect(pop).toBeHidden();
+  await expect(tdStatus()).toContainText(kept);
 });
 
 test('ficha: el editor de una propiedad desplegable abre la tarjeta y guardar aplica el valor elegido', async ({ page }) => {

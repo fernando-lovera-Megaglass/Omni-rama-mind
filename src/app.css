@@ -8400,6 +8400,29 @@ body.is-col-dragging * {
   display: none;
 }
 
+/* Celdas desplegables sobre la propia columna (pedido del usuario, 29-dic-2026, como HubSpot):
+   el editor ocupa el lugar de la celda, sin cabecera ni pie; la tarjeta con buscador cuelga bajo ella. */
+.cellpop--inline {
+  width: auto;
+  padding: var(--sp-4);
+  border-radius: var(--r-sm);
+}
+
+.cellpop--inline .cellpop__head,
+.cellpop--inline .cellpop__foot {
+  display: none;
+}
+
+.cellpop--inline .cellpop__input {
+  height: 36px;
+  padding: 0 var(--sp-8);
+}
+
+.cellpop--inline .cellpop__input:focus {
+  outline: 2px solid #0091ae;
+  outline-offset: 0;
+}
+
 .cellpop__head {
   display: flex;
   align-items: center;
