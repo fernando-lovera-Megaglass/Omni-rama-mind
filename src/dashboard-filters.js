@@ -75,7 +75,7 @@ export function mountDashboardFilters({ bar, get, save }) {
     drawer.innerHTML = '';
     if (back && back.isConnected) back.focus(); else bar.querySelector('[data-dash-open="applied"]')?.focus();
   }
-  const head = (title) => `<div class="drawer__head"><h2>${title}</h2><button class="drawer__close" type="button" data-dash-close aria-label="Cerrar">×</button></div>`;
+  const head = (title) => `<div class="drawer__head"><h2>${title}</h2><button class="drawer__close" type="button" data-dash-close aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div>`;
   function openFilters(which) {
     tab = which;
     conditions = structuredClone(get().conditions || []);

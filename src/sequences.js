@@ -67,7 +67,7 @@ function renderManage() {
   const folderRow = (f) => `<tr class="seqs__folder" data-folder-row="${esc(f)}"><td colspan="7"><button class="seqs__foldertoggle" type="button" data-folder-toggle="${esc(f)}" aria-expanded="${!state.collapsed.has(f)}"><span class="seqs__chev">${state.collapsed.has(f) ? '›' : '⌄'}</span> <span class="seqs__folderico" aria-hidden="true">▰</span> ${esc(f)} <span class="muted">(${(byFolder[f] || []).length})</span></button></td></tr>${state.collapsed.has(f) ? '' : (byFolder[f] || []).map(row).join('')}`;
   const n = state.selected.size;
   $('seq-tab').innerHTML = `
-    ${bannerDismissed() ? '' : `<div class="seqs__banner" id="seq-banner" role="status"><span class="seqs__bannerico" aria-hidden="true">✉</span><div><strong>Envía secuencias sin salir de tu bandeja de entrada.</strong> Inscribe contactos desde Gmail u Outlook con la extensión de Omni y haz el seguimiento desde aquí.</div><button class="seqs__bannerclose" type="button" data-ta="banner-close" aria-label="Cerrar">×</button></div>`}
+    ${bannerDismissed() ? '' : `<div class="seqs__banner" id="seq-banner" role="status"><span class="seqs__bannerico" aria-hidden="true">✉</span><div><strong>Envía secuencias sin salir de tu bandeja de entrada.</strong> Inscribe contactos desde Gmail u Outlook con la extensión de Omni y haz el seguimiento desde aquí.</div><button class="seqs__bannerclose" type="button" data-ta="banner-close" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div>`}
     <section class="tpls__main">
       <div class="tpls__filters">
         <div class="search search--sm"><span class="ico ico--search" aria-hidden="true"></span><input type="search" id="seq-q" placeholder="Buscar en secuencias" aria-label="Buscar en secuencias" value="${esc(state.q)}" /></div>
@@ -169,7 +169,7 @@ function modal(title, body, foot, { size = '' } = {}) {
     m.addEventListener('click', onModalClick);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.classList.contains('is-open')) closeModal(); });
   }
-  m.innerHTML = `<div class="bmodal__scrim" data-bm="close"></div><div class="bmodal__panel${size ? ` bmodal__panel--${size}` : ''}" role="dialog" aria-modal="true" aria-labelledby="seq-modal-title"><div class="bmodal__head"><h3 id="seq-modal-title">${esc(title)}</h3><button class="bmodal__close" type="button" data-bm="close" aria-label="Cerrar">×</button></div><div class="bmodal__body" id="seq-modal-body">${body}</div><div class="bmodal__foot" id="seq-modal-foot">${foot}</div></div>`;
+  m.innerHTML = `<div class="bmodal__scrim" data-bm="close"></div><div class="bmodal__panel${size ? ` bmodal__panel--${size}` : ''}" role="dialog" aria-modal="true" aria-labelledby="seq-modal-title"><div class="bmodal__head"><h3 id="seq-modal-title">${esc(title)}</h3><button class="bmodal__close" type="button" data-bm="close" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div><div class="bmodal__body" id="seq-modal-body">${body}</div><div class="bmodal__foot" id="seq-modal-foot">${foot}</div></div>`;
   m.classList.add('is-open');
   m.setAttribute('aria-hidden', 'false');
   return m;

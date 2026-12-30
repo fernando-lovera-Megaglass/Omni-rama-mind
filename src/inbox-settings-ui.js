@@ -92,7 +92,7 @@ function modal(title, body, foot, { onAction = null, size = '' } = {}) {
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.classList.contains('is-open')) closeModal(); });
   }
   modalAction = onAction;
-  m.innerHTML = `<div class="bmodal__scrim" data-bm="close"></div><div class="bmodal__panel${size ? ` bmodal__panel--${size}` : ''}" role="dialog" aria-modal="true" aria-labelledby="ibs-modal-title"><div class="bmodal__head"><h3 id="ibs-modal-title">${esc(title)}</h3><button class="bmodal__close" type="button" data-bm="close" aria-label="Cerrar">×</button></div><form class="bmodal__body" id="ibs-modal-body">${body}</form><div class="bmodal__foot" id="ibs-modal-foot">${foot}</div></div>`;
+  m.innerHTML = `<div class="bmodal__scrim" data-bm="close"></div><div class="bmodal__panel${size ? ` bmodal__panel--${size}` : ''}" role="dialog" aria-modal="true" aria-labelledby="ibs-modal-title"><div class="bmodal__head"><h3 id="ibs-modal-title">${esc(title)}</h3><button class="bmodal__close" type="button" data-bm="close" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div><form class="bmodal__body" id="ibs-modal-body">${body}</form><div class="bmodal__foot" id="ibs-modal-foot">${foot}</div></div>`;
   m.classList.add('is-open');
   m.setAttribute('aria-hidden', 'false');
   const first = m.querySelector('input:not([type=checkbox]):not([type=radio]), select, textarea');

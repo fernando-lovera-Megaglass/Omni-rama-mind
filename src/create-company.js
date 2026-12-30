@@ -90,7 +90,7 @@ export function mountCreateCompany({ root = document.getElementById('list-root')
   el.innerHTML = `
     <div class="slideover__scrim" data-cco="cancel"></div>
     <aside class="slideover__panel" role="dialog" aria-modal="true" aria-labelledby="cco-title">
-      <header class="slideover__head"><h2 id="cco-title">Crear empresa</h2><button class="slideover__close" type="button" data-cco="cancel" aria-label="Cerrar">×</button></header>
+      <header class="slideover__head"><h2 id="cco-title">Crear empresa</h2><button class="slideover__close" type="button" data-cco="cancel" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></header>
       <form class="slideover__body" id="cco-form" novalidate>
         ${editFormLinkHtml('companies')}
         ${FIELDS.map(fieldHtml).join('')}<div id="cco-custom">${customFieldsHtml('companies')}</div><div data-create-extra></div>

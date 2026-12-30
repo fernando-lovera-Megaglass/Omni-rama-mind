@@ -123,7 +123,7 @@ function modal(title, body, foot, { size = '' } = {}) {
     m.addEventListener('change', onModalInput);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.classList.contains('is-open')) closeModal(); });
   }
-  m.innerHTML = `<div class="bmodal__scrim" data-bm="close"></div><div class="bmodal__panel${size ? ` bmodal__panel--${size}` : ''}" role="dialog" aria-modal="true" aria-labelledby="snp-modal-title"><div class="bmodal__head"><h3 id="snp-modal-title">${esc(title)}</h3><button class="bmodal__close" type="button" data-bm="close" aria-label="Cerrar">×</button></div><div class="bmodal__body" id="snp-modal-body">${body}</div><div class="bmodal__foot" id="snp-modal-foot">${foot}</div></div>`;
+  m.innerHTML = `<div class="bmodal__scrim" data-bm="close"></div><div class="bmodal__panel${size ? ` bmodal__panel--${size}` : ''}" role="dialog" aria-modal="true" aria-labelledby="snp-modal-title"><div class="bmodal__head"><h3 id="snp-modal-title">${esc(title)}</h3><button class="bmodal__close" type="button" data-bm="close" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div><div class="bmodal__body" id="snp-modal-body">${body}</div><div class="bmodal__foot" id="snp-modal-foot">${foot}</div></div>`;
   m.classList.add('is-open');
   m.setAttribute('aria-hidden', 'false');
   wireMenus(m);

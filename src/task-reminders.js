@@ -103,7 +103,7 @@ export function showBubble(task, { href = `${rootPath()}tasks/record/?id=${task.
   el.className = 'rbub';
   el.dataset.task = String(task.id);
   el.setAttribute('role', 'status');
-  el.innerHTML = `<span class="rbub__ico" aria-hidden="true">⏰</span><div class="rbub__body"><strong class="rbub__title">Recordatorio de tarea</strong><a class="rbub__link" href="${esc(href)}">${esc(task.name)}</a>${body ? `<div class="rbub__meta">${esc(body)}</div>` : ''}${needsPermission() ? '<button class="link-btn rbub__perm" type="button" data-rb-permission>Activar avisos del navegador</button>' : ''}</div><button class="rbub__close" type="button" data-rb-close aria-label="Cerrar">×</button>`;
+  el.innerHTML = `<span class="rbub__ico" aria-hidden="true">⏰</span><div class="rbub__body"><strong class="rbub__title">Recordatorio de tarea</strong><a class="rbub__link" href="${esc(href)}">${esc(task.name)}</a>${body ? `<div class="rbub__meta">${esc(body)}</div>` : ''}${needsPermission() ? '<button class="link-btn rbub__perm" type="button" data-rb-permission>Activar avisos del navegador</button>' : ''}</div><button class="rbub__close" type="button" data-rb-close aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button>`;
   c.prepend(el);
   while (c.children.length > 3) c.lastElementChild.remove();
   return el;

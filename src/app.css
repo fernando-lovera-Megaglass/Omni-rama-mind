@@ -1670,8 +1670,17 @@ h1 {
   border: 0;
   background: transparent;
   color: var(--c-white);
-  font-size: 24px;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Icono close del catálogo (16px, escala normal) dentro de los botones de cierre que antes llevaban el
+   carácter × (auditoría UI 30-dic-2026, hallazgo 6). Excepciones documentadas: .views__close y .chip__x. */
+.bmodal__close .ico, .drawer__close .ico, .slideover__close .ico, .tokpick__close .ico,
+.rbub__close .ico, .dialer__close .ico, .callreview__close .ico, .compose__laterclose .ico, .seqs__bannerclose .ico {
+  width: 16px;
+  height: 16px;
 }
 
 .drawer__body {
@@ -9542,12 +9551,11 @@ textarea.cellpop__input {
 }
 
 .pill--next {
-  height: 48px;
+  height: 40px;
   padding: 0 var(--sp-24);
   background: var(--c-soft-2);
   border-color: transparent;
   color: var(--c-muted);
-  font-size: 16px;
 }
 
 .pill--next:not(:disabled) {
@@ -10871,9 +10879,9 @@ button.files__name:hover { text-decoration: underline; }
 }
 
 .gh {
-  font-size: 22px !important;
-  font-weight: 500 !important;
-  margin-top: var(--sp-16) !important;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  margin-top: var(--sp-16);
 }
 
 .gform {
@@ -10902,12 +10910,12 @@ button.files__name:hover { text-decoration: underline; }
 
 .ginput {
   width: 100%;
-  height: 48px;
+  height: 40px;
   padding: 0 var(--sp-20);
-  border: 1px solid #8c97a6;
+  border: 1px solid var(--c-border);
   border-radius: var(--r-sm);
   font-family: inherit;
-  font-size: 16px;
+  font-size: var(--fs-sm);
   background: var(--c-white);
 }
 
@@ -11075,8 +11083,8 @@ button.files__name:hover { text-decoration: underline; }
 
 .spane h2 {
   margin: 0 0 var(--sp-8);
-  font-size: 24px;
-  font-weight: 500;
+  font-size: 22px;
+  font-weight: 600;
 }
 
 .spane h3 {
@@ -11410,7 +11418,7 @@ button.files__name:hover { text-decoration: underline; }
 
 .ginput--sm {
   width: 200px;
-  height: 44px;
+  height: 32px;
 }
 
 .ginput--xs {
@@ -12205,7 +12213,7 @@ button.files__name:hover { text-decoration: underline; }
 
 .utable .ginput--sm {
   width: 190px;
-  height: 38px;
+  height: 32px;
 }
 
 .ustack {
@@ -13163,7 +13171,7 @@ button.files__name:hover { text-decoration: underline; }
 .lcond--edit .ginput--sm {
   width: auto;
   min-width: 150px;
-  height: 40px;
+  height: 32px;
 }
 
 .lprop {
@@ -14150,8 +14158,9 @@ button.files__name:hover { text-decoration: underline; }
 .compose__laterclose {
   background: none;
   border: 0;
-  font-size: 18px;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   color: var(--c-muted);
 }
@@ -15170,8 +15179,9 @@ a.is-done {
   border: 0;
   background: transparent;
   color: var(--c-white);
-  font-size: 22px;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
 }
 
@@ -15412,8 +15422,9 @@ body.has-slideover {
   border: 0;
   background: transparent;
   color: var(--c-muted);
-  font-size: 22px;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
 }
 
@@ -16115,8 +16126,9 @@ body.has-slideover {
   border: 0;
   background: transparent;
   color: var(--c-muted);
-  font-size: 20px;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
 }
 
@@ -16438,8 +16450,9 @@ body.has-slideover {
   border: 0;
   background: transparent;
   color: var(--c-muted);
-  font-size: 20px;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
 }
 
@@ -18627,8 +18640,9 @@ body.has-slideover {
   padding: 0 2px;
   border: 0;
   background: transparent;
-  font-size: 18px;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: var(--c-muted);
   cursor: pointer;
 }
@@ -19522,7 +19536,7 @@ body.has-slideover {
 .callreview.is-open { transform: translateX(0); }
 .callreview__head { display: flex; justify-content: space-between; align-items: center; }
 .callreview__head h3 { margin: 0; font-size: var(--fs-md); }
-.callreview__close { background: none; border: 0; font-size: 22px; cursor: pointer; color: var(--c-muted); line-height: 1; padding: 2px 6px; border-radius: 6px; }
+.callreview__close { background: none; border: 0; cursor: pointer; color: var(--c-muted); padding: 2px 6px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; }
 .callreview__close:hover { background: var(--c-hover, rgba(0,0,0,.06)); color: var(--c-text); }
 .callreview__title { font-weight: 600; margin-top: var(--sp-8); }
 .callreview__meta { font-size: var(--fs-xs); margin-bottom: var(--sp-8); }
@@ -21290,8 +21304,9 @@ td[data-key="deal_tags"] .dtag {
 .dialer__close {
   background: none;
   border: 0;
-  font-size: 20px;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   color: var(--muted, #6b7a8d);
   padding: 2px 6px;

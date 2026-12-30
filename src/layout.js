@@ -134,7 +134,7 @@ function render() {
     ${page === 'config' ? renderConfig() : previewMode ? renderPreviewEditor() : renderDesign(tab)}
     <div class="drawer drawer--modal" id="l-modal" aria-hidden="true">
       <div class="drawer__panel drawer__panel--dialog" role="dialog" aria-labelledby="l-modal-title">
-        <div class="drawer__head drawer__head--light"><h2 id="l-modal-title">—</h2><button class="drawer__close" type="button" data-close aria-label="Cerrar">×</button></div>
+        <div class="drawer__head drawer__head--light"><h2 id="l-modal-title">—</h2><button class="drawer__close" type="button" data-close aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div>
         <div class="drawer__body" id="l-modal-body"></div>
         <div class="drawer__foot" id="l-modal-foot"></div>
       </div>

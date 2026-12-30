@@ -17,7 +17,7 @@ export function openCallDetail(row, { contactName = '', duration = '—', onSave
   const recordId = row.activity?.recordId || row.contactId;
   const linked = ['contacts', 'companies', 'deals', 'tickets'].includes(recordType) && recordId;
   drawer.innerHTML = `<section class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="call-detail-title">
-    <header class="drawer__head"><h2 id="call-detail-title">${esc(row.title)}</h2><button class="drawer__close" type="button" aria-label="Cerrar">×</button></header>
+    <header class="drawer__head"><h2 id="call-detail-title">${esc(row.title)}</h2><button class="drawer__close" type="button" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></header>
     <div class="drawer__body">
       <dl class="props">
         <div class="props__row"><dt>Fecha y hora</dt><dd>${esc(new Date(row.when).toLocaleString('es-MX'))}</dd></div>

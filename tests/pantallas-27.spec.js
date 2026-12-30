@@ -37,7 +37,7 @@ async function checkAll(page, vw) {
   await openSettings(page);
   expect(await w(page.locator('.gform').first()), `gform a ${vw}`).toBe(e.gform);
   expect(await w(page.locator('.ginput').first()), `ginput a ${vw}`).toBe(e.gform);
-  expect(await page.locator('.ginput').first().evaluate((el) => getComputedStyle(el).height)).toBe('48px');
+  expect(await page.locator('.ginput').first().evaluate((el) => getComputedStyle(el).height)).toBe('40px'); // §5.6: campos 40 base (antes 48, migrado 30-dic-2026)
   expect(await noOverflow(page)).toBe(true);
   // 2) Bandeja: columnas, hilo (cabecera, mensajes y editor) y panel derecho.
   await openInbox(page);

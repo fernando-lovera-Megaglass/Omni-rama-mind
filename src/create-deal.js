@@ -57,7 +57,7 @@ export function mountCreateDeal({ root = document.getElementById('list-root') ||
   el.innerHTML = `
     <div class="slideover__scrim" data-cd="cancel"></div>
     <aside class="slideover__panel slideover__panel--wide" role="dialog" aria-modal="true" aria-labelledby="cd-title">
-      <header class="slideover__head"><h2 id="cd-title">Crear negocio</h2><button class="slideover__close" type="button" data-cd="cancel" aria-label="Cerrar">×</button></header>
+      <header class="slideover__head"><h2 id="cd-title">Crear negocio</h2><button class="slideover__close" type="button" data-cd="cancel" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></header>
       <form class="slideover__body" id="cd-form" novalidate>
         ${editFormLinkHtml('deals')}
         <label class="field"><span>Nombre del negocio <span class="cc-req" aria-hidden="true">*</span></span><input name="name" type="text" required aria-required="true" autocomplete="off" /></label>

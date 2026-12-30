@@ -373,7 +373,7 @@ function openUpdates(unseen) {
     dlg = document.createElement('div');
     dlg.className = 'bmodal bmodal--top';
     dlg.id = 'updates-modal';
-    dlg.innerHTML = `<div class="bmodal__scrim" data-upd="close"></div><div class="bmodal__panel" role="dialog" aria-modal="true" aria-labelledby="updates-title"><div class="bmodal__head"><h3 id="updates-title">Novedades de Omni</h3><button class="bmodal__close" type="button" data-upd="close" aria-label="Cerrar">×</button></div><div class="bmodal__body" id="updates-list"></div></div>`;
+    dlg.innerHTML = `<div class="bmodal__scrim" data-upd="close"></div><div class="bmodal__panel" role="dialog" aria-modal="true" aria-labelledby="updates-title"><div class="bmodal__head"><h3 id="updates-title">Novedades de Omni</h3><button class="bmodal__close" type="button" data-upd="close" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div><div class="bmodal__body" id="updates-list"></div></div>`;
     document.body.appendChild(dlg);
     dlg.addEventListener('click', (e) => { if (e.target.closest('[data-upd="close"]')) dlg.classList.remove('is-open'); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && dlg.classList.contains('is-open')) dlg.classList.remove('is-open'); });

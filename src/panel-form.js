@@ -14,7 +14,7 @@ export function openDrawer({ title, body, foot, onClose = () => {} }) {
   const el = document.createElement('div');
   el.className = 'drawer is-open';
   el.innerHTML = `<form class="drawer__panel" role="dialog" aria-modal="true" aria-label="${esc(title)}" novalidate>
-    <div class="drawer__head"><h2>${esc(title)}</h2><button class="drawer__close" type="button" data-drawer-close aria-label="Cerrar">×</button></div>
+    <div class="drawer__head"><h2>${esc(title)}</h2><button class="drawer__close" type="button" data-drawer-close aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div>
     <div class="drawer__body">${body}</div><div class="drawer__foot">${foot}</div></form>`;
   const onKey = (e) => { if (e.key === 'Escape') close(); };
   function close() {

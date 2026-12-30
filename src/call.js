@@ -431,7 +431,7 @@ export async function openDialer() {
   el.innerHTML = `
     <div class="dialer__head">
       <span class="dialer__brand">Omni</span>
-      <button class="dialer__close" type="button" data-dialer="close" aria-label="Cerrar">×</button>
+      <button class="dialer__close" type="button" data-dialer="close" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button>
     </div>
     <div class="dialer__search">
       <input type="search" placeholder="Contacto, empresa o número" aria-label="Buscar contacto, empresa o número" data-dialer="q" autocomplete="off" />
@@ -663,7 +663,7 @@ export function openCallReview({ callSid, title = 'Llamada', name = '', when = 0
   el.innerHTML = `
     <div class="callreview__head">
       <h3>Revisión de grabación</h3>
-      <button class="callreview__close" type="button" aria-label="Cerrar">×</button>
+      <button class="callreview__close" type="button" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button>
     </div>
     <div class="callreview__title">${esc(title)}</div>
     <div class="callreview__meta muted">${esc([fecha, dur].filter(Boolean).join(' · '))}</div>

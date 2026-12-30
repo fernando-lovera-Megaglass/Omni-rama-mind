@@ -71,7 +71,7 @@ root.innerHTML = `
   <div class="bmodal" id="inbox-modal" aria-hidden="true">
     <div class="bmodal__scrim" data-bm="close"></div>
     <div class="bmodal__panel" role="dialog" aria-modal="true" aria-labelledby="inbox-modal-title">
-      <div class="bmodal__head"><h3 id="inbox-modal-title">Nueva conversación</h3><button class="bmodal__close" type="button" data-bm="close" aria-label="Cerrar">×</button></div>
+      <div class="bmodal__head"><h3 id="inbox-modal-title">Nueva conversación</h3><button class="bmodal__close" type="button" data-bm="close" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div>
       <form class="bmodal__body" id="inbox-new" novalidate>
         <label class="field"><span>Contacto</span><select name="contactId" required>${allContacts().slice().sort((a, b) => String(a.name).localeCompare(String(b.name), 'es')).map((c) => `<option value="${c.id}">${esc(c.name)}${c.email ? ` · ${esc(c.email)}` : ''}</option>`).join('')}</select></label>
         <label class="field"><span>Canal</span><select name="channel">${Object.entries(CHANNELS).map(([k, c]) => `<option value="${k}">${c.label}</option>`).join('')}</select></label>

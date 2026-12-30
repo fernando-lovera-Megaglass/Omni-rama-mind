@@ -216,7 +216,7 @@ function triggerSetupHtml(close) {
 // criterios de filtro, una programación y los valores de las propiedades de cada objeto. Hecho por: Orlando Genaro Flores.
 function triggersHtml() {
   const w = state.wf;
-  const close = w.trigger.pending ? '' : '<button class="bmodal__close" type="button" data-we="panel-close" aria-label="Cerrar">×</button>';
+  const close = w.trigger.pending ? '' : '<button class="bmodal__close" type="button" data-we="panel-close" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button>';
   if (state.triggerStep) return triggerSetupHtml(close);
   const q = plainText(state.triggerQ.trim());
   const has = (text) => !q || plainText(text).includes(q); // sin importar acentos ni mayúsculas
@@ -247,11 +247,11 @@ function panelHtml() {
   if (state.panel === 'triggers') return triggersHtml();
   if (state.panel === 'catalog') {
     const q = state.catalogQ.trim().toLowerCase();
-    return `<div class="wfe__panelhead"><strong>Elige una acción</strong><button class="bmodal__close" type="button" data-we="panel-close" aria-label="Cerrar">×</button></div><input class="wfe__search" id="wfe-catq" type="search" placeholder="Buscar acciones" aria-label="Buscar acciones" value="${esc(state.catalogQ)}" /><div class="wfe__cat">${ACTION_CATALOG.map(([g, items]) => { const list = items.filter(([, l]) => !q || l.toLowerCase().includes(q)); return list.length ? `<h4>${esc(g)}</h4>${list.map(([t, l, i]) => `<button class="wfe__catitem wfn--${GROUP_CLASS[g]}" type="button" data-cat-type="${t}"><span class="wfn__ico" aria-hidden="true">${i}</span>${esc(l)}</button>`).join('')}` : ''; }).join('') || '<p class="muted">Ninguna acción coincide.</p>'}</div>`;
+    return `<div class="wfe__panelhead"><strong>Elige una acción</strong><button class="bmodal__close" type="button" data-we="panel-close" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div><input class="wfe__search" id="wfe-catq" type="search" placeholder="Buscar acciones" aria-label="Buscar acciones" value="${esc(state.catalogQ)}" /><div class="wfe__cat">${ACTION_CATALOG.map(([g, items]) => { const list = items.filter(([, l]) => !q || l.toLowerCase().includes(q)); return list.length ? `<h4>${esc(g)}</h4>${list.map(([t, l, i]) => `<button class="wfe__catitem wfn--${GROUP_CLASS[g]}" type="button" data-cat-type="${t}"><span class="wfn__ico" aria-hidden="true">${i}</span>${esc(l)}</button>`).join('')}` : ''; }).join('') || '<p class="muted">Ninguna acción coincide.</p>'}</div>`;
   }
   if (state.panel === 'config' && state.selected) {
     if (state.selected.kind === 'trigger') {
-      return `<div class="wfe__panelhead"><strong>Desencadenante de inscripción</strong><button class="bmodal__close" type="button" data-we="panel-close" aria-label="Cerrar">×</button></div>
+      return `<div class="wfe__panelhead"><strong>Desencadenante de inscripción</strong><button class="bmodal__close" type="button" data-we="panel-close" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div>
         <label class="field"><span>Tipo de objeto</span><select id="wfe-object">${OBJECT_TYPES.map(([k, l]) => `<option value="${k}" ${w.objectType === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
         ${w.trigger.schedule ? `<h4 class="wft__subhead">En una programación</h4>${scheduleFieldsHtml(w.trigger.schedule, 'wf')}` : ''}
         <p class="muted">${w.trigger.schedule ? `En cada fecha se inscribirán` : 'Solo se inscribirán'} los ${esc(OBJECT_PLURAL[w.objectType])} que cumplan todas las condiciones de al menos un grupo.</p>
@@ -262,7 +262,7 @@ function panelHtml() {
     const a = w.actions.find((x) => x.id === state.selected.id);
     if (!a) return '';
     const def = ACTION_DEFS[a.type];
-    return `<div class="wfe__panelhead"><strong>${numbering().map[a.id]}. ${esc(def.label)}</strong><button class="bmodal__close" type="button" data-we="panel-close" aria-label="Cerrar">×</button></div><div class="wfe__form" data-action-form="${esc(a.id)}">${actionFormHtml(a)}</div>`;
+    return `<div class="wfe__panelhead"><strong>${numbering().map[a.id]}. ${esc(def.label)}</strong><button class="bmodal__close" type="button" data-we="panel-close" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div><div class="wfe__form" data-action-form="${esc(a.id)}">${actionFormHtml(a)}</div>`;
   }
   return '';
 }
@@ -271,7 +271,7 @@ function panelHtml() {
 function modal(title, body, foot, { size = 'wide' } = {}) {
   let m = $('wfe-modal');
   if (!m) { m = document.createElement('div'); m.className = 'bmodal'; m.id = 'wfe-modal'; root.appendChild(m); m.addEventListener('click', onModalClick); document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.classList.contains('is-open')) closeModal(); }); }
-  m.innerHTML = `<div class="bmodal__scrim" data-bm="close"></div><div class="bmodal__panel${size ? ` bmodal__panel--${size}` : ''}" role="dialog" aria-modal="true" aria-labelledby="wfe-modal-title"><div class="bmodal__head"><h3 id="wfe-modal-title">${esc(title)}</h3><button class="bmodal__close" type="button" data-bm="close" aria-label="Cerrar">×</button></div><div class="bmodal__body" id="wfe-modal-body">${body}</div><div class="bmodal__foot" id="wfe-modal-foot">${foot}</div></div>`;
+  m.innerHTML = `<div class="bmodal__scrim" data-bm="close"></div><div class="bmodal__panel${size ? ` bmodal__panel--${size}` : ''}" role="dialog" aria-modal="true" aria-labelledby="wfe-modal-title"><div class="bmodal__head"><h3 id="wfe-modal-title">${esc(title)}</h3><button class="bmodal__close" type="button" data-bm="close" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div><div class="bmodal__body" id="wfe-modal-body">${body}</div><div class="bmodal__foot" id="wfe-modal-foot">${foot}</div></div>`;
   m.classList.add('is-open');
   m.setAttribute('aria-hidden', 'false');
   return m;

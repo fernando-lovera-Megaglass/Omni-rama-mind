@@ -109,7 +109,7 @@ function render() {
         ${rows.length > 25 ? `<p class="muted">Se muestran 25 de ${num(rows.length)}.</p>` : ''}
       </section>
     </div>
-    <div class="drawer drawer--modal" id="sedit-modal" aria-hidden="true"><div class="drawer__panel drawer__panel--dialog" role="dialog" aria-labelledby="sedit-modal-title"><div class="drawer__head drawer__head--light"><h2 id="sedit-modal-title"></h2><button class="drawer__close" type="button" data-close aria-label="Cerrar">×</button></div><div class="drawer__body" id="sedit-modal-body"></div><div class="drawer__foot" id="sedit-modal-foot"></div></div></div>`;
+    <div class="drawer drawer--modal" id="sedit-modal" aria-hidden="true"><div class="drawer__panel drawer__panel--dialog" role="dialog" aria-labelledby="sedit-modal-title"><div class="drawer__head drawer__head--light"><h2 id="sedit-modal-title"></h2><button class="drawer__close" type="button" data-close aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div><div class="drawer__body" id="sedit-modal-body"></div><div class="drawer__foot" id="sedit-modal-foot"></div></div></div>`;
   wireMenus(root);
   editor = createFilterEditor({
     type: state.object,

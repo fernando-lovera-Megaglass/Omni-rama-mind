@@ -115,7 +115,7 @@ root.innerHTML = `
   </div>
   <div class="drawer drawer--modal" id="dint-modal" aria-hidden="true">
     <div class="drawer__panel drawer__panel--dialog" role="dialog" aria-labelledby="dint-modal-title">
-      <div class="drawer__head drawer__head--light"><h2 id="dint-modal-title"></h2><button class="drawer__close" type="button" data-close aria-label="Cerrar">×</button></div>
+      <div class="drawer__head drawer__head--light"><h2 id="dint-modal-title"></h2><button class="drawer__close" type="button" data-close aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div>
       <div class="drawer__body" id="dint-modal-body"></div>
       <div class="drawer__foot" id="dint-modal-foot"></div>
     </div>
@@ -228,7 +228,7 @@ function openDataHub() {
     m.id = 'datahub-modal';
     m.innerHTML = `<div class="bmodal__scrim" data-bm="close"></div>
       <div class="bmodal__panel" role="dialog" aria-modal="true" aria-labelledby="datahub-title">
-        <div class="bmodal__head"><h3 id="datahub-title">Data Hub</h3><button class="bmodal__close" type="button" data-bm="close" aria-label="Cerrar">×</button></div>
+        <div class="bmodal__head"><h3 id="datahub-title">Data Hub</h3><button class="bmodal__close" type="button" data-bm="close" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div>
         <div class="bmodal__body">
           <p>Data Hub unifica los datos de todas tus fuentes (archivos, aplicaciones conectadas y almacenes externos) y los activa en cualquier lugar de Omni.</p>
           <ul class="dint__hublist">

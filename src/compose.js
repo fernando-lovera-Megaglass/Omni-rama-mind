@@ -406,7 +406,7 @@ function openSendLater() {
   panel.setAttribute('aria-label', 'Enviar más tarde');
   const minLocal = laterInput(new Date(now.getTime() + 60000).toISOString());
   panel.innerHTML = `
-    <div class="compose__laterhead"><strong>Enviar más tarde</strong><button type="button" class="compose__laterclose" data-later="close" aria-label="Cerrar">×</button></div>
+    <div class="compose__laterhead"><strong>Enviar más tarde</strong><button type="button" class="compose__laterclose" data-later="close" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div>
     <div class="compose__laterpresets">
       ${SEND_LATER_PRESETS.map(([k, l]) => `<button type="button" class="menu__item" data-later="${k}"><span>${l}</span><span class="muted">${esc(laterText(presetSendAt(k, now)))}</span></button>`).join('')}
     </div>

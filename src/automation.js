@@ -59,7 +59,7 @@ function renderAdvanced(open) {
   $('wf-adv').innerHTML = `
     <div class="slideover__scrim" data-adv="close"></div>
     <aside class="slideover__panel" role="dialog" aria-modal="true" aria-labelledby="wf-adv-title">
-      <header class="slideover__head"><h2 id="wf-adv-title">Filtros avanzados</h2><button class="slideover__close" type="button" data-adv="close" aria-label="Cerrar">×</button></header>
+      <header class="slideover__head"><h2 id="wf-adv-title">Filtros avanzados</h2><button class="slideover__close" type="button" data-adv="close" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></header>
       <div class="slideover__body wfl__adv">
         <p class="muted">${active ? `${active} ${active === 1 ? 'filtro aplicado' : 'filtros aplicados'}` : 'Sin filtros aplicados'}. Los workflows deben cumplir todos los filtros elegidos.</p>
         ${sel('wf-adv-status', 'Activado o Desactivado', opt([['', 'Cualquiera'], ['published', 'Activado'], ['off', 'Desactivado'], ['draft', 'Borrador']], f.status))}
@@ -200,7 +200,7 @@ function modal(title, body, foot, { size = '' } = {}) {
     m.addEventListener('click', onModalClick);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.classList.contains('is-open')) closeModal(); });
   }
-  m.innerHTML = `<div class="bmodal__scrim" data-bm="close"></div><div class="bmodal__panel${size ? ` bmodal__panel--${size}` : ''}" role="dialog" aria-modal="true" aria-labelledby="wf-modal-title"><div class="bmodal__head"><h3 id="wf-modal-title">${esc(title)}</h3><button class="bmodal__close" type="button" data-bm="close" aria-label="Cerrar">×</button></div><div class="bmodal__body" id="wf-modal-body">${body}</div><div class="bmodal__foot" id="wf-modal-foot">${foot}</div></div>`;
+  m.innerHTML = `<div class="bmodal__scrim" data-bm="close"></div><div class="bmodal__panel${size ? ` bmodal__panel--${size}` : ''}" role="dialog" aria-modal="true" aria-labelledby="wf-modal-title"><div class="bmodal__head"><h3 id="wf-modal-title">${esc(title)}</h3><button class="bmodal__close" type="button" data-bm="close" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div><div class="bmodal__body" id="wf-modal-body">${body}</div><div class="bmodal__foot" id="wf-modal-foot">${foot}</div></div>`;
   m.classList.add('is-open');
   m.setAttribute('aria-hidden', 'false');
   const first = m.querySelector('input, select, textarea');

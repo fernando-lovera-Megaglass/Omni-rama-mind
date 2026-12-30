@@ -27,7 +27,7 @@ export function createPreviewActions({ type, singular, refresh }) {
       modal?.remove();
       modal = document.createElement('div');
       modal.className = 'drawer drawer--modal is-open';
-      modal.innerHTML = `<div class="drawer__panel drawer__panel--modal drawer__panel--md" role="dialog" aria-modal="true" aria-labelledby="pv-action-title"><div class="drawer__head drawer__head--light"><h2 id="pv-action-title"></h2><button class="drawer__close" type="button" data-close aria-label="Cerrar">×</button></div><div class="drawer__body"></div><div class="drawer__foot"></div></div>`;
+      modal.innerHTML = `<div class="drawer__panel drawer__panel--modal drawer__panel--md" role="dialog" aria-modal="true" aria-labelledby="pv-action-title"><div class="drawer__head drawer__head--light"><h2 id="pv-action-title"></h2><button class="drawer__close" type="button" data-close aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div><div class="drawer__body"></div><div class="drawer__foot"></div></div>`;
       document.body.append(modal);
       const host = modal;
       const $ = id => host.querySelector(`#${id}`);

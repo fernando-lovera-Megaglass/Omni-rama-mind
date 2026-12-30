@@ -33,7 +33,7 @@ export function openAvatarCropper(dataUrl, { onSave, onCancel } = {}) {
   el.setAttribute('aria-hidden', 'false');
   el.innerHTML = `<div class="bmodal__scrim" data-ac="cancel"></div>
     <div class="bmodal__panel" role="dialog" aria-modal="true" aria-labelledby="avatar-crop-title">
-      <div class="bmodal__head"><h3 id="avatar-crop-title">Recortar imagen de perfil</h3><button class="bmodal__close" type="button" data-ac="cancel" aria-label="Cerrar">×</button></div>
+      <div class="bmodal__head"><h3 id="avatar-crop-title">Recortar imagen de perfil</h3><button class="bmodal__close" type="button" data-ac="cancel" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div>
       <div class="bmodal__body">
         <p class="muted">Arrastra la imagen para encuadrarla dentro del círculo y usa el control para acercar o alejar.</p>
         <div class="acrop"><div class="acrop__frame" id="acrop-frame"><img class="acrop__img" id="acrop-img" src="${esc(dataUrl)}" alt="" draggable="false" /></div></div>

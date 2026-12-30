@@ -316,7 +316,7 @@ mount.innerHTML = `
     <div class="slideover" id="allprops-panel" aria-hidden="true">
       <div class="slideover__scrim" data-act="all-props-close"></div>
       <aside class="slideover__panel slideover__panel--wide" role="dialog" aria-modal="true" aria-labelledby="allprops-title">
-        <header class="slideover__head"><h2 id="allprops-title">Todas las propiedades</h2><button class="slideover__close" type="button" data-act="all-props-close" aria-label="Cerrar">×</button></header>
+        <header class="slideover__head"><h2 id="allprops-title">Todas las propiedades</h2><button class="slideover__close" type="button" data-act="all-props-close" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></header>
         <div class="slideover__body allprops">
           <div class="search allprops__search"><span class="ico ico--search" aria-hidden="true"></span><input type="search" id="allprops-q" placeholder="Buscar propiedades" aria-label="Buscar propiedades" autocomplete="off" /></div>
           <p class="allprops__count" id="allprops-count" aria-live="polite"></p>
@@ -402,7 +402,7 @@ mount.innerHTML = `
 
   <div class="drawer drawer--modal" id="rec-modal" aria-hidden="true">
     <div class="drawer__panel drawer__panel--modal drawer__panel--md" role="dialog" aria-labelledby="rec-modal-title">
-      <div class="drawer__head drawer__head--light"><h2 id="rec-modal-title">—</h2><button class="drawer__close" type="button" data-close aria-label="Cerrar">×</button></div>
+      <div class="drawer__head drawer__head--light"><h2 id="rec-modal-title">—</h2><button class="drawer__close" type="button" data-close aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div>
       <div class="drawer__body" id="rec-modal-body"></div>
       <div class="drawer__foot" id="rec-modal-foot"></div>
     </div>

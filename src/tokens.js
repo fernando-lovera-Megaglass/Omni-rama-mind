@@ -269,16 +269,16 @@ export function openTokenPicker({ anchor, mode = 'token', onPick, snippets = [],
   };
   const render = () => {
     if (state.step === 'object') {
-      el.innerHTML = `<div class="tokpick__head"><strong>${esc(title)}</strong><button class="tokpick__close" type="button" data-pick="close" aria-label="Cerrar">×</button></div><div class="tokpick__hint muted">Elige el tipo de objeto</div><div class="tokpick__list">${objects.map((o) => `<button class="tokpick__item" type="button" data-pick-object="${o[0]}"><span>${esc(o[1])}</span><span class="muted">›</span></button>`).join('')}</div>`;
+      el.innerHTML = `<div class="tokpick__head"><strong>${esc(title)}</strong><button class="tokpick__close" type="button" data-pick="close" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div><div class="tokpick__hint muted">Elige el tipo de objeto</div><div class="tokpick__list">${objects.map((o) => `<button class="tokpick__item" type="button" data-pick-object="${o[0]}"><span>${esc(o[1])}</span><span class="muted">›</span></button>`).join('')}</div>`;
       return;
     }
     if (state.step === 'snippet') {
-      el.innerHTML = `<div class="tokpick__head"><strong>Fragmento</strong><button class="tokpick__close" type="button" data-pick="close" aria-label="Cerrar">×</button></div><div class="tokpick__searchwrap"><input class="tokpick__search" type="search" placeholder="Buscar fragmentos" aria-label="Buscar fragmentos" /></div><div class="tokpick__list">${listHtml()}</div>`;
+      el.innerHTML = `<div class="tokpick__head"><strong>Fragmento</strong><button class="tokpick__close" type="button" data-pick="close" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div><div class="tokpick__searchwrap"><input class="tokpick__search" type="search" placeholder="Buscar fragmentos" aria-label="Buscar fragmentos" /></div><div class="tokpick__list">${listHtml()}</div>`;
       el.querySelector('.tokpick__search').focus();
       return;
     }
     const obj = objectDef(state.object);
-    el.innerHTML = `<div class="tokpick__head"><button class="tokpick__back" type="button" data-pick="back" aria-label="Volver">‹</button><strong>${esc(obj[1])}</strong><button class="tokpick__close" type="button" data-pick="close" aria-label="Cerrar">×</button></div><div class="tokpick__searchwrap"><input class="tokpick__search" type="search" placeholder="Buscar propiedades de ${esc(obj[1].toLowerCase())}" aria-label="Buscar propiedades" /></div><div class="tokpick__list">${listHtml()}</div><div class="tokpick__foot" ${state.selected ? '' : 'hidden'}><label><span>Valor predeterminado</span><input class="tokpick__default" type="text" placeholder="Si el registro no tiene dato" value="${esc(state.def)}" /></label><button class="btn btn--primary btn--sm" type="button" data-pick="insert">Insertar</button></div>`;
+    el.innerHTML = `<div class="tokpick__head"><button class="tokpick__back" type="button" data-pick="back" aria-label="Volver">‹</button><strong>${esc(obj[1])}</strong><button class="tokpick__close" type="button" data-pick="close" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div><div class="tokpick__searchwrap"><input class="tokpick__search" type="search" placeholder="Buscar propiedades de ${esc(obj[1].toLowerCase())}" aria-label="Buscar propiedades" /></div><div class="tokpick__list">${listHtml()}</div><div class="tokpick__foot" ${state.selected ? '' : 'hidden'}><label><span>Valor predeterminado</span><input class="tokpick__default" type="text" placeholder="Si el registro no tiene dato" value="${esc(state.def)}" /></label><button class="btn btn--primary btn--sm" type="button" data-pick="insert">Insertar</button></div>`;
     el.querySelector('.tokpick__search').focus();
   };
   el.addEventListener('input', (e) => {

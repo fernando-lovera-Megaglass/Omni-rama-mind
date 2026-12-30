@@ -42,7 +42,7 @@ export function mountCreateTicket({ root = document.getElementById('list-root') 
   el.innerHTML = `
     <div class="slideover__scrim" data-ct="cancel"></div>
     <aside class="slideover__panel slideover__panel--wide" role="dialog" aria-modal="true" aria-labelledby="ct-title">
-      <header class="slideover__head"><h2 id="ct-title">Crear ticket</h2><button class="slideover__close" type="button" data-ct="cancel" aria-label="Cerrar">×</button></header>
+      <header class="slideover__head"><h2 id="ct-title">Crear ticket</h2><button class="slideover__close" type="button" data-ct="cancel" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></header>
       <form class="slideover__body" id="ct-form" novalidate>
         ${editFormLinkHtml('tickets')}
         <label class="field"><span>Nombre del ticket <span class="cc-req" aria-hidden="true">*</span></span><input name="name" type="text" required aria-required="true" autocomplete="off" /></label>

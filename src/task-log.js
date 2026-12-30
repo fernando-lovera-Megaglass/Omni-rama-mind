@@ -14,7 +14,7 @@ export function logTaskActivity(task) {
   modal.className = 'drawer drawer--modal is-open';
   modal.id = 'task-log-modal';
   modal.innerHTML = `<div class="drawer__panel drawer__panel--modal drawer__panel--md" role="dialog" aria-modal="true" aria-labelledby="task-log-title">
-    <div class="drawer__head drawer__head--light"><h2 id="task-log-title"></h2><button class="drawer__close" type="button" data-close aria-label="Cerrar">×</button></div>
+    <div class="drawer__head drawer__head--light"><h2 id="task-log-title"></h2><button class="drawer__close" type="button" data-close aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div>
     <div class="drawer__body"></div><div class="drawer__foot"></div></div>`;
   document.body.append(modal);
   const $ = id => modal.querySelector(`[id="${id}"]`);

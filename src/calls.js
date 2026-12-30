@@ -127,7 +127,7 @@ function ensureViewDialog() {
   d.id = 'calls-view-dialog';
   d.setAttribute('aria-hidden', 'true');
   d.innerHTML = `<div class="drawer__panel drawer__panel--modal drawer__panel--wide" role="dialog" aria-modal="true" aria-labelledby="calls-view-title">
-      <div class="drawer__head drawer__head--light"><h2 id="calls-view-title">Crear vista</h2><button class="drawer__close" type="button" data-close aria-label="Cerrar">×</button></div>
+      <div class="drawer__head drawer__head--light"><h2 id="calls-view-title">Crear vista</h2><button class="drawer__close" type="button" data-close aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div>
       <form class="drawer__body" id="calls-view-form"><label class="field"><span>Nombre de la vista</span><input name="name" type="text" required maxlength="80" autocomplete="off" /></label><p class="muted" id="calls-view-hint"></p></form>
       <div class="drawer__foot"><button class="btn btn--primary" type="submit" form="calls-view-form" id="calls-view-ok">Crear</button><button class="btn btn--ghost" type="button" data-close>Cancelar</button></div>
     </div>`;

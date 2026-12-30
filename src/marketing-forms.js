@@ -51,7 +51,7 @@ function modal(title, body, foot, { wide = false } = {}) {
     m.addEventListener('click', (e) => { if (e.target.closest('[data-bm="close"]')) { e.preventDefault(); closeModal(); } });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.classList.contains('is-open')) closeModal(); });
   }
-  m.innerHTML = `<div class="bmodal__scrim" data-bm="close"></div><div class="bmodal__panel${wide ? ' bmodal__panel--wide' : ''}" role="dialog" aria-modal="true" aria-labelledby="fm-modal-title"><div class="bmodal__head"><h3 id="fm-modal-title">${esc(title)}</h3><button class="bmodal__close" type="button" data-bm="close" aria-label="Cerrar">×</button></div><div class="bmodal__body">${body}</div><div class="bmodal__foot">${foot}</div></div>`;
+  m.innerHTML = `<div class="bmodal__scrim" data-bm="close"></div><div class="bmodal__panel${wide ? ' bmodal__panel--wide' : ''}" role="dialog" aria-modal="true" aria-labelledby="fm-modal-title"><div class="bmodal__head"><h3 id="fm-modal-title">${esc(title)}</h3><button class="bmodal__close" type="button" data-bm="close" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div><div class="bmodal__body">${body}</div><div class="bmodal__foot">${foot}</div></div>`;
   m.classList.add('is-open');
   m.setAttribute('aria-hidden', 'false');
   return m;

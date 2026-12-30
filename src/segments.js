@@ -109,7 +109,7 @@ function render() {
         <div class="menu pager__sizemenu"><button class="pager__btn" type="button" aria-haspopup="true" aria-expanded="false">${state.size} por página <span class="caret"></span></button><div class="menu__panel menu__panel--up">${[10, 25, 50, 100].map((n) => `<button class="menu__item${state.size === n ? ' is-current' : ''}" type="button" data-size="${n}">${n} por página</button>`).join('')}</div></div>
       </div>
     </div>` : renderAnalysis(all)}
-    <div class="drawer drawer--modal" id="seg-modal" aria-hidden="true"><div class="drawer__panel drawer__panel--dialog" role="dialog" aria-labelledby="seg-modal-title"><div class="drawer__head drawer__head--light"><h2 id="seg-modal-title"></h2><button class="drawer__close" type="button" data-close aria-label="Cerrar">×</button></div><div class="drawer__body" id="seg-modal-body"></div><div class="drawer__foot" id="seg-modal-foot"></div></div></div>`;
+    <div class="drawer drawer--modal" id="seg-modal" aria-hidden="true"><div class="drawer__panel drawer__panel--dialog" role="dialog" aria-labelledby="seg-modal-title"><div class="drawer__head drawer__head--light"><h2 id="seg-modal-title"></h2><button class="drawer__close" type="button" data-close aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div><div class="drawer__body" id="seg-modal-body"></div><div class="drawer__foot" id="seg-modal-foot"></div></div></div>`;
   wireMenus(root);
   const q = $('seg-q');
   if (q) q.addEventListener('input', () => { state.q = q.value.trim(); state.page = 1; const pos = q.selectionStart; render(); const nq = $('seg-q'); nq.focus(); nq.setSelectionRange(pos, pos); });

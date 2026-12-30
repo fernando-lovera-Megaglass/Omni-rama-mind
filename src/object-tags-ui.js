@@ -93,7 +93,7 @@ export function createTagsUi(engine, opts) {
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.classList.contains('is-open')) closeModal(); });
     }
     modalAction = onAction;
-    m.innerHTML = `<div class="bmodal__scrim" data-bm="close"></div><div class="bmodal__panel${size ? ` bmodal__panel--${size}` : ''}" role="dialog" aria-modal="true" aria-labelledby="${modalId}-title"><div class="bmodal__head"><h3 id="${modalId}-title">${esc(mtitle)}</h3><button class="bmodal__close" type="button" data-bm="close" aria-label="Cerrar">×</button></div><div class="bmodal__body" id="${modalId}-body">${body}</div><div class="bmodal__foot" id="${modalId}-foot">${foot}</div></div>`;
+    m.innerHTML = `<div class="bmodal__scrim" data-bm="close"></div><div class="bmodal__panel${size ? ` bmodal__panel--${size}` : ''}" role="dialog" aria-modal="true" aria-labelledby="${modalId}-title"><div class="bmodal__head"><h3 id="${modalId}-title">${esc(mtitle)}</h3><button class="bmodal__close" type="button" data-bm="close" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div><div class="bmodal__body" id="${modalId}-body">${body}</div><div class="bmodal__foot" id="${modalId}-foot">${foot}</div></div>`;
     m.classList.add('is-open');
     m.setAttribute('aria-hidden', 'false');
     return m;
@@ -180,7 +180,7 @@ export function createTagsUi(engine, opts) {
       <h3>Filtros</h3>${wiz.filters.some((c) => c.key) ? `<div class="dtag__groups">${groupsHtml(wiz.filters)}</div>` : `<p class="muted">Sin filtros: la etiqueta no se aplicará a ningún ${esc(singularLower)} hasta que los definas.</p>`}`;
       foot = `<button class="btn btn--secondary" type="button" data-dt-go="back">‹ Atrás: Agregar filtros</button><span class="dtag__spacer"></span><button class="btn btn--primary" type="button" data-dt-go="save">Guardar</button>`;
     }
-    d.innerHTML = `<div class="drawer__panel dtag__panel" role="dialog" aria-modal="true" aria-labelledby="${prefix}-title"><div class="drawer__head drawer__head--light"><h2 id="${prefix}-title">${wtitle}</h2><button class="drawer__close" type="button" data-dt-go="close" aria-label="Cerrar">×</button></div><div class="drawer__body dtag__body">${progressHtml()}${body}</div><div class="drawer__foot dtag__foot">${foot}</div></div>`;
+    d.innerHTML = `<div class="drawer__panel dtag__panel" role="dialog" aria-modal="true" aria-labelledby="${prefix}-title"><div class="drawer__head drawer__head--light"><h2 id="${prefix}-title">${wtitle}</h2><button class="drawer__close" type="button" data-dt-go="close" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div><div class="drawer__body dtag__body">${progressHtml()}${body}</div><div class="drawer__foot dtag__foot">${foot}</div></div>`;
     wireMenus(d);
     if (wiz.step === 1 && wiz.editing) {
       filterEditor = createFilterEditor({ type: engine.object, container: $(`${short}-filters-editor`), summary: $(`${short}-filters-summary`), get: () => wiz.filters, set: (c) => { wiz.filters = c; }, singular });

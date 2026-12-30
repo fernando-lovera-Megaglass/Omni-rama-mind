@@ -668,7 +668,7 @@ export function mountList(cfg) {
 
     <div class="drawer" id="create-drawer" aria-hidden="true">
       <div class="drawer__panel" role="dialog" aria-labelledby="create-title">
-        <div class="drawer__head"><h2 id="create-title">${cfg.createLabel}</h2><button class="drawer__close" type="button" data-close="create-drawer" aria-label="Cerrar">×</button></div>
+        <div class="drawer__head"><h2 id="create-title">${cfg.createLabel}</h2><button class="drawer__close" type="button" data-close="create-drawer" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div>
         <form class="drawer__body" id="create-form">
           ${CREATE_FORMS[cfg.type] ? editFormLinkHtml(cfg.type) : ''}${cfg.createFields.map((f) => fieldHtml(f, props[f.name])).join('')}${customFieldsHtml(cfg.type)}${CREATE_FORMS[cfg.type] ? '<div data-create-extra></div>' : ''}
         </form>
@@ -683,7 +683,7 @@ export function mountList(cfg) {
       <div class="drawer__panel drawer__panel--modal" role="dialog" aria-labelledby="columns-title">
         <div class="drawer__head drawer__head--light">
           <h2 id="columns-title">Editar columnas</h2>
-          <button class="drawer__close" type="button" data-close="columns-drawer" aria-label="Cerrar">×</button>
+          <button class="drawer__close" type="button" data-close="columns-drawer" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button>
         </div>
         <div class="coled">
           <div class="coled__left">
@@ -713,7 +713,7 @@ export function mountList(cfg) {
 
     <div class="drawer" id="adv-drawer" aria-hidden="true">
       <div class="drawer__panel drawer__panel--adv" role="dialog" aria-labelledby="adv-title">
-        <div class="drawer__head"><h2 id="adv-title">Todos los filtros</h2><button class="drawer__close" type="button" data-close="adv-drawer" aria-label="Cerrar">×</button></div>
+        <div class="drawer__head"><h2 id="adv-title">Todos los filtros</h2><button class="drawer__close" type="button" data-close="adv-drawer" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div>
         <div class="drawer__body allf">
           <section class="allf__section" id="allf-assoc">
             <h3>Asociación</h3>
@@ -754,7 +754,7 @@ export function mountList(cfg) {
 
     <div class="drawer drawer--modal" id="view-dialog" aria-hidden="true">
       <div class="drawer__panel drawer__panel--dialog" role="dialog" aria-labelledby="view-dialog-title">
-        <div class="drawer__head drawer__head--light"><h2 id="view-dialog-title">Crear vista</h2><button class="drawer__close" type="button" data-close="view-dialog" aria-label="Cerrar">×</button></div>
+        <div class="drawer__head drawer__head--light"><h2 id="view-dialog-title">Crear vista</h2><button class="drawer__close" type="button" data-close="view-dialog" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div>
         <form class="drawer__body" id="view-form">
           <label class="field"><span>Nombre de la vista</span><input name="name" type="text" required maxlength="60" placeholder="Por ejemplo: Leads de octubre" /></label>
           <fieldset class="field share-field" id="view-share">
@@ -774,7 +774,7 @@ export function mountList(cfg) {
 
     <div class="drawer drawer--modal" id="allviews-drawer" aria-hidden="true">
       <div class="drawer__panel drawer__panel--modal" role="dialog" aria-labelledby="allviews-title">
-        <div class="drawer__head drawer__head--light"><h2 id="allviews-title">Todas las vistas</h2><button class="drawer__close" type="button" data-close="allviews-drawer" aria-label="Cerrar">×</button></div>
+        <div class="drawer__head drawer__head--light"><h2 id="allviews-title">Todas las vistas</h2><button class="drawer__close" type="button" data-close="allviews-drawer" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div>
         <div class="allviews">
           <div class="allviews__bar">
             <div class="search">
@@ -800,7 +800,7 @@ export function mountList(cfg) {
 
     <div class="drawer drawer--modal" id="colinfo-dialog" aria-hidden="true">
       <div class="drawer__panel drawer__panel--dialog" role="dialog" aria-labelledby="colinfo-title">
-        <div class="drawer__head drawer__head--light"><h2 id="colinfo-title">Información de la columna</h2><button class="drawer__close" type="button" data-close="colinfo-dialog" aria-label="Cerrar">×</button></div>
+        <div class="drawer__head drawer__head--light"><h2 id="colinfo-title">Información de la columna</h2><button class="drawer__close" type="button" data-close="colinfo-dialog" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div>
         <div class="drawer__body" id="colinfo-body"></div>
         <div class="drawer__foot">
           <a class="btn btn--ghost" href="../settings/#data-properties">Editar propiedad</a>
@@ -2998,7 +2998,7 @@ export function mountList(cfg) {
     m.setAttribute('aria-hidden', 'true');
     m.innerHTML = `<div class="bmodal__scrim" data-bm="close"></div>
       <div class="bmodal__panel" role="dialog" aria-modal="true" aria-labelledby="bulk-modal-title">
-        <div class="bmodal__head"><h3 id="bulk-modal-title"></h3><button class="bmodal__close" type="button" data-bm="close" aria-label="Cerrar">×</button></div>
+        <div class="bmodal__head"><h3 id="bulk-modal-title"></h3><button class="bmodal__close" type="button" data-bm="close" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div>
         <form class="bmodal__body" id="bulk-form" novalidate></form>
         <div class="bmodal__foot"><button class="btn btn--primary" type="submit" form="bulk-form" id="bulk-ok">Aplicar</button><button class="btn btn--ghost" type="button" data-bm="close">Cancelar</button></div>
       </div>`;
@@ -3030,7 +3030,7 @@ export function mountList(cfg) {
     d.id = 'actions-drawer';
     d.setAttribute('aria-hidden', 'true');
     d.innerHTML = `<div class="drawer__panel drawer__panel--modal">
-        <div class="drawer__head drawer__head--light"><h2 id="actions-title"></h2><button class="drawer__close" type="button" data-close="actions-drawer" aria-label="Cerrar">×</button></div>
+        <div class="drawer__head drawer__head--light"><h2 id="actions-title"></h2><button class="drawer__close" type="button" data-close="actions-drawer" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></div>
         <div class="actions-body" id="actions-body"></div>
         <div class="drawer__foot" id="actions-foot"></div>
       </div>`;

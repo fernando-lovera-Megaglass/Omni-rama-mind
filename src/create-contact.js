@@ -138,7 +138,7 @@ export function mountCreateContact({ root = document.getElementById('list-root')
   el.innerHTML = `
     <div class="slideover__scrim" data-cc="cancel"></div>
     <aside class="slideover__panel" role="dialog" aria-modal="true" aria-labelledby="cc-title">
-      <header class="slideover__head"><h2 id="cc-title">Crear contacto</h2><button class="slideover__close" type="button" data-cc="cancel" aria-label="Cerrar">×</button></header>
+      <header class="slideover__head"><h2 id="cc-title">Crear contacto</h2><button class="slideover__close" type="button" data-cc="cancel" aria-label="Cerrar"><span class="ico ico--close" aria-hidden="true"></span></button></header>
       <form class="slideover__body" id="cc-form" novalidate>
         ${editFormLinkHtml('contacts')}
         ${FIELDS.map(fieldHtml).join('')}
