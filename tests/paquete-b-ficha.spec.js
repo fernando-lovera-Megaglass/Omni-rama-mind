@@ -144,10 +144,13 @@ test.describe('Paquete B — empresa, negocio y ticket', () => {
     await expect(email).toHaveAttribute('href', /^mailto:/);
     expect(await email.evaluate((a) => { const t = a.querySelector('.cell-link__text'); return { lines: t.getClientRects().length, ws: getComputedStyle(t).whiteSpace, to: getComputedStyle(t).textOverflow, full: a.dataset.full.includes('@') }; })).toEqual({ lines: 1, ws: 'nowrap', to: 'ellipsis', full: true });
     await expect(page.locator('#rec-right a[href="#"]')).toHaveCount(0);
-    // renombrar: un solo campo
+    // renombrar: editor de la cabecera con etiqueta por campo (Nombre, Dominio, Sector como select, Ciudad,
+    // Teléfono), como el popover del nombre en HubSpot (pedido del usuario, 30-dic-2026)
     await page.locator('h1#rec-name .pencil').click();
     const form = page.locator('h1#rec-name form.rename');
-    await expect(form.locator('input')).toHaveCount(1);
+    await expect(form.locator('input')).toHaveCount(4);
+    await expect(form.locator('select[name="industry"]')).toHaveCount(1);
+    await expect(form.locator('.rename__label')).toHaveText(['Nombre', 'Dominio de la empresa', 'Sector', 'Ciudad', 'Número de teléfono']);
     await expect(form.locator('input[name="name"]')).toHaveValue(/\S/);
     await form.locator('input[name="name"]').fill('Cristales Norte SA');
     await form.locator('input[name="name"]').press('Enter');
