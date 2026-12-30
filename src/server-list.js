@@ -82,6 +82,7 @@ function applyOrder(q, spec, h) {
 // The association filter as PostgREST or() parts: direct foreign keys per (listed type ← origin type),
 // the jsonb association array every table may carry in extra (GIN-indexed where it is hot), and the ids
 // the origin record stores on its own side (extra->assoc_<listed type>), capped so the URL stays sane.
+// Fallback shape; the fast path is one leg per direction (fetchAssocPage below).
 const ASSOC_FK = {
   contacts: { companies: ['company_id'] },
   deals: { companies: ['company_id'], contacts: ['contact_id'] },
@@ -95,6 +96,23 @@ function assocOrParts(type, assoc, originIds = []) {
   if (ids.length) parts.push(`id.in.(${ids.join(',')})`);
   return parts;
 }
+// The same association filter as one light query per direction: the shared WHERE (view, quick filters,
+// search…) plus its own condition, asking only for the id and the sort column. Every leg rides its own
+// index, so the merge costs tens of ms even with hundreds of matches («Rendimiento», 30-dic-2026: the
+// single or() query with ORDER BY + LIMIT made the planner walk the created index row by row — 2,4 s for
+// Cuprum's 114 contacts; the legs answer in tens of ms). Over ASSOC_UNION_CAP matches, or if any leg
+// fails, the caller falls back to the single or() query.
+const ASSOC_UNION_CAP = 20000;
+function assocLegs(type, assoc, originIds = []) {
+  const id = Number(assoc.id);
+  const legs = (ASSOC_FK[type] && ASSOC_FK[type][assoc.type] || []).map((c) => (q) => q.eq(c, id));
+  legs.push((q) => q.filter(`extra->assoc_${assoc.type}`, 'cs', `[${id}]`));
+  const ids = (Array.isArray(originIds) ? originIds : []).map(Number).filter((n) => n > 0).slice(0, 300);
+  if (ids.length) legs.push((q) => q.in('id', ids));
+  return legs;
+}
+// The projection's key for a jsonb arrow column (extra->>state → state).
+const projKey = (col) => (col.includes('->>') ? col.split('->>').pop() : col);
 // The ids the origin record links to from its side (extra->assoc_<listed type>), cached per triple.
 const assocIdCache = new Map();
 async function originAssocIds(client, type, assoc) {
@@ -126,11 +144,58 @@ export function buildPageQuery(client, type, spec) {
   return { query: q, exact };
 }
 
+// Fetches one page of an association-filtered list via the per-direction legs: every match's id and sort
+// value, merged, ordered and sliced here, then just the page's rows by primary key. Returns null when the
+// set is too large or the shared WHERE is not expressible — the caller then uses the single or() query.
+async function fetchAssocPage(client, type, spec) {
+  const size = Math.max(1, Number(spec.size) || 25);
+  const from = (Math.max(1, Number(spec.page) || 1) - 1) * size;
+  const h = helpers(type);
+  const sortCol = spec.sort && spec.sort.key && spec.sortable !== false ? h.col(spec.sortKey || spec.sort.key) : '';
+  const baseSpec = { ...spec, assoc: null, assocIds: undefined };
+  const legs = assocLegs(type, spec.assoc, spec.assocIds);
+  const legResults = await Promise.all(legs.map(async (leg) => {
+    const built = buildFiltered(client, type, baseSpec, [sortCol ? `id,${sortCol}` : 'id']);
+    if (!built.exact) return { notExact: true };
+    const { data, error } = await leg(built.query);
+    if (error) throw error;
+    return { data };
+  }));
+  if (legResults.some((r) => r.notExact)) return null;
+  const key = sortCol ? projKey(sortCol) : '';
+  const merged = new Map();
+  legResults.forEach(({ data }) => (data || []).forEach((r) => {
+    const id = Number(r.id);
+    if (!merged.has(id)) merged.set(id, { id, v: key ? (r[key] ?? (r.extra || {})[key] ?? null) : null });
+  }));
+  if (merged.size > ASSOC_UNION_CAP) return null;
+  const dir = spec.sort && spec.sort.dir > 0 ? 1 : -1;
+  const all = [...merged.values()].sort((a, b) => {
+    const an = a.v === null || a.v === undefined;
+    const bn = b.v === null || b.v === undefined;
+    if (an || bn) return an ? (bn ? a.id - b.id : 1) : -1;
+    const c = typeof a.v === 'number' && typeof b.v === 'number' ? a.v - b.v : String(a.v).localeCompare(String(b.v), 'es');
+    return c ? c * dir : a.id - b.id;
+  });
+  const pageIds = all.slice(from, from + size).map((m) => m.id);
+  let rows = [];
+  if (pageIds.length) {
+    const built = buildFiltered(client, type, baseSpec, ['*']);
+    if (!built.exact) return null;
+    const { data, error } = await built.query.in('id', pageIds);
+    if (error) throw error;
+    const order = new Map(pageIds.map((id, i) => [id, i]));
+    rows = (data || []).map((r) => rowFromDb(type, r)).sort((a, b) => order.get(Number(a.id)) - order.get(Number(b.id)));
+  }
+  return { exact: true, rows, total: all.length };
+}
 // Fetches one page: { exact, rows, total }. `exact: false` means the caller must load everything instead.
 export async function fetchPage(client, type, spec) {
   if (!client) return { exact: false, rows: [], total: 0 };
-  if (spec.assoc && spec.assoc.type && Number(spec.assoc.id) > 0 && spec.assocIds === undefined) {
-    spec = { ...spec, assocIds: await originAssocIds(client, type, spec.assoc) };
+  if (spec.assoc && spec.assoc.type && Number(spec.assoc.id) > 0) {
+    if (spec.assocIds === undefined) spec = { ...spec, assocIds: await originAssocIds(client, type, spec.assoc) };
+    const viaLegs = await fetchAssocPage(client, type, spec).catch(() => null);
+    if (viaLegs) return viaLegs;
   }
   const { query, exact } = buildPageQuery(client, type, spec);
   if (!exact) return { exact: false, rows: [], total: 0 };

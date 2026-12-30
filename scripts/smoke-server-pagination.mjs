@@ -71,7 +71,7 @@ function runQuery(table, ops) {
     }
   };
   ops.forEach(([name, ...args]) => {
-    if (name === 'select') { if (args[1] && args[1].count) count = true; } else if (name === 'not') { const [col, op, val] = args; const t = test(op, col, val); list = list.filter((r) => !t(r)); } else if (['is', 'eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'in', 'ilike'].includes(name)) { list = list.filter(test(name, args[0], args[1])); } else if (name === 'or') {
+    if (name === 'select') { if (args[1] && args[1].count) count = true; } else if (name === 'not') { const [col, op, val] = args; const t = test(op, col, val); list = list.filter((r) => !t(r)); } else if (name === 'filter') { const [col, op, val] = args; list = list.filter(test(op, col, val)); } else if (['is', 'eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'in', 'ilike'].includes(name)) { list = list.filter(test(name, args[0], args[1])); } else if (name === 'or') {
       const parts = orSplit(args[0]).map((p) => { const m = /^([^.]+(?:->>?[^.]+)?)\.([a-z]+)\.(.*)$/.exec(p); return m ? [m[1], m[2], m[3]] : null; }).filter(Boolean);
       list = list.filter((r) => parts.some(([col, op, val]) => test(op, col, val)(r)));
     } else if (name === 'order') { const [col, opts] = args; const asc = !opts || opts.ascending !== false; list.sort((a, b) => { const x = colValue(a, col); const y = colValue(b, col); if (x === y) return 0; if (x === null || x === undefined) return 1; if (y === null || y === undefined) return -1; return (x < y ? -1 : 1) * (asc ? 1 : -1); }); } else if (name === 'range') range = args; else if (name === 'limit') list = list.slice(0, args[0]);
@@ -81,7 +81,7 @@ function runQuery(table, ops) {
   return { data: data.map((r) => JSON.parse(JSON.stringify(r))), count: count ? total : null, error: null };
 }
 const calls = [];
-const fake = { from: (table) => { const ops = []; const b = { table, ops }; ['select', 'is', 'not', 'eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'in', 'or', 'ilike', 'order', 'range', 'limit'].forEach((m) => { b[m] = (...args) => { ops.push([m, ...args]); return b; }; }); b.then = (res, rej) => { const out = runQuery(table, ops); calls.push({ table, ops, rows: out.data.length, bytes: JSON.stringify(out.data).length, at: Date.now() }); return Promise.resolve(out).then(res, rej); }; return b; } };
+const fake = { from: (table) => { const ops = []; const b = { table, ops }; ['select', 'is', 'not', 'eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'in', 'or', 'ilike', 'order', 'range', 'limit', 'filter'].forEach((m) => { b[m] = (...args) => { ops.push([m, ...args]); return b; }; }); b.then = (res, rej) => { const out = runQuery(table, ops); calls.push({ table, ops, rows: out.data.length, bytes: JSON.stringify(out.data).length, at: Date.now() }); return Promise.resolve(out).then(res, rej); }; return b; } };
 const has = (call, name, pred) => call.ops.some((op) => op[0] === name && (!pred || pred(op)));
 const last = () => calls[calls.length - 1];
 
@@ -174,21 +174,29 @@ first25[0].querySelector('.row-check').dispatchEvent(new window.Event('change', 
 if (!text(q('.bulkbar, .bulk, #bulk-bar') || document.body).includes('seleccionad')) fail('bulk bar after selecting a row');
 log('selection on the server page works');
 
-// 5) «Ver todos los elementos asociados» (?assoc=companies:7): the association filter travels in the page
-// query — the direct FK, the jsonb array and the ids the company stores on its side (extra->assoc_contacts).
+// 5) «Ver todos los elementos asociados» (?assoc=companies:7): one light query per direction (direct FK,
+// jsonb array, the origin's own ids), merged and sliced here; only the page's rows cross by primary key.
 const beforeAssoc = calls.length;
 const assocPage = await SL.fetchPage(fake, 'contacts', { page: 1, size: 25, sort: { key: 'created', dir: -1 }, assoc: { type: 'companies', id: 7 } });
 const assocCalls = calls.slice(beforeAssoc);
 const originCall = assocCalls.find((c) => c.table === 'companies');
-const pageCall = assocCalls.find((c) => c.table === 'contacts');
+const contactAssoc = assocCalls.filter((c) => c.table === 'contacts');
 if (!originCall || !has(originCall, 'select', (op) => op[1] === 'extra') || !has(originCall, 'eq', (op) => op[1] === 'id' && Number(op[2]) === 7)) fail('the origin record fetch (companies, select extra, id 7)');
-const orOp = pageCall && pageCall.ops.find((o) => o[0] === 'or');
-if (!orOp || !/company_id\.eq\.7/.test(orOp[1]) || !/extra->assoc_companies\.cs\.\[7\]/.test(orOp[1]) || !/id\.in\.\(11,12\)/.test(orOp[1])) fail(`assoc or(): ${orOp && orOp[1]}`);
+// 3 legs (company_id eq / extra->assoc_companies cs / id.in of the origin) selecting only id and the sort column
+const legs = contactAssoc.slice(0, -1);
+if (legs.length !== 3 || !legs.every((c) => has(c, 'select', (op) => op[1] === 'id,created'))) fail(`legs select id + sort column: ${JSON.stringify(legs.map((c) => c.ops[0]))}`);
+if (!has(legs[0], 'eq', (op) => op[1] === 'company_id' && Number(op[2]) === 7)) fail(`leg FK (${JSON.stringify(legs[0].ops)})`);
+if (!has(legs[1], 'filter', (op) => op[1] === 'extra->assoc_companies' && op[2] === 'cs' && op[3] === '[7]')) fail(`leg jsonb (${JSON.stringify(legs[1].ops)})`);
+if (!has(legs[2], 'in', (op) => op[1] === 'id' && op[2].join(',') === '11,12')) fail(`leg ids del origen (${JSON.stringify(legs[2].ops)})`);
+// the page's rows come by primary key, already ordered; only 25 rows cross
+const pageCall = contactAssoc[contactAssoc.length - 1];
+if (!has(pageCall, 'select', (op) => op[1] === '*') || !has(pageCall, 'in', (op) => op[1] === 'id' && op[2].length === 25)) fail(`page rows by id (${JSON.stringify(pageCall.ops)})`);
 // company_id = 7 → n%50===6 → 100 contacts and none is soft-deleted (the deleted ones, n%50===0, belong
 // to company 1), plus contacts 11 and 12 from the origin's assoc_contacts (companies 12 y 13) = 102.
 if (assocPage.total !== 102 || assocPage.rows.length !== 25) fail(`assoc page total (${assocPage.total})`);
-if (contactCalls().some((c) => c.rows > 25)) fail('the assoc page keeps transferring one page at a time');
-log('assoc: or() con company_id.eq, extra->assoc_companies.cs e id.in del registro de origen; total 102 en una página');
+const createdVals = assocPage.rows.map((r) => new Date(r.created).getTime());
+if (!createdVals.every((v, i) => i === 0 || createdVals[i - 1] >= v)) fail('the assoc page keeps the created DESC order');
+log('assoc: 3 legs ligeras (fk, jsonb, ids del origen) + página por id; total 102 ordenado por creación');
 
 console.log('[paginación] OK');
 process.exit(0);
