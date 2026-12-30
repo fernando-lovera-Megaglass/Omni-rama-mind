@@ -2591,6 +2591,12 @@ h1 {
   text-align: center;
 }
 
+/* El estado vacío vive dentro de una celda de tabla: la regla general .table td lleva white-space: nowrap y
+   recortaba el texto; aquí el texto envuelve (auditoría UI 30-dic-2026, Datos). */
+.dint__empty .estate__text {
+  white-space: normal;
+}
+
 .dint__studio {
   padding: var(--sp-24);
   text-align: center;
@@ -5489,8 +5495,9 @@ td.cell--hl .cell__pen {
   color: var(--c-text);
 }
 
-/* Summary tiles above the deals table */
-.kpis {
+/* Summary tiles above the deals table — solo la tira de listas (.panel--list); las tarjetas sueltas de
+   informes y Ajustes › Calidad de los datos conservan el grid elástico de la regla general (arriba). */
+.panel--list .kpis {
   display: flex;
   align-items: center;
   gap: var(--sp-8);
@@ -5551,7 +5558,7 @@ td.cell--hl .cell__pen {
   height: var(--sp-16);
 }
 
-.kpi {
+.kpis__track > .kpi {
   flex: 0 0 300px;
   padding: var(--sp-8) var(--sp-24) var(--sp-8) var(--sp-32);
   border-right: 1px solid var(--c-border);
@@ -5565,8 +5572,8 @@ td.cell--hl .cell__pen {
 /* Tira de métricas de las listas (DESIGN.md §2 «Tira de métricas (listas)», pedido por el usuario 8-dic-2026): la caja
    es la tira entera (.kpis: borde 1px --c-border y radio --r-md); dentro de .kpis__track cada métrica no lleva borde
    propio ni radio — solo el divisor a la derecha, y la última sin él —, así no hay dobles líneas ni esquinas que se
-   pellizquen. Las tarjetas sueltas .kpi (informes, Ajustes › Calidad de los datos y la tira estática de marketing,
-   .kpis--static) conservan su borde completo y su radio de la regla general. */
+   pellizquen. Las tarjetas sueltas .kpi (informes y Ajustes › Calidad de los datos) conservan su borde completo
+   y su radio de la regla general. */
 .kpis__track > .kpi {
   border: 0;
   border-right: 1px solid var(--c-border);
@@ -5575,11 +5582,6 @@ td.cell--hl .cell__pen {
 
 .kpis__track > .kpi:last-child {
   border-right: 0;
-}
-
-.kpis--static .kpis__track > .kpi {
-  border: 1px solid var(--c-border);
-  border-radius: var(--r-md);
 }
 
 .kpi__head {
@@ -5921,13 +5923,6 @@ td.cell--hl .cell__pen {
 
 .mk-foot {
   margin: var(--sp-8) 0 0;
-}
-
-.kpis--static .kpis__track {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-16);
-  margin-bottom: var(--sp-16);
 }
 
 .mk-chart {
@@ -15727,7 +15722,7 @@ body.has-slideover {
 }
 
 .tpls__main .table-wrap {
-  overflow: visible;
+  overflow-x: auto; /* la tabla (min-width 760px) se desbordaba de la página a 1280 (auditoría UI 30-dic-2026) */
 }
 
 .tpls__table {
