@@ -85,6 +85,7 @@
 
 /* Colores fijos que en claro eran "casi blanco": su equivalente oscuro */
 [data-theme="dark"] .osel__opt.is-selected,
+[data-theme="dark"] .dsel__opt.is-selected,
 [data-theme="dark"] .ksel__item.is-selected {
   background: #1d3a40;
 }
@@ -103,6 +104,7 @@
 /* Las sombras duras desaparecen sobre fondo oscuro; bordes un poco más visibles */
 [data-theme="dark"] .menu__panel,
 [data-theme="dark"] .osel__panel,
+[data-theme="dark"] .dsel__panel,
 [data-theme="dark"] .ksel__panel,
 [data-theme="dark"] .drawer__panel,
 [data-theme="dark"] .modal__panel {
@@ -19979,6 +19981,146 @@ body.has-slideover {
 
 .psel__btn .psel__key {
   margin-left: var(--sp-4);
+}
+
+/* ---------- Desplegable de valor con buscador (DESIGN.md §2; pedido del usuario 22-dic-2026, luz verde 29-dic) ----------
+   Al editar un valor desplegable (celdas de las listas, ficha, Crear negocio / ticket, etapa de lead, tarjetas de
+   asociación, importación, Configuración) la lista nativa del navegador no se abre: sale esta tarjeta flotante anclada
+   al campo (src/value-select.js, una sola para toda la página, en <body>, position: fixed con src/fixed-anchor.js),
+   con el buscador siempre visible arriba y las opciones debajo; la elegida lleva la palomita del catálogo. El propio
+   <select> sigue siendo el campo cerrado y la fuente de verdad; mientras la tarjeta está abierta su borde pasa a
+   --c-link (como .osel.is-open). Buscador y opciones calcados del selector de propietario (.osel__search, .osel__opt). */
+select.is-dsel-open {
+  border-color: var(--c-link);
+  outline: none;
+}
+
+.dsel__panel {
+  position: fixed;
+  z-index: 320; /* sobre el editor de celda (120), los cajones (150), los paneles (160) y los modales (170) */
+  display: flex;
+  flex-direction: column;
+  min-width: 220px;
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+  color: var(--c-text);
+}
+
+.dsel__panel[hidden] {
+  display: none;
+}
+
+.dsel__search {
+  flex: none;
+  padding: var(--sp-8);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.dsel__search input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  height: 34px;
+  padding: 0 var(--sp-10);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  background: var(--c-white);
+  color: var(--c-text);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.dsel__search input:focus {
+  border-color: var(--c-link);
+  outline: none;
+}
+
+.dsel__list {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--sp-4) 0;
+}
+
+/* Cabecera de grupo (los <optgroup> del select): 11px / 600 en mayúsculas --c-muted, como las categorías de .psel. */
+.dsel__cat {
+  padding: var(--sp-8) calc(var(--sp-8) + var(--sp-4)) var(--sp-4);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+/* Opciones de 36px; la elegida con fondo --c-tag-new, 600 y la palomita «check» (16px, --c-link); la resaltada por el
+   teclado o el ratón con --c-row-hover. */
+.dsel__opt {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+  width: 100%;
+  min-height: 36px;
+  padding: 0 calc(var(--sp-8) + var(--sp-4));
+  border: 0;
+  background: transparent;
+  color: var(--c-text);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  text-align: left;
+  cursor: pointer;
+}
+
+.dsel__opt .dsel__text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dsel__opt .dsel__check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--c-link);
+  visibility: hidden;
+}
+
+.dsel__opt .dsel__check svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.dsel__opt:hover,
+.dsel__opt.is-active {
+  background: var(--c-row-hover);
+  outline: none;
+}
+
+.dsel__opt.is-selected {
+  background: var(--c-tag-new);
+  font-weight: 600;
+}
+
+.dsel__opt.is-selected.is-active {
+  background: var(--c-row-hover);
+}
+
+.dsel__opt.is-selected .dsel__check {
+  visibility: visible;
+}
+
+.dsel__empty {
+  padding: var(--sp-10) calc(var(--sp-8) + var(--sp-4));
+  font-size: var(--fs-sm);
 }
 
 /* ---------- Field-kind dropdown (icon per field type) over the native #prop-kind select ---------- */

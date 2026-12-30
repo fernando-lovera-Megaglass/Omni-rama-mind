@@ -2568,10 +2568,12 @@ export function mountList(cfg) {
   $('preview').addEventListener('focusout', (e) => {
     const form = e.target.closest('.props__form');
     if (!form) return;
-    if (e.relatedTarget && form.contains(e.relatedTarget)) return;
+    // The value dropdown's floating card (src/value-select.js) counts as inside the field.
+    const inside = (el) => Boolean(el && (form.contains(el) || (el.closest && el.closest('.dsel__panel'))));
+    if (inside(e.relatedTarget)) return;
     setTimeout(() => {
       if (!form.isConnected) return;
-      if (document.activeElement && form.contains(document.activeElement)) return;
+      if (inside(document.activeElement)) return;
       commitPreviewEdit(form);
     }, 0);
   });

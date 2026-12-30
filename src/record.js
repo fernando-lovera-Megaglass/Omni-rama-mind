@@ -2947,8 +2947,9 @@ if (!rec) {
   mount.addEventListener('focusout', (e) => {
     const form = e.target.closest('.props__form');
     if (!form) return;
-    // The system calendar lives outside the form (src/date-picker.js): typing its time keeps the field in edition.
-    const inside = (el) => Boolean(el && (form.contains(el) || (el.closest && el.closest('.dpick__pop'))));
+    // The system calendar (src/date-picker.js) and the value dropdown's card (src/value-select.js) live outside the
+    // form: typing in them keeps the field in edition.
+    const inside = (el) => Boolean(el && (form.contains(el) || (el.closest && el.closest('.dpick__pop, .dsel__panel'))));
     if (inside(e.relatedTarget)) return;
     setTimeout(() => {
       if (!form.isConnected) return;

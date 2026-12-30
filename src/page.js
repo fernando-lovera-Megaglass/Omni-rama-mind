@@ -2,6 +2,7 @@
 import { mountShell } from './shell.js';
 import { applyTheme } from './theme.js';
 import { watchDatePickers } from './date-picker.js';
+import { wireValueSelects } from './value-select.js';
 
 export function boot({ root, active, sub, title }) {
   document.title = title;
@@ -9,6 +10,8 @@ export function boot({ root, active, sub, title }) {
   mountShell({ root, active, sub });
   // The system's own calendar replaces the browser's date pickers wherever a date field appears (src/date-picker.js).
   watchDatePickers();
+  // Every value dropdown opens the floating card with a search box instead of the browser's list (src/value-select.js).
+  wireValueSelects();
   // The checkers, loaded after the page so they never delay it: the workflow engine (src/workflow-engine.js)
   // processes the due runs every minute; the task reminders (src/task-reminders.js) fire every 30 s.
   const t = setTimeout(() => {

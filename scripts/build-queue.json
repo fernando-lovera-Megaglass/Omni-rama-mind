@@ -3829,10 +3829,12 @@
     {
       "id": "user-select-valor-buscador",
       "title": "Desplegables de valor estilo HubSpot: tarjeta flotante con buscador arriba (celdas, ficha y selects nativos residuales)",
-      "status": "building",
+      "status": "review",
       "requestedBy": "usuario 22-dic-2026",
       "note": "Captura de HubSpot del usuario 22-dic (editor de «Tipo de Cliente» en lista): el desplegable es una tarjeta flotante anclada al campo con BUSCADOR integrado arriba y opciones debajo. Hoy el editor de celda de listas (list.js ~2133 .cellpop__input) y el de la ficha (property-editor.js línea 11) son <select> nativos. Extender el patrón .osel/.psel (select nativo oculto como fuente de verdad) a: 1) editor de celda de listas, 2) editor de propiedad de la ficha, 3) residuales de gap-ui-selects-nativos-residuales (crear negocio/ticket, tarjeta etapa de lead, tarjetas de asociación, wizard importación, Configuración). Buscador SIEMPRE visible arriba (como HubSpot), palomita «check» del catálogo en la elegida, anclaje fixed-anchor. Corregir DESIGN.md: nueva fila del componente + enmendar lo que quede obsoleto. Va después de user-icono-copiar-contactos; absorbe a gap-ui-selects-nativos-residuales.",
-      "startedAt": "2026-12-29T20:30:56"
+      "startedAt": "2026-12-29T20:30:56",
+      "deliveredAt": "2026-12-29T22:40:00",
+      "reviewNote": "Hecho en src/value-select.js (cableado delegado desde src/page.js): el <select> sigue como campo cerrado y fuente de verdad; su lista nativa no se abre y sale la tarjeta .dsel__panel (fixed en <body>, fixed-anchor) con buscador arriba, palomita del catálogo y teclado. Cubre celdas de listas, ficha, Crear negocio/ticket, etapa de lead, tarjetas de asociación, importación y Configuración (absorbe gap-ui-selects-nativos-residuales). PANTALLAS QUE CAMBIAN VISUALMENTE: ninguna en reposo (tests/pantallas.spec.js completo en verde, sin regenerar bases); el cambio solo se ve al abrir un desplegable. DESIGN.md: fila nueva + nota en Campo de formulario. tests/select-valor-buscador.spec.js 8/8; suite completa 464 verde / 8 rojos previos (contactos-lista, calendario-propio celda de fecha, kpis-sticky-scroll y tira-metricas-borde de marketing). Evidencia: docs/evidencia/user-select-valor-buscador/."
     },
     {
       "id": "user-arquitectura-carga-servidor",
