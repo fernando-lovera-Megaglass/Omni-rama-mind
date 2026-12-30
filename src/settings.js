@@ -14,7 +14,7 @@ import { ownerHtml, ownerAvatarHtml } from './owner.js';
 import { avatarFor, ME_KEY, saveAvatar, removeAvatar, keysForPerson, gravatarUrl, imageExists } from './avatars.js';
 import { openAvatarCropper } from './avatar-crop.js';
 import { enhanceKindSelects } from './kind-select.js';
-import { ticketPipelines, allTicketStatuses, saveTicketPipelines, CURRENCY_DEFS, CURRENCY_CODES, currencyRates, saveCurrencyRates, homeCurrency, OWNERS, DEAL_STAGES, isClosedStage, TICKET_STATUSES, PIPELINE_KEY, ASSOC_LABELS_KEY, assocLabels, ALL, formatDate, formatMoney, dealPipelines, saveDealPipelines, dealPipelineDefs, saveDealPipelineDefs, newPipelineDef, setField, LIFECYCLES, download, lifecycleDef, saveLifecycleDef, defaultLifecycleDef, applyCompanyAutomation, EXCLUDED_DOMAINS_KEY, EXCLUDED_DOMAINS_MAX, DEFAULT_EXCLUDED_DOMAINS, FREE_EMAIL_DOMAINS, siteDomain, ticketPipelineDefs, saveTicketPipelineDefs, newTicketPipelineDef, ticketPipelineCounts, DEFAULT_TICKET_STATUSES } from './data.js';
+import { ticketPipelines, allTicketStatuses, saveTicketPipelines, CURRENCY_DEFS, CURRENCY_CODES, currencyRates, saveCurrencyRates, homeCurrency, OWNERS, DEAL_STAGES, isClosedStage, TICKET_STATUSES, PIPELINE_KEY, ASSOC_LABELS_KEY, assocLabels, ALL, formatDate, formatMoney, dealPipelines, saveDealPipelines, dealPipelineDefs, saveDealPipelineDefs, newPipelineDef, setField, LIFECYCLES, download, lifecycleDef, saveLifecycleDef, defaultLifecycleDef, applyCompanyAutomation, EXCLUDED_DOMAINS_KEY, EXCLUDED_DOMAINS_MAX, DEFAULT_EXCLUDED_DOMAINS, FREE_EMAIL_DOMAINS, siteDomain, ticketPipelineDefs, saveTicketPipelineDefs, newTicketPipelineDef, ticketPipelineCounts, DEFAULT_TICKET_STATUSES, isLazy, ensureAll } from './data.js';
 import { propertyGroups, customProperties, saveCustomProperties, propertyList } from './properties.js';
 import { propertyOverride, savePropertyOverride, optionUsage } from './property-options.js';
 import { listInvitations, invite, revoke, invitationsEnabled } from './invitations.js';
@@ -604,6 +604,16 @@ const KINDS = { text: 'Texto de una línea', number: 'Número', currency: 'Núme
 // Propiedades page: object card, tabs, filter chips, sortable paged table (as in the original).
 Object.assign(state, { propsTab: 'list', propsKind: '', propsUser: '', propsFilter: '', propsSort: { key: 'label', dir: 1 }, propsPage: 1, propsSize: 10, propsSel: new Set() });
 const PROP_SINGULAR = { contacts: 'Contacto', companies: 'Empresa', deals: 'Negocio', tickets: 'Ticket', tasks: 'Tarea' };
+// Los paneles que leen una tabla entera («Se usa en», conteos por etapa/estado, ciclo de vida, calidad de
+// datos) la piden bajo demanda: mientras baja se ve un aviso y al llegar se repinta. Así Ajustes abre al
+// instante aunque la base sea grande (fase 2, pedido del usuario 29-dic: el engrane tardaba minutos).
+const WHOLE_TABLE_LABEL = { contacts: 'los contactos', companies: 'las empresas', deals: 'los negocios', tickets: 'los tickets' };
+function needWholeTable(type) {
+  if (!isLazy(type)) return false;
+  ensureAll(type).then(() => render()).catch((e) => console.error('[settings] ensureAll', type, e));
+  return true;
+}
+const loadingWholeTable = (type) => `<p class="muted">Descargando ${WHOLE_TABLE_LABEL[type] || 'los registros'} para calcular su uso… tarda unos segundos solo la primera vez.</p>`;
 const propGroupsStore = (type) => load(`crm:propgroups:${type}`, []);
 function propertyRows(type) {
   const records = ALL[type] ? ALL[type]() : [];
@@ -618,6 +628,7 @@ function propertyRows(type) {
 }
 function paneProperties() {
   const type = state.propsObject;
+  if (needWholeTable(type)) return `<h2>Propiedades</h2>${loadingWholeTable(type)}`;
   if (state.propEdit) return propertyEditorHtml(type);
   const sing = PROP_SINGULAR[type];
   const plural = OBJECTS.find((o) => o[0] === type)[1];
@@ -797,6 +808,7 @@ async function savePropertyEditor(type) {
   render();
 }
 function objectPipelineHtml(type) {
+  if ((type === 'deals' || type === 'tickets') && needWholeTable(type)) return loadingWholeTable(type);
   if (type === 'deals') return dealPipelinesHtml();
   if (type === 'tickets') return ticketPipelinesHtml();
   return '<p class="muted">Este objeto no usa pipelines. Los ciclos de vida se gestionan en la propiedad "Etapa del ciclo de vida".</p>';
@@ -1255,6 +1267,7 @@ function collectLifecycle(def) {
 }
 function lifecycleHtml(type) {
   const m = OBJ_META[type];
+  if (needWholeTable(type)) return loadingWholeTable(type);
   const def = lifecycleDef();
   const records = ALL[type]();
   const sub = state.lcSub || 'configure';
@@ -1486,7 +1499,10 @@ function paneObjects() {
   const type = state.objectsObject;
   const m = OBJ_META[type];
   // Managing one deal pipeline takes over the whole page, as in the original.
-  if (type === 'deals' && state.objectsTab === 'pipelines' && state.pipeEdit !== null) return pipelineEditorHtml(dealPipelineDefs(), ALL.deals());
+  if (type === 'deals' && state.objectsTab === 'pipelines' && state.pipeEdit !== null) {
+    if (needWholeTable('deals')) return `<h2>Objetos</h2>${loadingWholeTable('deals')}`;
+    return pipelineEditorHtml(dealPipelineDefs(), ALL.deals());
+  }
   const hasPipelines = type === 'deals' || type === 'tickets';
   const hasLifecycle = type === 'contacts' || type === 'companies';
   const tabs = [['config', 'Configuración'], ...(hasPipelines ? [['pipelines', 'Pipelines']] : []), ...(hasLifecycle ? [['lifecycle', 'Etapa del ciclo de vida']] : []), ['record', 'Personalización de registros'], ['preview', 'Previsualizar personalización'], ['index', 'Personalización del índice']];
@@ -1532,6 +1548,7 @@ function paneImport() {
   return `<div class="shead"><h2>Importar y exportar</h2><span class="ad-foot__btns"><a class="btn btn--ghost" href="../contacts/">Importar</a>${unavailableButton('Exportar todos los datos', 'btn btn--primary')}</span></div><p class="muted">Las importaciones se hacen desde cada lista con "Importar". Aquí queda el historial.</p>${simpleTable(['Fecha', 'Tipo', 'Objeto', 'Registros'], log.map((e) => [esc(e.when), esc(e.kind), esc(e.object), String(e.count)]))}${log.length ? '' : '<p class="muted">Todavía no hay importaciones ni exportaciones registradas.</p>'}`;
 }
 function paneQuality() {
+  if (needWholeTable('contacts')) return `<h2>Calidad de los datos</h2>${loadingWholeTable('contacts')}`;
   const c = ALL.contacts();
   const kpi = (l, v) => `<div class="kpi"><span class="kpi__label">${l}</span><span class="kpi__value">${v}</span></div>`;
   return `<h2>Calidad de los datos</h2><p class="muted">Problemas detectados en tus registros.</p><div class="kpis">${kpi('Contactos sin correo', c.filter((r) => !r.email).length)}${kpi('Sin teléfono', c.filter((r) => !r.phone && !r.mobilephone).length)}${kpi('Sin empresa', c.filter((r) => !r.company).length)}${kpi('Posibles duplicados', c.length - new Set(c.map((r) => r.name.toLowerCase())).size)}</div>${togglePane('data-quality', '', '', [['autofix', 'Corregir formato automáticamente', 'Mayúsculas en nombres y formato de teléfonos.', true], ['dedupe', 'Sugerir fusiones de duplicados', 'Muestra duplicados en la ficha del registro.', true]])}`;

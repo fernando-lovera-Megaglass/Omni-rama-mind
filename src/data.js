@@ -3259,7 +3259,7 @@ const PAGE_NEEDS = [
   [/\/segments\//, LAZY_TYPES], // a segment's filters run over its whole object
   [/\/automation\//, []], // enrolments carry the record's name; record lookups happen from a record page
   [/\/inbox\//, ['contacts', 'companies']], // senders are matched to contacts by e-mail, in memory
-  [/\/settings\//, LAZY_TYPES], // pipeline and stage edits rewrite every deal and ticket of a pipeline
+  [/\/settings\//, []], // los paneles que leen una tabla entera («Se usa en», pipelines, ciclo de vida, calidad) la piden con ensureAll al abrirse (pedido del usuario, 29-dic: el engrane de Ajustes tardaba minutos)
   [/\/data\//, []], // the import wizard refreshes the table it imports when it needs it (refreshTable)
   [/\/calls\//, ['contacts']], // the call log resolves callers in memory
   [/\/marketing\/preferences\//, []], // one contact, by id

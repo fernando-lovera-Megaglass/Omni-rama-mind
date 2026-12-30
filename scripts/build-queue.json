@@ -3859,6 +3859,14 @@
       "closedAt": "2026-12-29T20:02:10",
       "closedBy": "kimi",
       "closeNote": "Aprobado por el usuario 29-dic («ok perfecto ya sube el cambio realizado»). Commit 56ad270. Suite visual en verde (116/116): la única falla era deriva de la captura base de negocios-lista (vista «Todos negocios» del 24-dic), regenerada y verificada."
+    },
+    {
+      "id": "user-ajustes-engrane-lento",
+      "title": "Ajustes: el engrane tarda minutos porque la página baja las 5 tablas enteras al abrir",
+      "status": "review",
+      "requestedAt": "2026-12-29T19:44:00",
+      "requestedBy": "usuario",
+      "note": "Diagnóstico: PAGE_NEEDS forzaba LAZY_TYPES en /settings/; al volverse ligera la ficha, la descarga (~145 MB) ocurría al presionar el engrane. Fix: Ajustes abre sin tablas; los paneles que las necesitan (Pipelines, Ciclo de vida, Propiedades, Calidad de datos) las piden con ensureAll al abrirse y muestran aviso de carga. Pendiente de aprobación del usuario para publicar."
     }
   ]
 }
