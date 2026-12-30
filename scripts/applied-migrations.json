@@ -304,5 +304,9 @@
   "record_views.sql": {
     "status": "aplicada",
     "at": "2026-11-28T15:40:14.055Z"
+  },
+  "deals-indexes.sql": {
+    "status": "aplicada",
+    "at": "2026-12-30T18:23:49.452Z"
   }
 }
