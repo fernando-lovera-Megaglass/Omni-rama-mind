@@ -51,25 +51,26 @@ test('lista de negocios: el editor de la celda Pipeline no pide etapa y la celda
   await page.goto('/deals/');
   await page.locator('#rows tr[data-id]').first().waitFor({ state: 'visible' });
   const tr = page.locator('#rows tr[data-id]').first();
+  const id = await tr.getAttribute('data-id');
   const before = (await tr.locator('td[data-key="pipeline"]').textContent()).replace(/\s*✎$/, '').trim();
   const stageBefore = (await tr.locator('td[data-key="stage"]').textContent()).replace(/\s*✎$/, '').trim();
   await tr.locator('td[data-key="pipeline"]').click();
   const pop = page.locator('#cellpop');
   await expect(pop).toBeVisible();
+  // Desde el 29-dic-2026 la celda desplegable se edita sobre la propia columna con la tarjeta con buscador
+  // (pedido del usuario): sigue sin selector de etapa y elegir una opción guarda al momento (sin botón Guardar).
+  await expect(pop).toHaveClass(/cellpop--inline/);
   const pipelines = await values(pop.locator('#cp-value option'));
   await expect(pop.locator('#cp-stage')).toHaveCount(0);
   await expect(pop.locator('#cellpop-body select')).toHaveCount(1);
-  await expect(pop.locator('#cellpop-save')).toBeDisabled();
   const target = pipelines.find((p) => p && p !== before && p !== 'FUERZA DE VENTAS');
   await pop.locator('#cp-value').selectOption(target);
-  await expect(pop.locator('#cp-stage')).toHaveCount(0);
-  await expect(pop.locator('#cellpop-save')).toBeEnabled();
-  await pop.locator('#cellpop-save').click();
   await expect(pop).toBeHidden();
   await expect(page.locator('#toast')).toHaveText('"Pipeline" actualizado');
-  const tr2 = page.locator('#rows tr[data-id]').first();
+  const tr2 = page.locator(`#rows tr[data-id="${id}"]`);
   await expect(tr2.locator('td[data-key="pipeline"]')).toContainText(target);
   const stageAfter = (await tr2.locator('td[data-key="stage"]').textContent()).replace(/\s*✎$/, '').trim();
   expect(stageAfter).not.toBe('—');
+  expect(stageAfter).not.toBe('--'); // celda vacía (regla «--», 29-dic): la etapa nunca queda vacía
   expect(stageAfter).not.toBe(stageBefore);
 });

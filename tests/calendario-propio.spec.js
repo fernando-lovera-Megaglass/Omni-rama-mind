@@ -50,6 +50,10 @@ const anchoredTo = async (pop, anchor) => {
 
 test.describe('Calendario del sistema', () => {
   test('celda de fecha de la lista: el calendario se abre directo bajo la celda y guarda al elegir, con Hoy, Borrar, Esc y clic fuera', async ({ page }) => {
+    // La lista pagina de 25 (fase 2 de rendimiento, 29-dic-2026): con 150 negocios demo la fila reordenada
+    // saldría de la página 1 y desaparecería del DOM. Página grande para seguir viéndola tras guardar;
+    // la intención «al guardar cambia de sitio y se sigue por su id» se mantiene.
+    await page.addInitScript(() => { const k = 'crm:deals:prefs'; const p = JSON.parse(localStorage.getItem(k) || '{}'); p.size = 200; localStorage.setItem(k, JSON.stringify(p)); });
     await page.goto('/deals/');
     await page.locator('#rows tr[data-id]').first().waitFor({ state: 'visible' });
     const id = await page.locator('#rows tr[data-id]').first().getAttribute('data-id');
