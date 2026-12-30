@@ -1585,7 +1585,7 @@ export function mountList(cfg) {
       return `
               <article class="kcard" draggable="true" data-id="${r.id}">
                 <div class="kcard__top">
-                  <a class="kcard__name" href="./record/?id=${r.id}">${esc(r.name)}</a>
+                  <a class="kcard__name${String(r.name || '').trim() ? '' : ' muted'}" href="./record/?id=${r.id}">${esc(String(r.name || '').trim() ? r.name : EMPTY_NAME)}</a>
                   <span class="kcard__clock" title="Última actividad: ${formatDate(when)}" aria-label="Última actividad ${formatDate(when)}">${ACT_ICONS.clock}</span>
                 </div>
                 <div class="kcard__lines">${linesOf(r).map(lineHtml).join('')}</div>
@@ -3039,7 +3039,7 @@ export function mountList(cfg) {
           return `<section class="dupes__group" data-dupe-group="${gi}">
           <div class="dupes__head"><strong>${g.records.length} registros · ${esc(g.keys.map(why).join(' y '))}</strong></div>
           <table class="table dupes__table"><thead><tr><th>Conservar</th><th>Nombre</th><th>${keyCol[0]}</th><th>Teléfono</th><th>Propietario</th><th>Creado</th></tr></thead><tbody>
-            ${g.records.map((r) => `<tr data-id="${r.id}"><td><input type="radio" name="keep-${gi}" value="${r.id}" ${Number(r.id) === Number(keep.id) ? 'checked' : ''} aria-label="Conservar ${esc(r.name)}" /></td><td><a href="./record/?id=${r.id}">${esc(r.name)}</a></td><td>${esc(keyCol[1](r))}</td><td>${esc(cfg.type === 'contacts' ? displayPhone(r.phone || '') : r.phone || '')}</td><td>${ownerHtml(r.owner)}</td><td>${esc(formatDate(r.created))}</td></tr>`).join('')}
+            ${g.records.map((r) => `<tr data-id="${r.id}"><td><input type="radio" name="keep-${gi}" value="${r.id}" ${Number(r.id) === Number(keep.id) ? 'checked' : ''} aria-label="Conservar ${esc(r.name)}" /></td><td><a href="./record/?id=${r.id}"${String(r.name || '').trim() ? '' : ' class="muted"'}>${esc(String(r.name || '').trim() ? r.name : EMPTY_NAME)}</a></td><td>${esc(keyCol[1](r))}</td><td>${esc(cfg.type === 'contacts' ? displayPhone(r.phone || '') : r.phone || '')}</td><td>${ownerHtml(r.owner)}</td><td>${esc(formatDate(r.created))}</td></tr>`).join('')}
           </tbody></table>
           <div class="dupes__actions"><button class="btn btn--primary btn--sm" type="button" data-dupe-merge="${gi}">Fusionar</button><button class="btn btn--ghost btn--sm" type="button" data-dupe-skip="${gi}">Omitir</button></div>
         </section>`;
@@ -3700,6 +3700,11 @@ export const tag = (label, cls) => `<span class="tag ${cls}">${label}</span>`;
 // Owner / user with a photo-style avatar (initials; grey placeholder when unassigned): shared in src/owner.js.
 export { ownerHtml };
 export const link = (href, text) => `<a href="${href}">${esc(text)}</a>`;
+// Record-name link that stays clickable when the import left the name empty («--» muted, HubSpot style).
+export const linkName = (href, text) => String(text || '').trim() ? `<a href="${href}">${esc(text)}</a>` : `<a class="muted" href="${href}">${EMPTY_NAME}</a>`;
+// Empty name (imported records without one, 29-dic-2026): the link shows «--» muted, HubSpot style,
+// so the record stays reachable from the list.
+export const EMPTY_NAME = '--';
 export const avatarName = (id, name, href) =>
   `<span class="name"><span class="avatar" style="background:${['#006162', '#0091ae', '#6a78d1', '#f2547d', '#00a4bd', '#ff7a59', '#425b76'][Number(id) % 7]}">${esc(
     String(name)
@@ -3709,4 +3714,4 @@ export const avatarName = (id, name, href) =>
       .map((w) => w[0])
       .join('')
       .toUpperCase(),
-  )}</span><a href="${href}">${esc(name)}</a></span>`;
+  )}</span><a href="${href}"${String(name || '').trim() ? '' : ' class="muted"'}>${esc(String(name || '').trim() ? name : EMPTY_NAME)}</a></span>`;

@@ -735,12 +735,12 @@ function renderAllProps(query = '') {
 }
 
 function renderHeader() {
-  document.title = `${cfg.title(rec)} · ${cfg.label}`;
+  document.title = `${cfg.title(rec) || '--'} · ${cfg.label}`;
   const av = $('rec-avatar');
   if (type === 'companies') av.outerHTML = companyAvatarHtml(rec, 'lg').replace('<span ', '<span id="rec-avatar" ');
   else { av.textContent = initials(cfg.title(rec)); av.style.background = colorFor(rec.id); }
   if ($('rec-name').querySelector('.rename')) $('rec-name').innerHTML = H1_INNER(); // a re-render closes an open rename
-  $('rec-name').firstChild.textContent = `${cfg.title(rec)} `;
+  $('rec-name').firstChild.textContent = `${cfg.title(rec) || '--'} `;
   $('rec-sub').textContent = cfg.subtitle(rec);
   const mail = cfg.mail(rec);
   const copyBtn = (v) => `<button class="copy" type="button" data-copy="${esc(v)}" aria-label="Copiar ${esc(v)}" title="Copiar">${GLYPH.copy}</button>`;

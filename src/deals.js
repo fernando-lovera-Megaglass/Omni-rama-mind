@@ -1,7 +1,7 @@
 import { ACT_ICONS } from './action-icons.js';
 import { dealForecastLabel, objectSettings, accessibleDealPipelines } from './data.js';
 import { boot } from './page.js';
-import { mountList, tag, link } from './list.js';
+import { mountList, tag, link, linkName } from './list.js';
 import { ownerHtml, ownerAvatarHtml } from './owner.js';
 import { allDeals, allCompanies, allTasks, DEAL_STAGES, PRIORITIES, OWNERS, myOwnerFilter, formatDate, formatMoney, formatMoneyShort, labelOf, classOf, TODAY, dealPipelines, dealPipelineDefs, stagesFor, allDealStages, isClosedStage, activitiesFor, CURRENCY_DEFS, CURRENCY_CODES, homeCurrency, toHomeCurrency } from './data.js';
 import { mountCreateDeal } from './create-deal.js';
@@ -194,7 +194,7 @@ const list = mountList({
   ],
   defaultWidths: { name: 300, stage: 190, pipeline: 220, amount: 170, closeDate: 220, owner: 220, company: 220 },
   columns: [
-    { key: 'name', label: 'Nombre del negocio', render: (r) => link(`./record/?id=${r.id}`, r.name) },
+    { key: 'name', label: 'Nombre del negocio', render: (r) => linkName(`./record/?id=${r.id}`, r.name) },
     { key: 'stage', label: 'Etapa del negocio', text: stageLabel, sortValue: stageLabel, render: stageCell },
     { key: 'pipeline', label: 'Pipeline' },
     { key: 'stage_forecast_category', label: 'Categoría de previsión', editable: false, serverSort: false, text: dealForecastLabel },

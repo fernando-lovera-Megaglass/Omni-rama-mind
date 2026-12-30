@@ -1,5 +1,5 @@
 import { boot } from './page.js';
-import { mountList, tag, link, ownerHtml } from './list.js';
+import { mountList, tag, link, ownerHtml, linkName } from './list.js';
 import { toast } from './shell.js';
 import { ticketMoveRefusal, runTicketAutomation } from './ticket-rules.js';
 import { mountCreateTicket } from './create-ticket.js';
@@ -109,7 +109,7 @@ const list = mountList({
     { key: 'source', label: 'Fuente', options: ['Correo', 'Formulario', 'Chat', 'Teléfono'].map((x) => [x, x]), test: (r, v) => r.source === v, where: (q, v, h) => q.eq(h.col('source'), v) },
   ],
   columns: [
-    { key: 'name', label: 'Nombre del ticket', render: (r) => link(`./record/?id=${r.id}`, r.name) },
+    { key: 'name', label: 'Nombre del ticket', render: (r) => linkName(`./record/?id=${r.id}`, r.name) },
     { key: 'pipeline', label: 'Pipeline', render: (r) => (r.pipeline ? tag(r.pipeline, 'tag--none') : '<span class="muted">—</span>') },
     { key: 'status', label: 'Estado del ticket', text: (r) => ticketStatusLabel(r.pipeline, r.status), render: (r) => tag(ticketStatusLabel(r.pipeline, r.status), ticketStatusClass(r.pipeline, r.status)) },
     { key: 'priority', label: 'Prioridad', text: (r) => labelOf(PRIORITIES, r.priority), render: (r) => tag(labelOf(PRIORITIES, r.priority), classOf(PRIORITIES, r.priority)) },

@@ -3832,6 +3832,30 @@
    "status": "pending",
    "requestedBy": "usuario 22-dic-2026",
    "note": "Captura de HubSpot del usuario 22-dic (editor de «Tipo de Cliente» en lista): el desplegable es una tarjeta flotante anclada al campo con BUSCADOR integrado arriba y opciones debajo. Hoy el editor de celda de listas (list.js ~2133 .cellpop__input) y el de la ficha (property-editor.js línea 11) son <select> nativos. Extender el patrón .osel/.psel (select nativo oculto como fuente de verdad) a: 1) editor de celda de listas, 2) editor de propiedad de la ficha, 3) residuales de gap-ui-selects-nativos-residuales (crear negocio/ticket, tarjeta etapa de lead, tarjetas de asociación, wizard importación, Configuración). Buscador SIEMPRE visible arriba (como HubSpot), palomita «check» del catálogo en la elegida, anclaje fixed-anchor. Corregir DESIGN.md: nueva fila del componente + enmendar lo que quede obsoleto. Va después de user-icono-copiar-contactos; absorbe a gap-ui-selects-nativos-residuales."
+  },
+  {
+   "id": "user-arquitectura-carga-servidor",
+   "title": "Rendimiento: dejar de descargar tablas completas al navegador (arranque perezoso, ficha y buscadores server-side)",
+   "status": "done",
+   "requestedBy": "usuario 29-dic-2026",
+   "note": "Diagnóstico verificado en vivo: fetchTable baja tablas enteras (contacts 39k/52MB, deals 51k/61MB, companies 15k/31MB ≈ 145MB por carga). Listas ya son server-side (server-list.js); fichas, pickers y recipient-autocomplete viven de cached() en memoria. Fase 1: arranque perezoso + ficha por id + buscador de destinatarios con ILIKE LIMIT 8. Medición antes/después en evidencia. | 2026-12-29T13:29:05-06:00: Constructor terminó (commit 1848e1d). Medido en vivo: ficha de contacto 114,20 MB → 0,16 MB; lista de contactos 74,39 MB → 0,21 MB; tarjetas iguales a SQL. El hook del build subió el commit a origin/mind directamente; verificado en producción (record_neighborhood en assets). Fase 2 pendiente: índice trigram para ILIKE (~4 s/búsqueda), búsqueda global y selectores secundarios en memoria, páginas no-lista/ficha con arranque completo. Esperando confirmación del usuario en producción para cerrar.",
+   "closedAt": "2026-12-29T14:49:56-06:00",
+   "closedBy": "kimi",
+   "closeNote": "Aprobado por el usuario 29-dic («es mas rapido pero le falta mas velocidad»). Commit 1848e1d en producción. Kimi aplicó además los índices trigram (contacts/companies/deals/tickets_search_trgm): ILIKE 4000 ms → 249 ms. Fase 2 en tarea user-arquitectura-fase-2."
+  },
+  {
+   "id": "user-arquitectura-fase-2",
+   "title": "Rendimiento fase 2: búsqueda global en servidor, selectores secundarios, arranque de páginas restantes y tarjeta Duplicados real",
+   "status": "review",
+   "requestedBy": "usuario 29-dic-2026 («le falta mas velocidad»)",
+   "note": "Continúa user-arquitectura-carga-servidor. Índices trigram YA aplicados en producción (contacts_search_trgm, companies_search_trgm, deals_search_trgm, tickets_search_trgm): ILIKE ≈250 ms. Alcance: búsqueda global de la barra superior con searchRecords (sin ensureAll de las 5 tablas), selectores de registrar actividad / crear negocio / crear ticket / tareas en servidor, arranque perezoso de las páginas restantes (tareas, informes, segmentos, automatización, bandeja, ajustes, importación), y reactivar la comprobación real de duplicados de la ficha (descartada en fase 1 por los 4 s de ILIKE, ahora ≈250 ms). | 2026-12-29T15:29:55-06:00: Terminada (commit 40e878a, subido por el hook del build y verificado en producción: search_records en assets + función en la base). Medido: búsqueda global 110,96 MB/86 s → 0,01 MB/2,6 s; tareas 114,20 MB/78 s → 0,15 MB/3,4 s; Duplicados coincide con SQL. Migración aplicada: función security definer search_records (justificada por EXPLAIN: RLS impide el trigram vía ILIKE). Specs 145 verdes, rojos preexistentes. Fase 3 pendiente: búsqueda por teléfono, páginas agregadoras (bandeja, llamadas, marketing, secuencias, informes, segmentos, ajustes), acentos en ILIKE, carrera del compositor. Esperando confirmación del usuario."
+  },
+  {
+   "id": "user-nombre-vacio-guiones",
+   "title": "Registros sin nombre de la importación: «--» clickeable estilo HubSpot en listas, tablero, duplicados y ficha",
+   "status": "building",
+   "requestedBy": "usuario 29-dic-2026",
+   "note": "317 empresas y 467 negocios importados sin nombre: la celda quedaba en blanco y no se podía entrar a la ficha. EMPTY_NAME/linkName en src/list.js (avatarName, kanban, duplicados), columna nombre de companies/deals/tickets con linkName, título de la ficha con «--» (record.js), regla en DESIGN.md. Aprobado por el usuario en la vista previa 4175 («ok perfecto ya sube»)."
   }
  ]
 }
