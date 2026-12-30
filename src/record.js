@@ -2181,8 +2181,10 @@ async function save(key, value, label) {
 function openRename() {
   const h1 = $('rec-name');
   if (h1.querySelector('.rename')) { h1.querySelector('.rename input').focus(); return; }
+  // HubSpot (pedido del usuario, 30-dic-2026): el editor de la cabecera muestra con etiqueta los campos del
+  // encabezado — Nombre, Apellidos, Cargo y Correo — para que se vea qué se edita en cada campo.
   const fields = type === 'contacts'
-    ? [['first', 'Nombre', rec.first || ''], ['last', 'Apellidos', rec.last || '']]
+    ? [['first', 'Nombre', rec.first || ''], ['last', 'Apellidos', rec.last || ''], ['jobTitle', 'Cargo', rec.jobTitle || ''], ['email', 'Correo', rec.email || '']]
     : [['name', 'Nombre', cfg.title(rec)]];
   h1.innerHTML = `<form class="rename" novalidate aria-label="Cambiar el nombre">${fields.map(([k, l, v]) => `<label class="rename__field"><span class="rename__label">${l}</span><input class="rename__input" type="text" name="${k}" value="${esc(v)}" aria-label="${l}" placeholder="${l}" maxlength="120" autocomplete="off" /></label>`).join('')}<span class="rename__btns"><button class="btn btn--primary btn--sm" type="submit">Guardar</button><button class="btn btn--ghost btn--sm" type="button" data-rename-cancel>Cancelar</button></span></form>`;
   const first = h1.querySelector('input');
@@ -2200,11 +2202,16 @@ function commitRename(form) {
   if (type === 'contacts') {
     const first = value('first');
     const last = value('last');
+    const jobTitle = value('jobTitle');
+    const email = value('email');
     if (!first && !last) { toast('Escribe el nombre o los apellidos'); form.querySelector('input').focus(); return; }
+    if (email && !/^\S+@\S+\.\S+$/.test(email)) { toast('Introduce una dirección de correo válida.'); form.elements.email.focus(); return; }
     closeRename();
     if (first !== (rec.first || '')) setField(type, rec.id, 'first', first);
     if (last !== (rec.last || '')) setField(type, rec.id, 'last', last);
     save('name', [first, last].filter(Boolean).join(' '), 'Nombre');
+    if (jobTitle !== (rec.jobTitle || '')) save('jobTitle', jobTitle, 'Cargo');
+    if (email !== (rec.email || '')) save('email', email, 'Correo');
     return;
   }
   const name = value('name');
