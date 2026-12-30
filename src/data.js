@@ -1552,8 +1552,10 @@ export function addRecord(type, fields, opts = {}) {
     const pending = dbWrite(async () => {
       let payload = toDb(type, rec, true);
       let { error } = await supabase.from(type).insert(payload);
-      if (error && error.code === '23505') {
-        // The id was taken by another tab/session after this page loaded: take the real max and retry once.
+      // The id was taken by another tab/session (or a direct SQL import, e.g. the HubSpot migration) after
+      // this page loaded: re-read the real max each time and try the next free id, up to three times. Only
+      // the primary key gets this treatment; another unique violation (e-mail, hubspot_id) surfaces as is.
+      for (let attempt = 0; error && error.code === '23505' && String(error.message || '').includes(`"${type}_pkey"`) && attempt < 3; attempt += 1) {
         const { data: top } = await supabase.from(type).select('id').order('id', { ascending: false }).limit(1);
         const fresh = ((top && top[0] && Number(top[0].id)) || 0) + 1;
         nextId[type] = Math.max(nextId[type] || 1, fresh + 1);
@@ -2503,11 +2505,18 @@ function resolveContactCompanyName(contactOrId) {
   };
   if (!dbLive) return resolve(allCompanies());
   dbWrite(async () => {
-    // fetchTable paginates and excludes recycled companies; names are compared literally (no ILIKE wildcards).
-    const companies = await fetchTable('companies');
-    resolve(companies);
+    // fetchTable downloads the whole companies table; an import names «Empresa …» on hundreds of contacts
+    // and one download per contact made the import run for minutes (hallazgo de rendimiento, 30-dic-2026).
+    // The fetched rows are reused for a few seconds; companies created in the meantime are in dbRows and
+    // pendingNamedCompanies, both merged by resolve().
+    const fresh = !companiesResolveCache || Date.now() - companiesResolveCache.at > RESOLVE_CACHE_MS;
+    const rows = fresh ? await fetchTable('companies') : companiesResolveCache.rows;
+    if (fresh) companiesResolveCache = { at: Date.now(), rows };
+    resolve([...rows, ...(dbRows.companies || [])]);
   });
 }
+let companiesResolveCache = null; // { at: epoch ms, rows: companies[] } — see resolveContactCompanyName
+const RESOLVE_CACHE_MS = 15000;
 // `matched`: the domain that matched (the company's main one or one of its additional domains).
 function linkContactToCompany(contact, company, via, created, matched = '') {
   setField('contacts', contact.id, 'companyId', company.id);
