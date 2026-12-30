@@ -9236,7 +9236,7 @@ textarea.cellpop__input {
   display: flex;
   flex: 1 1 auto;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end; /* los botones quedan a la altura de los campos, bajo sus etiquetas (como HubSpot) */
   gap: var(--sp-8);
   min-width: 0;
   font-size: var(--fs-sm); /* los campos y los botones no heredan el tamaño del título */
@@ -9244,8 +9244,24 @@ textarea.cellpop__input {
   font-weight: 400;
 }
 
-.rename__input {
+/* Cada campo lleva su etiqueta visible encima (pedido del usuario, 30-dic-2026, como HubSpot: al editar el
+   nombre se ve qué campo se edita; antes solo se adivinaba por el valor o el placeholder del campo vacío). */
+.rename__field {
+  display: flex;
   flex: 1 1 140px;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rename__label {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--c-muted);
+}
+
+.rename__input {
+  width: 100%;
   min-width: 0;
   height: 32px;
   padding: 0 var(--sp-10);

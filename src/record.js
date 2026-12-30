@@ -2184,7 +2184,7 @@ function openRename() {
   const fields = type === 'contacts'
     ? [['first', 'Nombre', rec.first || ''], ['last', 'Apellidos', rec.last || '']]
     : [['name', 'Nombre', cfg.title(rec)]];
-  h1.innerHTML = `<form class="rename" novalidate aria-label="Cambiar el nombre">${fields.map(([k, l, v]) => `<input class="rename__input" type="text" name="${k}" value="${esc(v)}" aria-label="${l}" placeholder="${l}" maxlength="120" autocomplete="off" />`).join('')}<span class="rename__btns"><button class="btn btn--primary btn--sm" type="submit">Guardar</button><button class="btn btn--ghost btn--sm" type="button" data-rename-cancel>Cancelar</button></span></form>`;
+  h1.innerHTML = `<form class="rename" novalidate aria-label="Cambiar el nombre">${fields.map(([k, l, v]) => `<label class="rename__field"><span class="rename__label">${l}</span><input class="rename__input" type="text" name="${k}" value="${esc(v)}" aria-label="${l}" placeholder="${l}" maxlength="120" autocomplete="off" /></label>`).join('')}<span class="rename__btns"><button class="btn btn--primary btn--sm" type="submit">Guardar</button><button class="btn btn--ghost btn--sm" type="button" data-rename-cancel>Cancelar</button></span></form>`;
   const first = h1.querySelector('input');
   first.focus();
   first.select();
