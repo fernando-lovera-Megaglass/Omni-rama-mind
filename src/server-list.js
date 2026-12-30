@@ -8,6 +8,7 @@ import { phoneQuery } from './search-match.js';
 import { dbIsLive, isLazy, rowFromDb, dbColumnFor, softDeletes, TODAY, escapeLike } from './data.js';
 import { supabase } from './supabaseClient.js';
 import { applyConditions } from './filter-query.js';
+import { fetchAllPages } from './fetch-pages.js';
 
 const DAY = 86400000;
 let override = null;
@@ -26,11 +27,12 @@ export function helpers(type) {
   return { col, iso, today: TODAY, daysAgo: (n) => iso(TODAY.getTime() - Number(n) * DAY), daysAhead: (n) => iso(TODAY.getTime() + Number(n) * DAY), escapeLike };
 }
 
-// Builds the page query. spec: { page, size, sort: {key, dir}, sortKey, sortable, q, searchKeys, view, pipeline,
-// filters: [{ filter, value }], advanced, kindOf, trash }. Returns { query, exact }.
-export function buildPageQuery(client, type, spec) {
+// Shared WHERE of the table pages and the board columns: soft-delete, view, pipeline, quick filters,
+// advanced conditions and search. `selectArgs` are passed to .select() — the table pages ask for '*' with
+// the exact count; the board stats ask for just a few light columns. Returns { query, exact, h }.
+function buildFiltered(client, type, spec, selectArgs) {
   const h = helpers(type);
-  let q = client.from(type).select('*', { count: 'exact' });
+  let q = client.from(type).select(...selectArgs);
   if (softDeletes(type)) q = spec.trash ? q.not('deleted_at', 'is', null) : q.is('deleted_at', null);
   if (type === 'tasks') q = q.is('parent_id', null);
   let exact = true;
@@ -57,9 +59,26 @@ export function buildPageQuery(client, type, spec) {
     const keys = (spec.searchKeys && spec.searchKeys.length ? spec.searchKeys : ['name']).map(h.col);
     q = keys.length === 1 ? q.ilike(keys[0], term) : q.or(keys.map((k) => `${k}.ilike.${term}`).join(','));
   }
+  return { query: q, exact, h };
+}
+// The page query's ORDER BY (the list's sort with the id tie-breaker, or just the id). Returns null when
+// the sort cannot be expressed (a client-computed column): the caller falls back to the full download.
+function applyOrder(q, spec, h) {
+  if (spec.sort && spec.sort.key) {
+    if (spec.sortable === false) return null;
+    return q.order(h.col(spec.sortKey || spec.sort.key), { ascending: spec.sort.dir > 0, nullsFirst: false }).order('id', { ascending: true });
+  }
+  return q.order('id', { ascending: true });
+}
+// Builds the page query. spec: { page, size, sort: {key, dir}, sortKey, sortable, q, searchKeys, view, pipeline,
+// filters: [{ filter, value }], advanced, kindOf, trash }. Returns { query, exact }.
+export function buildPageQuery(client, type, spec) {
+  const built = buildFiltered(client, type, spec, ['*', { count: 'exact' }]);
+  let q = built.query;
+  let exact = built.exact;
   if (spec.sort && spec.sort.key) {
     if (spec.sortable === false) exact = false;
-    else q = q.order(h.col(spec.sortKey || spec.sort.key), { ascending: spec.sort.dir > 0, nullsFirst: false }).order('id', { ascending: true });
+    else q = q.order(built.h.col(spec.sortKey || spec.sort.key), { ascending: spec.sort.dir > 0, nullsFirst: false }).order('id', { ascending: true });
   } else q = q.order('id', { ascending: true });
   const size = Math.max(1, Number(spec.size) || 25);
   const from = (Math.max(1, Number(spec.page) || 1) - 1) * size;
@@ -75,4 +94,35 @@ export async function fetchPage(client, type, spec) {
   const { data, count, error } = await query;
   if (error) throw error;
   return { exact: true, rows: (data || []).map((r) => rowFromDb(type, r)), total: Number(count) || 0 };
+}
+
+// One column of the board («Vista de panel»): the table's filters plus the column's group value (the deal
+// stage / the ticket status), one page of cards and the column's exact count. The board asks for a page
+// per column instead of downloading every record of the pipeline («Rendimiento», 30-dic-2026).
+export async function fetchColumnPage(client, type, spec, boardKey, value, page, size) {
+  if (!client) return { exact: false, rows: [], total: 0 };
+  const built = buildFiltered(client, type, spec, ['*', { count: 'exact' }]);
+  if (!built.exact) return { exact: false, rows: [], total: 0 };
+  let q = built.query.eq(built.h.col(boardKey), value);
+  q = applyOrder(q, spec, built.h);
+  if (q === null) return { exact: false, rows: [], total: 0 };
+  const n = Math.max(1, Number(size) || 60);
+  const from = (Math.max(1, Number(page) || 1) - 1) * n;
+  const { data, count, error } = await q.range(from, from + n - 1);
+  if (error) throw error;
+  return { exact: true, rows: (data || []).map((r) => rowFromDb(type, r)), total: Number(count) || 0 };
+}
+
+// Light stats of the board: just the id, the group column and the footer fields (amount, currency), so the
+// column footers' counts and sums come from ~45 B per record instead of whole rows (tens of MB with the
+// migrated data). Fetched in pages of 1000 (the server's cap) by fetchAllPages; the rows stay in database
+// shape (the footers read amount / deal_currency_code directly). `exact: false` = load everything instead.
+export async function fetchBoardStats(client, type, spec, boardKey, sumKeys = []) {
+  if (!client) return { exact: false, rows: [] };
+  const h = helpers(type);
+  const cols = ['id', boardKey, ...sumKeys].map((k) => h.col(k)).join(',');
+  const built = buildFiltered(client, type, spec, [cols]);
+  if (!built.exact) return { exact: false, rows: [] };
+  const rows = await fetchAllPages((from, to) => built.query.range(from, to), { page: 1000 });
+  return { exact: true, rows };
 }

@@ -27,8 +27,8 @@ import { tlHtml, tlItemHtml, tlTitle, tlKey } from './timeline.js';
 import { emptyStateHtml } from './empty-state.js';
 import { enhanceOwnerSelects, refreshOwnerSelects } from './owner-select.js';
 import { enhancePhoneInputs, displayPhone } from './phone.js';
-import { formatDateTime, addRecord, deleteRecords, restoreAll, restoreRecords, trashedRecords, mergeRecords, softDeletes, getPrefs, setPrefs, getViewStore, setViewStore, matches, strip, toCsv, download, formatDate, formatMoney, formatShortDate, relativeTime, setField, TODAY, ALL, OWNERS, TASK_TYPES, ensureAll, ensureTrash, ensureAllActivities, isLazy, setPageRows, ensureRelatedFor, ensureRecordAssociations, ensureRecords } from './data.js';
-import { serverListEnabled, fetchPage, listClient } from './server-list.js';
+import { formatDateTime, addRecord, deleteRecords, restoreAll, restoreRecords, trashedRecords, mergeRecords, softDeletes, getPrefs, setPrefs, getViewStore, setViewStore, matches, strip, toCsv, download, formatDate, formatMoney, formatShortDate, relativeTime, setField, TODAY, ALL, OWNERS, TASK_TYPES, ensureAll, ensureTrash, ensureAllActivities, isLazy, setPageRows, mergePageRows, ensureRelatedFor, ensureRecordAssociations, ensureRecords } from './data.js';
+import { serverListEnabled, fetchPage, fetchColumnPage, fetchBoardStats, listClient } from './server-list.js';
 import { exportColumns, buildExport, downloadBlob, defaultExportName, EXPORT_FORMATS } from './export.js';
 import { findDuplicateGroups, suggestedKeep, formatFixes } from './duplicates.js';
 import { segments as allSegments, addSegment, addStaticMembers, segmentMembers } from './segments-data.js';
@@ -154,6 +154,132 @@ export function mountList(cfg) {
   const remote = { sig: '', total: 0, seq: 0, timer: null, lastQ: '', fallback: false };
   let fullLoading = null;
   const serverMode = () => serverListEnabled(cfg.type) && state.mode !== 'board' && !(state.nested && cfg.hierarchy) && !state.assocFilter;
+  // Server-side board («Vista de panel» with a live database): instead of downloading every record of the
+  // pipeline (tens of MB with the migrated data), each column asks the database for one page of cards at a
+  // time and the footers come from a light stats query («Rendimiento», 30-dic-2026). boardFullLoaded turns
+  // the board back to the in-memory path once everything had to be downloaded (a sort or filter the
+  // database cannot express, or the export dialog).
+  let boardFullLoaded = false;
+  const boardServer = () => serverListEnabled(cfg.type) && cfg.board && state.mode === 'board' && !state.assocFilter && !boardFullLoaded;
+  // Column caches keyed by the group value: { rows, total }; stats: light rows for the footers.
+  const boardRemote = { sig: '', seq: 0, timer: null, cols: new Map(), statRows: new Map(), statsReady: false };
+  // The board's query spec: the table's filters plus the pipeline the board is scoped to (deals show one
+  // pipeline even when the table selector says «Todos los pipelines», and stage keys repeat across
+  // pipelines). scopeSpec() is the server form of the board's in-memory scope().
+  const boardSpecOf = () => {
+    const spec = remoteSpec();
+    if (cfg.board && cfg.board.scopeSpec && !(spec.pipeline && spec.pipeline.value)) spec.pipeline = cfg.board.scopeSpec(state);
+    return spec;
+  };
+  const boardSigOf = () => {
+    const s = boardSpecOf();
+    return JSON.stringify({ q: s.q, view: s.view && s.view.key, pipeline: s.pipeline && s.pipeline.value, sort: s.sort, filters: s.filters.map((f) => [f.filter.key, f.value || '']), advanced: s.advanced });
+  };
+  // Every card row the columns brought becomes part of the type's working set (by id), so the preview, the
+  // drag and the inline flows keep finding their record.
+  function mergeBoardRows() {
+    const rows = [];
+    boardRemote.cols.forEach((c) => rows.push(...c.rows));
+    if (rows.length) mergePageRows(cfg.type, rows);
+  }
+  const boardFallbackToFull = () => { boardFullLoaded = true; ensureFull(); };
+  function ensureBoardRemote() {
+    const sig = boardSigOf();
+    if (boardRemote.sig === sig) return;
+    const specChanged = boardRemote.sig !== '';
+    boardRemote.sig = sig;
+    if (specChanged) {
+      // New filters / search / sort / pipeline: every cached column and the stats are stale.
+      boardRemote.cols.clear();
+      boardRemote.statRows.clear();
+      boardRemote.statsReady = false;
+      state.boardShown = {};
+    }
+    clearTimeout(boardRemote.timer);
+    root.classList.add('is-loading');
+    boardRemote.timer = setTimeout(() => {
+      const seq = (boardRemote.seq += 1);
+      const client = listClient();
+      const spec = boardSpecOf();
+      const groups = groupsOf();
+      const jobs = [];
+      groups.forEach(([value]) => {
+        const key = String(value);
+        const size = state.boardCollapsed.has(key) ? 1 : Math.max(BOARD_PAGE, state.boardShown[key] || 0);
+        const cached = boardRemote.cols.get(key);
+        // A cached column is only refetched when it does not have enough rows yet (e.g. it was fetched
+        // with one row while collapsed and has just been expanded).
+        if (cached && cached.rows.length >= Math.min(cached.total, size)) return;
+        jobs.push(fetchColumnPage(client, cfg.type, spec, cfg.board.key, value, 1, size)
+          .then(async (res) => {
+            if (seq !== boardRemote.seq) return;
+            if (!res.exact) { boardFallbackToFull(); return; }
+            // The rows this column points to (the tickets' contacts…) come by id before the paint.
+            await ensureRelatedFor(cfg.type, res.rows);
+            if (seq !== boardRemote.seq) return;
+            boardRemote.cols.set(key, res);
+          })
+          .catch((e) => { console.error('[tablero] columna', key, e); }));
+      });
+      if (cfg.board.footer && cfg.board.statsKeys && !boardRemote.statsReady) {
+        jobs.push(fetchBoardStats(client, cfg.type, spec, cfg.board.key, cfg.board.statsKeys)
+          .then((res) => {
+            if (seq !== boardRemote.seq || !res.exact) return;
+            const colKey = cfg.board.key;
+            res.rows.forEach((r) => {
+              const k = String(r[colKey]);
+              if (!boardRemote.statRows.has(k)) boardRemote.statRows.set(k, []);
+              boardRemote.statRows.get(k).push(r);
+            });
+            boardRemote.statsReady = true;
+          })
+          .catch((e) => console.error('[tablero] sumas', e)));
+      }
+      Promise.all(jobs).then(() => {
+        if (seq !== boardRemote.seq) return;
+        root.classList.remove('is-loading');
+        mergeBoardRows();
+        render();
+      });
+    }, 120);
+  }
+  // A card dragged to another stage moves it in memory right away: the write was already applied to the
+  // working set (it reaches the database in the background), so refetching the columns would race the
+  // write queue and could bring the old state back. The caches and the footers' stats adjust in place.
+  function boardNoteMove(record, fromValue, toValue) {
+    if (!boardServer()) return;
+    const fromCol = boardRemote.cols.get(String(fromValue));
+    const toCol = boardRemote.cols.get(String(toValue));
+    if (fromCol) {
+      const i = fromCol.rows.findIndex((r) => Number(r.id) === Number(record.id));
+      if (i >= 0) fromCol.rows.splice(i, 1);
+      fromCol.total = Math.max(0, fromCol.total - 1);
+    }
+    if (toCol) {
+      // Insert keeping the column's order (the list's sort with the id tie-breaker, as the query).
+      const c = col(state.sort.key);
+      const valOf = (r) => (c && c.sortValue ? c.sortValue(r) : r[state.sort.key]);
+      const cmpRow = (a, b) => {
+        const av = valOf(a);
+        const bv = valOf(b);
+        const base = typeof av === 'number' && typeof bv === 'number' ? av - bv : String(av ?? '').localeCompare(String(bv ?? ''), 'es');
+        return base * state.sort.dir || Number(a.id) - Number(b.id);
+      };
+      let at = toCol.rows.findIndex((r) => cmpRow(r, record) > 0);
+      if (at < 0) at = toCol.rows.length;
+      toCol.rows.splice(at, 0, record);
+      toCol.total += 1;
+      // The dragged card must stay visible even if it lands beyond the painted cards of the column.
+      state.boardShown[String(toValue)] = Math.max(BOARD_PAGE, at + 1, state.boardShown[String(toValue)] || 0);
+    }
+    const from = boardRemote.statRows.get(String(fromValue));
+    const to = boardRemote.statRows.get(String(toValue));
+    if (from && to) {
+      const i = from.findIndex((r) => Number(r.id) === Number(record.id));
+      if (i >= 0) to.push(from.splice(i, 1)[0]);
+    }
+    mergeBoardRows();
+  }
   // «Ver todos los elementos asociados» from a record page (?assoc=<type>:<id>): only the records linked to that
   // record, in either direction (its keys and arrays, or the record's own), with a removable chip on the filter bar.
   const originRecord = () => (state.assocFilter && ALL[state.assocFilter.type] ? ALL[state.assocFilter.type]().find((x) => Number(x.id) === Number(state.assocFilter.id)) : null) || null;
@@ -1352,6 +1478,7 @@ export function mountList(cfg) {
 
     const serving = serverMode();
     if (serving) ensureRemote();
+    if (boardServer()) ensureBoardRemote();
     const list = filtered();
     const paged = serverPage(); // the page came filtered from the database (otherwise the list is filtered here)
     const total = paged ? remote.total : list.length;
@@ -1580,10 +1707,24 @@ export function mountList(cfg) {
     const linesOf = (r) => (cardKeys ? cardKeys.map((k) => { const c = cfg.columns.find((x) => x.key === k); const p = props[k]; const label = (c && c.label) || (p && p.label) || k; const v = c && c.text ? c.text(r) : r[k]; const isUser = k === 'owner' || (p && p.kind === 'user'); return [label, isUser ? v : v === undefined || v === null || v === '' ? '--' : String(v), isUser ? 'user' : '']; }) : b.lines(r));
     const lineHtml = ([k, v, kind]) => `<div><span class="kcard__k">${esc(k)}:</span> ${kind === 'user' ? ownerHtml(v) : esc(v)}</div>`;
     const anyCollapsed = groups.some(([v]) => state.boardCollapsed.has(String(v)));
-    // The board may cover a subset of the list (deals: one pipeline at a time, as the original).
-    const scoped = b.scope ? b.scope(list, state) : list;
+    // The board may cover a subset of the list (deals: one pipeline at a time, as the original). With a
+    // live database the columns come from their own page queries (boardRemote), never from the full list.
+    const server = boardServer();
+    const scoped = server ? null : b.scope ? b.scope(list, state) : list;
     // A page may draw its own cards (deals); it gets the configured lines and the helpers.
-    const ctx = { lines: linesOf, customised: Boolean(cardKeys), esc, formatDate, relativeTime, state };
+    const ctx = { lines: linesOf, customised: Boolean(cardKeys), esc, formatDate, relativeTime, state, serverBoard: server };
+    // The open tasks of every card are counted once per paint instead of filtering the whole task table
+    // per card (tens of thousands of tasks after the HubSpot migration × hundreds of cards).
+    if (cfg.type === 'deals') {
+      const openByDeal = new Map();
+      const openByContact = new Map();
+      ALL.tasks().forEach((t) => {
+        if (t.status === 'done') return;
+        if (t.dealId) openByDeal.set(Number(t.dealId), (openByDeal.get(Number(t.dealId)) || 0) + 1);
+        if (t.contactId) openByContact.set(Number(t.contactId), (openByContact.get(Number(t.contactId)) || 0) + 1);
+      });
+      ctx.pendingCount = (r) => (openByDeal.get(Number(r.id)) || 0) + (r.contactId ? openByContact.get(Number(r.contactId)) || 0 : 0);
+    }
     const defaultCard = (r) => {
       const sub = b.sub ? b.sub(r) : null;
       const when = r.lastActivity || r.created;
@@ -1612,23 +1753,28 @@ export function mountList(cfg) {
     boardRows.clear();
     board.innerHTML = groups
       .map(([value, label], gi) => {
-        const rows = scoped.filter((r) => String(r[b.key]) === String(value));
+        const colRes = server ? boardRemote.cols.get(String(value)) : null;
+        const rows = server ? (colRes ? colRes.rows : []) : scoped.filter((r) => String(r[b.key]) === String(value));
+        const total = server ? (colRes ? colRes.total : 0) : rows.length;
         // Columns paint a page of cards and load the rest from the column itself (button or scroll), never a cut.
-        boardRows.set(String(value), { rows, cardOf });
-        const shown = boardShownOf(value, rows.length);
+        boardRows.set(String(value), { rows, cardOf, total });
+        const shown = boardShownOf(value, total);
         if (state.boardCollapsed.has(String(value))) {
           return `
         <section class="kcol kcol--collapsed tip" data-group="${esc(value)}">
           <button class="kcol__expand" type="button" data-kcol-expand="${esc(value)}" aria-label="Expandir etapa ${esc(label)}">
-            <span class="kcol__vlabel">${esc(label)}</span>${showCount ? `<span class="kcol__vcount">${rows.length}</span>` : ''}
+            <span class="kcol__vlabel">${esc(label)}</span>${showCount ? `<span class="kcol__vcount">${total}</span>` : ''}
           </button>
           <span class="tip__text">Expandir etapa</span>
         </section>`;
         }
+        // The footer's sums come from the light stats rows in server mode; until they arrive it shows «…».
+        const statRows = server ? boardRemote.statRows.get(String(value)) || [] : rows;
+        const foot = b.footer ? (server && !boardRemote.statsReady ? '<footer class="kcol__foot" data-foot="' + esc(value) + '"><span class="muted">…</span></footer>' : `<footer class="kcol__foot" data-foot="${esc(value)}">${b.footer(statRows, value, label, state)}</footer>`) : '';
         return `
         <section class="kcol" data-group="${esc(value)}">
           <header class="kcol__head">
-            <h2 title="${esc(label)}">${esc(label)}${showCount ? ` <span class="kcol__count">${rows.length}</span>` : ''}</h2>
+            <h2 title="${esc(label)}">${esc(label)}${showCount ? ` <span class="kcol__count">${total}</span>` : ''}</h2>
             ${b.sum ? `<span class="kcol__sum" title="Total de la etapa">${esc(b.sum(rows))}</span>` : ''}
             ${b.weighted ? `<span class="kcol__sum kcol__sum--weighted" title="Cantidad neta (ponderada): importe de la etapa × probabilidad de cierre">${esc(b.weighted(rows))}</span>` : ''}
             <span class="kcol__tools">
@@ -1650,9 +1796,9 @@ export function mountList(cfg) {
           <button class="kcol__add" type="button" data-kcol-add="${esc(value)}">+ ${esc(cfg.singular)}</button>
           <div class="kcol__cards">
             ${rows.slice(0, shown).map(cardOf).join('')}
-            ${rows.length > shown ? moreButtonHtml(value, shown, rows.length) : ''}
+            ${total > rows.length ? moreButtonHtml(value, rows.length, total) : ''}
           </div>
-          ${b.footer ? `<footer class="kcol__foot" data-foot="${esc(value)}">${b.footer(rows, value, label, state)}</footer>` : ''}
+          ${foot}
         </section>`;
       })
       .join('');
@@ -1660,27 +1806,62 @@ export function mountList(cfg) {
   }
   // ---- incremental loading per column (as the original: more cards arrive from the column, no filters needed) ----
   const BOARD_PAGE = 60;
-  const boardRows = new Map(); // stage value → { rows, cardOf } of the last board render
+  const boardRows = new Map(); // stage value → { rows, cardOf, total } of the last board render
   const boardShownOf = (value, total) => Math.min(total, Math.max(BOARD_PAGE, state.boardShown[String(value)] || 0));
   const moreButtonHtml = (value, shown, total) => `<button class="kcol__more" type="button" data-kcol-more="${esc(value)}">Cargar ${Math.min(BOARD_PAGE, total - shown)} más <span class="muted">(${shown} de ${total})</span></button>`;
-  // Appends the next page of cards to the column (no re-render, so the column keeps its scroll position).
-  function loadMoreCards(value) {
+  // Appends the cards of a column that are fetched but not painted yet (no re-render: the column keeps its scroll).
+  function appendCards(value) {
     const entry = boardRows.get(String(value));
     const col = [...$('kanban').querySelectorAll('.kcol')].find((c) => c.dataset.group === String(value));
     const cards = col && col.querySelector('.kcol__cards');
     if (!entry || !cards) return false;
-    const shown = boardShownOf(value, entry.rows.length);
-    if (shown >= entry.rows.length) return false;
+    const shown = cards.querySelectorAll('.kcard').length;
     const next = Math.min(entry.rows.length, shown + BOARD_PAGE);
+    if (next <= shown) return false;
     state.boardShown[String(value)] = next;
     const html = entry.rows.slice(shown, next).map(entry.cardOf).join('');
     const btn = cards.querySelector('[data-kcol-more]');
     if (btn) {
       btn.insertAdjacentHTML('beforebegin', html);
-      if (next >= entry.rows.length) btn.remove();
-      else btn.outerHTML = moreButtonHtml(value, next, entry.rows.length);
+      if (next >= (entry.total ?? entry.rows.length)) btn.remove();
+      else btn.outerHTML = moreButtonHtml(value, next, entry.total ?? entry.rows.length);
     } else cards.insertAdjacentHTML('beforeend', html);
     return true;
+  }
+  // «Cargar más» of a column: paints what is already fetched; with a live database it first brings the
+  // column's next page from the database.
+  function loadMoreCards(value) {
+    if (boardServer()) {
+      const cached = boardRemote.cols.get(String(value));
+      if (!cached) return false;
+      const col = [...$('kanban').querySelectorAll('.kcol')].find((c) => c.dataset.group === String(value));
+      const painted = col ? col.querySelectorAll('.kcard').length : 0;
+      if (painted < cached.rows.length) return appendCards(value);
+      if (cached.rows.length >= cached.total) return appendCards(value);
+      if (cached.loading) return false; // a scroll burst asks for the same page many times
+      const page = Math.floor(cached.rows.length / BOARD_PAGE) + 1;
+      const seq = boardRemote.seq;
+      cached.loading = true;
+      root.classList.add('is-loading');
+      fetchColumnPage(listClient(), cfg.type, boardSpecOf(), cfg.board.key, value, page, BOARD_PAGE)
+        .then(async (res) => {
+          if (seq !== boardRemote.seq) return;
+          root.classList.remove('is-loading');
+          if (!res.exact) { boardFallbackToFull(); return; }
+          await ensureRelatedFor(cfg.type, res.rows);
+          if (seq !== boardRemote.seq) return;
+          cached.rows = cached.rows.concat(res.rows);
+          cached.total = res.total;
+          const entry = boardRows.get(String(value));
+          if (entry) { entry.rows = cached.rows; entry.total = cached.total; }
+          mergeBoardRows();
+          appendCards(value);
+        })
+        .catch((e) => { root.classList.remove('is-loading'); console.error('[tablero] más tarjetas', e); })
+        .finally(() => { cached.loading = false; });
+      return true;
+    }
+    return appendCards(value);
   }
   // Stage groups may depend on the current state (e.g. the selected deal pipeline).
   const groupsOf = () => (typeof cfg.board.groups === 'function' ? cfg.board.groups(state) : cfg.board.groups);
@@ -1711,7 +1892,7 @@ export function mountList(cfg) {
   let pendingCreate = null;
   function setMode(mode) {
     state.mode = mode;
-    if (mode === 'board') ensureFull(); // the board needs every record of the pipeline
+    if (mode === 'board' && !boardServer()) ensureFull(); // an in-memory board needs every record of the pipeline
     setPrefs(cfg.type, { mode });
     render();
   }
@@ -1769,8 +1950,9 @@ export function mountList(cfg) {
       const r = recordById(dragId);
       const value = colEl.dataset.group;
       if (r && String(r[cfg.board.key]) !== value) {
+        const fromValue = String(r[cfg.board.key]);
         // Pipeline rules (deals) may refuse the move.
-        const refusal = cfg.board.canMove ? cfg.board.canMove(r, String(r[cfg.board.key]), value) : null;
+        const refusal = cfg.board.canMove ? cfg.board.canMove(r, fromValue, value) : null;
         if (refusal) {
           toast(refusal);
         } else {
@@ -1779,6 +1961,7 @@ export function mountList(cfg) {
           const label = (groupsOf().find((g) => String(g[0]) === value) || [value, value])[1];
           toast(`${r.name} movido a "${label}"`);
           if (cfg.board.onMove) cfg.board.onMove(r, value, label);
+          boardNoteMove(r, fromValue, String(value)); // the server board refetches just the two columns
         }
       }
       dragId = null;
@@ -3139,6 +3322,12 @@ export function mountList(cfg) {
   }
   // «Exportar» as in the original: file name, format and which properties, before any download.
   function openExportDialog(selectionOnly) {
+    // A board that pages from the database only holds the visible cards: bring everything first, then open.
+    if (boardServer()) {
+      boardFullLoaded = true;
+      ensureFull().then((loaded) => { if (loaded) openExportDialog(selectionOnly); });
+      return;
+    }
     const list = filtered().filter((r) => !selectionOnly || state.selected.has(Number(r.id)));
     const viewCols = visibleColumns();
     const allCols = exportColumns(cfg.type, viewCols, 'all');
@@ -3715,7 +3904,18 @@ export function mountList(cfg) {
   render();
   // The generic create drawer's owner field becomes the avatar dropdown (the native select stays for the form).
   enhanceOwnerSelects($('create-form'));
-  return { render, state, filtered, setMode };
+  // A created record must show up on the server board right away: every cached column and the footers are
+  // stale (the count and the sums of its stage went up by one), so they refetch on the next paint.
+  function invalidateBoard() {
+    if (!cfg.board) { render(); return; }
+    boardRemote.cols.clear();
+    boardRemote.statRows.clear();
+    boardRemote.statsReady = false;
+    state.boardShown = {};
+    boardRemote.sig = 'invalidate';
+    render();
+  }
+  return { render, state, filtered, setMode, invalidateBoard };
 }
 
 // `p` is the catalog entry of the field (Configuración › Propiedades): edited options replace the fixed list and the

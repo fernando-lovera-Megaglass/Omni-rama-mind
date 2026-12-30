@@ -241,7 +241,8 @@ export function mountCreateTicket({ root = document.getElementById('list-root') 
       const saved = findRecord('tickets', made.id) || made;
       if (saved.companyId && !state.companies.some((c) => Number(c.id) === Number(saved.companyId))) logOn('companies', saved.companyId, ' (empresa principal del contacto)');
       if (!fromConversation) toast('Ticket creado', recordToastAction('tickets', made.id));
-      if (list && typeof list.render === 'function') list.render();
+      if (list && typeof list.invalidateBoard === 'function') list.invalidateBoard();
+      else if (list && typeof list.render === 'function') list.render();
       if (onCreated) await onCreated(saved, context);
       busy(false);
       if (another) { reset(); setTimeout(() => { if (isOpen()) form.elements.name?.focus?.(); }, 0); } else close();

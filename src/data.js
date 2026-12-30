@@ -741,6 +741,16 @@ export function setPageRows(type, rows) {
   baseCache[type] = rows;
   bump();
 }
+// The board's columns each fetch their own page: the cards' records accumulate in the type's working set
+// (by id, the newest copy wins) instead of replacing each other as setPageRows would.
+export function mergePageRows(type, rows) {
+  if (!dbLive || !Array.isArray(dbRows[type])) { setPageRows(type, rows); return; }
+  const byId = new Map(dbRows[type].map((r) => [Number(r.id), r]));
+  rows.forEach((r) => byId.set(Number(r.id), r));
+  dbRows[type] = [...byId.values()];
+  baseCache[type] = dbRows[type];
+  bump();
+}
 // Writes are applied to the in-memory cache immediately (the UI stays
 // synchronous) and then sent to Supabase in order, in the background.
 let writeQueue = Promise.resolve();

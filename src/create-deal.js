@@ -284,7 +284,8 @@ export function mountCreateDeal({ root = document.getElementById('list-root') ||
       state.contacts.forEach((c) => mirror('contacts', c));
       state.companies.forEach((c) => mirror('companies', c));
       toast('Negocio creado', recordToastAction('deals', made.id));
-      if (list && typeof list.render === 'function') list.render();
+      if (list && typeof list.invalidateBoard === 'function') list.invalidateBoard();
+      else if (list && typeof list.render === 'function') list.render();
       if (onCreated) onCreated(made, { lines });
       if (another) { reset(); setTimeout(() => form.elements.name.focus(), 0); } else close();
     } catch (e) {

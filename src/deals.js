@@ -65,7 +65,8 @@ const agoText = (iso) => {
 // Days in the current stage: since the move recorded by the board; without one, since the last activity.
 const daysInStage = (r) => Math.max(0, Math.floor((TODAY - new Date(r.stageEnteredAt || r.lastActivity || r.created)) / DAY));
 const isImportant = (r) => r.important === true || ['true', 'sí', 'si', '1'].includes(String(r.important ?? '').trim().toLowerCase());
-// Open tasks of the deal (associated to it or to its contact): the card's "próxima actividad".
+// Open tasks of the deal (associated to it or to its contact): the card's "próxima actividad". The list
+// counts them once per board paint (ctx.pendingCount); the per-card filter stays as the fallback.
 const pendingTasks = (r) => allTasks().filter((t) => t.status !== 'done' && (Number(t.dealId) === Number(r.id) || (r.contactId && Number(t.contactId) === Number(r.contactId))));
 // The card's foot shows the owner's avatar (same colour as everywhere else) with the name as tooltip.
 const ownerAvatar = (name) => ownerAvatarHtml(name, 'xs', { titled: true });
@@ -77,14 +78,14 @@ function dealCard(r, ctx) {
   // Each line is [label, value, kind]; the owner line ('user') renders as avatar + name.
   const lines = ctx.customised ? ctx.lines(r) : [['Valor', cardMoney(r)], ['Fecha de cierre', formatDate(r.closeDate)], ['Propietario', r.owner, 'user'], ['Fecha de creación', formatDate(r.created)]];
   const inStage = daysInStage(r);
-  const pending = pendingTasks(r);
+  const pendingCount = ctx.pendingCount ? ctx.pendingCount(r) : pendingTasks(r).length;
   const when = r.lastActivity || r.created;
   const last = activitiesFor('deals', r.id).find((a) => a.type !== 'prop' && a.type !== 'stage');
   const activityType = (last && last.type) || r.lastActivityType;
   const icon = ACT_ICONS[activityType === 'message' ? 'sms' : activityType] || ACT_ICONS.email;
   // The deal tags (Ajustes › Objetos › Negocios › Pipelines › Etiquetas de Negocio) the deal earns right now.
   const tags = `${dealTagChips(r)}${isImportant(r) ? '<span class="kcard__tag">Importante</span>' : ''}${inStage > 30 ? `<span class="kcard__days" title="${inStage} días en esta etapa" aria-label="${inStage} días en esta etapa">${inStage}</span>` : ''}`;
-  const taskTitle = pending.length ? `${pending.length} tarea${pending.length === 1 ? '' : 's'} pendiente${pending.length === 1 ? '' : 's'}` : 'Sin tareas pendientes';
+  const taskTitle = pendingCount ? `${pendingCount} tarea${pendingCount === 1 ? '' : 's'} pendiente${pendingCount === 1 ? '' : 's'}` : 'Sin tareas pendientes';
   return `
               <article class="kcard kcard--deal" draggable="true" data-id="${r.id}">
                 <a class="kcard__name" href="./record/?id=${r.id}">${esc(r.name)}</a>
@@ -92,10 +93,10 @@ function dealCard(r, ctx) {
                 ${tags ? `<div class="kcard__tags">${tags}</div>` : ''}
                 <div class="kcard__meta">
                   ${ownerAvatar(r.owner)}
-                  <span class="kcard__pill" title="Última actividad: ${esc(formatDate(when))}"><span class="kcard__pill-ico" aria-hidden="true">${icon}</span> ${esc(agoText(when))}${pending.length ? '' : ` <span class="kcard__pill-sep">|</span> <span class="kcard__alert" title="Sin actividad programada" aria-label="Sin actividad programada">${ACT_ICONS.alert}</span>`}</span>
+                  <span class="kcard__pill" title="Última actividad: ${esc(formatDate(when))}"><span class="kcard__pill-ico" aria-hidden="true">${icon}</span> ${esc(agoText(when))}${pendingCount ? '' : ` <span class="kcard__pill-sep">|</span> <span class="kcard__alert" title="Sin actividad programada" aria-label="Sin actividad programada">${ACT_ICONS.alert}</span>`}</span>
                 </div>
                 <div class="kcard__actions">
-                  <a href="./record/?id=${r.id}#tasks" class="${pending.length ? 'is-pending' : ''}" title="${taskTitle}" aria-label="${taskTitle}">${ACT_ICONS.task}${pending.length ? `<span class="kcard__badge">${pending.length}</span>` : ''}</a>
+                  <a href="./record/?id=${r.id}#tasks" class="${pendingCount ? 'is-pending' : ''}" title="${taskTitle}" aria-label="${taskTitle}">${ACT_ICONS.task}${pendingCount ? `<span class="kcard__badge">${pendingCount}</span>` : ''}</a>
                   <button type="button" data-kai="${r.id}" title="Resumen" aria-label="Resumen"><span class="ai-spark">${ACT_ICONS.assistant}</span></button>
                   <a href="./record/?id=${r.id}#email" title="Correo" aria-label="Correo">${ACT_ICONS.email}</a>
                   <a href="./record/?id=${r.id}#note" title="Nota" aria-label="Nota">${ACT_ICONS.note}</a>
@@ -149,8 +150,13 @@ const list = mountList({
     key: 'stage',
     groups: (st) => stagesOf(boardPipeline(st)).map(([k, l]) => [k, l]),
     scope: (rows, st) => { const p = boardPipeline(st); return rows.filter((r) => (r.pipeline || defs[0].name) === p); },
+    // The same scope as a server filter: the board's columns and stats ask for one pipeline, because stage
+    // keys repeat across pipelines («Rendimiento», 30-dic-2026).
+    scopeSpec: (st) => ({ key: 'pipeline', value: boardPipeline(st) }),
     // list.js delegates deal moves, including rules and automation, to changeDealStage.
     footer: columnFooter,
+    // The footers' sums come from these light columns only (the server board never downloads whole rows).
+    statsKeys: ['amount', 'deal_currency_code'],
     card: dealCard,
     lines: (r) => [
       ['Valor', cardMoney(r)],
