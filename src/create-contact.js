@@ -3,7 +3,7 @@ import { validatePropertyValues } from './data.js';
 // change) with the fields in the original's order, Crear / Crear y agregar otro disabled until Nombre and
 // Apellidos are filled, duplicate detection while typing (Supabase ilike, or the local records), a warning
 // when the e-mail already belongs to a contact, and the insert through data.js (the contacts table).
-import { addRecord, allContacts, OWNERS, TODAY, strip, currentOwnerName } from './data.js';
+import { addRecord, allContacts, allCompanies, OWNERS, TODAY, strip, currentOwnerName, dbIsLive, isLazy, searchRecords } from './data.js';
 import { formCustomProperties, propertyMap } from './properties.js';
 import { supabase } from './supabaseClient.js';
 import { toast, recordToastAction } from './shell.js';
@@ -11,6 +11,7 @@ import { authEnabled, currentUser } from './auth.js';
 import { enhanceOwnerSelects, refreshOwnerSelects } from './owner-select.js';
 import { enhancePhoneInputs, refreshPhoneInputs } from './phone.js';
 import { applyCreateFields, editFormLinkHtml } from './create-form-fields.js';
+import { anchorFixedPanel } from './fixed-anchor.js';
 
 export const BUYING_ROLES = ['Persona que toma la decisión', 'Influenciador', 'Usuario final', 'Otro'];
 export const COUNTRIES = ['España', 'México', 'Estados Unidos', 'Colombia', 'Portugal', 'Argentina', 'Chile', 'Perú'];
@@ -20,6 +21,7 @@ export const FIELDS = [
   ['first', 'Nombre', 'text', true],
   ['last', 'Apellidos', 'text', true],
   ['jobTitle', 'Cargo', 'text'],
+  ['company', 'Empresa', 'company'],
   ['owner', 'Propietario del contacto', 'owner'],
   ['state', 'Estado o región', 'text'],
   ['country', 'País/región', 'country'],
@@ -73,6 +75,20 @@ export async function findByEmail(email) {
   }
   return allContacts().find((c) => String(c.email || '').toLowerCase() === e) || null;
 }
+// Companies whose name or domain contains the text (up to `limit`): server search when the companies table is
+// lazy (the real account does not download it whole), the in-memory list otherwise.
+export async function findCompanies(q, limit = 8) {
+  const k = String(q || '').trim();
+  if (!k) return [];
+  if (dbIsLive() && supabase && isLazy('companies')) {
+    try {
+      const rows = await searchRecords('companies', k, limit);
+      if (rows.length) return rows.map((c) => ({ id: c.id, name: c.name, domain: c.domain || '' }));
+    } catch { /* the in-memory filter below is the fallback */ }
+  }
+  const kk = strip(k);
+  return allCompanies().filter((c) => strip(c.name).includes(kk) || strip(c.domain || '').includes(kk)).slice(0, limit).map((c) => ({ id: c.id, name: c.name, domain: c.domain || '' }));
+}
 export const normalizeContact = (d) => ({
   ...d,
   name: `${d.first || ''} ${d.last || ''}`.trim() || 'Sin nombre',
@@ -89,6 +105,9 @@ function fieldHtml([name, label, kind, required]) {
   if (kind === 'owner') return `<label class="field">${lab}<select name="${name}">${OWNERS.map((o) => `<option value="${esc(o)}">${esc(o)}</option>`).join('')}</select></label>`;
   if (kind === 'country') return `<label class="field">${lab}<select name="${name}">${choiceOptions(catalogChoices('contacts', name, COUNTRIES))}</select></label>`;
   if (kind === 'role') return `<label class="field">${lab}<select name="${name}">${choiceOptions(catalogChoices('contacts', name, BUYING_ROLES))}</select></label>`;
+  // The company field keeps the chosen company's id in a data attribute; a name typed by hand (no pick)
+  // means «create or resolve on save» (resolveContactCompanyName of src/data.js).
+  if (kind === 'company') return `<label class="field">${lab}<input name="${name}" type="text" autocomplete="off" data-company-input placeholder="Buscar o crear la empresa" /></label>`;
   return `<label class="field">${lab}<input name="${name}" type="${kind}" ${required ? 'required aria-required="true"' : ''} autocomplete="off" /></label>`;
 }
 // Custom properties flagged "visible" in Configuración › Propiedades are asked for after the standard fields.
@@ -140,12 +159,72 @@ export function mountCreateContact({ root = document.getElementById('list-root')
   const dups = el.querySelector('#cc-dups');
   const createBtn = el.querySelector('#cc-create');
   const anotherBtn = el.querySelector('#cc-create-another');
+  const companyInput = form.elements.company;
   const state = { open: false, busy: false, timer: null, seq: 0 };
   const isOpen = () => state.open;
+
+  // Company autocomplete (pedido del usuario, 29-dic-2026): typing in «Empresa» lists the companies whose
+  // name or domain matches (server search when the table is lazy), same floating .snipac list as the
+  // composer's recipient search. Picking one keeps its id in the input's dataset; the free option keeps
+  // the typed name so resolveContactCompanyName (src/data.js) creates or resolves the company on save.
+  let cmp = null; // { el, items, q, active, release }
+  const closeCompany = () => { if (cmp) { if (cmp.release) cmp.release(); cmp.el.remove(); cmp = null; } };
+  const placeCompany = () => {
+    if (!cmp) return;
+    const b = companyInput.getBoundingClientRect();
+    cmp.el.style.left = `${Math.max(8, Math.min(b.left, (window.innerWidth || 1200) - 328))}px`;
+    cmp.el.style.top = `${Math.max(8, Math.min(b.bottom + 2, (window.innerHeight || 800) - 220))}px`;
+  };
+  const renderCompany = () => {
+    const { items, q, active } = cmp;
+    const rows = items.map((c, i) => `<button class="snipac__item${i === active ? ' is-active' : ''}" type="button" role="option" aria-selected="${i === active}" data-company="${i}"><strong>${esc(c.name)}</strong><span>${esc(c.domain || 'Sin dominio')}</span></button>`).join('');
+    const empty = items.length ? '' : `<div class="snipac__empty muted">Ninguna empresa coincide con «${esc(q)}»</div>`;
+    const free = `<button class="snipac__item cc-company__new${active === items.length ? ' is-active' : ''}" type="button" role="option" aria-selected="${active === items.length}" data-company="new"><strong>Crear «${esc(q)}» como empresa nueva</strong><span>Se crea al guardar el contacto</span></button>`;
+    cmp.el.innerHTML = `<div class="snipac__title">Empresas <span class="muted">· ${esc(q)}</span></div>${rows}${empty}${free}`;
+  };
+  const chooseCompany = (i) => {
+    if (!cmp) return;
+    if (i >= cmp.items.length) delete companyInput.dataset.companyId;
+    else { companyInput.value = cmp.items[i].name; companyInput.dataset.companyId = String(cmp.items[i].id); }
+    closeCompany();
+    companyInput.focus();
+    update();
+  };
+  const searchCompany = async () => {
+    const q = companyInput.value.trim();
+    if (!q || !isOpen()) { closeCompany(); return; }
+    let items;
+    try { items = await findCompanies(q); } catch { items = []; }
+    if (!isOpen() || companyInput.value.trim() !== q) return; // the typing moved on
+    if (!cmp) {
+      const list = document.createElement('div');
+      list.className = 'snipac cc-company';
+      list.setAttribute('role', 'listbox');
+      list.addEventListener('mousedown', (e) => { e.preventDefault(); });
+      list.addEventListener('click', (e) => { const b = e.target.closest('[data-company]'); if (b && cmp) chooseCompany(b.dataset.company === 'new' ? cmp.items.length : Number(b.dataset.company)); });
+      document.body.appendChild(list);
+      cmp = { el: list, items: [], q: '', active: 0, release: anchorFixedPanel({ anchor: companyInput, place: placeCompany, close: closeCompany, alive: () => Boolean(cmp) }) };
+    }
+    cmp.items = items;
+    cmp.q = q;
+    cmp.active = 0;
+    renderCompany();
+    placeCompany();
+  };
+  let companyTimer = null;
+  const scheduleCompany = () => { clearTimeout(companyTimer); companyTimer = setTimeout(searchCompany, debounceMs); };
+  companyInput.addEventListener('keydown', (e) => {
+    if (!cmp) return;
+    const count = cmp.items.length + 1;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); cmp.active = (cmp.active + (e.key === 'ArrowDown' ? 1 : count - 1)) % count; renderCompany(); }
+    else if (e.key === 'Enter') { e.preventDefault(); chooseCompany(cmp.active); }
+    else if (e.key === 'Escape') { e.stopPropagation(); closeCompany(); }
+  });
 
   const read = () => {
     const d = { lifecycle: state.lifecycle || 'Lead' };
     new FormData(form).forEach((v, k) => { const s = String(v).trim(); if (s) d[k] = s; });
+    if (d.company && companyInput.dataset.companyId) d.companyId = Number(companyInput.dataset.companyId);
     return d;
   };
   const complete = () => Boolean(form.elements.first.value.trim() && form.elements.last.value.trim());
@@ -177,7 +256,7 @@ export function mountCreateContact({ root = document.getElementById('list-root')
   };
   const scheduleSearch = () => { clearTimeout(state.timer); state.timer = setTimeout(search, debounceMs); };
 
-  const reset = () => { form.reset(); hint(); update(); setOwner(); };
+  const reset = () => { form.reset(); delete companyInput.dataset.companyId; closeCompany(); clearTimeout(companyTimer); hint(); update(); setOwner(); };
   const setOwner = () => {
     const sel = form.elements.owner;
     sel.value = ownerForUser(null);
@@ -236,6 +315,7 @@ export function mountCreateContact({ root = document.getElementById('list-root')
   form.addEventListener('input', (e) => {
     update();
     if (['email', 'first', 'last'].includes(e.target.name)) scheduleSearch();
+    if (e.target === companyInput) { delete companyInput.dataset.companyId; scheduleCompany(); }
   });
   form.addEventListener('submit', (e) => { e.preventDefault(); save(false); });
   anotherBtn.addEventListener('click', () => save(true));

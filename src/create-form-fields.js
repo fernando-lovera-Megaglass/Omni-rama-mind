@@ -12,7 +12,7 @@ export const createFormKey = (type) => `crm:settings:createform-${type}`;
 export const CREATE_FORMS = {
   contacts: {
     locked: [['email', 'Correo'], ['first', 'Nombre'], ['last', 'Apellidos']],
-    defaults: [['jobTitle', 'Cargo'], ['owner', 'Propietario del contacto'], ['state', 'Estado o región'], ['country', 'País/región'], ['phone', 'Número de teléfono'], ['mobilephone', 'Número de móvil'], ['hs_buying_role', 'Rol de compra']],
+    defaults: [['jobTitle', 'Cargo'], ['company', 'Empresa'], ['owner', 'Propietario del contacto'], ['state', 'Estado o región'], ['country', 'País/región'], ['phone', 'Número de teléfono'], ['mobilephone', 'Número de móvil'], ['hs_buying_role', 'Rol de compra']],
   },
   companies: {
     locked: [['domain', 'Nombre de dominio de la empresa'], ['name', 'Nombre de la empresa']],

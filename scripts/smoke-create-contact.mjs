@@ -64,7 +64,7 @@ if (!panel().classList.contains('is-open') || location.pathname !== '/contacts/'
 const names = [...$('cc-form').querySelectorAll('[name]')].map((e) => e.name);
 log('fields:', names.join(', '));
 // …followed by the custom properties marked "Mostrar en el formulario de creación" (the account's real ones)
-if (names.join(',') !== 'email,first,last,jobTitle,owner,state,country,phone,mobilephone,hs_buying_role,asesor_de_ventas,nombre_del_proyecto,cell_phone') fail('field order');
+if (names.join(',') !== 'email,first,last,jobTitle,company,owner,state,country,phone,mobilephone,hs_buying_role,asesor_de_ventas,nombre_del_proyecto,cell_phone') fail('field order');
 const labelOf = (n) => $('cc-form').elements[n].closest('label').querySelector('span').textContent.trim();
 log('labels:', ['email', 'first', 'last', 'owner', 'state', 'country', 'hs_buying_role'].map(labelOf).join(' | '), '| email type:', $('cc-form').elements.email.type);
 if (labelOf('first') !== 'Nombre *' || labelOf('last') !== 'Apellidos *' || $('cc-form').elements.email.type !== 'email') fail('required marks / e-mail type');
@@ -129,6 +129,46 @@ if (panel().classList.contains('is-open') || total() !== before + 2) fail('Escap
 click(addBtn);
 click(document.querySelector('#cc-panel .slideover__close'));
 if (panel().classList.contains('is-open')) fail('X should close');
+// 9) Empresa (pedido del usuario, 29-dic-2026): the panel's company field autocompletes from the companies
+// base; a pick links that company as primary, a free name creates it on save.
+click(addBtn);
+type('first', 'Vinculada');
+type('last', 'Empresa');
+type('email', 'empresa.vinculada@ejemplo.com');
+type('company', 'Vidrios');
+await wait(350);
+const companyList = document.querySelector('.snipac.cc-company');
+const companyItems = [...(companyList?.querySelectorAll('[data-company]') || [])];
+log('company suggestions for «Vidrios»:', companyItems.map((b) => b.textContent.replace(/\s+/g, ' ').trim()).join(' | '));
+if (!companyList || !companyItems.length || !/Vidrios Delta/.test(companyItems[0].textContent) || !/Crear «Vidrios» como empresa nueva/.test(companyList.textContent)) fail('company autocomplete list');
+click(companyItems[0]);
+const picked = $('cc-form').elements.company;
+log('picked:', picked.value, '| id:', picked.dataset.companyId);
+if (picked.value !== 'Vidrios Delta' || !picked.dataset.companyId || document.querySelector('.snipac.cc-company')) fail('company pick sets value and id and closes the list');
+$('cc-form').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
+await wait(20);
+const linked = data.allContacts().find((c) => c.email === 'empresa.vinculada@ejemplo.com');
+const delta = data.allCompanies().find((c) => c.name === 'Vidrios Delta');
+log('linked contact:', linked && `${linked.name} → companyId ${linked.companyId} (${linked.company})`, '| primary:', data.contactCompanyLinks(linked || {}).map((l) => `${l.companyId}:${l.isPrimary}`).join(','));
+if (!linked || Number(linked.companyId) !== Number(delta.id) || linked.company !== 'Vidrios Delta' || !data.contactCompanyLinks(linked).some((l) => Number(l.companyId) === Number(delta.id) && l.isPrimary)) fail('picked company must link as primary');
+if (panel().classList.contains('is-open')) fail('Crear should close after saving with company');
+// free-text company: created on save and linked as primary
+click(addBtn);
+type('first', 'Libre');
+type('last', 'Empresa');
+type('company', 'SMOKE Empresa Libre S.A.');
+await wait(350);
+const freeList = document.querySelector('.snipac.cc-company');
+const freeBtn = [...(freeList?.querySelectorAll('[data-company]') || [])].find((b) => b.dataset.company === 'new');
+if (!freeBtn || !/Ninguna empresa coincide/.test(freeList.textContent)) fail('free «create company» option');
+click(freeBtn);
+if ($('cc-form').elements.company.dataset.companyId) fail('free option clears the picked id');
+$('cc-form').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
+await wait(20);
+const freeContact = data.allContacts().find((c) => c.name === 'Libre Empresa');
+const freeCompany = data.allCompanies().find((c) => c.name === 'SMOKE Empresa Libre S.A.');
+log('free company:', freeCompany && `${freeCompany.id} ${freeCompany.name}`, '| contact companyId:', freeContact?.companyId);
+if (!freeCompany || !freeContact || Number(freeContact.companyId) !== Number(freeCompany.id) || !data.contactCompanyLinks(freeContact).some((l) => Number(l.companyId) === Number(freeCompany.id) && l.isPrimary)) fail('free-text company created and linked');
 // The generic drawer remains a separate entry point with free-text Empresa principal.
 const genericForm = $('create-form');
 genericForm.elements.first.value = 'Manual';
