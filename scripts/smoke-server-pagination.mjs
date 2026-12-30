@@ -44,7 +44,9 @@ const DB = Array.from({ length: 5000 }, (_, i) => {
 const COMPANIES = [
   { id: 7, name: 'Empresa 7', domain: 'empresa7.com', extra: { assoc_contacts: [11, 12] }, deleted_at: null },
 ];
-const TABLES = { contacts: DB, companies: COMPANIES };
+// The list view of companies: the table rows plus the live count of primary contacts, as in production.
+const COMPANIES_LIST_V = COMPANIES.map((c) => ({ ...c, contact_count_live: DB.filter((r) => !r.deleted_at && Number(r.company_id) === c.id).length }));
+const TABLES = { contacts: DB, companies: COMPANIES, companies_list_v: COMPANIES_LIST_V };
 const colValue = (r, col) => (col.startsWith('extra->>') ? (r.extra || {})[col.slice(8)] : col.startsWith('extra->') ? (r.extra || {})[col.slice(7)] : r[col]);
 const likeRe = (pattern) => new RegExp(`^${String(pattern).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\\\\([%_])/g, '$1').replace(/%/g, '.*').replace(/_/g, '.')}$`, 'i');
 // or() splits on commas outside parentheses (id.in.(1,2) must stay one condition), like PostgREST.
@@ -197,6 +199,15 @@ if (assocPage.total !== 102 || assocPage.rows.length !== 25) fail(`assoc page to
 const createdVals = assocPage.rows.map((r) => new Date(r.created).getTime());
 if (!createdVals.every((v, i) => i === 0 || createdVals[i - 1] >= v)) fail('the assoc page keeps the created DESC order');
 log('assoc: 3 legs ligeras (fk, jsonb, ids del origen) + página por id; total 102 ordenado por creación');
+
+// 6) Empresas ordenadas por «Número de contactos asociados»: la consulta va a la vista companies_list_v y
+// ordena por contact_count_live en la base (30-dic-2026: antes el conteo se calculaba en la app y no ordenaba).
+const q6 = SL.buildPageQuery(fake, 'companies', { page: 1, size: 25, sort: { key: 'contacts', dir: -1 }, sortable: true });
+if (q6.query.table !== 'companies_list_v') fail(`companies list reads the view (${q6.query.table})`);
+if (!q6.query.ops.some((op) => op[0] === 'order' && op[1] === 'contact_count_live' && op[2] && op[2].ascending === false)) fail(`order by contact_count_live desc (${JSON.stringify(q6.query.ops)})`);
+const res6 = await q6.query;
+if (!res6.data.length || res6.data[0].contact_count_live !== 100) fail(`view carries the live count (${JSON.stringify(res6.data[0])})`);
+log('empresas: la vista companies_list_v ordena por contact_count_live en la base');
 
 console.log('[paginación] OK');
 process.exit(0);

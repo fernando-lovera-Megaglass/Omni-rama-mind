@@ -84,7 +84,7 @@ const list = mountList({
     { key: 'owner', label: 'Propietario de la empresa', render: (r) => ownerHtml(r.owner) },
     { key: 'industry', label: 'Sector' },
     { key: 'city', label: 'Ciudad' },
-    { key: 'contacts', label: 'Contactos', serverSort: false, text: (r) => contactCount(r.id), sortValue: (r) => contactCount(r.id) },
+    { key: 'contacts', label: 'Contactos', text: (r) => String(r.contact_count_live ?? contactCount(r.id)), sortValue: (r) => r.contact_count_live ?? contactCount(r.id) },
     { key: 'deals', label: 'Negocios abiertos', serverSort: false, text: (r) => openDeals(r.id), sortValue: (r) => openDeals(r.id) },
     { key: 'employees', label: 'Empleados', default: false },
     { key: 'revenue', label: 'Ingresos anuales', default: false, text: (r) => formatMoney(r.revenue), sortValue: (r) => Number(r.revenue) || 0 },

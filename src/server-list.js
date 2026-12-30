@@ -11,6 +11,16 @@ import { applyConditions } from './filter-query.js';
 import { fetchAllPages } from './fetch-pages.js';
 
 const DAY = 86400000;
+// The companies list reads a view that carries each company's live contact count, so «Número de contactos
+// asociados» paginates and sorts in the database like any other column (30-dic-2026: computed in the app
+// it needed the whole contacts table downloaded and never sorted). Record pages and by-id loaders keep
+// reading the table. LIST_SORT_COL maps the app field to the view's column.
+const LIST_SOURCE = { companies: 'companies_list_v' };
+const LIST_SORT_COL = { companies: { contacts: 'contact_count_live' } };
+const sortDbCol = (type, spec, h) => {
+  const key = spec.sortKey || (spec.sort && spec.sort.key);
+  return (LIST_SORT_COL[type] && LIST_SORT_COL[type][key]) || h.col(key);
+};
 let override = null;
 // Tests (and other hosts) can inject a client that records its queries.
 export function setListClient(client) { override = client; }
@@ -32,7 +42,7 @@ export function helpers(type) {
 // the exact count; the board stats ask for just a few light columns. Returns { query, exact, h }.
 function buildFiltered(client, type, spec, selectArgs) {
   const h = helpers(type);
-  let q = client.from(type).select(...selectArgs);
+  let q = client.from(LIST_SOURCE[type] || type).select(...selectArgs);
   if (softDeletes(type)) q = spec.trash ? q.not('deleted_at', 'is', null) : q.is('deleted_at', null);
   if (type === 'tasks') q = q.is('parent_id', null);
   let exact = true;
@@ -72,10 +82,10 @@ function buildFiltered(client, type, spec, selectArgs) {
 }
 // The page query's ORDER BY (the list's sort with the id tie-breaker, or just the id). Returns null when
 // the sort cannot be expressed (a client-computed column): the caller falls back to the full download.
-function applyOrder(q, spec, h) {
+function applyOrder(q, type, spec, h) {
   if (spec.sort && spec.sort.key) {
     if (spec.sortable === false) return null;
-    return q.order(h.col(spec.sortKey || spec.sort.key), { ascending: spec.sort.dir > 0, nullsFirst: false }).order('id', { ascending: true });
+    return q.order(sortDbCol(type, spec, h), { ascending: spec.sort.dir > 0, nullsFirst: false }).order('id', { ascending: true });
   }
   return q.order('id', { ascending: true });
 }
@@ -136,7 +146,7 @@ export function buildPageQuery(client, type, spec) {
   let exact = built.exact;
   if (spec.sort && spec.sort.key) {
     if (spec.sortable === false) exact = false;
-    else q = q.order(built.h.col(spec.sortKey || spec.sort.key), { ascending: spec.sort.dir > 0, nullsFirst: false }).order('id', { ascending: true });
+    else q = q.order(sortDbCol(type, spec, built.h), { ascending: spec.sort.dir > 0, nullsFirst: false }).order('id', { ascending: true });
   } else q = q.order('id', { ascending: true });
   const size = Math.max(1, Number(spec.size) || 25);
   const from = (Math.max(1, Number(spec.page) || 1) - 1) * size;
@@ -151,7 +161,7 @@ async function fetchAssocPage(client, type, spec) {
   const size = Math.max(1, Number(spec.size) || 25);
   const from = (Math.max(1, Number(spec.page) || 1) - 1) * size;
   const h = helpers(type);
-  const sortCol = spec.sort && spec.sort.key && spec.sortable !== false ? h.col(spec.sortKey || spec.sort.key) : '';
+  const sortCol = spec.sort && spec.sort.key && spec.sortable !== false ? sortDbCol(type, spec, h) : '';
   const baseSpec = { ...spec, assoc: null, assocIds: undefined };
   const legs = assocLegs(type, spec.assoc, spec.assocIds);
   const legResults = await Promise.all(legs.map(async (leg) => {
@@ -212,7 +222,7 @@ export async function fetchColumnPage(client, type, spec, boardKey, value, page,
   const built = buildFiltered(client, type, spec, ['*', { count: 'exact' }]);
   if (!built.exact) return { exact: false, rows: [], total: 0 };
   let q = built.query.eq(built.h.col(boardKey), value);
-  q = applyOrder(q, spec, built.h);
+  q = applyOrder(q, type, spec, built.h);
   if (q === null) return { exact: false, rows: [], total: 0 };
   const n = Math.max(1, Number(size) || 60);
   const from = (Math.max(1, Number(page) || 1) - 1) * n;

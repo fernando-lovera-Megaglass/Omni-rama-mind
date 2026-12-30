@@ -308,5 +308,13 @@
   "deals-indexes.sql": {
     "status": "aplicada",
     "at": "2026-12-30T18:23:49.452Z"
+  },
+  "contacts-companies-indexes.sql": {
+    "status": "aplicada",
+    "at": "2026-12-30T19:41:37.005Z"
+  },
+  "companies-list-view.sql": {
+    "status": "aplicada",
+    "at": "2026-12-30T21:57:53.167Z"
   }
 }
