@@ -2183,17 +2183,26 @@ function openRename() {
   if (h1.querySelector('.rename')) { h1.querySelector('.rename input').focus(); return; }
   // HubSpot (pedido del usuario, 30-dic-2026): el editor de la cabecera muestra con etiqueta los campos del
   // encabezado — Nombre, Apellidos, Cargo y Correo en contactos; Nombre, Dominio, Sector, Ciudad y Teléfono
-  // en empresas — para que se vea qué se edita en cada campo. El Sector es un select con las mismas opciones
-  // de la tarjeta «Acerca de»; el campo vacío se ofrece como «--», como en el editor de propiedades.
+  // en empresas; Nombre, Importe y Etapa en negocios; Nombre, Estado y Prioridad en tickets — para que se
+  // vea qué se edita en cada campo. Los desplegables usan las mismas opciones de la tarjeta «Acerca de»
+  // (etapas del pipeline del negocio, estados del pipeline del ticket); el campo vacío se ofrece como «--»,
+  // como en el editor de propiedades, solo cuando el valor actual no está entre las opciones.
   const INDUSTRIES = ['Construcción', 'Arquitectura', 'Reformas', 'Inmobiliaria', 'Decoración', 'Fabricación de vidrio'];
   const fields = type === 'contacts'
     ? [['first', 'Nombre', rec.first || ''], ['last', 'Apellidos', rec.last || ''], ['jobTitle', 'Cargo', rec.jobTitle || ''], ['email', 'Correo', rec.email || '']]
     : type === 'companies'
       ? [['name', 'Nombre', rec.name || ''], ['domain', 'Dominio de la empresa', rec.domain || ''], ['industry', 'Sector', rec.industry || '', INDUSTRIES], ['city', 'Ciudad', rec.city || ''], ['phone', 'Número de teléfono', rec.phone || '', null, 'tel']]
-      : [['name', 'Nombre', cfg.title(rec)]];
-  h1.innerHTML = `<form class="rename" novalidate aria-label="Cambiar el nombre">${fields.map(([k, l, v, options, inputType]) => `<label class="rename__field"><span class="rename__label">${l}</span>${options
-    ? `<select class="rename__input" name="${k}" aria-label="${l}"><option value="">--</option>${options.map((o) => `<option value="${esc(o)}" ${o === v ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`
-    : `<input class="rename__input" type="${inputType || 'text'}" name="${k}" value="${esc(v)}" aria-label="${l}" placeholder="${l}" maxlength="120" autocomplete="off" />`}</label>`).join('')}<span class="rename__btns"><button class="btn btn--primary btn--sm" type="submit">Guardar</button><button class="btn btn--ghost btn--sm" type="button" data-rename-cancel>Cancelar</button></span></form>`;
+      : type === 'deals'
+        ? [['name', 'Nombre', rec.name || ''], ['amount', 'Importe', rec.amount ?? '', null, 'number'], ['stage', 'Etapa del negocio', rec.stage || '', stagesFor(rec.pipeline)]]
+        : type === 'tickets'
+          ? [['name', 'Nombre', rec.name || ''], ['status', 'Estado del ticket', rec.status || '', ticketStatusesFor(rec.pipeline)], ['priority', 'Prioridad', rec.priority || '', PRIORITIES]]
+          : [['name', 'Nombre', cfg.title(rec)]];
+  h1.innerHTML = `<form class="rename" novalidate aria-label="Cambiar el nombre">${fields.map(([k, l, v, options, inputType]) => {
+    if (!options) return `<label class="rename__field"><span class="rename__label">${l}</span><input class="rename__input" type="${inputType || 'text'}" name="${k}" value="${esc(v)}" aria-label="${l}" placeholder="${l}" maxlength="120" autocomplete="off" /></label>`;
+    const pairs = options.map((o) => (Array.isArray(o) ? o : [o, o]));
+    const hasCurrent = pairs.some(([ov]) => String(ov) === String(v));
+    return `<label class="rename__field"><span class="rename__label">${l}</span><select class="rename__input" name="${k}" aria-label="${l}">${hasCurrent ? '' : '<option value="">--</option>'}${pairs.map(([ov, ol]) => `<option value="${esc(ov)}" ${String(ov) === String(v) ? 'selected' : ''}>${esc(ol)}</option>`).join('')}</select></label>`;
+  }).join('')}<span class="rename__btns"><button class="btn btn--primary btn--sm" type="submit">Guardar</button><button class="btn btn--ghost btn--sm" type="button" data-rename-cancel>Cancelar</button></span></form>`;
   const first = h1.querySelector('input');
   first.focus();
   first.select();
@@ -2234,6 +2243,28 @@ function commitRename(form) {
     if (city !== (rec.city || '')) save('city', city, 'Ciudad');
     const phone = value('phone');
     if (phone !== (rec.phone || '')) save('phone', phone, 'Número de teléfono');
+    return;
+  }
+  if (type === 'deals') {
+    const name = value('name');
+    if (!name) { toast('Escribe un nombre'); form.querySelector('input').focus(); return; }
+    closeRename();
+    if (name !== (rec.name || '')) save('name', name, 'Nombre');
+    const amount = value('amount');
+    if (amount !== String(rec.amount ?? '')) save('amount', amount, 'Importe');
+    const stage = value('stage');
+    if (stage !== (rec.stage || '')) save('stage', stage, 'Etapa del negocio');
+    return;
+  }
+  if (type === 'tickets') {
+    const name = value('name');
+    if (!name) { toast('Escribe un nombre'); form.querySelector('input').focus(); return; }
+    closeRename();
+    if (name !== (rec.name || '')) save('name', name, 'Nombre');
+    const status = value('status');
+    if (status !== (rec.status || '')) save('status', status, 'Estado del ticket');
+    const priority = value('priority');
+    if (priority !== (rec.priority || '')) save('priority', priority, 'Prioridad');
     return;
   }
   const name = value('name');
