@@ -84,9 +84,17 @@ export function recordAvatarHtml(rec, size = '') {
 
 // Initials remain visible while loading and immediately when the public image fails.
 export function companyAvatarHtml(company, size = 'sm') {
-  const safeSize = ['xs', 'sm', 'lg'].includes(size) ? size : 'sm';
+  const cls = ['xs', 'sm', 'lg'].includes(size) ? ` avatar--${size}` : '';
   const url = company.domain && (company.logoUrl || company.extra?.logoUrl);
   const image = typeof url === 'string' && /^https:\/\//i.test(url)
     ? `<img src="${esc(url)}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:white;border-radius:inherit;visibility:hidden" onload="this.style.visibility='visible'" onerror="this.remove()" />` : ''
-  return `<span class="avatar avatar--${safeSize} avatar--soft" style="position:relative;overflow:hidden" aria-hidden="true">${esc(ownerInitials(company.name))}${image}</span>`;
+  return `<span class="avatar${cls} avatar--soft" style="position:relative;overflow:hidden" aria-hidden="true">${esc(ownerInitials(company.name))}${image}</span>`;
+}
+
+// A contact's avatar in record context: when the contact has no photo of its own and its company has a
+// logo, it inherits the company's circle (the logo image, or the company's soft initials when the image
+// cannot load); otherwise the contact's coloured initials (pedido del usuario, 30-dic-2026).
+export function contactAvatarHtml(contact, size = '', company = null) {
+  if (company && (company.logoUrl || company.extra?.logoUrl)) return companyAvatarHtml(company, size);
+  return recordAvatarHtml(contact, size);
 }

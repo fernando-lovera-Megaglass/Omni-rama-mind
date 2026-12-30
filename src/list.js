@@ -21,7 +21,7 @@ import { enhanceDatePickers, openDatePickerAt, closeDatePicker } from './date-pi
 import { openValueSelect, closeValueSelect } from './value-select.js';
 import { ACT_ICONS } from './action-icons.js';
 import { enhancePropertySelect, propertyIconHtml } from './property-select.js';
-import { ownerHtml, companyAvatarHtml, recordAvatarHtml } from './owner.js';
+import { ownerHtml, companyAvatarHtml, recordAvatarHtml, contactAvatarHtml } from './owner.js';
 import { acardSettings, kindLabel, kindValue, hasPrimary, withAssocLabels, primaryFirst, assocLabelOf, assocLabelHtml } from './assoc-card.js';
 import { tlHtml, tlItemHtml, tlTitle, tlKey } from './timeline.js';
 import { emptyStateHtml } from './empty-state.js';
@@ -40,7 +40,7 @@ import { createFilterEditor, newCondition, SEGMENT_ASSOC } from './filter-editor
 import { countWithConditions } from './filter-query.js';
 import { supabase as dbClient } from './supabaseClient.js';
 import { ensureAttachments, attachmentsFor } from './attachments.js';
-import { findRecord as findAnyRecord, initials } from './data.js';
+import { findRecord as findAnyRecord, initials, primaryCompanyOf } from './data.js';
 // The preview panel counts the real attachments of a record (Storage + public.attachments); read once per page.
 ensureAttachments().catch(() => {});
 
@@ -2637,7 +2637,7 @@ export function mountList(cfg) {
             const list = hasPrimary(kind) ? primaryFirst(labelled) : labelled;
             const href = (x) => `../${kind}/record/?id=${x.id}`;
             const cards = list.map((x) => `<div class="assoc-card">
-              <div class="assoc-card__head">${kind === 'companies' ? companyAvatarHtml(x) : kind === 'contacts' ? recordAvatarHtml(x) : `<span class="assoc__logo">${esc(initials(x.name))}</span>`}<a href="${href(x)}"><strong>${esc(x.name)}</strong></a></div>
+              <div class="assoc-card__head">${kind === 'companies' ? companyAvatarHtml(x) : kind === 'contacts' ? contactAvatarHtml(x, '', primaryCompanyOf(x)) : `<span class="assoc__logo">${esc(initials(x.name))}</span>`}<a href="${href(x)}"><strong>${esc(x.name)}</strong></a></div>
               ${lines.map((k) => { const v = kindValue(kind, k, x, cfg.type); return `<div class="assoc-card__row"><span class="muted">${esc(kindLabel(kind, k))}:</span> <a href="${href(x)}">${esc(v)}</a> <button class="copy" type="button" data-copy="${esc(v)}" aria-label="Copiar">${ACT_ICONS.copy}</button></div>`; }).join('')}
               ${assocLabelHtml(kind, x, s, cfg.singular)}
             </div>`).join('');

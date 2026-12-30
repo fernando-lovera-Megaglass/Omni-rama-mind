@@ -1894,6 +1894,11 @@ export function contactCompanyLinks(r) {
   const ids = [...new Set([primary, ...(Array.isArray(r.assoc_companies) ? r.assoc_companies : [])].map(Number).filter((n) => n > 0))];
   return ids.map((companyId) => ({ companyId, isPrimary: companyId === primary, label: companyId === primary ? 'Principal' : labels[companyId] === 'Principal' ? 'Sin etiqueta' : labels[companyId] || 'Sin etiqueta' }));
 }
+// The contact's primary company record (its companyId, else the first association link); null when none.
+export function primaryCompanyOf(contact) {
+  const first = contactCompanyLinks(contact || {})[0];
+  return first ? allCompanies().find((c) => Number(c.id) === first.companyId) || null : null;
+}
 function withCompanyLinks(r) {
   if (!contactCompanyRows) return r;
   const links = linksByContact().get(Number(r.id));
