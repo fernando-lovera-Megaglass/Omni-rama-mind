@@ -185,8 +185,8 @@
     "at": "2026-11-21T18:41:54-0600"
   },
   "contact-integrity.sql": {
-    "status": "pendiente",
-    "nota": "Lista localmente; requiere deduplicación de contactos activos antes de aplicar. No ejecutada en remoto. Ver docs/contact-integrity.md."
+    "status": "aplicada",
+    "at": "2026-12-30T05:07:21.413Z"
   },
   "custom-properties-tickets.sql": {
     "status": "aplicada",
@@ -201,15 +201,8 @@
     "at": "2026-11-21T12:53:43-0600"
   },
   "bootstrap-demo.sql": {
-    "status": "pendiente",
-    "nota": "Bootstrap atómico con advisory lock, independiente del índice de email. Solo código local; no aplicada en remoto.",
-    "localVerification": {
-      "at": "2026-11-23T00:22:20-06:00",
-      "environment": "PostgreSQL 18 desechable local; eliminado al finalizar",
-      "status": "aplicada_y_verificada_localmente",
-      "test": "scripts/test-bootstrap-concurrency.mjs",
-      "result": "pg_proc: public.bootstrap_demo_v1 presente; dos sesiones concurrentes, una siembra, 420 contactos sin duplicados de email. No aplicada ni verificada en remoto."
-    }
+    "status": "aplicada",
+    "at": "2026-12-30T05:07:22.085Z"
   },
   "message-template-usage.sql": {
     "appliedAt": "2026-11-21T18:29:00-06:00"
@@ -260,24 +253,8 @@
     "at": "2026-11-22T10:21:27-0600"
   },
   "company-domain-index.sql": {
-    "status": "pendiente",
-    "nota": "Solo código local por instrucción del usuario; no aplicada ni verificada en producción. Independiente de contact-integrity.sql.",
-    "localVerification": {
-      "at": "2026-11-24T00:31:35.061150-06:00",
-      "environment": "PGlite desechable local, eliminado al finalizar",
-      "status": "aplicada_y_verificada_localmente",
-      "test": "node scripts/test-company-domain-index.mjs",
-      "result": "Aplicada dos veces con apply-migration.mjs --local; pg_indexes confirma índice parcial no único; EXPLAIN natural usa Index Scan using companies_domain_idx sobre 10004 filas."
-    },
-    "productionVerification": {
-      "at": "2026-11-24T00:31:35.061597-06:00",
-      "mode": "read_only",
-      "project": "xysgvxnieigpaxtmxiui",
-      "status": "indice_ausente",
-      "explain": "Seq Scan on companies",
-      "evidence": "docs/evidencia/gap-backend-re-companies-domain-sin-indice/",
-      "pendingReason": "La instrucción final limita el trabajo a código local. Pendiente aclaración para aplicar la migración en producción; no se ejecutó DDL remoto."
-    }
+    "status": "aplicada",
+    "at": "2026-12-30T05:07:16.252Z"
   },
   "import_jobs.sql": {
     "status": "aplicada",
