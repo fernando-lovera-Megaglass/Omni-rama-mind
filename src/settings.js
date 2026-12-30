@@ -318,7 +318,8 @@ function paneDefaults() {
     ${infoList('Información de la cuenta', [['ID de la cuenta', '5417939 <button class="copy" type="button" data-copy="5417939" aria-label="Copiar">⧉</button>'], ['Centro de datos', 'Norteamérica'], ['Creada', '22 de diciembre de 2021']])}`;
 }
 // ---------- Usuarios y equipos: Usuarios / Licencias / Equipos / Ajustes preestablecidos ----------
-Object.assign(state, { utab: 'users', uq: '', uFilter: { perm: '', team: '', active: '', status: '' }, uSel: new Set(), uSort: { key: 'name', dir: 1 }, uPage: 1, uSize: 10, tq: '' });
+// The users table opens in the «Usuarios activos» view (applyUserView below sets uFilter / uChips / uView).
+Object.assign(state, { utab: 'users', uq: '', uView: 'active', uChips: ['perm', 'team', 'active', 'status'], uFilter: { perm: '', team: '', active: '', status: ['Activo', 'Invitación pendiente'], seat: '' }, uSel: new Set(), uSort: { key: 'name', dir: 1 }, uPage: 1, uSize: 10, tq: '' });
 const ROLES = ['Superadministrador', 'Administrador', 'Usuario', 'Solo lectura'];
 // Manual de propiedades: «no se pueden editar … las que están en uso en registros, segmentos o workflows». Antes de
 // archivar una propiedad se buscan los segmentos (del mismo objeto) y los workflows que la nombran; si hay alguno,
@@ -351,6 +352,8 @@ function userRows() {
     u.lastActive = u.email?.toLowerCase() === state.meEmail ? state.meLastSignIn || null : u.last_sign_in_at || null;
     if (!u.status) { u.status = 'Activo'; changed = true; }
     if (u.status === 'Invitado') { u.status = 'Invitación pendiente'; changed = true; }
+    // `team` is the default team; `additionalTeams` (29-dic-2026) the other teams the user belongs to.
+    if (!Array.isArray(u.additionalTeams)) { u.additionalTeams = []; changed = true; }
   });
   if (changed) save('crm:users', base);
   return base;
@@ -360,33 +363,120 @@ const lastActiveText = (iso) => { if (!iso || !Number.isFinite(Date.parse(iso)))
 const presets = () => load('crm:presets', [{ id: 'p1', name: 'Ajuste predeterminado de ventas', home: 'Negocios', lang: 'Español', tz: '(UTC-06:00) Ciudad de México', dateFormat: 'dd/mm/aaaa', notifEmail: true, notifDesktop: true, notifMobile: false, teams: ['Ventas en el Extranjero'], users: [], updated: new Date(2026, 9, 2, 10, 15).toISOString(), by: 'Fernando Lovera Colin' }]);
 const savePresets = (list) => save('crm:presets', list);
 const seatLog = () => load('crm:seatlog', []);
+// ---------- Usuarios: vistas, columnas y filtros rápidos (tabla estilo HubSpot; pedido del usuario 29-dic-2026, captura
+// docs/referencias/hubspot-usuarios-vista-29dic.png, user-vista-usuarios-hubspot) ----------
+// Columnas de la tabla además de «Nombre» (siempre) y «Acciones»: «Editar columnas» guarda las visibles por navegador
+// (crm:users:columns) y una vista personalizada guarda las suyas.
+const USER_COLUMNS = [['email', 'Correo'], ['team', 'Equipo predeterminado'], ['additionalTeams', 'Equipos adicionales'], ['role', 'Acceso'], ['seat', 'Licencia'], ['lastActive', 'Último acceso'], ['status', 'Estado']];
+// Visible by default: HubSpot's three plus access, last sign-in and status; «Licencia» has its own tab (shown on demand).
+const USER_DEFAULT_COLUMNS = ['email', 'team', 'additionalTeams', 'role', 'lastActive', 'status'];
+const USER_VIEWS_MAX = 50;
+// Vistas estándar (las pestañas de estado de antes, ahora pestañas de vista con su conteo): «Usuarios activos» es la
+// predeterminada y reúne a quien no está desactivado (activos e invitaciones pendientes); «Todos los usuarios» no
+// filtra. Las personalizadas («+ Agregar vista») guardan filtros rápidos, búsqueda y columnas visibles, como las
+// vistas de las listas del CRM (crm:users:views).
+const STANDARD_USER_VIEWS = [
+  { id: 'active', name: 'Usuarios activos', standard: true, filter: { status: ['Activo', 'Invitación pendiente'] } },
+  { id: 'all', name: 'Todos los usuarios', standard: true, filter: {} },
+  { id: 'pending', name: 'Invitación pendiente', standard: true, filter: { status: 'Invitación pendiente' } },
+  { id: 'off', name: 'Desactivados', standard: true, filter: { status: 'Desactivado' } },
+];
+const customUserViews = () => load('crm:users:views', []);
+const saveUserViews = (list) => save('crm:users:views', list);
+const userViews = () => [...STANDARD_USER_VIEWS, ...customUserViews()];
+const emptyUserFilter = () => ({ perm: '', team: '', active: '', status: '', seat: '' });
+const USER_QUICK_FILTERS = ['perm', 'team', 'active', 'status', 'seat'];
+const USER_FILTER_LABELS = { perm: 'Rol', team: 'Equipos', active: 'Último acceso', status: 'Estado', seat: 'Licencia' };
+const userFilterOptions = (ts) => ({ perm: ROLES.map((r) => [r, r]), team: ts.map((t) => [t.name, t.name]), active: [['today', 'Hoy'], ['7', 'Últimos 7 días'], ['30', 'Últimos 30 días'], ['old', 'Más de 30 días']], status: [['Activo', 'Activo'], ['Invitación pendiente', 'Invitación pendiente'], ['Desactivado', 'Desactivado']], seat: Object.entries(SEATS) });
+function userColumnKeys() {
+  const view = userViews().find((v) => v.id === state.uView);
+  const saved = view && !view.standard && Array.isArray(view.columns) ? view.columns : load('crm:users:columns', null);
+  const keys = Array.isArray(saved) ? saved : USER_DEFAULT_COLUMNS;
+  return USER_COLUMNS.map(([k]) => k).filter((k) => keys.includes(k));
+}
+function saveUserColumns(keys) {
+  save('crm:users:columns', keys);
+  const custom = customUserViews();
+  const v = custom.find((x) => x.id === state.uView);
+  if (v) { v.columns = keys; saveUserViews(custom); }
+}
+// Activates a view: its filters, its search and (custom) its columns; the chips shown are the four quick ones plus
+// any other filter the view sets.
+function applyUserView(id) {
+  const v = userViews().find((x) => x.id === id) || STANDARD_USER_VIEWS[0];
+  state.uView = v.id;
+  state.uFilter = { ...emptyUserFilter(), ...(v.filter || {}) };
+  state.uq = v.q || '';
+  state.uPage = 1;
+  state.uChips = [...new Set([...USER_QUICK_FILTERS.slice(0, 4), ...USER_QUICK_FILTERS.filter((k) => state.uFilter[k])])];
+}
+// Whether a user passes the quick filters (a status filter may hold several values) and the search (name or e-mail);
+// the team filter finds the user by the default team or by an additional one.
+function userMatches(u, f, q) {
+  const daysAgo = (iso) => (iso && Number.isFinite(Date.parse(iso)) ? (Date.now() - new Date(iso)) / 86400000 : NaN);
+  const st = f.status;
+  if (st && (Array.isArray(st) ? !st.includes(u.status) : u.status !== st)) return false;
+  if (f.perm && u.role !== f.perm) return false;
+  if (f.team && u.team !== f.team && !(u.additionalTeams || []).includes(f.team)) return false;
+  if (f.seat && u.seat !== f.seat && !(u.addons || []).includes(f.seat)) return false;
+  if (f.active) { const d = daysAgo(u.lastActive); if (!(f.active === 'today' ? d < 1 : f.active === '7' ? d <= 7 : f.active === '30' ? d <= 30 : d > 30)) return false; }
+  return !q || String(u.name || '').toLowerCase().includes(q) || String(u.email || '').toLowerCase().includes(q);
+}
+const statusTag = (u) => `<span class="tag ${u.status === 'Activo' ? 'tag--done' : u.status === 'Desactivado' ? 'tag--high' : 'tag--open'}">${esc(u.status)}</span>`;
+// A cell of the table by column key; «--» when the user has no team there (as HubSpot shows it).
+function userCell(k, u) {
+  if (k === 'email') return esc(u.email);
+  if (k === 'team') return u.team ? esc(u.team) : '<span class="muted">--</span>';
+  if (k === 'additionalTeams') return (u.additionalTeams || []).length ? u.additionalTeams.map((t) => `<span class="rvchip">${esc(t)}</span>`).join(' ') : '<span class="muted">--</span>';
+  if (k === 'role') return esc(u.role);
+  if (k === 'seat') return `${esc(SEATS[u.seat] || SEATS.core)}${(u.addons || []).length ? `<br /><span class="muted">+ ${u.addons.map((a) => SEATS[a]).join(', ')}</span>` : ''}`;
+  if (k === 'lastActive') return u.status === 'Invitación pendiente' ? '<span class="muted">--</span>' : esc(lastActiveText(u.lastActive));
+  return statusTag(u);
+}
+// The same cell as plain text (CSV of «Exportar vista»).
+function userCellText(k, u) {
+  if (k === 'additionalTeams') return (u.additionalTeams || []).join(', ');
+  if (k === 'seat') return [SEATS[u.seat] || SEATS.core, ...(u.addons || []).map((a) => SEATS[a])].join(' + ');
+  if (k === 'lastActive') return u.status === 'Invitación pendiente' ? '' : lastActiveText(u.lastActive);
+  return String(u[k] ?? '');
+}
+const csvLine = (cells) => cells.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';');
 function usersDirectoryHtml() {
   const ts = teams();
   const all = userRows();
   const f = state.uFilter;
   const q = state.uq.trim().toLowerCase();
-  const daysAgo = (iso) => iso && Number.isFinite(Date.parse(iso)) ? (Date.now() - new Date(iso)) / 86400000 : NaN;
-  let rows = all.map((u, i) => ({ ...u, i })).filter((u) => (!f.perm || u.role === f.perm) && (!f.team || u.team === f.team) && (!f.status || u.status === f.status) && (!f.active || (f.active === 'today' ? daysAgo(u.lastActive) < 1 : f.active === '7' ? daysAgo(u.lastActive) <= 7 : f.active === '30' ? daysAgo(u.lastActive) <= 30 : daysAgo(u.lastActive) > 30)) && (!q || u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q)));
+  const rows = all.map((u, i) => ({ ...u, i })).filter((u) => userMatches(u, f, q));
   const { key, dir } = state.uSort;
-  rows.sort((a, b) => (key === 'lastActive' ? new Date(a.lastActive) - new Date(b.lastActive) : String(a[key] || '').localeCompare(String(b[key] || ''), 'es')) * dir);
+  const sortVal = (u) => (key === 'additionalTeams' ? (u.additionalTeams || []).join(', ') : u[key]);
+  rows.sort((a, b) => (key === 'lastActive' ? new Date(a.lastActive) - new Date(b.lastActive) : String(sortVal(a) || '').localeCompare(String(sortVal(b) || ''), 'es')) * dir);
   const pages = Math.max(1, Math.ceil(rows.length / state.uSize));
   if (state.uPage > pages) state.uPage = pages;
   const page = rows.slice((state.uPage - 1) * state.uSize, state.uPage * state.uSize);
-  const chip = (name, label, current, options) => `<div class="menu"><button class="qchip${current ? ' is-set' : ''}" type="button" aria-haspopup="true" aria-expanded="false">${esc(current ? `${label}: ${(options.find((o) => o[0] === current) || [current, current])[1]}` : label)} <span class="caret"></span></button><div class="menu__panel"><button class="menu__item" type="button" data-uset="${name}" data-value="">Todos</button>${options.map(([v, l]) => `<button class="menu__item${current === v ? ' is-current' : ''}" type="button" data-uset="${name}" data-value="${esc(v)}">${esc(l)}</button>`).join('')}</div></div>`;
+  const opts = userFilterOptions(ts);
+  const cols = userColumnKeys();
+  const views = userViews();
+  const custom = customUserViews();
+  // Pestañas de vista (como las de las listas del CRM): cada una con la insignia de su conteo; «+ Agregar vista (n/50)» y «Todas las vistas».
+  const count = (v) => all.filter((u) => userMatches(u, { ...emptyUserFilter(), ...(v.filter || {}) }, String(v.q || '').toLowerCase())).length;
+  const tabs = views.map((v) => `<div class="views__tabwrap${v.id === state.uView ? ' is-active' : ''}" data-uview-tab="${esc(v.id)}"><button class="views__tab${v.id === state.uView ? ' is-active' : ''}" role="tab" type="button" aria-selected="${v.id === state.uView}" data-uview="${esc(v.id)}" title="${esc(v.name)}"><span class="badge">${count(v)}</span> ${esc(v.name)}</button></div>`).join('');
+  const viewsBar = `<div class="views uviews" aria-label="Vistas de usuarios"><div class="views__tabs" role="tablist">${tabs}<div class="views__addwrap"><button class="views__add" type="button" data-act="users-view-add" ${custom.length >= USER_VIEWS_MAX ? 'disabled' : ''}>+ Agregar vista (${custom.length}/${USER_VIEWS_MAX})</button></div></div><button class="views__all link-btn" type="button" data-act="users-views-all">Todas las vistas</button></div>`;
+  // Chips de filtro rápido (los de antes); el aplicado lleva su «×»; «+ Agregar filtro rápido» ofrece los que no están.
+  const current = (name) => { const v = f[name]; if (!v) return ''; if (Array.isArray(v)) return `${USER_FILTER_LABELS[name]} (${v.length})`; return `${USER_FILTER_LABELS[name]}: ${(opts[name].find((o) => o[0] === v) || [v, v])[1]}`; };
+  const chip = (name) => `<span class="qchipwrap"><div class="menu"><button class="qchip${f[name] ? ' is-set' : ''}" type="button" aria-haspopup="true" aria-expanded="false">${esc(current(name) || USER_FILTER_LABELS[name])} <span class="caret"></span></button><div class="menu__panel"><button class="menu__item" type="button" data-uset="${name}" data-value="">Todos</button>${opts[name].map(([v, l]) => `<button class="menu__item${f[name] === v ? ' is-current' : ''}" type="button" data-uset="${name}" data-value="${esc(v)}">${esc(l)}</button>`).join('')}</div></div>${f[name] ? `<button class="qchip__x" type="button" data-uclear="${name}" aria-label="Quitar filtro ${esc(USER_FILTER_LABELS[name])}">×</button>` : ''}</span>`;
+  const shown = (state.uChips || USER_QUICK_FILTERS.slice(0, 4)).filter((k) => USER_QUICK_FILTERS.includes(k));
+  const hidden = USER_QUICK_FILTERS.filter((k) => !shown.includes(k));
+  const anyFilter = USER_QUICK_FILTERS.some((k) => f[k]) || q;
+  const chips = `<div class="pchips pchips--users">${shown.map(chip).join('')}${hidden.length ? `<div class="menu"><button class="qchip" type="button" aria-haspopup="true" aria-expanded="false">+ Agregar filtro rápido</button><div class="menu__panel">${hidden.map((k) => `<button class="menu__item" type="button" data-uchip-add="${k}">${esc(USER_FILTER_LABELS[k])}</button>`).join('')}</div></div>` : ''}<button class="qchip" type="button" data-act="users-adv"><span class="ico ico--filter" aria-hidden="true"></span> Filtros avanzados</button>${anyFilter ? '<button class="link-btn" type="button" data-act="users-clear">Borrar filtros</button>' : ''}</div>`;
   const th = (k, label) => `<th><button class="psort${key === k ? ' is-active' : ''}" type="button" data-usort="${k}">${label} <span class="ico-13" aria-hidden="true">${key === k ? (dir > 0 ? ACT_ICONS['sort-asc'] : ACT_ICONS['sort-desc']) : ACT_ICONS['sort-none']}</span></button></th>`;
   const selCount = [...state.uSel].filter((e) => all.some((u) => u.email === e)).length;
-  const anyFilter = f.perm || f.team || f.status || f.active || q;
-  return `<p class="muted">Roles, equipos y preferencias se administran localmente en este navegador.</p><div class="gtabs" aria-label="Vistas de usuarios">${[['', 'Todos'], ['Activo', 'Activos'], ['Invitación pendiente', 'Invitación pendiente'], ['Desactivado', 'Desactivados']].map(([value, label]) => `<button type="button" data-uset="status" data-value="${value}" class="${f.status === value ? 'is-active' : ''}" aria-pressed="${f.status === value}">${label}</button>`).join('')}</div><div class="pchips">${chip('perm', 'Rol', f.perm, ROLES.map((r) => [r, r]))}${chip('team', 'Equipos', f.team, ts.map((t) => [t.name, t.name]))}${chip('active', 'Último acceso', f.active, [['today', 'Hoy'], ['7', 'Últimos 7 días'], ['30', 'Últimos 30 días'], ['old', 'Más de 30 días']])}${chip('status', 'Estado', f.status, [['Activo', 'Activo'], ['Invitación pendiente', 'Invitación pendiente'], ['Desactivado', 'Desactivado']])}${anyFilter ? '<button class="link-btn" type="button" data-act="users-clear">Borrar filtros</button>' : ''}</div>
-    <div class="ptoolbar"><div class="search search--sm ptoolbar__search"><input type="search" id="users-q" value="${esc(state.uq)}" placeholder="Buscar usuarios" aria-label="Buscar usuarios" /><span class="ico ico--search" aria-hidden="true"></span></div><span class="muted">${rows.length} usuario${rows.length === 1 ? '' : 's'}</span></div>
+  return `<p class="muted">Roles, equipos y preferencias se administran localmente en este navegador.</p>${viewsBar}${chips}
+    <div class="ptoolbar"><div class="search search--sm ptoolbar__search"><input type="search" id="users-q" value="${esc(state.uq)}" placeholder="Buscar nombre o dirección de correo" aria-label="Buscar nombre o dirección de correo" /><span class="ico ico--search" aria-hidden="true"></span></div><div class="ptoolbar__right"><span class="muted">${rows.length} usuario${rows.length === 1 ? '' : 's'}</span><button class="btn btn--outline btn--sm" type="button" data-act="users-columns">Editar columnas</button><button class="btn btn--outline btn--sm" type="button" data-act="users-export-view">Exportar vista</button></div></div>
     ${selCount ? `<div class="pbulk"><strong>${selCount} seleccionado${selCount > 1 ? 's' : ''}</strong><button class="link-btn" type="button" data-act="ubulk-team">Asignar equipo</button><button class="link-btn" type="button" data-act="ubulk-role">Cambiar permisos</button><button class="link-btn" type="button" data-act="ubulk-off">Desactivar</button><button class="link-btn" type="button" data-act="ubulk-export">Exportar</button><button class="link-btn" type="button" data-act="ubulk-clear">Limpiar</button></div>` : ''}
-    <table class="mini-table stable proptable utable"><thead><tr><th class="pcheck"><input type="checkbox" data-ucheck-all ${page.length && page.every((u) => state.uSel.has(u.email)) ? 'checked' : ''} aria-label="Seleccionar todo" /></th>${th('name', 'Nombre')}${th('team', 'Equipos')}${th('role', 'Acceso')}<th>Licencia</th>${th('lastActive', 'Último acceso')}${th('status', 'Estado')}<th class="num">Acciones</th></tr></thead><tbody>
+    <div class="utable-wrap"><table class="mini-table stable proptable utable"><thead><tr><th class="pcheck"><input type="checkbox" data-ucheck-all ${page.length && page.every((u) => state.uSel.has(u.email)) ? 'checked' : ''} aria-label="Seleccionar todo" /></th>${th('name', 'Nombre')}${cols.map((k) => th(k, USER_COLUMNS.find(([c]) => c === k)[1])).join('')}<th class="num">Acciones</th></tr></thead><tbody>
       ${page.length ? page.map((u) => `<tr class="${u.status === 'Desactivado' ? 'is-off' : ''}"><td class="pcheck"><input type="checkbox" data-ucheck="${esc(u.email)}" ${state.uSel.has(u.email) ? 'checked' : ''} aria-label="Seleccionar ${esc(u.name)}" /></td>
-        <td><div class="uname">${ownerAvatarHtml(u.name, 'sm')}<div><button class="olink" type="button" data-uact="edit" data-i="${u.i}">${esc(u.name)}</button>${u.role === 'Superadministrador' ? ' <span class="tag tag--new">Superadministrador</span>' : ''}<br /><span class="muted">${esc(u.email)}</span></div></div></td>
-        <td>${u.team ? `<span class="rvchip">${esc(u.team)}</span>` : '<span class="muted">--</span>'}</td>
-        <td>${esc(u.role)}</td>
-        <td>${esc(SEATS[u.seat] || SEATS.core)}${(u.addons || []).length ? `<br /><span class="muted">+ ${u.addons.map((a) => SEATS[a]).join(', ')}</span>` : ''}</td>
-        <td>${u.status === 'Invitación pendiente' ? '<span class="muted">--</span>' : esc(lastActiveText(u.lastActive))}</td>
-        <td><span class="tag ${u.status === 'Activo' ? 'tag--done' : u.status === 'Desactivado' ? 'tag--high' : 'tag--open'}">${esc(u.status)}</span></td>
+        <td><div class="uname">${ownerAvatarHtml(u.name, 'sm')}<div><button class="olink" type="button" data-uact="edit" data-i="${u.i}">${esc(u.name)}</button>${u.role === 'Superadministrador' ? ' <span class="tag tag--new">Superadministrador</span>' : ''}</div></div></td>
+        ${cols.map((k) => `<td${k === 'email' ? ' class="uemail"' : ''}>${userCell(k, u)}</td>`).join('')}
         <td class="num"><div class="menu"><button class="icon-btn icon-btn--round" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Acciones">${ACT_ICONS.more}</button><div class="menu__panel menu__panel--right">
           <button class="menu__item" type="button" data-uact="edit" data-i="${u.i}">Editar usuario</button>
           <button class="menu__item" type="button" data-uact="perms" data-i="${u.i}">Editar permisos</button>
@@ -394,9 +484,34 @@ function usersDirectoryHtml() {
           ${u.status === 'Invitación pendiente' ? `<button class="menu__item" type="button" data-invite-resend="${esc(u.email)}">Reenviar invitación</button>` : ''}
           <button class="menu__item" type="button" data-user-toggle="${u.i}">${u.status === 'Activo' ? 'Desactivar usuario' : 'Activar usuario'}</button>
           <button class="menu__item menu__item--danger" type="button" data-uact="rm" data-i="${u.i}" ${u.role === 'Superadministrador' && all.filter((x) => x.role === 'Superadministrador').length < 2 ? 'disabled' : ''}>Eliminar usuario</button>
-        </div></div></td></tr>`).join('') : '<tr><td colspan="8" class="muted">No hay usuarios que coincidan con los filtros.</td></tr>'}
-    </tbody></table>
+        </div></div></td></tr>`).join('') : `<tr><td colspan="${cols.length + 3}" class="muted">No hay usuarios que coincidan con los filtros.</td></tr>`}
+    </tbody></table></div>
     <div class="spager" data-pager="users">${pagination({ page: state.uPage, pages, size: state.uSize, sizes: [10, 25, 50, 100] })}</div>`;
+}
+// «Editar columnas»: casillas de las columnas de la tabla (Nombre y Acciones siempre); se guarda por navegador.
+function userColumnsModal() {
+  const cols = userColumnKeys();
+  openModal('Editar columnas', `<form id="ucols-form" class="ad-form"><p class="muted">Elige las columnas de la tabla de usuarios. «Nombre» y «Acciones» siempre se muestran.</p><fieldset class="field"><span>Columnas</span>${USER_COLUMNS.map(([k, l]) => `<label class="ocheck ocheck--sm"><input type="checkbox" name="col" value="${k}" ${cols.includes(k) ? 'checked' : ''} /><span>${esc(l)}</span></label>`).join('')}</fieldset></form>`, '<button class="btn btn--primary" type="submit" form="ucols-form">Guardar</button><button class="btn btn--ghost" type="button" data-close>Cancelar</button>');
+  document.getElementById('ucols-form').onsubmit = (e) => { e.preventDefault(); saveUserColumns(new FormData(e.target).getAll('col')); closeModal(); render(); toast('Columnas guardadas'); };
+}
+// «Filtros avanzados»: los cinco filtros a la vez en un cuadro (rol, equipo, último acceso, estado, licencia).
+function userAdvancedFiltersModal() {
+  const opts = userFilterOptions(teams());
+  const f = state.uFilter;
+  openModal('Filtros avanzados', `<form id="uadv-form" class="ad-form">${USER_QUICK_FILTERS.map((k) => `<label class="field"><span>${esc(USER_FILTER_LABELS[k])}</span><select name="${k}"><option value="">Todos</option>${opts[k].map(([v, l]) => `<option value="${esc(v)}" ${!Array.isArray(f[k]) && f[k] === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`).join('')}</form>`, '<button class="btn btn--primary" type="submit" form="uadv-form">Aplicar</button><button class="btn btn--ghost" type="button" data-close>Cancelar</button>');
+  document.getElementById('uadv-form').onsubmit = (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(e.target).entries());
+    state.uFilter = { ...emptyUserFilter(), ...Object.fromEntries(USER_QUICK_FILTERS.map((k) => [k, d[k] || ''])) };
+    state.uChips = [...new Set([...(state.uChips || USER_QUICK_FILTERS.slice(0, 4)), ...USER_QUICK_FILTERS.filter((k) => state.uFilter[k])])];
+    state.uPage = 1; closeModal(); render();
+  };
+}
+// «Todas las vistas»: las estándar y las personalizadas con lo que filtran; abrir una o eliminar una personalizada.
+function userViewsModal() {
+  const opts = userFilterOptions(teams());
+  const summary = (v) => { const f = v.filter || {}; const parts = USER_QUICK_FILTERS.filter((k) => f[k]).map((k) => `${USER_FILTER_LABELS[k]}: ${Array.isArray(f[k]) ? f[k].join(' / ') : (opts[k].find((o) => o[0] === f[k]) || [f[k], f[k]])[1]}`); if (v.q) parts.push(`Busca «${v.q}»`); return parts.length ? parts.join(' · ') : 'Sin filtros'; };
+  openModal('Todas las vistas', `<table class="mini-table stable proptable uviews-table"><thead><tr><th>Nombre</th><th>Tipo</th><th>Filtros</th><th class="num">Acciones</th></tr></thead><tbody>${userViews().map((v) => `<tr><td><button class="olink" type="button" data-uview-open="${esc(v.id)}">${esc(v.name)}</button>${v.id === state.uView ? ' <span class="tag tag--new">Abierta</span>' : ''}</td><td>${v.standard ? 'Estándar' : 'Personalizada'}</td><td class="muted">${esc(summary(v))}</td><td class="num">${v.standard ? '' : `<button class="link-btn" type="button" data-uview-del="${esc(v.id)}">Eliminar</button>`}</td></tr>`).join('')}</tbody></table>`, '<button class="btn btn--ghost" type="button" data-close>Cerrar</button>');
 }
 function seatsTabHtml() {
   const all = userRows();
@@ -416,7 +531,7 @@ function teamsTabHtml() {
   const ts = teams();
   const all = userRows();
   const q = state.tq.trim().toLowerCase();
-  const members = (name) => all.filter((u) => u.team === name);
+  const members = (name) => all.filter((u) => u.team === name || (u.additionalTeams || []).includes(name));
   const roots = ts.filter((t) => !t.parent || !ts.some((x) => x.name === t.parent));
   const ordered = [];
   const walk = (t, depth) => { ordered.push({ t, depth }); ts.filter((c) => c.parent === t.name).forEach((c) => walk(c, depth + 1)); };
@@ -481,7 +596,9 @@ function userDrawer(i, tab = 'Overview') {
   if (!u) return;
   const select = (name, label, value, options) => `<label class="field"><span>${label}</span><select name="${name}">${[...new Set([value, ...options])].map((v) => `<option value="${esc(v)}" ${v === value ? 'selected' : ''}>${esc(v || 'Sin equipo')}</option>`).join('')}</select></label>`;
   const tabs = `<div class="gtabs" role="tablist">${['Overview', 'Setup', 'Preferences'].map((t) => `<button type="button" role="tab" aria-selected="${t === tab}" class="${t === tab ? 'is-active' : ''}" data-detail-tab="${t}">${t}</button>`).join('')}</div>`;
-  const body = tab === 'Overview' ? `<h3>Actividad</h3>${infoList('', [['Correo', esc(u.email)], ['Estado', esc(u.status)], ['Último acceso', esc(lastActiveText(u.lastActive))]])}<p class="muted">${u.lastActive ? 'Acceso registrado por autenticación.' : 'No hay actividad de autenticación disponible.'}</p>` : `<form id="user-detail-form" class="ad-form">${tab === 'Setup' ? select('role', 'Rol', u.role, ROLES) + select('team', 'Equipo', u.team || '', ['', ...teams().map((t) => t.name)]) + select('status', 'Estado local', u.status, ['Activo', 'Invitación pendiente', 'Desactivado']) : select('tz', 'Zona horaria', u.tz || account().tz, [account().tz, 'UTC', 'Europe/Madrid', 'America/Bogota', 'America/New_York']) + select('lang', 'Idioma', u.lang || account().lang, ['Español', 'Inglés', 'Portugués', 'Francés'])}</form>`;
+  // Setup: default team (one) + additional teams (any of the others; 29-dic-2026).
+  const additional = `<fieldset class="field"><span>Equipos adicionales</span><div class="ocardgrid ocardgrid--modal">${teams().map((t) => `<label class="ocheck ocheck--sm"><input type="checkbox" name="additionalTeams" value="${esc(t.name)}" ${(u.additionalTeams || []).includes(t.name) ? 'checked' : ''} /><span>${esc(t.name)}</span></label>`).join('') || '<span class="muted">No hay equipos.</span>'}</div></fieldset>`;
+  const body = tab === 'Overview' ? `<h3>Actividad</h3>${infoList('', [['Correo', esc(u.email)], ['Estado', esc(u.status)], ['Último acceso', esc(lastActiveText(u.lastActive))]])}<p class="muted">${u.lastActive ? 'Acceso registrado por autenticación.' : 'No hay actividad de autenticación disponible.'}</p>` : `<form id="user-detail-form" class="ad-form">${tab === 'Setup' ? select('role', 'Rol', u.role, ROLES) + select('team', 'Equipo predeterminado', u.team || '', ['', ...teams().map((t) => t.name)]) + additional + select('status', 'Estado local', u.status, ['Activo', 'Invitación pendiente', 'Desactivado']) : select('tz', 'Zona horaria', u.tz || account().tz, [account().tz, 'UTC', 'Europe/Madrid', 'America/Bogota', 'America/New_York']) + select('lang', 'Idioma', u.lang || account().lang, ['Español', 'Inglés', 'Portugués', 'Francés'])}</form>`;
   openModal(u.name, tabs + body, `${tab !== 'Overview' ? '<button class="btn btn--primary" type="submit" form="user-detail-form">Guardar</button>' : ''}<button class="btn btn--ghost" type="button" data-close>Cerrar</button>`);
   const modal = document.getElementById('s-modal');
   modal.classList.add('user-detail');
@@ -491,6 +608,8 @@ function userDrawer(i, tab = 'Overview') {
   if (form) form.onsubmit = (e) => {
     e.preventDefault(); e.stopPropagation();
     const changes = Object.fromEntries(new FormData(form));
+    // The additional teams come as several checkboxes; the default team is never also an additional one.
+    if (tab === 'Setup') changes.additionalTeams = new FormData(form).getAll('additionalTeams').filter((t) => t && t !== changes.team);
     if (changes.role && changes.role !== 'Superadministrador' && u.role === 'Superadministrador' && all.filter((x) => x.role === 'Superadministrador' && x.status === 'Activo').length <= 1 || changes.status === 'Desactivado' && u.role === 'Superadministrador' && all.filter((x) => x.role === 'Superadministrador' && x.status === 'Activo').length <= 1) { toast('Debe quedar un superadministrador activo'); return; }
     Object.assign(u, changes); saveUsers(all); render(); userDrawer(i, tab); toast('Usuario guardado localmente');
   };
@@ -501,7 +620,8 @@ function userModal(i) {
   openModal(i === null ? 'Crear usuario' : `Editar usuario: ${esc(u.name)}`, `<form id="u-form" class="ad-form">
       <label class="field"><span>Nombre</span><input name="name" required value="${esc(u.name)}" /></label>
       <label class="field"><span>Correo</span><input name="email" type="email" required value="${esc(u.email)}" ${i === null ? '' : 'readonly'} /></label>
-      <label class="field"><span>Equipo</span><select name="team"><option value="">Sin equipo</option>${teams().map((t) => `<option ${u.team === t.name ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label>
+      <label class="field"><span>Equipo predeterminado</span><select name="team"><option value="">Sin equipo</option>${teams().map((t) => `<option ${u.team === t.name ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label>
+      <fieldset class="field"><span>Equipos adicionales</span><div class="ocardgrid ocardgrid--modal">${teams().map((t) => `<label class="ocheck ocheck--sm"><input type="checkbox" name="additionalTeams" value="${esc(t.name)}" ${(u.additionalTeams || []).includes(t.name) ? 'checked' : ''} /><span>${esc(t.name)}</span></label>`).join('') || '<span class="muted">No hay equipos.</span>'}</div></fieldset>
       <label class="field"><span>Nivel de acceso</span><select name="role">${ROLES.map((r) => `<option ${u.role === r ? 'selected' : ''}>${r}</option>`).join('')}</select></label>
       <label class="field"><span>Licencia principal</span><select name="seat"><option value="core" ${u.seat === 'core' ? 'selected' : ''}>${SEATS.core}</option><option value="view" ${u.seat === 'view' ? 'selected' : ''}>${SEATS.view}</option></select></label>
       <fieldset class="field"><span>Licencias adicionales</span><label class="ocheck ocheck--sm"><input type="checkbox" name="sales" ${(u.addons || []).includes('sales') ? 'checked' : ''} /><span>Sales Hub</span></label><label class="ocheck ocheck--sm"><input type="checkbox" name="service" ${(u.addons || []).includes('service') ? 'checked' : ''} /><span>Service Hub</span></label></fieldset>
@@ -511,12 +631,13 @@ function userModal(i) {
     ev.preventDefault();
     const d = Object.fromEntries(new FormData(ev.target).entries());
     const addons = ['sales', 'service'].filter((k) => ev.target.elements[k].checked);
+    const additionalTeams = new FormData(ev.target).getAll('additionalTeams').filter((t) => t && t !== d.team);
     if (i === null) {
       if (all.some((x) => x.email.toLowerCase() === d.email.trim().toLowerCase())) { toast('Ya existe un usuario con ese correo'); return; }
-      all.push({ name: d.name.trim(), email: d.email.trim(), team: d.team, role: d.role, seat: d.seat, addons, status: 'Invitación pendiente' });
+      all.push({ name: d.name.trim(), email: d.email.trim(), team: d.team, additionalTeams, role: d.role, seat: d.seat, addons, status: 'Invitación pendiente' });
       toast(`Invitación enviada a ${d.email.trim()}`);
     } else {
-      Object.assign(u, { name: d.name.trim(), team: d.team, role: d.role, seat: d.seat, addons });
+      Object.assign(u, { name: d.name.trim(), team: d.team, additionalTeams, role: d.role, seat: d.seat, addons });
       toast('Usuario actualizado');
     }
     saveUsers(all); closeModal(); render();
@@ -2046,6 +2167,15 @@ root.addEventListener('click', (e) => {
   // users & teams tabs
   const utb = e.target.closest('[data-utab]');
   if (utb) { state.utab = utb.dataset.utab; render(); return; }
+  // users: view tabs, quick-filter chips («×», «+ Agregar filtro rápido») and the «Todas las vistas» dialog
+  const uview = e.target.closest('[data-uview], [data-uview-open]');
+  if (uview) { closeMenus(); applyUserView(uview.dataset.uview || uview.dataset.uviewOpen); if (uview.dataset.uviewOpen) closeModal(); render(); return; }
+  const uvdel = e.target.closest('[data-uview-del]');
+  if (uvdel) { saveUserViews(customUserViews().filter((v) => v.id !== uvdel.dataset.uviewDel)); if (state.uView === uvdel.dataset.uviewDel) applyUserView('active'); closeModal(); render(); toast('Vista eliminada'); return; }
+  const uclear = e.target.closest('[data-uclear]');
+  if (uclear) { state.uFilter[uclear.dataset.uclear] = ''; state.uPage = 1; render(); return; }
+  const uchip = e.target.closest('[data-uchip-add]');
+  if (uchip) { closeMenus(); state.uChips = [...(state.uChips || []), uchip.dataset.uchipAdd]; render(); return; }
   const uset = e.target.closest('[data-uset]');
   if (uset) { closeMenus(); state.uFilter[uset.dataset.uset] = uset.dataset.value; state.uPage = 1; render(); return; }
   const usrt = e.target.closest('[data-usort]');
@@ -2293,13 +2423,35 @@ root.addEventListener('click', (e) => {
   else if (a === 'new-user') userModal(null);
   else if (a === 'new-team') teamModal(null);
   else if (a === 'new-preset') presetModal(null);
-  else if (a === 'users-clear') { state.uFilter = { perm: '', team: '', active: '', status: '', seat: '' }; state.uq = ''; state.uPage = 1; render(); }
+  else if (a === 'users-clear') { state.uFilter = emptyUserFilter(); state.uq = ''; state.uPage = 1; render(); }
+  else if (a === 'users-columns') userColumnsModal();
+  else if (a === 'users-adv') userAdvancedFiltersModal();
+  else if (a === 'users-views-all') userViewsModal();
+  else if (a === 'users-view-add') {
+    // «+ Agregar vista»: the current filters, search and columns under a name (up to 50 custom views).
+    if (customUserViews().length >= USER_VIEWS_MAX) { toast(`Ya hay ${USER_VIEWS_MAX} vistas personalizadas`); return; }
+    promptModal('Nueva vista', [['name', 'Nombre de la vista', 'text']], 'Crear vista', (d) => {
+      const name = String(d.name || '').trim();
+      if (!name) return;
+      const id = `uv-${Date.now().toString(36)}`;
+      saveUserViews([...customUserViews(), { id, name, filter: { ...state.uFilter }, q: state.uq, columns: userColumnKeys() }]);
+      applyUserView(id); toast('Vista creada');
+    });
+  }
+  else if (a === 'users-export-view') {
+    // The rows of the view (every page) with the visible columns, as CSV.
+    const q = state.uq.trim().toLowerCase();
+    const rows = userRows().filter((u) => userMatches(u, state.uFilter, q));
+    const cols = userColumnKeys();
+    download('usuarios-vista.csv', [csvLine(['Nombre', ...cols.map((k) => USER_COLUMNS.find(([c]) => c === k)[1])]), ...rows.map((u) => csvLine([u.name, ...cols.map((k) => userCellText(k, u))]))].join('\n'));
+    toast(`${rows.length} usuario${rows.length === 1 ? '' : 's'} exportado${rows.length === 1 ? '' : 's'}`);
+  }
   else if (a === 'export-users' || a === 'ubulk-export') {
     const rows = userRows().filter((u) => a === 'export-users' || state.uSel.has(u.email));
-    download(`usuarios-omni.csv`, ['Nombre;Correo;Equipo;Acceso;Licencia;Estado;Último activo', ...rows.map((u) => [u.name, u.email, u.team, u.role, SEATS[u.seat] || '', u.status, lastActiveText(u.lastActive)].map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';'))].join('\n'));
+    download(`usuarios-omni.csv`, ['Nombre;Correo;Equipo predeterminado;Equipos adicionales;Acceso;Licencia;Estado;Último activo', ...rows.map((u) => csvLine([u.name, u.email, u.team, (u.additionalTeams || []).join(', '), u.role, SEATS[u.seat] || '', u.status, lastActiveText(u.lastActive)]))].join('\n'));
     toast(`${rows.length} usuarios exportados`);
   }
-  else if (a === 'ubulk-team') promptModal('Asignar equipo', [['team', 'Equipo', 'select', teams().map((t) => t.name)]], 'Asignar', (d) => { const us = userRows(); us.forEach((u) => { if (state.uSel.has(u.email)) u.team = d.team; }); saveUsers(us); state.uSel = new Set(); toast('Equipo asignado'); });
+  else if (a === 'ubulk-team') promptModal('Asignar equipo', [['team', 'Equipo predeterminado', 'select', teams().map((t) => t.name)]], 'Asignar', (d) => { const us = userRows(); us.forEach((u) => { if (state.uSel.has(u.email)) { u.team = d.team; u.additionalTeams = (u.additionalTeams || []).filter((t) => t !== d.team); } }); saveUsers(us); state.uSel = new Set(); toast('Equipo asignado'); });
   else if (a === 'ubulk-role') promptModal('Cambiar permisos', [['role', 'Nivel de acceso', 'select', ROLES]], 'Aplicar', (d) => { const us = userRows(); us.forEach((u) => { if (state.uSel.has(u.email)) u.role = d.role; }); saveUsers(us); state.uSel = new Set(); toast('Permisos actualizados'); });
   else if (a === 'ubulk-off') { const us = userRows(); let n = 0; us.forEach((u) => { if (state.uSel.has(u.email) && u.status !== 'Desactivado' && u.role !== 'Superadministrador') { u.status = 'Desactivado'; n += 1; } }); saveUsers(us); state.uSel = new Set(); render(); toast(`${n} usuario${n === 1 ? '' : 's'} desactivado${n === 1 ? '' : 's'}`); }
   else if (a === 'ubulk-clear') { state.uSel = new Set(); render(); }

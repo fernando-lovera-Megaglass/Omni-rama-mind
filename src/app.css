@@ -12112,6 +12112,79 @@ button.files__name:hover { text-decoration: underline; }
   opacity: 0.6;
 }
 
+/* Tabla de usuarios estilo HubSpot (pedido del usuario 29-dic-2026, user-vista-usuarios-hubspot): pestañas de vista
+   con la insignia de su conteo (las mismas .views__* de las listas del CRM, con desplazamiento horizontal si no caben),
+   chips de filtro rápido con su «×», correo en columna propia (no se corta). */
+.uviews {
+  margin: var(--sp-16) 0 var(--sp-16);
+}
+
+.uviews .views__tabs {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.uviews .views__tab .badge {
+  margin-right: var(--sp-4);
+  vertical-align: 1px;
+}
+
+.uviews .views__addwrap,
+.uviews .views__add {
+  flex: none;
+  max-width: none;
+  overflow: visible;
+}
+
+/* «Todas las vistas» es un botón (un enlace «#» re-pintaría Configuración): mismo aspecto que el enlace de las listas. */
+.uviews .views__all {
+  border: 0;
+  background: transparent;
+  color: var(--c-link);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* La tabla tiene más columnas que antes (correo, equipos): se desplaza en horizontal dentro de su marco sin cortar
+   celdas, como las tablas de las listas (.table-wrap). */
+.utable-wrap {
+  overflow-x: auto;
+  margin-bottom: var(--sp-8);
+}
+
+.qchipwrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+.pchips--users .qchip .ico--filter {
+  width: 14px;
+  height: 14px;
+  margin-right: var(--sp-4);
+}
+
+.utable td.uemail {
+  white-space: nowrap;
+}
+
+/* «Todas las vistas» (cuadro): la tabla cabe en el cuadro, los filtros de cada vista se parten en líneas. */
+.uviews-table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.uviews-table td {
+  vertical-align: middle;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.uviews-table th:nth-child(3),
+.uviews-table td:nth-child(3) {
+  width: 40%;
+}
+
 .utable .ginput--sm {
   width: 190px;
   height: 38px;

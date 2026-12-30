@@ -121,7 +121,10 @@ window.dispatchEvent(new dom.window.Event('hashchange'));
 log('users tabs:', [...document.querySelectorAll('[data-utab]')].map((b) => b.textContent).join(' | '), '| invite form:', Boolean(document.getElementById('invite-form')), '| sample users table gone:', !document.querySelector('.utable'));
 assert.ok(document.querySelector('.utable'));
 assert.ok(document.querySelector('[data-usort="lastActive"]').textContent.includes('Último acceso'));
-assert.ok([...document.querySelectorAll('.utable tbody tr')].every((r) => r.cells[5].textContent === '--'));
+// «Último acceso» is found by its header: the columns changed on 29-dic-2026 (Correo, Equipo predeterminado, Equipos adicionales…).
+const lastCol = [...document.querySelectorAll('.utable thead th')].findIndex((th) => th.textContent.includes('Último acceso'));
+assert.ok(lastCol > 0);
+assert.ok([...document.querySelectorAll('.utable tbody tr')].every((r) => r.cells[lastCol].textContent === '--'));
 click(document.querySelector('[data-uact="edit"]'));
 assert.ok(document.querySelector('#s-modal.user-detail.is-open'));
 click(document.querySelector('[data-detail-tab="Preferences"]'));
