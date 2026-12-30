@@ -62,7 +62,7 @@ if (!/Agregado a «Instaladores VIP»/.test(text($('toast')))) fail(`toast (${te
 if (!q(`[data-seg-toggle="${vip.id}"]`).checked || !q(`[data-seg="${vip.id}"]`).classList.contains('is-member') || !/1 contactos/.test(text(q(`[data-seg="${vip.id}"]`)))) fail('modal refreshed with the membership');
 const acts = data.activitiesFor('contacts', contact.id);
 if (acts.length !== actsBefore + 1 || acts[0].text !== 'Añadido al segmento «Instaladores VIP».') fail(`timeline entry (${acts[0] && acts[0].text})`);
-if (!qa('#rec-timeline .timeline__item').some((el) => text(el).includes('Añadido al segmento «Instaladores VIP»'))) fail('timeline rendered');
+if (!qa('#rec-timeline .tl__item').some((el) => text(el).includes('Añadido al segmento «Instaladores VIP»'))) fail('timeline rendered');
 log('marcar «Instaladores VIP» → miembro real (memberIds, tamaño 1), toast, cronología');
 
 // CRM › Segmentos shows the size and lists the record
