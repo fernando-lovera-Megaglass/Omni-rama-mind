@@ -341,7 +341,13 @@ export function mountList(cfg) {
   }
   // Date columns follow the shared table rule (data.js): short date in the cell, full date-time as tooltip.
   const isDateColumn = (c) => (props[c.key] && ['date', 'datetime'].includes(props[c.key].kind)) || /Date$|^due$|^created$|^lastActivity$/.test(c.key);
+  // HubSpot style (pedido del usuario, 29-dic-2026): any empty field shows «--» muted, never a blank cell.
+  const EMPTY_CELL = '<span class="muted">--</span>';
   const cellHtml = (c, r) => {
+    const html = cellValueHtml(c, r);
+    return html === '' || html === undefined || html === null ? EMPTY_CELL : html;
+  };
+  const cellValueHtml = (c, r) => {
     if (props[c.key]?.sensitive) return sensitiveValue(r[c.key]);
     if (c.render) return c.render(r);
     const k = kindForLink(c.key);
