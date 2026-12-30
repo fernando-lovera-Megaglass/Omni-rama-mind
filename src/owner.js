@@ -73,6 +73,15 @@ export function ownerHtml(name, size = 'xs') {
   return `<span class="owner">${ownerAvatarHtml(name, size)}<span class="owner__name">${esc(name)}</span></span>`;
 }
 
+// A contact record's avatar: the initials with the record's colour — the same circle the contacts list
+// shows (avatarName in src/list.js). size '' = the base 32px circle; 'xs'/'sm'/'lg' the size variants.
+const RECORD_COLORS = ['#006162', '#0091ae', '#6a78d1', '#f2547d', '#00a4bd', '#ff7a59', '#425b76'];
+export function recordAvatarHtml(rec, size = '') {
+  const color = RECORD_COLORS[Math.abs(Number(rec && rec.id) || 0) % RECORD_COLORS.length];
+  const cls = ['xs', 'sm', 'lg'].includes(size) ? ` avatar--${size}` : '';
+  return `<span class="avatar${cls}" style="background:${color}" aria-hidden="true">${esc(ownerInitials(rec && rec.name))}</span>`;
+}
+
 // Initials remain visible while loading and immediately when the public image fails.
 export function companyAvatarHtml(company, size = 'sm') {
   const safeSize = ['xs', 'sm', 'lg'].includes(size) ? size : 'sm';

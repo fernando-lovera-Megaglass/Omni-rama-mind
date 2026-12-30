@@ -21,7 +21,7 @@ import { enhanceDatePickers, openDatePickerAt, closeDatePicker } from './date-pi
 import { openValueSelect, closeValueSelect } from './value-select.js';
 import { ACT_ICONS } from './action-icons.js';
 import { enhancePropertySelect, propertyIconHtml } from './property-select.js';
-import { ownerHtml, companyAvatarHtml } from './owner.js';
+import { ownerHtml, companyAvatarHtml, recordAvatarHtml } from './owner.js';
 import { acardSettings, kindLabel, kindValue, hasPrimary, withAssocLabels, primaryFirst, assocLabelOf, assocLabelHtml } from './assoc-card.js';
 import { tlHtml, tlItemHtml, tlTitle, tlKey } from './timeline.js';
 import { emptyStateHtml } from './empty-state.js';
@@ -2637,7 +2637,7 @@ export function mountList(cfg) {
             const list = hasPrimary(kind) ? primaryFirst(labelled) : labelled;
             const href = (x) => `../${kind}/record/?id=${x.id}`;
             const cards = list.map((x) => `<div class="assoc-card">
-              <div class="assoc-card__head">${kind === 'companies' ? companyAvatarHtml(x) : `<span class="assoc__logo">${esc(initials(x.name))}</span>`}<a href="${href(x)}"><strong>${esc(x.name)}</strong></a></div>
+              <div class="assoc-card__head">${kind === 'companies' ? companyAvatarHtml(x) : kind === 'contacts' ? recordAvatarHtml(x) : `<span class="assoc__logo">${esc(initials(x.name))}</span>`}<a href="${href(x)}"><strong>${esc(x.name)}</strong></a></div>
               ${lines.map((k) => { const v = kindValue(kind, k, x, cfg.type); return `<div class="assoc-card__row"><span class="muted">${esc(kindLabel(kind, k))}:</span> <a href="${href(x)}">${esc(v)}</a> <button class="copy" type="button" data-copy="${esc(v)}" aria-label="Copiar">${ACT_ICONS.copy}</button></div>`; }).join('')}
               ${assocLabelHtml(kind, x, s, cfg.singular)}
             </div>`).join('');
@@ -3943,12 +3943,4 @@ export const linkName = (href, text) => String(text || '').trim() ? `<a href="${
 // so the record stays reachable from the list.
 export const EMPTY_NAME = '--';
 export const avatarName = (id, name, href) =>
-  `<span class="name"><span class="avatar" style="background:${['#006162', '#0091ae', '#6a78d1', '#f2547d', '#00a4bd', '#ff7a59', '#425b76'][Number(id) % 7]}">${esc(
-    String(name)
-      .split(' ')
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((w) => w[0])
-      .join('')
-      .toUpperCase(),
-  )}</span><a href="${href}"${String(name || '').trim() ? '' : ' class="muted"'}>${esc(String(name || '').trim() ? name : EMPTY_NAME)}</a></span>`;
+  `<span class="name">${recordAvatarHtml({ id, name })}<a href="${href}"${String(name || '').trim() ? '' : ' class="muted"'}>${esc(String(name || '').trim() ? name : EMPTY_NAME)}</a></span>`;

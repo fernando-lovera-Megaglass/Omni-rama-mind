@@ -51,7 +51,7 @@ import { attachSnippetAutocomplete } from './snippet-autocomplete.js';
 import { openEnrollDialog } from './sequence-enroll.js';
 import { workflows } from './workflows-data.js';
 import { enroll as enrollInWorkflow, activeRun as activeWorkflowRun, whenText as workflowWhenText } from './workflow-engine.js';
-import { ownerHtml, companyAvatarHtml } from './owner.js';
+import { ownerHtml, companyAvatarHtml, recordAvatarHtml } from './owner.js';
 import { enhanceOwnerSelects } from './owner-select.js';
 import { enhanceDatePickers } from './date-picker.js';
 import { enhancePhoneInputs, focusPhoneInput, displayPhone, phoneHref } from './phone.js';
@@ -909,7 +909,7 @@ function assocCard(title, rows, kind) {
   if (withPrimary) list = primaryFirst(list);
   const head = (r) => isTask
     ? `<input type="checkbox" class="assoc-card__check" data-task-done="${r.id}" ${r.status === 'done' ? 'checked' : ''} aria-label="${r.status === 'done' ? 'Reabrir tarea' : 'Marcar como completada'}" title="${r.status === 'done' ? 'Reabrir tarea' : 'Marcar como completada'}" /><a href="${href(r)}"><strong>${esc(r.name)}</strong></a><span class="assoc-card__due ${r.status === 'done' ? '' : dueClass(r)}">${r.status === 'done' ? 'Completada' : esc(dueText(r))}</span>`
-    : `${kind === 'companies' ? companyAvatarHtml(r) : `<span class="assoc__logo">${esc(initials(r.name))}</span>`}<a href="${href(r)}"><strong>${esc(r.name)}</strong></a>`;
+    : `${kind === 'companies' ? companyAvatarHtml(r) : kind === 'contacts' ? recordAvatarHtml(r) : `<span class="assoc__logo">${esc(initials(r.name))}</span>`}<a href="${href(r)}"><strong>${esc(r.name)}</strong></a>`;
   return `
     <div class="card card--assoc" data-kind="${kind}">
       <div class="card__head">
@@ -1069,7 +1069,7 @@ function previewCard(s, rows, kind) {
     <div class="card card--assoc">
       <div class="card__head"><span class="card__toggle">${esc(s.title)} (${rows.length})</span><span class="link-btn">+ Agregar</span></div>
       ${sorted.length
-        ? sorted.slice(0, 2).map((r, i) => `<div class="assoc-card"><div class="assoc-card__head">${kind === 'companies' ? companyAvatarHtml(r) : `<span class="assoc__logo">${esc(initials(r.name))}</span>`}<strong>${esc(r.name)}</strong></div>${lines.map((k) => `<div class="assoc-card__row"><span class="muted">${esc(kindLabel(kind, k))}:</span> ${esc(kindValue(kind, k, r))}</div>`).join('')}${s.quick ? `<span class="tag ${i === 0 ? 'tag--done' : 'tag--none'} assoc-card__label">${i === 0 ? `${KIND_META[kind].s} con ${cfg.singular} principal` : 'Sin etiqueta'}</span>` : ''}</div>`).join('')
+        ? sorted.slice(0, 2).map((r, i) => `<div class="assoc-card"><div class="assoc-card__head">${kind === 'companies' ? companyAvatarHtml(r) : kind === 'contacts' ? recordAvatarHtml(r) : `<span class="assoc__logo">${esc(initials(r.name))}</span>`}<strong>${esc(r.name)}</strong></div>${lines.map((k) => `<div class="assoc-card__row"><span class="muted">${esc(kindLabel(kind, k))}:</span> ${esc(kindValue(kind, k, r))}</div>`).join('')}${s.quick ? `<span class="tag ${i === 0 ? 'tag--done' : 'tag--none'} assoc-card__label">${i === 0 ? `${KIND_META[kind].s} con ${cfg.singular} principal` : 'Sin etiqueta'}</span>` : ''}</div>`).join('')
         : `<div class="assoc-empty"><span class="assoc-empty__art" aria-hidden="true"></span><p class="muted">${esc(emptyText(kind))}</p></div>`}
     </div>`;
 }
@@ -1544,7 +1544,7 @@ function renderAssocDrawer() {
     body = `
       <p class="muted">Elige la etiqueta de asociación de cada ${meta.s.toLowerCase()}. La etiqueta "Principal" solo puede tenerla un registro.</p>
       <ul class="ad-labels">${chosen
-        .map((r) => `<li><span class="ad-labels__name">${ad.kind === 'companies' ? companyAvatarHtml(r) : `<span class="avatar avatar--sm avatar--soft">${esc(initials(r.name))}</span>`}${esc(r.name)}</span>
+        .map((r) => `<li><span class="ad-labels__name">${ad.kind === 'companies' ? companyAvatarHtml(r) : ad.kind === 'contacts' ? recordAvatarHtml(r, 'sm') : `<span class="avatar avatar--sm avatar--soft">${esc(initials(r.name))}</span>`}${esc(r.name)}</span>
           <select data-adlabel="${r.id}">${ASSOC_LABELS.map((l) => `<option ${(ad.labels[r.id] || 'Sin etiqueta') === l ? 'selected' : ''}>${l}</option>`).join('')}</select></li>`)
         .join('')}</ul>`;
     foot = `<span class="muted">Paso 2 de 2</span><span class="ad-foot__btns"><button class="pill" type="button" data-ad="back">‹ Volver</button><button class="pill pill--primary" type="button" data-ad="save">Guardar</button></span>`;
