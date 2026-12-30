@@ -41,11 +41,17 @@ const DB = Array.from({ length: 5000 }, (_, i) => {
   const n = i + 1;
   return { id: n, name: `Contacto ${n}`, first: 'Contacto', last: String(n), email: `contacto${n}@ejemplo.com`, phone: `+34 600 ${String(n).padStart(6, '0')}`, owner: OWNERS[n % OWNERS.length], status: ['new', 'open', 'progress', 'done'][n % 4], lifecycle: ['Lead', 'Cliente', 'Oportunidad'][n % 3], company: `Empresa ${n % 50}`, company_id: (n % 50) + 1, city: ['Madrid', 'Miami', 'Bogotá'][n % 3], created: new Date(2026, 0, 1 + (n % 300)).toISOString(), last_activity: new Date(2026, 9, 1 + (n % 30)).toISOString(), extra: { state: STATES[n % STATES.length], customer_type: 'Instalador' }, deleted_at: n % 50 === 0 ? '2026-10-01T00:00:00.000Z' : null };
 });
-const colValue = (r, col) => (col.startsWith('extra->>') ? (r.extra || {})[col.slice(8)] : r[col]);
+const COMPANIES = [
+  { id: 7, name: 'Empresa 7', domain: 'empresa7.com', extra: { assoc_contacts: [11, 12] }, deleted_at: null },
+];
+const TABLES = { contacts: DB, companies: COMPANIES };
+const colValue = (r, col) => (col.startsWith('extra->>') ? (r.extra || {})[col.slice(8)] : col.startsWith('extra->') ? (r.extra || {})[col.slice(7)] : r[col]);
 const likeRe = (pattern) => new RegExp(`^${String(pattern).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\\\\([%_])/g, '$1').replace(/%/g, '.*').replace(/_/g, '.')}$`, 'i');
+// or() splits on commas outside parentheses (id.in.(1,2) must stay one condition), like PostgREST.
+const orSplit = (s) => { const out = []; let depth = 0; let cur = ''; for (const ch of String(s)) { if (ch === '(') depth += 1; if (ch === ')') depth -= 1; if (ch === ',' && depth === 0) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out; };
 function runQuery(table, ops) {
-  if (table !== 'contacts') return { data: [], count: 0, error: null };
-  let list = DB.slice();
+  const source = TABLES[table] || [];
+  let list = source.slice();
   let count = null;
   let range = null;
   const test = (op, col, val) => (r) => {
@@ -59,13 +65,14 @@ function runQuery(table, ops) {
       case 'lt': return v < val;
       case 'lte': return v <= val;
       case 'in': return (Array.isArray(val) ? val : String(val).replace(/^\(|\)$/g, '').split(',').map((s) => s.replace(/^"|"$/g, ''))).map(String).includes(String(v));
+      case 'cs': { const want = JSON.parse(val); const arr = Array.isArray(v) ? v : []; return want.every((x) => arr.map(String).includes(String(x))); }
       case 'ilike': return likeRe(val).test(String(v ?? ''));
       default: return true;
     }
   };
   ops.forEach(([name, ...args]) => {
     if (name === 'select') { if (args[1] && args[1].count) count = true; } else if (name === 'not') { const [col, op, val] = args; const t = test(op, col, val); list = list.filter((r) => !t(r)); } else if (['is', 'eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'in', 'ilike'].includes(name)) { list = list.filter(test(name, args[0], args[1])); } else if (name === 'or') {
-      const parts = String(args[0]).split(',').map((p) => { const m = /^([^.]+(?:->>[^.]+)?)\.([a-z]+)\.(.*)$/.exec(p); return m ? [m[1], m[2], m[3]] : null; }).filter(Boolean);
+      const parts = orSplit(args[0]).map((p) => { const m = /^([^.]+(?:->>?[^.]+)?)\.([a-z]+)\.(.*)$/.exec(p); return m ? [m[1], m[2], m[3]] : null; }).filter(Boolean);
       list = list.filter((r) => parts.some(([col, op, val]) => test(op, col, val)(r)));
     } else if (name === 'order') { const [col, opts] = args; const asc = !opts || opts.ascending !== false; list.sort((a, b) => { const x = colValue(a, col); const y = colValue(b, col); if (x === y) return 0; if (x === null || x === undefined) return 1; if (y === null || y === undefined) return -1; return (x < y ? -1 : 1) * (asc ? 1 : -1); }); } else if (name === 'range') range = args; else if (name === 'limit') list = list.slice(0, args[0]);
   });
@@ -166,6 +173,22 @@ first25[0].querySelector('.row-check').checked = true;
 first25[0].querySelector('.row-check').dispatchEvent(new window.Event('change', { bubbles: true }));
 if (!text(q('.bulkbar, .bulk, #bulk-bar') || document.body).includes('seleccionad')) fail('bulk bar after selecting a row');
 log('selection on the server page works');
+
+// 5) «Ver todos los elementos asociados» (?assoc=companies:7): the association filter travels in the page
+// query — the direct FK, the jsonb array and the ids the company stores on its side (extra->assoc_contacts).
+const beforeAssoc = calls.length;
+const assocPage = await SL.fetchPage(fake, 'contacts', { page: 1, size: 25, sort: { key: 'created', dir: -1 }, assoc: { type: 'companies', id: 7 } });
+const assocCalls = calls.slice(beforeAssoc);
+const originCall = assocCalls.find((c) => c.table === 'companies');
+const pageCall = assocCalls.find((c) => c.table === 'contacts');
+if (!originCall || !has(originCall, 'select', (op) => op[1] === 'extra') || !has(originCall, 'eq', (op) => op[1] === 'id' && Number(op[2]) === 7)) fail('the origin record fetch (companies, select extra, id 7)');
+const orOp = pageCall && pageCall.ops.find((o) => o[0] === 'or');
+if (!orOp || !/company_id\.eq\.7/.test(orOp[1]) || !/extra->assoc_companies\.cs\.\[7\]/.test(orOp[1]) || !/id\.in\.\(11,12\)/.test(orOp[1])) fail(`assoc or(): ${orOp && orOp[1]}`);
+// company_id = 7 → n%50===6 → 100 contacts and none is soft-deleted (the deleted ones, n%50===0, belong
+// to company 1), plus contacts 11 and 12 from the origin's assoc_contacts (companies 12 y 13) = 102.
+if (assocPage.total !== 102 || assocPage.rows.length !== 25) fail(`assoc page total (${assocPage.total})`);
+if (contactCalls().some((c) => c.rows > 25)) fail('the assoc page keeps transferring one page at a time');
+log('assoc: or() con company_id.eq, extra->assoc_companies.cs e id.in del registro de origen; total 102 en una página');
 
 console.log('[paginación] OK');
 process.exit(0);

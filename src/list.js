@@ -153,7 +153,7 @@ export function mountList(cfg) {
   // that doesn't match the active filters (user, 30-nov-2026: filter País = MEXICO showed the whole list).
   const remote = { sig: '', total: 0, seq: 0, timer: null, lastQ: '', fallback: false };
   let fullLoading = null;
-  const serverMode = () => serverListEnabled(cfg.type) && state.mode !== 'board' && !(state.nested && cfg.hierarchy) && !state.assocFilter;
+  const serverMode = () => serverListEnabled(cfg.type) && state.mode !== 'board' && !(state.nested && cfg.hierarchy);
   // Server-side board («Vista de panel» with a live database): instead of downloading every record of the
   // pipeline (tens of MB with the migrated data), each column asks the database for one page of cards at a
   // time and the footers come from a light stats query («Rendimiento», 30-dic-2026). boardFullLoaded turns
@@ -311,6 +311,7 @@ export function mountList(cfg) {
       page: state.page, size: state.size, sort: state.sort, sortKey: sortCol && sortCol.sortKey, sortable: !(sortCol && sortCol.serverSort === false),
       q: state.q, searchKeys: cfg.searchKeys, view: cfg.views.find((v) => v.key === state.base) || null,
       pipeline: cfg.pipeline ? { key: cfg.pipeline.key, value: state.pipeline } : null,
+      assoc: state.assocFilter,
       filters: cfg.filters.map((f) => ({ filter: f, value: state.filters[f.key] })), advanced: state.advanced, kindOf: ownKind,
     };
   }
@@ -328,7 +329,7 @@ export function mountList(cfg) {
   }
   function ensureRemote() {
     const spec = remoteSpec();
-    const sig = JSON.stringify({ page: spec.page, size: spec.size, sort: spec.sort, q: spec.q, view: spec.view && spec.view.key, pipeline: spec.pipeline && spec.pipeline.value, filters: spec.filters.map((f) => [f.filter.key, f.value || '']), advanced: spec.advanced });
+    const sig = JSON.stringify({ page: spec.page, size: spec.size, sort: spec.sort, q: spec.q, view: spec.view && spec.view.key, pipeline: spec.pipeline && spec.pipeline.value, assoc: spec.assoc ? `${spec.assoc.type}:${spec.assoc.id}` : '', filters: spec.filters.map((f) => [f.filter.key, f.value || '']), advanced: spec.advanced });
     if (remote.sig === sig) return;
     clearTimeout(remote.timer);
     const delay = spec.q !== remote.lastQ ? 200 : 0;
@@ -3890,7 +3891,9 @@ export function mountList(cfg) {
     state.pipeline = '';
     state.showFilters = true;
     state.page = 1;
-    ensureFull();
+    // With a live database the association filter travels in the page query (server-list.js); the full
+    // download is only the fallback.
+    if (!serverMode()) ensureFull();
     // The origin record itself comes by id (its own table stays on the server).
     if (isLazy(assocType)) ensureRecords(assocType, [assocId]).then(() => render()).catch((e) => console.error('[lista] registro de origen', e));
   }

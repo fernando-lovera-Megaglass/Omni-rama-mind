@@ -41,6 +41,15 @@ function buildFiltered(client, type, spec, selectArgs) {
     else if (spec.view.filter) exact = false;
   }
   if (spec.pipeline && spec.pipeline.key && spec.pipeline.value) q = q.eq(h.col(spec.pipeline.key), spec.pipeline.value);
+  // «Ver todos los elementos asociados» (?assoc=<type>:<id> from a record page): the linked records as a
+  // server filter — the direct foreign keys, the jsonb association array of the listed rows and the ids the
+  // origin record stores on its side (extra->assoc_<type>, resolved in fetchPage). Without any of them the
+  // list falls back to the full in-memory load, as before («Rendimiento», 30-dic-2026).
+  if (spec.assoc && spec.assoc.type && Number(spec.assoc.id) > 0) {
+    const parts = assocOrParts(type, spec.assoc, spec.assocIds);
+    if (parts.length) q = q.or(parts.join(','));
+    else exact = false;
+  }
   (spec.filters || []).forEach(({ filter, value }) => {
     if (!value || !filter) return;
     if (filter.where) q = filter.where(q, value, h) || q;
@@ -70,8 +79,39 @@ function applyOrder(q, spec, h) {
   }
   return q.order('id', { ascending: true });
 }
+// The association filter as PostgREST or() parts: direct foreign keys per (listed type ← origin type),
+// the jsonb association array every table may carry in extra (GIN-indexed where it is hot), and the ids
+// the origin record stores on its own side (extra->assoc_<listed type>), capped so the URL stays sane.
+const ASSOC_FK = {
+  contacts: { companies: ['company_id'] },
+  deals: { companies: ['company_id'], contacts: ['contact_id'] },
+  companies: { companies: ['parent_company_id'] },
+};
+function assocOrParts(type, assoc, originIds = []) {
+  const id = Number(assoc.id);
+  const parts = (ASSOC_FK[type] && ASSOC_FK[type][assoc.type] || []).map((c) => `${c}.eq.${id}`);
+  parts.push(`extra->assoc_${assoc.type}.cs.[${id}]`);
+  const ids = (Array.isArray(originIds) ? originIds : []).map(Number).filter((n) => n > 0).slice(0, 300);
+  if (ids.length) parts.push(`id.in.(${ids.join(',')})`);
+  return parts;
+}
+// The ids the origin record links to from its side (extra->assoc_<listed type>), cached per triple.
+const assocIdCache = new Map();
+async function originAssocIds(client, type, assoc) {
+  const key = `${assoc.type}:${Number(assoc.id)}:${type}`;
+  if (assocIdCache.has(key)) return assocIdCache.get(key);
+  let ids = [];
+  try {
+    const { data, error } = await client.from(assoc.type).select('extra').eq('id', Number(assoc.id)).limit(1);
+    const extra = !error && data && data[0] && data[0].extra;
+    const raw = extra && extra[`assoc_${type}`];
+    if (Array.isArray(raw)) ids = raw.map(Number).filter((n) => n > 0);
+  } catch { ids = []; }
+  assocIdCache.set(key, ids);
+  return ids;
+}
 // Builds the page query. spec: { page, size, sort: {key, dir}, sortKey, sortable, q, searchKeys, view, pipeline,
-// filters: [{ filter, value }], advanced, kindOf, trash }. Returns { query, exact }.
+// assoc: { type, id }, assocIds, filters: [{ filter, value }], advanced, kindOf, trash }. Returns { query, exact }.
 export function buildPageQuery(client, type, spec) {
   const built = buildFiltered(client, type, spec, ['*', { count: 'exact' }]);
   let q = built.query;
@@ -89,6 +129,9 @@ export function buildPageQuery(client, type, spec) {
 // Fetches one page: { exact, rows, total }. `exact: false` means the caller must load everything instead.
 export async function fetchPage(client, type, spec) {
   if (!client) return { exact: false, rows: [], total: 0 };
+  if (spec.assoc && spec.assoc.type && Number(spec.assoc.id) > 0 && spec.assocIds === undefined) {
+    spec = { ...spec, assocIds: await originAssocIds(client, type, spec.assoc) };
+  }
   const { query, exact } = buildPageQuery(client, type, spec);
   if (!exact) return { exact: false, rows: [], total: 0 };
   const { data, count, error } = await query;
