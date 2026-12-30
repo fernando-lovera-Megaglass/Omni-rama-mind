@@ -121,12 +121,12 @@ skip.checked = true;
 change(skip);
 log('after "saltar":', document.querySelector('.imp__plan').textContent.trim(), '| action cell:', $('imp-dups').querySelector('.imp__duptable tbody tr td:last-child').textContent.trim());
 // the plan counts «registros nuevos» (it also serves multi-object batches since the multi-file import)
-if (W.state.options.mode !== 'create' || !document.querySelector('.imp__plan').textContent.includes('1 registros nuevos · 0 actualizaciones') || $('imp-dups').querySelector('.imp__duptable tbody tr td:last-child').textContent.trim() !== 'Se salta') fail('skip duplicates choice');
+if (W.state.options.mode !== 'create' || !document.querySelector('.imp__plan').textContent.includes('1 registro nuevo · 0 actualizaciones') || $('imp-dups').querySelector('.imp__duptable tbody tr td:last-child').textContent.trim() !== 'Se salta') fail('skip duplicates choice');
 const merge = $('imp-dups').querySelector('input[name="filedups"][value="merge"]');
 merge.checked = true;
 change(merge);
 log('after "combinar":', document.querySelector('.imp__plan').textContent.trim(), '| repeated list:', $('imp-dups').querySelector('.imp__dupvalues li')?.textContent.trim());
-if (W.state.options.fileDuplicates !== 'merge' || !document.querySelector('.imp__plan').textContent.includes('1 filas combinadas')) fail('merge choice');
+if (W.state.options.fileDuplicates !== 'merge' || !document.querySelector('.imp__plan').textContent.includes('1 fila combinada')) fail('merge choice');
 $('imp-consent').checked = true;
 change($('imp-consent'));
 await W.finish();

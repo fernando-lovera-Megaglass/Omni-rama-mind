@@ -112,9 +112,9 @@ async function customise(type, id) {
   click(q(`[data-lc="down"][data-card="${right[0]}"]`));
   click(q('[data-lc="rename-section"][data-section="0"]')); $('l-prompt').value = 'Resumen general'; click($('l-ok'));
   click(q('[data-lc="add-tab"]')); $('l-prompt').value = 'Ventas'; click($('l-ok'));
-  if (!q('.ledit__status').classList.contains('is-dirty') || q('[data-lc="save"]').disabled) fail(`${type}: editor marks the changes as unsaved`);
+  if (!q('.ledit__status').classList.contains('tag--open') || q('[data-lc="save"]').disabled) fail(`${type}: editor marks the changes as unsaved`);
   click(q('[data-lc="save"]'));
-  if (q('.ledit__status').classList.contains('is-dirty')) fail(`${type}: saved state`);
+  if (!q('.ledit__status').classList.contains('tag--done')) fail(`${type}: saved state`);
   const saved = LD.loadLayout(type);
   const expect = { right: saved.right, mid: saved.tabs[0].sections[0].cards, section: saved.tabs[0].sections[0].title };
   if (saved.right.includes(removed) || !saved.left.includes('collaborators') || expect.section !== 'Resumen general' || !saved.tabs.some((t) => t.label === 'Ventas') || expect.mid[1] !== mid0 || saved.right[1] !== right[0]) fail(`${type}: saved layout (${JSON.stringify({ right: saved.right, left: saved.left, mid: expect.mid })})`);

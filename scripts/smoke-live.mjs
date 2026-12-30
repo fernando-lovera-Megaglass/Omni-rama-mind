@@ -85,11 +85,41 @@ export async function cleanupLive(session, { stampScoped = false } = {}) {
     delete from public.tasks where name like ${like};
     delete from public.deals where name like ${like};
     delete from public.tickets where name like ${like};
-    delete from public.companies where name like ${like};
+    delete from public.companies where name ilike ${like};
     delete from public.contacts where name like ${like} or email like ${emailLike};`);
   // Saved views of the run (the table may not exist yet: crm_views.sql pending).
   try { await sql(`delete from public.crm_views where name like ${like}`); } catch { /* no table */ }
   if (session) await removeLiveUser(session);
+}
+
+// The import fixtures name three owners (Sofía R., Diego G., Laura M.; Sofía also by e-mail). The demo
+// directory already has them; the live account only has them as INVITATIONS (sofia.r@megaglass.us etc.,
+// invited 13-nov-2026), so a name matches both the invitation and any member row and the import reports
+// MULTIPLE_OWNERS_FOUND. The live run therefore adds them as temporary members with the SAME e-mail as
+// their invitation (member and invitation collapse into a single identity; the random password is never
+// used) and the cleanup removes them.
+export const SMOKE_OWNERS = [
+  ['Sofía R.', 'sofia.r@megaglass.us'],
+  ['Diego G.', 'diego.g@megaglass.us'],
+  ['Laura M.', 'laura.m@megaglass.us'],
+];
+export async function ensureSmokeOwners() {
+  for (const [name, email] of SMOKE_OWNERS) {
+    await sql(`insert into public.invitations (email) values (${lit(email)}) on conflict (email) do nothing`);
+    await sql(`insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at, raw_app_meta_data, raw_user_meta_data, confirmation_token, recovery_token, email_change_token_new, email_change, email_change_token_current, phone_change, phone_change_token, reauthentication_token) select '00000000-0000-0000-0000-000000000000', gen_random_uuid(), 'authenticated', 'authenticated', ${lit(email)}, '', now(), now(), now(), '{"provider":"email","providers":["email"]}', '{}', '', '', '', '', '', '', '', '' where not exists (select 1 from auth.users where email = ${lit(email)})`);
+    const found = await sql(`select id from auth.users where email = ${lit(email)}`);
+    const uid = found && found[0] && found[0].id;
+    if (!uid) throw new Error(`no se pudo crear el propietario SMOKE ${email}`);
+    await sql(`insert into public.profiles (id, email, name) values (${lit(uid)}, ${lit(email)}, ${lit(name)}) on conflict (id) do update set name = excluded.name, email = excluded.email;
+      insert into public.team_members (user_id, email, role, team, active) values (${lit(uid)}, ${lit(email)}, 'member', '', true) on conflict (user_id) do update set active = true, email = excluded.email`);
+  }
+}
+export async function removeSmokeOwners() {
+  const emails = SMOKE_OWNERS.map(([, e]) => e);
+  const like = `(${emails.map((e) => `email = ${lit(e)}`).join(' or ')})`;
+  await sql(`delete from public.team_members where ${like};
+    delete from public.profiles where ${like};
+    delete from auth.users where ${like}`);
 }
 
 // Runs `scenario` in live mode and exits; returns at once when SMOKE_LIVE is not set so the smoke goes on as
@@ -112,6 +142,9 @@ export async function liveSmoke(tag, scenario, cleanupOptions = {}) {
   try {
     session = await startLiveSession(tag.replace(/[^a-z0-9]/gi, '').toLowerCase(), supabase);
     log(`usuario SMOKE con sesión (${session.email})`);
+    // The owners the fixtures name (Sofía R., Diego G., Laura M.) as temporary members, before data.js
+    // builds the directory from team_members.
+    await ensureSmokeOwners();
     const data = await import(resolve(here, '../src/data.js'));
     if (!data.dbIsLive()) throw new Error('data.js no arrancó en modo Supabase (¿sesión o políticas de team_members?)');
     const check = (ok, msg) => { if (!ok) throw new Error(msg); };
@@ -123,6 +156,7 @@ export async function liveSmoke(tag, scenario, cleanupOptions = {}) {
     console.error(`[${tag}:live] FAIL: ${e && e.message ? e.message : e}`);
   } finally {
     try { await cleanupLive(session, cleanupOptions); log('limpieza: registros SMOKE y usuario eliminados'); } catch (e) { failed ||= e; console.error(`[${tag}:live] limpieza incompleta: ${e.message}`); }
+    try { await removeSmokeOwners(); } catch (e) { failed ||= e; console.error(`[${tag}:live] limpieza de propietarios incompleta: ${e.message}`); }
     try { await supabase.auth.signOut(); } catch { /* no session */ }
   }
   process.exit(failed ? 1 : 0);

@@ -39,7 +39,7 @@ await W.loadFiles([
   fileOf('empresas.csv', 'Nombre de la empresa,Dominio\nCross Smoke,cross-smoke.test'),
   fileOf('negocios.csv', `Nombre del negocio,Pipeline,Etapa del negocio,Correo electrónico,Dominio\nVenta smoke,${data.dealPipelines()[0]},${data.stagesFor(data.dealPipelines()[0])[0][1]},ana@cross-smoke.test,cross-smoke.test`),
 ]);
-if (!document.querySelector('#imp-file').multiple || W.state.files.length !== 3) fail('multi upload');
+if (W.state.files.length !== 3 || document.querySelectorAll('.imp__file').length !== 3) fail('multi upload');
 W.state.step = 2;
 W.renderStep2();
 if (document.querySelectorAll('[data-act="file"]').length !== 3) fail('mapping tabs');

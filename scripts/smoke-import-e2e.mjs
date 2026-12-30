@@ -80,7 +80,7 @@ async function scenario({ data, E, P, check, log, live = false, stamp = '', one 
     if (file) await W.loadFiles([file]); else { $('imp-paste').value = paste; click(q('[data-act="use-paste"]')); }
     check(!W.state.fileError, `${type}: file read without error (${W.state.fileError})`);
     check(W.state.table && W.state.table.rows.length === expect.rows, `${type}: ${expect.rows} rows read (got ${W.state.table && W.state.table.rows.length})`);
-    check(text('.imp__ok').includes(`${expect.rows} filas`), `${type}: the page shows the row count (${text('.imp__ok')})`);
+    check(text('.imp__file-meta').includes(`${expect.rows} filas`), `${type}: the page shows the row count (${text('.imp__file-meta')})`);
     click(q('[data-act="next1"]'));
     // step 2: automatic mapping, then the manual changes
     check(q('.imp__steps li.is-current')?.textContent.includes('Mapear'), `${type}: step 2`);
@@ -89,7 +89,10 @@ async function scenario({ data, E, P, check, log, live = false, stamp = '', one 
     check(keys().join(',') === expectKeys.join(','), `${type}: automatic mapping (expected ${expectKeys.join(',')})`);
     if (adjust) await adjust(W, { keys, change, click, q, $ });
     click(q('[data-act="next2"]'));
-    await wait(live ? 1500 : 50); // live: the duplicate check re-reads the table from Supabase first
+    // live: the duplicate check re-reads the table from Supabase first — wait for that read to settle
+    // (the real base grew past the flat 1.5 s wait; poll dupCheck instead)
+    if (live) { const t0 = Date.now(); while (W.state.dupCheck.pending && Date.now() - t0 < 45000) await wait(250); }
+    else await wait(50);
     // step 3: duplicates, mode, identifier, formats, consent, preview
     check(q('.imp__steps li.is-current')?.textContent.includes('Detalles'), `${type}: step 3`);
     const stats = [...document.querySelectorAll('.imp__dupstat strong')].map((s) => Number(s.textContent.replace(/\./g, '')));
@@ -108,13 +111,14 @@ async function scenario({ data, E, P, check, log, live = false, stamp = '', one 
     check(!q('[data-act="finish"]').disabled, `${type}: consent enables «Finalizar»`);
     const plan = text('.imp__plan');
     log(`${type}: preview → ${plan.replace('Vista previa del resultado: ', '')}`);
-    check(plan.includes(`${expect.created} registros nuevos`) && plan.includes(`${expect.updated} actualizaciones`) && plan.includes(`${expect.skipped} filas no se importarán`), `${type}: the preview announces ${expect.created} new / ${expect.updated} updates / ${expect.skipped} skipped`);
+    const plur = (n, sing, plur2) => `${n} ${n === 1 ? sing : plur2}`;
+    check(plan.includes(plur(expect.created, 'registro nuevo', 'registros nuevos')) && plan.includes(plur(expect.updated, 'actualización', 'actualizaciones')) && plan.includes(plur(expect.skipped, 'fila no se importará', 'filas no se importarán')), `${type}: the preview announces ${expect.created} new / ${expect.updated} updates / ${expect.skipped} skipped`);
     // import
     click(q('[data-act="finish"]'));
     await wait(20);
     const id = W.state.importId;
     check(id && String(id).length >= 13, `${type}: the import id is unique in time (${id})`);
-    const entry = await waitDone(id, live ? 240000 : 30000);
+    const entry = await waitDone(id, live ? 480000 : 30000);
     // DONE itself must guarantee that the import's association writes have drained.
     check(entry && entry.state === 'DONE', `${type}: the import finished (${entry && entry.state}: ${E.importDetail(id)?.timeline.at(-1)?.note || ''})`);
     await wait(50);
@@ -135,6 +139,12 @@ async function scenario({ data, E, P, check, log, live = false, stamp = '', one 
     check(Object.keys(failed).length === expect.skipped, `${type}: ${expect.skipped} failed rows (${Object.keys(failed).length})`);
     Object.entries(expect.propertyErrors || {}).forEach(([row, codes]) => codes.forEach((code) => check(detail.errors.some((e) => Number(e.row) === Number(row) && e.code === code && !e.rowDropped), `${type}: row ${row} reports ${code} and is still imported`)));
     const expectedErrors = expect.skipped + Object.values(expect.propertyErrors || {}).reduce((s, l) => s + l.length, 0) + (expect.headerErrors || 0);
+    if (detail.errors.length !== expectedErrors) {
+      // Diagnose live-only divergence: which codes appear and on which rows.
+      const hist = {};
+      detail.errors.forEach((e) => { const k = `${e.code}${e.rowDropped ? ' (dropped)' : ''}`; hist[k] = (hist[k] || 0) + 1; });
+      log(`${type}: error histogram → ${JSON.stringify(hist)}; sample → ${JSON.stringify(detail.errors.slice(0, 5))}`);
+    }
     check(detail.errors.length === expectedErrors && shown[5] === expectedErrors && entry.errors === expectedErrors, `${type}: ${expectedErrors} errors in the detail, the review and the history (${detail.errors.length}/${shown[5]}/${entry.errors})`);
     detail.errors.forEach((e) => check(e.code && E.errorMeaning(e.code) && e.impact && (e.row > 0 || e.column), `${type}: every error has a code, a reason, an impact and its row or column`));
     const groups = document.querySelectorAll('.imp__errors tbody tr').length;
@@ -232,8 +242,8 @@ async function scenario({ data, E, P, check, log, live = false, stamp = '', one 
     check(hits.length === 1 && !created.includes(Number(hits[0].id)), `contacts: existing ${u.email} updated in place, not duplicated`);
     check(hits[0].jobTitle === u.jobTitle && String(hits[0].hs_import_ids || '').split(';').includes(String(A.id)), `contacts: existing ${u.email} got «${u.jobTitle}» and the import stamp`);
   });
-  // invalid and duplicate rows never landed
-  [9, 27, 48, 73].forEach((row) => check(!data.allContacts().some((c) => String(c.email || '').includes(String(fxA.rows[row - 2][2]).trim())), `contacts: bad e-mail of row ${row} not imported`));
+  // invalid and duplicate rows never landed (scoped to this run's stamp: the real base can hold an address — e.g. mariana.perez@… — that merely contains a bad value like «ana.perez@»)
+  [9, 27, 48, 73].forEach((row) => check(!data.allContacts().some((c) => String(c.hs_import_ids || '').split(';').includes(String(A.id)) && String(c.email || '').includes(String(fxA.rows[row - 2][2]).trim())), `contacts: bad e-mail of row ${row} not imported`));
   check(byEmail(fxA.expect.emailOf[5]).length === 1 && byEmail(fxA.expect.emailOf[20]).length === 1 && byEmail(fxA.expect.emailOf[44]).length === 1, 'contacts: repeated e-mails produced one contact each');
   log(`contacts: ${created.length} created, ${fxA.expect.updates.length} updated, ${A.entry.associations} associations, ${A.detail.errors.length} errors, ledger ${A.ledgerCount} (incl. ${autoCompanies.length} auto company)`);
   await monitorRow(A.id);
@@ -421,11 +431,20 @@ await liveSmoke('import-e2e', async ({ data, sql, one, check, log, session, stam
   const E = await import(resolve(here, '../src/import-engine.js'));
   const P = await import(resolve(here, '../src/properties.js'));
   document.body.insertAdjacentHTML('beforeend', '<main id="imp-root"></main><main id="dint-root"></main>');
+  let scenarioErr = null;
   try {
     await scenario({ data, E, P, check, log, live: true, stamp, one, sql, session });
-  } finally {
-    await cleanupImportSmoke({ sql, data, E, stamp, log });
+  } catch (e) {
+    scenarioErr = e;
   }
+  try {
+    await cleanupImportSmoke({ sql, data, E, stamp, log });
+  } catch (e) {
+    // The scenario's own error must win; a dirty clean-up is only reported when the scenario failed.
+    if (!scenarioErr) throw e;
+    log(`limpieza extra incompleta: ${e.message}`);
+  }
+  if (scenarioErr) throw scenarioErr;
 }, { stampScoped: true });
 
 // ---------------------------------------------------------------------------------------------------------------
