@@ -119,9 +119,13 @@ test('al cambiar el ancho de la ventana las filas se recalculan sin desbordar', 
 });
 
 test('la tira estática de marketing no es pegajosa ni cambia', async ({ page }) => {
+  // La vista Analizar se rediseñó como HubSpot (commit c3acb07, pedido del usuario): las métricas viven
+  // en tarjetas .mk-metrics (no en la tira .kpis--static, que ya no existe). La intención se mantiene:
+  // las métricas de marketing son estáticas (nada de sticky) y conservan sus bordes.
   await page.goto('/marketing/email/?view=analyze');
-  const strip = page.locator('.kpis--static').first();
+  const strip = page.locator('.mk-metrics').first();
   await expect(strip).toBeVisible();
   await expect(strip).not.toHaveCSS('position', 'sticky');
-  await expect(strip.locator('.kpi').first()).toHaveCSS('border-top-width', '1px');
+  await expect(strip.locator('.mk-metric').first()).toHaveCSS('border-left-width', '0px');
+  await expect(strip.locator('.mk-metric').nth(1)).toHaveCSS('border-left-width', '1px');
 });
