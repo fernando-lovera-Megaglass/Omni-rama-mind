@@ -3871,6 +3871,14 @@
       "closedAt": "2026-12-29T20:19:38",
       "closedBy": "kimi",
       "closeNote": "Aprobado por el usuario 29-dic («si subelo»). Commit faec276 publicado en origin/mind; pantalla configuracion de la suite visual en verde."
+    },
+    {
+      "id": "user-vista-usuarios-hubspot",
+      "title": "Usuarios y equipos: tabla estilo HubSpot — correo en columna propia, equipo predeterminado y equipos adicionales, vistas con conteo",
+      "status": "pending",
+      "requestedAt": "2026-12-29T20:52:00",
+      "requestedBy": "usuario",
+      "note": "Captura de referencia: docs/referencias/hubspot-usuarios-vista-29dic.png. Pedidos del usuario: 1) columna Correo separada (hoy va debajo del nombre), 2) columna «Equipo predeterminado» + columna «Equipos adicionales» (chips; «--» cuando no hay), 3) pestañas de vistas tipo HubSpot («Usuarios activos» con insignia de conteo, «+ Agregar vista», «Todas las vistas»). Además visible en la captura: fila de filtros rápidos (Estado, Última actividad…, + Agregar filtro rápido, Filtros avanzados), buscador «Buscar nombre o dirección de correo», botones «Editar columnas» y «Exportar vista», «Acciones» + «Agregar usuarios». Modelo: u.team pasa a ser el equipo predeterminado y se añade u.additionalTeams (arreglo); migrar datos guardados. Va después de user-select-valor-buscador (constructor ocupado)."
     }
   ]
 }
