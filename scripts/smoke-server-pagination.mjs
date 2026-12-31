@@ -209,5 +209,12 @@ const res6 = await q6.query;
 if (!res6.data.length || res6.data[0].contact_count_live !== 100) fail(`view carries the live count (${JSON.stringify(res6.data[0])})`);
 log('empresas: la vista companies_list_v ordena por contact_count_live en la base');
 
+// 6b) La propiedad migrada «Número de contactos asociados» (num_associated_contacts) ordena por el mismo
+// conteo vivo, no por el valor viejo de HubSpot guardado en extra (pedido del usuario, 30-dic-2026).
+const q6b = SL.buildPageQuery(fake, 'companies', { page: 1, size: 25, sort: { key: 'num_associated_contacts', dir: -1 }, sortable: true });
+if (q6b.query.table !== 'companies_list_v') fail(`property column reads the view (${q6b.query.table})`);
+if (!q6b.query.ops.some((op) => op[0] === 'order' && op[1] === 'contact_count_live' && op[2] && op[2].ascending === false)) fail(`num_associated_contacts sorts by contact_count_live desc (${JSON.stringify(q6b.query.ops)})`);
+log('empresas: num_associated_contacts ordena por el conteo vivo');
+
 console.log('[paginación] OK');
 process.exit(0);

@@ -85,6 +85,9 @@ const list = mountList({
     { key: 'industry', label: 'Sector' },
     { key: 'city', label: 'Ciudad' },
     { key: 'contacts', label: 'Contactos', text: (r) => String(r.contact_count_live ?? contactCount(r.id)), sortValue: (r) => r.contact_count_live ?? contactCount(r.id) },
+    // La propiedad migrada «Número de contactos asociados» muestra el conteo vivo (vista companies_list_v),
+    // no el valor viejo de HubSpot ni un número de muestra (pedido del usuario, 30-dic-2026).
+    { key: 'num_associated_contacts', label: 'Número de contactos asociados', default: false, text: (r) => String(r.contact_count_live ?? contactCount(r.id)), sortValue: (r) => r.contact_count_live ?? contactCount(r.id) },
     { key: 'deals', label: 'Negocios abiertos', serverSort: false, text: (r) => openDeals(r.id), sortValue: (r) => openDeals(r.id) },
     { key: 'employees', label: 'Empleados', default: false },
     { key: 'revenue', label: 'Ingresos anuales', default: false, text: (r) => formatMoney(r.revenue), sortValue: (r) => Number(r.revenue) || 0 },

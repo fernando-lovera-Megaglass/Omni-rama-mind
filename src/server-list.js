@@ -16,7 +16,7 @@ const DAY = 86400000;
 // it needed the whole contacts table downloaded and never sorted). Record pages and by-id loaders keep
 // reading the table. LIST_SORT_COL maps the app field to the view's column.
 const LIST_SOURCE = { companies: 'companies_list_v' };
-const LIST_SORT_COL = { companies: { contacts: 'contact_count_live' } };
+const LIST_SORT_COL = { companies: { contacts: 'contact_count_live', num_associated_contacts: 'contact_count_live' } };
 const sortDbCol = (type, spec, h) => {
   const key = spec.sortKey || (spec.sort && spec.sort.key);
   return (LIST_SORT_COL[type] && LIST_SORT_COL[type][key]) || h.col(key);
