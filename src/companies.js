@@ -88,7 +88,11 @@ const list = mountList({
     // La propiedad migrada «Número de contactos asociados» muestra el conteo vivo (vista companies_list_v),
     // no el valor viejo de HubSpot ni un número de muestra (pedido del usuario, 30-dic-2026).
     { key: 'num_associated_contacts', label: 'Número de contactos asociados', default: false, text: (r) => String(r.contact_count_live ?? contactCount(r.id)), sortValue: (r) => r.contact_count_live ?? contactCount(r.id) },
-    { key: 'deals', label: 'Negocios abiertos', serverSort: false, text: (r) => openDeals(r.id), sortValue: (r) => openDeals(r.id) },
+    { key: 'deals', label: 'Negocios abiertos', text: (r) => String(r.open_deals_live ?? openDeals(r.id)), sortValue: (r) => r.open_deals_live ?? openDeals(r.id) },
+    // Las propiedades migradas de conteo de negocios muestran el conteo vivo de companies_list_v, no el
+    // valor viejo de HubSpot ni un número de muestra (pedido del usuario, 30-dic-2026).
+    { key: 'num_associated_deals', label: 'Número de negocios asociados', default: false, text: (r) => String(r.deal_count_live ?? allDeals().filter((d) => Number(d.companyId) === Number(r.id)).length), sortValue: (r) => r.deal_count_live ?? allDeals().filter((d) => Number(d.companyId) === Number(r.id)).length },
+    { key: 'hs_num_open_deals', label: 'Número de negocios abiertos', default: false, text: (r) => String(r.open_deals_live ?? openDeals(r.id)), sortValue: (r) => r.open_deals_live ?? openDeals(r.id) },
     { key: 'employees', label: 'Empleados', default: false },
     { key: 'revenue', label: 'Ingresos anuales', default: false, text: (r) => formatMoney(r.revenue), sortValue: (r) => Number(r.revenue) || 0 },
     { key: 'lifecycle', label: 'Etapa del ciclo de vida', default: false, text: (r) => r.lifecycle || '', render: (r) => lifecycleTag(r.lifecycle) },

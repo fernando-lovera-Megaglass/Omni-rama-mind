@@ -2061,7 +2061,7 @@ function augment(type, r) {
 // leaks into persistence.
 const DECORATED = new WeakMap();
 // Properties the app really drives: a sample value would be acted upon (a fake reminder would fire).
-const REAL_ONLY = new Set(['marketingOptOut', 'marketingOptOutAt', 'marketingOptOutReason', 'reminderAt', 'reminderFiredAt', 'closedLostReason', 'closedWonReason', 'notes_last_contacted', 'notes_next_activity_date', 'hs_additional_domains', 'num_associated_contacts']);
+const REAL_ONLY = new Set(['marketingOptOut', 'marketingOptOutAt', 'marketingOptOutReason', 'reminderAt', 'reminderFiredAt', 'closedLostReason', 'closedWonReason', 'notes_last_contacted', 'notes_next_activity_date', 'hs_additional_domains', 'num_associated_contacts', 'num_associated_deals', 'hs_num_open_deals']);
 
 // ---------- generators ----------
 function daysAgo(n) {

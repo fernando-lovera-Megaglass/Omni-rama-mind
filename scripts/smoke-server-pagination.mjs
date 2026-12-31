@@ -216,5 +216,14 @@ if (q6b.query.table !== 'companies_list_v') fail(`property column reads the view
 if (!q6b.query.ops.some((op) => op[0] === 'order' && op[1] === 'contact_count_live' && op[2] && op[2].ascending === false)) fail(`num_associated_contacts sorts by contact_count_live desc (${JSON.stringify(q6b.query.ops)})`);
 log('empresas: num_associated_contacts ordena por el conteo vivo');
 
+// 6c) «Negocios abiertos» y las propiedades de conteo de negocios ordenan por los conteos vivos de la
+// vista (open_deals_live / deal_count_live), no con la descarga de los 51 741 negocios (pantalla gris).
+for (const [key, col] of [['deals', 'open_deals_live'], ['num_associated_deals', 'deal_count_live'], ['hs_num_open_deals', 'open_deals_live']]) {
+  const q6c = SL.buildPageQuery(fake, 'companies', { page: 1, size: 25, sort: { key, dir: -1 }, sortable: true });
+  if (q6c.query.table !== 'companies_list_v') fail(`${key} reads the view (${q6c.query.table})`);
+  if (!q6c.query.ops.some((op) => op[0] === 'order' && op[1] === col && op[2] && op[2].ascending === false)) fail(`${key} sorts by ${col} desc (${JSON.stringify(q6c.query.ops)})`);
+}
+log('empresas: negocios abiertos y conteos de negocios ordenan por los conteos vivos');
+
 console.log('[paginación] OK');
 process.exit(0);

@@ -320,5 +320,9 @@
   "companies-num-associated-contacts.sql": {
     "status": "aplicada",
     "at": "2026-12-30T22:17:37.328Z"
+  },
+  "companies-list-view-open-deals.sql": {
+    "status": "aplicada",
+    "at": "2026-12-31T02:04:24.556Z"
   }
 }
